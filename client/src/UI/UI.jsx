@@ -1,4 +1,4 @@
-import { useContext, useEffect } from "react"
+import { useContext, useEffect, useState } from "react"
 import MainGuidelines from "./MainGuidelines/MainGuidelines"
 import { MainGuidelineContext } from "../Contexts/MainGuidelineContext/MainGuidelineContext"
 import LessonMenu from "./LessonMenu/LessonMenu"
@@ -63,6 +63,9 @@ import EndothermicReactionSummary from "./Summary/EndothermicReactionSummary/End
 import HessLiveDataPanel from "./HessLiveDataPanel/HessLiveDataPanel"
 import ConfirmResetLesson from "./ConfirmResetLesson/ConfirmResetLesson"
 import ErrorBox from "./ErrorBox/ErrorBox";
+import useIsMobile from "../useIsMobile/useIsMobile"
+import MobileDialogBox from "./MobileDialogBox/MobileDialogBox"
+import Loader02 from "./Loader02/Loader02"
 
 const mainContent = [
   {
@@ -172,11 +175,30 @@ const UI = () => {
     isObjectInfo,
     chairStep,setHessGuidelineNumber,hessGuidelineNumber,isReactionTimerRunning,
     setIsReactionTimerRunning,isPouring, showQuestionCardNo,setShowQuestionCardNo,showFeedBackForm,setShowFeedBackForm,
-    showConfirmAnotherLesson,setShowError,showError
+    showConfirmAnotherLesson,setShowError,showError,isTouchDevice,mobileChairSit,setMobileChairSit,setMobileChairSlide,
+    showMobilePourButton,mobilePour,setMobilePour,pouringModeHand
     
   } = useContext(InteractionContext)
 
+    const isMobile = useIsMobile();
+
+  const [isSigningIn, setIsSigningIn] = useState(false)
+
+
   // ------------------------ Lesson 08 -------------
+  useEffect(() => {
+
+  console.log("isTouchDevice:", isTouchDevice)
+
+  console.log("showMobilePourButton:", showMobilePourButton)
+
+  console.log("mobilePour:", mobilePour)
+
+}, [
+  isTouchDevice,
+  showMobilePourButton,
+  mobilePour,
+])
 
 
   useEffect(()=>{
@@ -333,7 +355,7 @@ const UI = () => {
     setShowBalanceArrow(
       ([14].includes(lessonStep) && selectedLesson === 8) ||
       ([4].includes(lessonStep) && selectedLesson ===12) ||
-      (selectedLesson===9 && [12,20].includes(lessonStep)) ||
+      (selectedLesson===9 && [12].includes(lessonStep)) ||
       (selectedLesson===13 && [22].includes(lessonStep))
 
     )
@@ -390,8 +412,10 @@ const UI = () => {
     setIsMainGuideline(false)
     setSelectedMainGuideline(5)
 
-    const canvas = document.querySelector("canvas")
-    canvas?.requestPointerLock?.()
+    if (!isTouchDevice) {
+      const canvas = document.querySelector("canvas")
+      canvas?.requestPointerLock?.()
+    }
   }
 
   const handleSignIn = async () => {
@@ -418,20 +442,49 @@ const UI = () => {
     }
   }
 
+  const enterFullscreen = async () => {
+    if (!isTouchDevice) return
+
+    if (document.fullscreenElement) return
+
+    try {
+      if (document.documentElement.requestFullscreen) {
+        await document.documentElement.requestFullscreen()
+      }
+    } catch (error) {
+      console.log("Fullscreen unavailable:", error)
+    }
+  }
 
   const startTutorial = async () => {
-    const didSignIn =
-      await handleSignIn()
 
-    if (!didSignIn) {
-      return
+    if (isSigningIn) return
+
+    // Enter fullscreen on mobile
+    enterFullscreen()
+
+    try {
+
+      setIsSigningIn(true)
+
+      const didSignIn =
+        await handleSignIn()
+
+      if (!didSignIn) {
+        return
+      }
+
+      setIsMainGuideline(true)
+
+      setSelectedMainGuideline(2)
+
+      setIsTutorialMode(true)
+
+    } finally {
+
+      setIsSigningIn(false)
+
     }
-
-    setIsMainGuideline(true)
-
-    setSelectedMainGuideline(2)
-
-    setIsTutorialMode(true)
   }
 
   const startFreeRoam = () => {
@@ -564,21 +617,34 @@ useEffect(() => {
   */
 
   if (isTutorialMode === null) {
+
   return (
     <>
-      {selectedMainGuideline === 1 && (
-        <MainGuidelines
-          mainContent={mainContent[0]}
-          onButton1Click={startTutorial}
-          onButton2Click={startFreeRoam}
-        />
+
+      {isSigningIn ? (
+
+        <Loader02/>
+
+      ) : (
+
+        selectedMainGuideline === 1 && (
+
+          <MainGuidelines
+            mainContent={mainContent[0]}
+            onButton1Click={startTutorial}
+            onButton2Click={startFreeRoam}
+          />
+
+        )
+
       )}
 
       {showError && <ErrorBox />}
+
     </>
   )
 
-  }
+}
 
   /*
     Free-roam mode
@@ -621,11 +687,11 @@ useEffect(() => {
     <>    
     {/* <LessonDetails/> */}
     {/* <LessonSummary summaryData={saltDissolvingSummary}/> */}
-    {!isSitting && selectedMainGuideline===5 && <SideGuide/>}
+    {!isSitting && selectedMainGuideline===5 && !isTouchDevice && <SideGuide/>}
 
     {isLessonStart && safetyStep===4 && <ResetLessonButton/>}
     
-    {selectedMainGuideline === 2 && (
+    {selectedMainGuideline === 2 && !isTouchDevice && (
       <MainGuidelines
         mainContent={mainContent[1]}
         onButton1Click={() =>
@@ -633,7 +699,14 @@ useEffect(() => {
         }
       />
     )}
-
+    {selectedMainGuideline === 2 && isTouchDevice && (
+      <MainGuidelines
+        mainContent={mainContent[1]}
+        onButton1Click={() =>
+          setSelectedMainGuideline(4)
+        }
+      />
+    )}
     {selectedMainGuideline === 3 && (
       <MovementGuideline
         mainContent={mainContent[2]}
@@ -665,7 +738,7 @@ useEffect(() => {
           <DialogBox text="Walk over to the chair indicated by the arrow" />
         )}
 
-      {selectedMainGuideline === 5 &&
+      {selectedMainGuideline === 5 && !isTouchDevice &&
         chairStep === 1 && (
           <DialogBox text={
             <>
@@ -674,13 +747,25 @@ useEffect(() => {
           } />
         )}
 
-      {chairStep === 2 && (
+      {selectedMainGuideline === 5 && isTouchDevice && 
+        chairStep === 1 && (
+          <MobileDialogBox button1Text="Slide Chair" onbtnClick={()=>{setMobileChairSit(true)}}/>
+        )}        
+
+      {chairStep === 2 && !isTouchDevice && (
         <DialogBox text={
             <>
               Press <strong>E</strong> to <strong>Sit</strong>
             </>
           } />
       )}
+
+      { isTouchDevice && 
+        chairStep === 2 && (
+          <MobileDialogBox button1Text="Sit" onbtnClick={()=>{setMobileChairSlide(true)}}/>
+        )}    
+
+
 
       {(
         (labResetKey > 0 &&
@@ -866,9 +951,18 @@ useEffect(() => {
        }
         <AllExplanations/>
 
-              {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
+      {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
 
-     {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
+      {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
+
+      {isTouchDevice && showMobilePourButton && !mobilePour && (
+        <MobileDialogBox
+          button1Text="Pour"
+          onbtnClick={() => {
+            setMobilePour(true)
+          }}
+          />
+        )}
 
      {/* <FillBeakerBox/> */}
 

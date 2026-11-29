@@ -1,24 +1,50 @@
-import { useContext, useEffect } from "react"
+import {
+  useContext,
+  useEffect,
+} from "react"
+
 import "./MouseGuide.css"
-import { MainGuidelineContext } from "../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  MainGuidelineContext,
+} from "../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  InteractionContext,
+} from "../../Contexts/InteractionContext/InteractionContext"
 
 const MouseGuide = ({ onButton1Click }) => {
 
-  const {isMainGuideline,setIsMainGuideline} = useContext(MainGuidelineContext)
+  const {
+    isMainGuideline,
+    setIsMainGuideline,
+  } = useContext(MainGuidelineContext)
 
-  useEffect(()=>{
+  const {
+    isTouchDevice,
+  } = useContext(InteractionContext)
+
+  useEffect(() => {
     setIsMainGuideline(false)
-  },[isMainGuideline])
+  }, [isMainGuideline])
 
   return (
-    <div className="mouse-guide" onClick={onButton1Click}>
+    <div
+      className="mouse-guide"
+      onClick={onButton1Click}
+    >
       <div className="mouse-img-container">
-        <img src="./MouseIcon.webp" alt="Mouse icon" />
+        {!isTouchDevice && <img
+          src="./MouseIcon.webp"
+          alt="Mouse icon"
+        />}
       </div>
 
       <div className="mouse-content-container">
         <p className="mouse-content">
-          {"Click anywhere to start looking around"}
+          {isTouchDevice
+            ? "Tap anywhere to start looking around"
+            : "Click anywhere to start looking around"}
         </p>
       </div>
     </div>

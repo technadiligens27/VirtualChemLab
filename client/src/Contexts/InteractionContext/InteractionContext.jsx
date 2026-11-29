@@ -1,4 +1,4 @@
-import { createContext, useContext, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useRef, useState } from 'react'
 
 export const InteractionContext = createContext()
 
@@ -229,6 +229,39 @@ const [feedbackAnswers,setFeedbackAnswers] = useState({
   const [showConfirmAnotherLesson,setShowConfirmAnotherLesson] = useState(false)
   const [showError,setShowError] = useState(false)
 
+  // =========================================================
+  // DETECT TOUCHSCREEN INPUT
+  // =========================================================
+
+  const [isTouchDevice, setIsTouchDevice] = useState(() => window.matchMedia("(pointer: coarse)").matches);
+  const [mobileChairSit,setMobileChairSit] = useState(false);
+  const [mobileChairSlide,setMobileChairSlide] = useState(false);
+  const [showMobilePourButton, setShowMobilePourButton] = useState(false)
+  const [mobilePour, setMobilePour] = useState(false);
+  const [mobilePouringModeHand, setMobilePouringModeHand] = useState(null)
+  const [mobileSwirl,setMobileSwirl] = useState(false);
+  const [mobileDip, setMobileDip] = useState(false);
+  const [mobileMove,setMobileMove] = useState(false);
+
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(pointer: coarse)")
+    const handleChange = (event) => {
+      setIsTouchDevice(event.matches)
+    }
+
+    mediaQuery.addEventListener("change",handleChange)
+
+    return () => {
+
+      mediaQuery.removeEventListener(
+        "change",
+        handleChange
+      )
+
+    }
+
+  }, [])
 
 const resetInteractions = () => {
   // =======================================================
@@ -512,8 +545,17 @@ setChairStep(0)
 setIsAddLiquid(false)
 setFeedbackAnswers(false)
 setShowConfirmAnotherLesson(false)
-setShowError(false)
-  
+setShowError(false);
+setMobileChairSit(false); 
+setMobileChairSlide(false);
+setMobilePour(false);
+setShowMobilePourButton(false);
+setMobilePouringModeHand(null);
+setIsPourIntoTestube(false);
+setShowFeedBackForm(false);
+setMobileSwirl(false);
+setMobileDip(false);
+setMobileMove(false)
 }
   return (
     <InteractionContext.Provider
@@ -623,7 +665,11 @@ setShowError(false)
         isAirHoleOpen,setIsAirHoleOpen,molarVolumeResultsState,setMolarVolumeResultsState,
         selectedObjectName,setSelectedObjectName,feedbackAnswers,setFeedbackAnswers,
         showFeedBackForm,setShowFeedBackForm,isAddLiquid,setIsAddLiquid,
-        showConfirmAnotherLesson,setShowConfirmAnotherLesson,showError,setShowError
+        showConfirmAnotherLesson,setShowConfirmAnotherLesson,showError,setShowError,
+        isTouchDevice,setIsTouchDevice,mobileChairSit,setMobileChairSit,
+        mobileChairSlide,setMobileChairSlide,showMobilePourButton, setShowMobilePourButton,
+        mobilePour, setMobilePour,mobilePouringModeHand, setMobilePouringModeHand,
+        mobileSwirl,setMobileSwirl,mobileDip, setMobileDip,mobileDip, setMobileDip,mobileMove,setMobileMove
       }}
     >
       {children}
