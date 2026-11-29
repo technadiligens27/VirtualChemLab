@@ -687,7 +687,7 @@ useEffect(() => {
     <>    
     {/* <LessonDetails/> */}
     {/* <LessonSummary summaryData={saltDissolvingSummary}/> */}
-    {!isSitting && selectedMainGuideline===5 && !isMobile && <SideGuide/>}
+    {!isSitting && selectedMainGuideline===5 && !isTouchDevice && <SideGuide/>}
 
     {isLessonStart && safetyStep===4 && <ResetLessonButton/>}
     
