@@ -691,7 +691,7 @@ useEffect(() => {
 
     {isLessonStart && safetyStep===4 && <ResetLessonButton/>}
     
-    {selectedMainGuideline === 2 && (
+    {selectedMainGuideline === 2 && !isTouchDevice && (
       <MainGuidelines
         mainContent={mainContent[1]}
         onButton1Click={() =>
@@ -699,7 +699,14 @@ useEffect(() => {
         }
       />
     )}
-
+    {selectedMainGuideline === 2 && isTouchDevice && (
+      <MainGuidelines
+        mainContent={mainContent[1]}
+        onButton1Click={() =>
+          setSelectedMainGuideline(4)
+        }
+      />
+    )}
     {selectedMainGuideline === 3 && (
       <MovementGuideline
         mainContent={mainContent[2]}
