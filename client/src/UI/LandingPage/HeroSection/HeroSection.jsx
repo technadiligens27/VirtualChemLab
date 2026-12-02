@@ -95,7 +95,7 @@ const HeroSection = () => {
                 >
                     {isSigningIn
                         ? "Signing In..."
-                        : "Sign In As Guest"}
+                        : "Let's Experiment!"}
                 </button>
 
                 {signInError && (
