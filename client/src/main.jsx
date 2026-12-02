@@ -6,9 +6,11 @@ import { ModelProvider } from './Contexts/ModelContext/ModelContext.jsx'
 import { InteractionContext, InteractionProvider } from './Contexts/InteractionContext/InteractionContext.jsx'
 import { ReactionProvider } from './Contexts/ReactionContext/ReactionContext.jsx'
 import { MainGuidelineContext, MainGuidelineProvider } from './Contexts/MainGuidelineContext/MainGuidelineContext.jsx'
+import { BrowserRouter } from 'react-router-dom'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
+   <BrowserRouter>
     <ModelProvider>
       <InteractionProvider>
         <ReactionProvider>
@@ -18,5 +20,6 @@ createRoot(document.getElementById('root')).render(
         </ReactionProvider>
       </InteractionProvider>      
     </ModelProvider>
+   </BrowserRouter>
   </StrictMode>,
 )

@@ -1,0 +1,445 @@
+
+/* ==========================================
+   HERO SECTION — BASE / DESKTOP
+========================================== */
+
+.hero-section-contianer {
+    background: linear-gradient(
+        180deg,
+        #FDC68D 0%,
+        #F3F3F3 100%
+    );
+
+    width: 100%;
+    min-height: 600px;
+    height: 100vh;
+    height: 100dvh;
+
+    margin: 0;
+    padding: 0;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   HERO CONTENT
+========================================== */
+
+.hero-content {
+    width: 100%;
+    height: auto;
+
+    margin: 0;
+    padding: clamp(20px, 4vh, 45px) 20px 0;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+    z-index: 2;
+
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   HEADING
+========================================== */
+
+.hero-content h1 {
+    font-family: "Fredoka", sans-serif;
+    font-size: clamp(48px, 8.5vw, 130px);
+    font-weight: 600;
+
+    color: #063337;
+
+    text-align: center;
+    line-height: 1.05;
+
+    padding: 0;
+    margin: 0;
+}
+
+.hero-content h1 span {
+    color: #2B7786;
+}
+
+/* ==========================================
+   DESCRIPTION
+========================================== */
+
+.hero-content p {
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-style: italic;
+    font-weight: 400;
+
+    color: #695846;
+    text-align: center;
+
+    width: 100%;
+    max-width: 400px;
+
+    margin: 0;
+    padding: 5px 0 0;
+
+    line-height: 1.42;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   BUTTON
+========================================== */
+
+.hero-content button {
+    margin: 19px 0 0;
+    padding: 0 15px;
+
+    width: 260px;
+    height: 50px;
+
+    flex-shrink: 0;
+
+    background-color: #FFAC00;
+    color: #FFFFFF;
+
+    font-family: "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.hero-content button:hover {
+    background-color: #F59E00;
+    transform: translateY(-3px);
+}
+
+.hero-content button:active {
+    transform: translateY(0);
+}
+
+.hero-content button:focus-visible {
+    outline: 3px solid #063337;
+    outline-offset: 3px;
+}
+
+/* ==========================================
+   HERO IMAGE
+========================================== */
+
+.hero-section-image-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: auto;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+.hero-section-image-container img {
+    width: 72%;
+    max-width: 1500px;
+    height: auto;
+
+    display: block;
+    object-fit: contain;
+    object-position: bottom center;
+
+    /* Prevent image covering the hero text */
+    max-height: 58dvh;
+}
+
+/* ==========================================
+   LARGE DESKTOPS — 1600px+
+========================================== */
+
+@media (min-width: 1600px) {
+    .hero-content h1 {
+        font-size: 130px;
+    }
+
+    .hero-content img{
+        display: none;
+    }
+    .hero-section-image-container img {
+        width: 72%;
+        max-height: 60dvh;
+    }
+}
+
+/* ==========================================
+   LAPTOPS — 1025px to 1599px
+========================================== */
+
+@media (min-width: 1025px) and (max-width: 1599px) {
+    .hero-content h1 {
+        font-size: clamp(75px, 8.5vw, 120px);
+    }
+
+.hero-content img{
+    display: none;
+}
+    .hero-section-image-container img {
+        width: 78%;
+        max-height: 55dvh;
+    }
+}
+
+/* ==========================================
+   TABLETS — 769px to 1024px
+========================================== */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .hero-content {
+        padding-top: 45px;
+    }
+
+.hero-content img{
+    width: 10%;
+}
+    .hero-content h1 {
+        font-size: clamp(65px, 9vw, 95px);
+    }
+
+    .hero-content p {
+        font-size: 18px;
+        max-width: 380px;
+    }
+
+    .hero-content button {
+        width: 240px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    .hero-section-image-container img {
+        width: 95%;
+        max-height: 53dvh;
+    }
+}
+
+/* ==========================================
+   MOBILE — UP TO 768px
+========================================== */
+
+@media (max-width: 768px) {
+    .hero-section-contianer {
+        min-height: 500px;
+        padding: 0%;
+    }
+
+    .hero-content {
+        padding: 0;
+        height: 50%;
+    }
+
+    .hero-content h1 {
+        font-size: 70px;
+        line-height: 1.1;
+        padding: 0%;
+    }
+
+    .hero-content img{
+        width: 15%;
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        max-width: 350px;
+        padding-top: 8px;
+        line-height: 1.5;
+    }
+
+    .hero-content button {
+        width: 180px;
+        height: 38px;
+        margin-top: 12px;
+        font-size: 14px;
+        border-radius: 10px;
+    }
+
+    .hero-section-image-container img {
+        width: 115%;
+        max-width: none;
+        max-height: 47dvh;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE — UP TO 480px
+========================================== */
+
+@media (max-width: 480px) {
+    .hero-content {
+        padding-top: 45px;
+    }
+    .hero-content img{
+        width: 35%;
+    }
+    .hero-content h1 {
+        font-size: 40px;
+    }
+
+    .hero-content p {
+        font-size: 15px;
+        max-width: 310px;
+        padding-top: 10px;
+    }
+
+    .hero-content button {
+        width: 200px;
+        height: 40px;
+
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    .hero-section-image-container img {
+        width: 140%;
+        max-height: 43dvh;
+    }
+}
+
+/* ==========================================
+   VERY SMALL MOBILE — UP TO 360px
+========================================== */
+
+@media (max-width: 360px) {
+    .hero-content {
+        padding-top: 35px;
+    }
+
+    .hero-content h1 {
+        font-size: 55px;
+    }
+    .hero-content img{
+        width: 55%;
+    }
+    .hero-content p {
+        font-size: 14px;
+        max-width: 280px;
+    }
+
+    .hero-content button {
+        width: 190px;
+        height: 44px;
+        font-size: 16px;
+    }
+
+    .hero-section-image-container img {
+        width: 150%;
+        max-height: 40dvh;
+    }
+}
+
+/* ==========================================
+   SHORT SCREENS / LANDSCAPE PHONES
+========================================== */
+
+@media (max-height: 650px) and (min-width: 769px) {
+    .hero-section-contianer {
+        min-height: 500px;
+    }
+
+    .hero-content {
+        padding-top: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(50px, 7vw, 85px);
+    }
+
+    .hero-content p {
+        font-size: 16px;
+        max-width: 370px;
+    }
+
+    .hero-content button {
+        height: 44px;
+        width: 220px;
+        font-size: 18px;
+        margin-top: 12px;
+    }
+
+    .hero-section-image-container img {
+        max-height: 42dvh;
+    }
+}
+
+@media (max-height: 500px) and (max-width: 768px) {
+    .hero-section-contianer {
+        min-height: 440px;
+    }
+
+    .hero-content {
+        padding-top: 15px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(30px, 7vw, 46px);
+    }
+
+    .hero-content p {
+        font-size: 13px;
+        max-width: 340px;
+        padding-top: 4px;
+    }
+
+    .hero-content button {
+        width: 180px;
+        height: 40px;
+        font-size: 15px;
+        margin-top: 10px;
+    }
+
+    .hero-section-image-container img {
+        max-height: 35dvh;
+    }
+}
+
+/* ==========================================
+   REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-content button {
+        transition: none;
+    }
+}
+.hero-content .hero-signin-error {
+    margin-top: 10px;
+    padding: 0 15px;
+    color: #b42318;
+    font-size: 14px;
+    max-width: 400px;
+}
