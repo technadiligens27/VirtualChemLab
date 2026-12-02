@@ -616,35 +616,35 @@ useEffect(() => {
     Tutorial Mode or Free Roam yet.
   */
 
-  if (isTutorialMode === null) {
+//   if (isTutorialMode === null) {
 
-  return (
-    <>
+//   return (
+//     <>
 
-      {isSigningIn ? (
+//       {isSigningIn ? (
 
-        <Loader02/>
+//         <Loader02/>
 
-      ) : (
+//       ) : (
 
-        selectedMainGuideline === 1 && (
+//         selectedMainGuideline === 1 && (
 
-          <MainGuidelines
-            mainContent={mainContent[0]}
-            onButton1Click={startTutorial}
-            onButton2Click={startFreeRoam}
-          />
+//           <MainGuidelines
+//             mainContent={mainContent[0]}
+//             onButton1Click={startTutorial}
+//             onButton2Click={startFreeRoam}
+//           />
 
-        )
+//         )
 
-      )}
+//       )}
 
-      {showError && <ErrorBox />}
+//       {showError && <ErrorBox />}
 
-    </>
-  )
+//     </>
+//   )
 
-}
+// }
 
   /*
     Free-roam mode
@@ -683,6 +683,11 @@ useEffect(() => {
   /*
     Tutorial mode
   */
+
+useEffect(()=>{
+  setSelectedMainGuideline(2)
+},[])
+
   return (
     <>    
     {/* <LessonDetails/> */}
