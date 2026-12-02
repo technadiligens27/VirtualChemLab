@@ -77,7 +77,7 @@ const HeroSection = () => {
     return (
         <div className="hero-section-contianer">
             <div className="hero-content">
-                <img src="/Logo.png" alt="SkillMate3D logo" />
+                <img src="/ShortLogo2.webp" alt="SkillMate3D logo" />
 
                 <h1>
                     SkillMate<span>3D</span>
@@ -106,7 +106,7 @@ const HeroSection = () => {
             </div>
 
             <div className="hero-section-image-container">
-                <img src="/herobg.png" alt="SkillMate3D virtual lab" />
+                <img src="/herobg.webp" alt="SkillMate3D virtual lab" />
             </div>
         </div>
     );
