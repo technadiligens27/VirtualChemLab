@@ -860,7 +860,7 @@ const SulfamicAcidNaOHTitration02 = () => {
         )
       }
 
-      {[12, 12.1, 12.2].includes(selectedLesson) && (
+      {/* {[12, 12.1, 12.2].includes(selectedLesson) && (
         <SulfamicTitrationLiveDataPanel
           emptyTestTubeMass={lessonStep >=6 ? 21.72 : null}
           testTubeWithSulfamicMass={lessonStep >= 13 ? 24.22 : null}
@@ -897,7 +897,7 @@ const SulfamicAcidNaOHTitration02 = () => {
             { selectedLesson: 12.2, lessonStep: 50 },
           ]}
         />
-      )}
+      )} */}
 
     </>
   )

@@ -5,6 +5,8 @@ import {
   useState,
 } from "react"
 
+import { useFrame } from "@react-three/fiber"
+
 import {
   MainGuidelineContext,
 } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
@@ -24,22 +26,26 @@ const PipetteRubberAnimation = ({
 
   rubberScaleSpeed = 0.1,
   rubberMinScaleX = 0.45,
+
+  mobileRubberScaleSpeed = 0.8,
 }) => {
+
   const {
     selectedLesson,
     lessonStep,
     setLessonStep,
-  } = useContext(
-    MainGuidelineContext
-  )
+  } = useContext(MainGuidelineContext)
 
   const {
     setFillPipette,
     isPipetteFilled,
     setPipetteDroplet,
-  } = useContext(
-    InteractionContext
-  )
+
+    isTouchDevice,
+    mobileSqueezePipette,
+    setMobileSqueezePipette,
+
+  } = useContext(InteractionContext)
 
   const {
     graduatedPipetteRef,
@@ -56,48 +62,44 @@ const PipetteRubberAnimation = ({
   const originalRubberScaleXRef =
     useRef(null)
 
+    console.log("UUUU")
+
+
+
   // =========================================
   // LOCK SCROLL DIRECTIONS AT SPECIFIC STEPS
   // =========================================
 
   const shouldDisableScrollUp =
-    (selectedLesson === 11 &&
-      lessonStep === 8)
+    selectedLesson === 11 &&
+    lessonStep === 8
 
   const shouldDisableScrollDown =
-    (selectedLesson === 14.4 &&
-      lessonStep === 139)
-
-  // Add more conditions here when needed:
-  //
-  // const shouldDisableScrollUp =
-  //   (selectedLesson === 14.4 && lessonStep === 138) ||
-  //   (selectedLesson === 10 && lessonStep === 44)
-  //
-  // const shouldDisableScrollDown =
-  //   (selectedLesson === 14.4 && lessonStep === 139) ||
-  //   (selectedLesson === 10 && lessonStep === 45)
+    selectedLesson === 14.4 &&
+    lessonStep === 139
 
   // =========================================
   // FIND RUBBER CHILD
   // =========================================
 
   useEffect(() => {
+
     const model = modelRef?.current
 
-    if (!model) {
-      return
-    }
+    if (!model) return
 
     model.traverse((child) => {
+
       const childName =
         child.name?.toLowerCase() || ""
 
       if (childName.includes("rubber")) {
+
         rubberRef.current = child
 
         originalRubberScaleXRef.current =
           child.scale.x
+
       }
     })
 
@@ -106,10 +108,10 @@ const PipetteRubberAnimation = ({
     }
 
     return () => {
+
       if (
         !rubberRef.current ||
-        originalRubberScaleXRef.current ===
-          null
+        originalRubberScaleXRef.current === null
       ) {
         return
       }
@@ -117,10 +119,10 @@ const PipetteRubberAnimation = ({
       rubberRef.current.scale.x =
         originalRubberScaleXRef.current
 
-      rubberRef.current.updateMatrixWorld(
-        true
-      )
+      rubberRef.current.updateMatrixWorld(true)
+
     }
+
   }, [modelRef])
 
   // =========================================
@@ -128,15 +130,14 @@ const PipetteRubberAnimation = ({
   // =========================================
 
   const controlRubberScale = (
-    direction
+    direction,
+    scaleAmount = rubberScaleSpeed
   ) => {
-    if (!rubberRef.current) {
-      return
-    }
+
+    if (!rubberRef.current) return
 
     if (
-      originalRubberScaleXRef.current ===
-      null
+      originalRubberScaleXRef.current === null
     ) {
       return
     }
@@ -151,10 +152,17 @@ const PipetteRubberAnimation = ({
     // =======================================
 
     if (direction === "down") {
+
+      if (shouldDisableScrollDown) return
+
+      if (rubber.scale.x <= rubberMinScaleX) {
+        return
+      }
+
       const previousScaleX = rubber.scale.x
 
       rubber.scale.x = Math.max(
-        rubber.scale.x - rubberScaleSpeed,
+        rubber.scale.x - scaleAmount,
         rubberMinScaleX
       )
 
@@ -163,19 +171,24 @@ const PipetteRubberAnimation = ({
         rubber.scale.x === rubberMinScaleX
 
       if (reachedMinimum) {
+
         console.log("Rubber fully squeezed")
 
         setIsFullySqueezed(true)
 
         if (isPipetteFilled) {
+
           setPipetteDroplet(true)
+
         }
 
         if (
           selectedLesson === 10 &&
           lessonStep === 43
         ) {
+
           setLessonStep(44)
+
         }
       }
     }
@@ -185,15 +198,24 @@ const PipetteRubberAnimation = ({
     // =======================================
 
     if (direction === "up") {
+
+      if (shouldDisableScrollUp) return
+
+      if (rubber.scale.x >= originalScaleX) {
+        return
+      }
+
       const previousScaleX = rubber.scale.x
 
       rubber.scale.x = Math.min(
-        rubber.scale.x + rubberScaleSpeed,
+        rubber.scale.x + scaleAmount,
         originalScaleX
       )
 
       if (!isPipetteFilled) {
+
         setFillPipette(true)
+
       }
 
       const fullyReleased =
@@ -201,34 +223,43 @@ const PipetteRubberAnimation = ({
         rubber.scale.x === originalScaleX
 
       if (fullyReleased) {
+
         console.log("Rubber fully released")
 
         if (
           selectedLesson === 10 &&
           lessonStep === 45
         ) {
+
           setLessonStep(46)
+
         }
 
         if (
           selectedLesson === 10 &&
           lessonStep === 55
         ) {
+
           setLessonStep(56)
+
         }
 
         if (
           selectedLesson === 10 &&
           lessonStep === 65
         ) {
+
           setLessonStep(66)
+
         }
 
         if (
           selectedLesson === 14.4 &&
           lessonStep === 138
         ) {
+
           setLessonStep(139)
+
         }
       }
     }
@@ -237,27 +268,37 @@ const PipetteRubberAnimation = ({
   }
 
   // =========================================
-  // MOUSE WHEEL
+  // DESKTOP MOUSE WHEEL
   // =========================================
 
   useEffect(() => {
+
+    if (isTouchDevice) return
+
     const handleWheel = (event) => {
+
       // Scroll down = squeeze rubber.
+
       if (event.deltaY > 0) {
+
         if (shouldDisableScrollDown) {
           return
         }
 
         controlRubberScale("down")
+
       }
 
       // Scroll up = release rubber.
+
       if (event.deltaY < 0) {
+
         if (shouldDisableScrollUp) {
           return
         }
 
         controlRubberScale("up")
+
       }
     }
 
@@ -267,12 +308,16 @@ const PipetteRubberAnimation = ({
     )
 
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleWheel
       )
+
     }
+
   }, [
+    isTouchDevice,
     rubberScaleSpeed,
     rubberMinScaleX,
     selectedLesson,
@@ -282,6 +327,68 @@ const PipetteRubberAnimation = ({
     shouldDisableScrollUp,
     shouldDisableScrollDown,
   ])
+
+  // =========================================
+  // MOBILE SQUEEZE / RELEASE ANIMATION
+  // =========================================
+
+  useFrame((state, delta) => {
+
+    if (!isTouchDevice) return
+
+    const rubber = rubberRef.current
+
+    if (!rubber) return
+
+    const originalScaleX =
+      originalRubberScaleXRef.current
+
+    if (originalScaleX === null) return
+
+    const scaleAmount =
+      mobileRubberScaleSpeed * delta
+
+    // =======================================
+    // TRUE = SQUEEZE RUBBER
+    // =======================================
+
+    if (mobileSqueezePipette === true) {
+
+      if (shouldDisableScrollDown) return
+
+      if (rubber.scale.x > rubberMinScaleX) {
+
+        controlRubberScale(
+          "down",
+          scaleAmount
+        )
+
+      }
+    }
+
+    // =======================================
+    // FALSE = RELEASE RUBBER
+    // =======================================
+
+    else if (mobileSqueezePipette === false) {
+
+      if (shouldDisableScrollUp) return
+
+      if (rubber.scale.x < originalScaleX) {
+
+        controlRubberScale(
+          "up",
+          scaleAmount
+        )
+
+      }
+    }
+
+  })
+
+  // =========================================
+  // RENDER DROPLETS
+  // =========================================
 
   return (
     <>

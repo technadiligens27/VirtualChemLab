@@ -11,6 +11,7 @@ import { safetyInstructionData } from "../../Data/SafetyInstruction/SafetyInstru
 import FlameTest02 from "./FlameTest02"
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview"
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox"
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar"
 
 const FlameTest = ()=>{
 
@@ -79,7 +80,75 @@ const FlameTest = ()=>{
  
     return(
         <>
+      <ExperimentTaskSidebar
+        title="Flame Test"
 
+        tasks={[
+          {
+            id: 1,
+            text: "Set up the heating mat and Bunsen burner",
+            selectedLesson: 15,
+            startStep: 3,
+            completedStep: 5,
+          },
+          {
+            id: 2,
+            text: "Connect the gas tube",
+            selectedLesson: 15,
+            startStep: 5,
+            completedStep: 6,
+          },
+          {
+            id: 3,
+            text: "Prepare the hydrochloric acid solution",
+            selectedLesson: 15,
+            startStep: 6,
+            completedStep: 14,
+          },
+          {
+            id: 4,
+            text: "Dip the nichrome wire in hydrochloric acid",
+            selectedLesson: 15,
+            startStep: 14,
+            completedStep: 18,
+          },
+          {
+            id: 5,
+            text: "Light the Bunsen burner and open the air hole",
+            selectedLesson: 15,
+            startStep: 18,
+            completedStep: 19,
+          },
+          {
+            id: 6,
+            text: "Heat and clean the nichrome wire",
+            selectedLesson: 15,
+            startStep: 19,
+            completedStep: 24,
+          },
+          {
+            id: 7,
+            text: "Prepare the metal salt container",
+            selectedLesson: 15.2,
+            startStep: 26,
+            completedStep: 28,
+          },
+          {
+            id: 8,
+            text: "Collect the metal salt using the nichrome wire",
+            selectedLesson: 15.2,
+            startStep: 28,
+            completedStep: 31,
+          },
+          {
+            id: 9,
+            text: "Heat the metal salt and observe the flame colour",
+            selectedLesson: 15.2,
+            startStep: 31,
+            completedStep: 33,
+          },
+        ]}
+      />
  
        {
          lessonStep===1 && !showApparatus && <EnthalpyLessonOverview

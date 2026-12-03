@@ -380,10 +380,10 @@ const ChlorinationLesson = ()=>{
 
       {lessonStep>=3 && lessonStep<10 && (<SulfamicGuidelines guidelineData={chlorinationGuidelineData[0]}/>)}
 
-
+{/* 
       {
          <ChlorinationLiveDataPanel/>
-      }
+      } */}
 
 
       {lessonStep ==3 && (<DialogBox 
@@ -543,7 +543,7 @@ const ChlorinationLesson = ()=>{
          Now Lets Keep the <strong>Measuring Cylinder</strong> Back in the Table
         </>}/>
       )} 
-     {[
+     {/* {[
   14,
   14.1,
   14.2,
@@ -879,7 +879,7 @@ const ChlorinationLesson = ()=>{
 
     autoHideDelay={3000}
   />
-)}
+)} */}
        </>
     )
 

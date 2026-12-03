@@ -66,6 +66,7 @@ import ErrorBox from "./ErrorBox/ErrorBox";
 import useIsMobile from "../useIsMobile/useIsMobile"
 import MobileDialogBox from "./MobileDialogBox/MobileDialogBox"
 import Loader02 from "./Loader02/Loader02"
+import ExperimentTaskSidebar from "./ExperimentTaskSidebar/ExperimentTaskSidebar"
 
 const mainContent = [
   {
@@ -684,9 +685,11 @@ useEffect(() => {
     Tutorial mode
   */
 
-useEffect(()=>{
-  setSelectedMainGuideline(2)
-},[])
+  useEffect(() => {
+    setIsTutorialMode(true)
+    setIsMainGuideline(true)
+    setSelectedMainGuideline(2)
+  }, [])
 
   return (
     <>    

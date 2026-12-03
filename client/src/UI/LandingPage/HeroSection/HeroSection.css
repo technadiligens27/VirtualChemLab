@@ -162,7 +162,7 @@
     justify-content: center;
 
     z-index: 1;
-
+    padding-left: 30px;
     pointer-events: none;
 }
 

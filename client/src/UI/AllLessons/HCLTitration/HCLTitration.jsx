@@ -12,12 +12,13 @@ import HessGuidelines from "../../HessGuidelines/HessGuidelines.jsx";
 import HCLTitrationLiveDataPanel from "../../HCLTitrationLiveDataPanel/HCLTitrationLiveDataPanel.jsx";
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 
 const HCLTitration = ()=>{
 
 
-  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,
-    showEnthalyResultOne,setShowEnthalyResultOne,setIsVolumetricPipetteFilled} = useContext(InteractionContext)
+  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,isTouchDevice,
+    showEnthalyResultOne,setShowEnthalyResultOne,setIsVolumetricPipetteFilled,setMobileSqueezePipette} = useContext(InteractionContext)
     
   const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setShowApparatus,showApparatus} = useContext(MainGuidelineContext);
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef} = useContext(ModelContext)  
@@ -357,7 +358,7 @@ const guidelineData = [
     return(
         <>
 
-          <HCLTitrationLiveDataPanel
+          {/* <HCLTitrationLiveDataPanel
             normalBeakerAmount={lessonStep >= 10 ? 0 : lessonStep >= 6 ? 25 : null}
 
             volumetricFlaskAmount={ lessonStep >=38 ? 225 : lessonStep >= 22 ? 250 : lessonStep >= 15 ? 25 :  null}
@@ -445,7 +446,7 @@ const guidelineData = [
             showDuration={
               3000
             }
-          />
+          /> */}
 
 
             {lessonStep === 1 && !showApparatus && (
@@ -653,7 +654,8 @@ const guidelineData = [
               Select the <strong>Volumetric Pipette</strong> and place it in your <strong>Left hand</strong>
              </>}
              />}
-            {lessonStep === 7 && (
+
+            {lessonStep === 7 && !isTouchDevice &&(
               <DialogBox
                 text={
                   <>
@@ -661,8 +663,27 @@ const guidelineData = [
                   </>
                 }
               />
-            )}          
-            
+            )}        
+
+            {lessonStep === 7 && isTouchDevice && (
+              <DialogBox
+                text={
+                  <>
+                    <strong>Squeeze</strong> the <strong>pipette filler</strong>.
+                  </>
+                }
+              />
+            )}   
+
+          {isTouchDevice &&
+            lessonStep === 7&&
+              <MobileDialogBox
+                button1Text="Squeeze"
+                onbtnClick={() => {
+                  setMobileSqueezePipette(true)
+                }}
+              />
+              }            
             
           {lessonStep === 8 && (
             <DialogBox
