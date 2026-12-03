@@ -665,7 +665,7 @@ useEffect(() => {
           <ChlorinationLesson05/>
         )}     
 
-    {[14,14.1,14.2,14.3,14.4].includes(selectedLesson) && (
+    {/* {[14,14.1,14.2,14.3,14.4].includes(selectedLesson) && (
       <ChlorinationLiveDataPanel
         alcoholAmount={ lessonStep >= 5 ? 10 : null }
 
@@ -888,7 +888,7 @@ useEffect(() => {
 
         autoHideDelay={3000}
       />
-    )}        
+    )}         */}
 
 
         </>

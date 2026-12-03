@@ -644,7 +644,7 @@ const ChlorinationLesson05 = ()=>{
   )
 }
 
-
+{/* 
     {[14,14.1,14.2,14.3,14.4].includes(selectedLesson) && (
       <ChlorinationLiveDataPanel
         alcoholAmount={ lessonStep >= 5 ? 10 : null }
@@ -868,7 +868,7 @@ const ChlorinationLesson05 = ()=>{
 
         autoHideDelay={3000}
       />
-    )}
+    )} */}
 
 
         </>           

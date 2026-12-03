@@ -19,6 +19,7 @@ import ExothermicReactionSummary from "../../Summary/ExothermicReactionSummary/E
 import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton";
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar";
 
 const EnthalpyHessLaw = () =>{
 
@@ -406,6 +407,64 @@ const EnthalpyHessLaw = () =>{
   }}
 />
         } */}
+
+
+        <ExperimentTaskSidebar
+          title="Exothermic Reaction"
+
+          tasks={[
+            {
+              id: 1,
+              text: "Prepare the polystyrene cup",
+              selectedLesson: 8,
+              startStep: 2,
+              completedStep: 8,
+            },
+            {
+              id: 2,
+              text: "Prepare the potassium carbonate",
+              selectedLesson: 8,
+              startStep: 8,
+              completedStep: 14,
+            },
+            {
+              id: 3,
+              text: "Weigh the test tube and potassium carbonate",
+              selectedLesson: 8,
+              startStep: 14,
+              completedStep: 18,
+            },
+            {
+              id: 4,
+              text: "Add hydrochloric acid to the polystyrene cup",
+              selectedLesson: 8,
+              startStep: 18,
+              completedStep: 33,
+            },
+            {
+              id: 5,
+              text: "Add potassium carbonate and measure the temperature change",
+              selectedLesson: 8,
+              startStep: 33,
+              completedStep: 39,
+            },
+            {
+              id: 6,
+              text: "Reweigh the test tube",
+              selectedLesson: 8,
+              startStep: 39,
+              completedStep: 40,
+            },
+            {
+              id: 7,
+              text: "Clean up the apparatus",
+              selectedLesson: 8,
+              startStep: 40,
+              completedStep: 44,
+            },
+          ]}
+        />
+
 
         {
          lessonStep===1 && !showApparatus && <EnthalpyLessonOverview

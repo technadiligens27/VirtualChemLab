@@ -590,7 +590,7 @@ const resetLesson = useResetLesson()
   // =========================================================
   return (
     <>
-          <HCLTitrationLiveDataPanel
+          {/* <HCLTitrationLiveDataPanel
             normalBeakerAmount={lessonStep >= 10 ? 0 : lessonStep >= 6 ? 25 : null}
 
             volumetricFlaskAmount={ lessonStep >=38 ? 225 : lessonStep >= 22 ? 250 : lessonStep >= 15 ? 25 :  null}
@@ -701,7 +701,7 @@ const resetLesson = useResetLesson()
             showDuration={
               3000
             }
-          />
+          /> */}
 
      {lessonStep >= 45 && lessonStep <= 49 && (
         <SulfamicGuidelines guidelineData={guidelineData[7]} />

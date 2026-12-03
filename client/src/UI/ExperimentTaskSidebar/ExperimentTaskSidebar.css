@@ -1,0 +1,862 @@
+/* =========================================================
+   SIDEBAR WRAPPER
+========================================================= */
+
+.experiment-task-wrapper {
+    position: absolute;
+
+    top: 50%;
+    right: 0;
+
+    transform: translateY(-50%);
+
+    z-index: 100;
+
+    pointer-events: none;
+}
+
+.experiment-task-wrapper * {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   MAIN SIDEBAR
+========================================================= */
+
+.experiment-task-sidebar {
+    --toggle-width: 42px;
+    --sidebar-border: 7px;
+
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+
+    width: clamp(290px, 25cqw, 380px);
+
+    max-width: calc(
+        100cqw - var(--toggle-width) - 15px
+    );
+
+    max-height: 85cqh;
+
+    min-height: 0;
+
+    padding: 35px 10px 10px;
+
+    background-color: #fcf8f3;
+
+    border: var(--sidebar-border) solid #fdc843;
+
+    border-right: none;
+
+    border-top-left-radius: 18px;
+    border-bottom-left-radius: 18px;
+
+    pointer-events: auto;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.experiment-task-header {
+    position: absolute;
+
+    top: calc(-1 * var(--sidebar-border));
+    left: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 36px;
+
+    padding: 0 18px;
+
+    background-color: #fdc843;
+
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.experiment-task-header h1 {
+    margin: 0;
+
+    font-size: 19px;
+    font-weight: 700;
+
+    color: #351c7c;
+}
+
+
+/* =========================================================
+   LEFT SIDE TOGGLE BUTTON
+========================================================= */
+
+.experiment-task-toggle {
+    position: absolute;
+
+    top: 50%;
+
+    left: calc(
+        -1 * (
+            var(--toggle-width) +
+            var(--sidebar-border)
+        )
+    );
+
+    transform: translateY(-50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: var(--toggle-width);
+    height: 110px;
+
+    padding: 0;
+
+    border: none;
+
+    background-color: #fdc843;
+
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+
+    cursor: pointer;
+
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.experiment-task-toggle:hover {
+    background-color: #f2bb2e;
+}
+
+.experiment-task-toggle:active {
+    background-color: #e7ac16;
+}
+
+.experiment-task-toggle img {
+    display: block;
+
+    width: 22px;
+    height: 22px;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    will-change: transform;
+}
+
+
+/* =========================================================
+   INNER SCROLLABLE CONTAINER
+========================================================= */
+
+.experiment-task-inner {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 1 auto;
+
+    min-height: 0;
+    min-width: 0;
+
+    width: 100%;
+
+    padding: 16px;
+
+    background-color: #ffffff;
+
+    border-radius: 10px;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    overscroll-behavior: contain;
+
+    scrollbar-width: thin;
+
+    scrollbar-color: #cbbaee transparent;
+
+    touch-action: pan-y;
+}
+
+.experiment-task-inner::-webkit-scrollbar {
+    width: 5px;
+}
+
+.experiment-task-inner::-webkit-scrollbar-thumb {
+    background-color: #cbbaee;
+
+    border-radius: 20px;
+}
+
+
+/* =========================================================
+   EXPERIMENT TITLE
+========================================================= */
+
+.experiment-task-title {
+    flex-shrink: 0;
+}
+
+.experiment-task-title h2 {
+    margin: 0 0 6px;
+
+    color: #351c7c;
+
+    font-size: 23px;
+    font-weight: 700;
+
+    line-height: 1.25;
+}
+
+.experiment-task-title p {
+    margin: 0 0 16px;
+
+    color: #526170;
+
+    font-size: 14px;
+
+    line-height: 1.45;
+}
+
+
+/* =========================================================
+   PROGRESS SECTION
+========================================================= */
+
+.experiment-task-progress {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+    padding: 12px;
+
+    background-color: #f4effa;
+
+    border: 1px solid #cbbaee;
+
+    border-radius: 10px;
+}
+
+.experiment-progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 10px;
+}
+
+.experiment-progress-info span {
+    color: #526170;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.experiment-progress-info strong {
+    color: #351c7c;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.experiment-progress-track {
+    width: 100%;
+    height: 9px;
+
+    background-color: #e5dcef;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+.experiment-progress-fill {
+    height: 100%;
+
+    background-color: #36ad65;
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+
+/* =========================================================
+   TASK LIST
+========================================================= */
+
+.experiment-task-list {
+    display: flex;
+    flex-direction: column;
+
+    flex-shrink: 0;
+
+    gap: 9px;
+}
+
+.experiment-task-item {
+    display: flex;
+
+    align-items: center;
+
+    flex-shrink: 0;
+
+    gap: 12px;
+
+    min-height: 58px;
+
+    padding: 12px;
+
+    background-color: #ffffff;
+
+    border: 1.5px solid #e3dce9;
+
+    border-radius: 10px;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease;
+}
+
+
+/* =========================================================
+   STATUS ICON
+========================================================= */
+
+.experiment-task-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+
+    border: 2px solid #cbbaee;
+
+    border-radius: 50%;
+
+    color: #9989af;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        color 0.3s ease;
+}
+
+.experiment-task-status svg {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+}
+
+
+/* =========================================================
+   TASK TEXT
+========================================================= */
+
+.experiment-task-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+
+    gap: 3px;
+}
+
+.experiment-task-content p {
+    margin: 0;
+
+    color: #526170;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.experiment-status-text {
+    font-size: 12px;
+    font-weight: 600;
+  font-family: "Baloo Bhai 2", sans-serif;
+}
+
+
+/* =========================================================
+   PENDING TASK
+========================================================= */
+
+.experiment-task-pending {
+    background-color: #ffffff;
+
+    border-color: #e3dce9;
+}
+
+.experiment-task-pending .experiment-task-content p {
+    color: #78828d;
+}
+
+
+/* =========================================================
+   ACTIVE TASK
+========================================================= */
+
+.experiment-task-active {
+    background-color: #f4effa;
+
+    border-color: #a78bdc;
+}
+
+.experiment-task-active .experiment-task-status {
+    background-color: #351c7c;
+
+    border-color: #351c7c;
+
+    color: #ffffff;
+}
+
+.experiment-task-active .experiment-task-content p {
+    color: #351c7c;
+
+    font-weight: 600;
+}
+
+.experiment-task-active .experiment-status-text {
+    color: #7851b4;
+}
+
+
+/* =========================================================
+   COMPLETED TASK
+========================================================= */
+
+.experiment-task-completed {
+    background-color: #e9f7ed;
+
+    border-color: #a9d9b7;
+}
+
+.experiment-task-completed .experiment-task-status {
+    background-color: #36ad65;
+
+    border-color: #36ad65;
+
+    color: #ffffff;
+}
+
+.experiment-task-completed .experiment-task-content p {
+    color: #267942;
+}
+
+.experiment-task-completed .experiment-status-text {
+    color: #269b50;
+}
+
+
+/* =========================================================
+   SUCCESS MESSAGE
+========================================================= */
+
+.experiment-task-success {
+    flex-shrink: 0;
+
+    margin-top: 14px;
+
+    padding: 12px;
+
+    color: #267942;
+
+    background-color: #e9f7ed;
+
+    border: 1px solid #a9d9b7;
+
+    border-radius: 10px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   SMALL LAPTOP / LARGE TABLET
+========================================================= */
+
+@container lab (max-width: 1200px) {
+
+    .experiment-task-sidebar {
+        width: 310px;
+
+        max-height: 88cqh;
+    }
+
+    .experiment-task-inner {
+        padding: 12px;
+    }
+
+    .experiment-task-title h2 {
+        font-size: 21px;
+    }
+
+    .experiment-task-item {
+        padding: 10px;
+
+        gap: 10px;
+    }
+}
+
+
+/* =========================================================
+   TABLET / COMPACT LAPTOP
+========================================================= */
+
+@container lab (max-width: 1024px)
+or (max-height: 650px) {
+
+    .experiment-task-sidebar {
+        --toggle-width: 36px;
+        --sidebar-border: 5px;
+
+        width: 280px;
+
+        max-height: 90cqh;
+
+        padding: 28px 8px 8px;
+
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;
+    }
+
+    .experiment-task-header {
+        height: 30px;
+
+        padding: 0 14px;
+    }
+
+    .experiment-task-header h1 {
+        font-size: 16px;
+    }
+
+    .experiment-task-toggle {
+        height: 90px;
+    }
+
+    .experiment-task-toggle img {
+        width: 19px;
+        height: 19px;
+    }
+
+    .experiment-task-inner {
+        padding: 12px;
+    }
+
+    .experiment-task-title h2 {
+        font-size: 19px;
+    }
+
+    .experiment-task-title p {
+        font-size: 13px;
+
+        margin-bottom: 12px;
+    }
+
+    .experiment-task-progress {
+        padding: 10px;
+
+        margin-bottom: 12px;
+    }
+
+    .experiment-task-list {
+        gap: 7px;
+    }
+
+    .experiment-task-item {
+        min-height: 48px;
+
+        padding: 9px;
+    }
+
+    .experiment-task-status {
+        width: 25px;
+        height: 25px;
+    }
+
+    .experiment-task-content p {
+        font-size: 13px;
+    }
+
+    .experiment-status-text {
+        font-size: 11px;
+    }
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+========================================================= */
+
+@container lab (max-width: 950px)
+or (max-height: 450px) {
+
+    .experiment-task-sidebar {
+        --toggle-width: 30px;
+        --sidebar-border: 4px;
+
+        width: clamp(220px, 33cqw, 265px);
+
+        max-height: 85cqh;
+
+        padding: 24px 6px 6px;
+
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+    }
+
+    .experiment-task-header {
+        left: 10px;
+
+        height: 25px;
+
+        padding: 0 12px;
+    }
+
+    .experiment-task-header h1 {
+        font-size: 14px;
+    }
+
+    .experiment-task-toggle {
+        height: 75px;
+
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+    }
+
+    .experiment-task-toggle img {
+        width: 17px;
+        height: 17px;
+    }
+
+    .experiment-task-inner {
+        padding: 10px;
+    }
+
+    .experiment-task-title h2 {
+        font-size: 17px;
+    }
+
+    .experiment-task-title p {
+        font-size: 12px;
+
+        margin-bottom: 10px;
+    }
+
+    .experiment-task-progress {
+        gap: 6px;
+
+        padding: 8px;
+
+        margin-bottom: 10px;
+    }
+
+    .experiment-progress-info span,
+    .experiment-progress-info strong {
+        font-size: 12px;
+    }
+
+    .experiment-progress-track {
+        height: 7px;
+    }
+
+    .experiment-task-list {
+        gap: 6px;
+    }
+
+    .experiment-task-item {
+        min-height: 44px;
+
+        padding: 8px;
+
+        gap: 8px;
+
+        border-radius: 8px;
+    }
+
+    .experiment-task-status {
+        width: 23px;
+        height: 23px;
+
+        font-size: 11px;
+    }
+
+    .experiment-task-status svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .experiment-task-content p {
+        font-size: 13px;
+
+        line-height: 1.35;
+    }
+
+    .experiment-status-text {
+        font-size: 11px;
+    }
+
+    .experiment-task-success {
+        font-size: 13px;
+
+        padding: 9px;
+    }
+}
+
+
+/* =========================================================
+   SMALL MOBILE LANDSCAPE
+========================================================= */
+
+@container lab (max-width: 700px)
+or (max-height: 350px) {
+
+    .experiment-task-sidebar {
+        --toggle-width: 26px;
+        --sidebar-border: 3px;
+
+        width: 215px;
+
+        max-height: 88cqh;
+
+        padding: 22px 5px 5px;
+    }
+
+    .experiment-task-header {
+        height: 23px;
+    }
+
+    .experiment-task-header h1 {
+        font-size: 13px;
+    }
+
+    .experiment-task-toggle {
+        height: 60px;
+    }
+
+    .experiment-task-toggle img {
+        width: 15px;
+        height: 15px;
+    }
+
+    .experiment-task-inner {
+        padding: 8px;
+    }
+
+    .experiment-task-title h2 {
+        font-size: 16px;
+    }
+
+    .experiment-task-title p {
+        display: none;
+    }
+
+    .experiment-task-title {
+        margin-bottom: 10px;
+    }
+
+    .experiment-task-item {
+        padding: 7px;
+
+        min-height: 40px;
+    }
+
+    .experiment-task-content p {
+        font-size: 12px;
+    }
+}
+
+
+/* =========================================================
+   PORTRAIT CONTAINER FALLBACK
+========================================================= */
+
+@container lab (orientation: portrait) {
+
+    .experiment-task-sidebar {
+        width: 75cqw;
+
+        max-height: 80cqh;
+    }
+
+    .experiment-task-content p {
+        font-size: 13px;
+    }
+}
+
+
+/* =========================================================
+   TOUCH DEVICES
+========================================================= */
+
+@media (pointer: coarse) {
+
+    .experiment-task-toggle:hover {
+        background-color: #fdc843;
+    }
+
+    .experiment-task-toggle:active {
+        background-color: #e7ac16;
+    }
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .experiment-progress-fill,
+    .experiment-task-item,
+    .experiment-task-status {
+        transition: none;
+    }
+}
+
+.experiment-progress-info span{
+  font-family: "Baloo Bhai 2", sans-serif;
+}
+
+.experiment-progress-info strong{
+  font-family: "Baloo Bhai 2", sans-serif;
+}
+
+.experiment-task-success{
+  font-family: "Baloo Bhai 2", sans-serif;
+
+}

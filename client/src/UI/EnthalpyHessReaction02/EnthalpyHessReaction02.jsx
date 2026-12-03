@@ -36,6 +36,7 @@ import HessReactionTwoResults from "../HessReactionTwoResults.jsx/HessReactionTw
 import EndothermicReactionSummary from "../Summary/EndothermicReactionSummary/EndothermicReactionSummary.jsx"
 import ApparatusOverview from "../ApparatusOverview/ApparatusOverview.jsx"
 import MobileDialogBox from "../MobileDialogBox/MobileDialogBox.jsx"
+import ExperimentTaskSidebar from "../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx"
 
 
 const EnthalpyHessReaction02 = () => {
@@ -707,6 +708,71 @@ const EnthalpyHessReaction02 = () => {
       {/* =====================================================
           HESS GUIDELINES
       ===================================================== */}
+
+      <ExperimentTaskSidebar
+        title="Endothermic Reaction"
+
+        tasks={[
+          {
+            id: 1,
+            text: "Prepare the polystyrene cup",
+            selectedLesson: 9,
+            startStep: 2,
+            completedStep: 6,
+          },
+          {
+            id: 2,
+            text: "Prepare the potassium hydrogencarbonate",
+            selectedLesson: 9,
+            startStep: 6,
+            completedStep: 12,
+          },
+          {
+            id: 3,
+            text: "Weigh the test tube and potassium hydrogencarbonate",
+            selectedLesson: 9,
+            startStep: 12,
+            completedStep: 16,
+          },
+          {
+            id: 4,
+            text: "Add hydrochloric acid to the polystyrene cup",
+            selectedLesson: 9,
+            startStep: 16,
+            completedStep: 26,
+          },
+          {
+            id: 5,
+            text: "Measure the starting temperature",
+            selectedLesson: 9,
+            startStep: 26,
+            completedStep: 30,
+          },
+          {
+            id: 6,
+            text: "Add potassium hydrogencarbonate and measure the temperature change",
+            selectedLesson: 9,
+            startStep: 30,
+            completedStep: 34,
+          },
+          {
+            id: 7,
+            text: "Reweigh the empty test tube",
+            selectedLesson: 9,
+            startStep: 34,
+            completedStep: 35.5,
+          },
+          {
+            id: 8,
+            text: "Remove the thermometer",
+            selectedLesson: 9,
+            startStep: 35.5,
+            completedStep: 36,
+          },
+        ]}
+      />
+
+
 
       {lessonStep >= 2 &&
         lessonStep <= 5 && (

@@ -242,6 +242,7 @@ const [feedbackAnswers,setFeedbackAnswers] = useState({
   const [mobileSwirl,setMobileSwirl] = useState(false);
   const [mobileDip, setMobileDip] = useState(false);
   const [mobileMove,setMobileMove] = useState(false);
+  const [mobileSqueezePipette,setMobileSqueezePipette] = useState(false);
 
 
   useEffect(() => {
@@ -555,7 +556,8 @@ setIsPourIntoTestube(false);
 setShowFeedBackForm(false);
 setMobileSwirl(false);
 setMobileDip(false);
-setMobileMove(false)
+setMobileMove(false);
+setMobileSqueezePipette(false)
 }
   return (
     <InteractionContext.Provider
@@ -669,7 +671,8 @@ setMobileMove(false)
         isTouchDevice,setIsTouchDevice,mobileChairSit,setMobileChairSit,
         mobileChairSlide,setMobileChairSlide,showMobilePourButton, setShowMobilePourButton,
         mobilePour, setMobilePour,mobilePouringModeHand, setMobilePouringModeHand,
-        mobileSwirl,setMobileSwirl,mobileDip, setMobileDip,mobileDip, setMobileDip,mobileMove,setMobileMove
+        mobileSwirl,setMobileSwirl,mobileDip, setMobileDip,mobileDip, setMobileDip,mobileMove,setMobileMove,
+        mobileSqueezePipette,setMobileSqueezePipette
       }}
     >
       {children}
