@@ -994,7 +994,7 @@ setShowMobilePourButton,
               12.1 &&
             lessonStep === 35
           ) {
-            setLessonStep(36)
+            setLessonStep(42)
           }
 
           if (

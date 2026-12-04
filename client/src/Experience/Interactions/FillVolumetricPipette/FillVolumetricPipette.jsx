@@ -6,8 +6,13 @@ import {
 
 import { useFrame } from "@react-three/fiber"
 
-import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
-import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
+import {
+  MainGuidelineContext,
+} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
 
 const FillVolumetricPipette = ({
   modelRef,
@@ -19,6 +24,7 @@ const FillVolumetricPipette = ({
 
   fillSpeed = 0.5,
 }) => {
+
   // ==========================================
   // REFS
   // ==========================================
@@ -32,9 +38,11 @@ const FillVolumetricPipette = ({
   const otherStartScaleRef = useRef(0)
 
   // Stage 1 progress
+
   const liquidProgressRef = useRef(0)
 
   // Stage 2 progress
+
   const verticalProgressRef = useRef(0)
 
   const isLiquidFinishedRef =
@@ -59,32 +67,11 @@ const FillVolumetricPipette = ({
   } = useContext(InteractionContext)
 
   // ==========================================
-  // LESSON STEP
-  // ==========================================
-
-  useEffect(() => {
-    if (
-      selectedLesson === 11 &&
-      lessonStep === 9
-    ) {
-      setLessonStep(10)
-    }
-
-    if(selectedLesson===12.2 && lessonStep===93){
-          setLessonStep(94)
-    }
-    
-  }, [
-    selectedLesson,
-    lessonStep,
-    setLessonStep,
-  ])
-
-  // ==========================================
   // FIND CHILDREN
   // ==========================================
 
   useEffect(() => {
+
     if (
       !modelRef?.current ||
       !otherModelRef?.current
@@ -101,10 +88,12 @@ const FillVolumetricPipette = ({
     // ========================================
 
     modelRef.current.traverse((child) => {
+
       const childName =
         child.name?.toLowerCase() || ""
 
       // Normal liquid
+
       if (
         childName.includes("liquid") &&
         !childName.includes("vertical")
@@ -113,11 +102,13 @@ const FillVolumetricPipette = ({
       }
 
       // Vertical liquid section
+
       if (
         childName.includes("vertical")
       ) {
         verticalRef.current = child
       }
+
     })
 
     // ========================================
@@ -126,6 +117,7 @@ const FillVolumetricPipette = ({
 
     otherModelRef.current.traverse(
       (child) => {
+
         const childName =
           child.name?.toLowerCase() || ""
 
@@ -134,6 +126,7 @@ const FillVolumetricPipette = ({
         ) {
           otherLiquidRef.current = child
         }
+
       }
     )
 
@@ -142,25 +135,29 @@ const FillVolumetricPipette = ({
     // ========================================
 
     if (!liquidRef.current) {
+
       console.log(
-        "❌ Volumetric pipette liquid not found"
+        "Volumetric pipette liquid not found"
       )
 
       return
     }
 
     if (!otherLiquidRef.current) {
+
       console.log(
-        "❌ Other model liquid not found"
+        "Other model liquid not found"
       )
 
       return
     }
 
     if (!verticalRef.current) {
+
       console.log(
-        "ℹ️ Vertical child not found"
+        "Vertical child not found"
       )
+
     }
 
     // ========================================
@@ -169,8 +166,7 @@ const FillVolumetricPipette = ({
 
     liquidRef.current.visible = true
 
-    otherLiquidRef.current.visible =
-      true
+    otherLiquidRef.current.visible = true
 
     // ========================================
     // STORE START SCALES
@@ -187,17 +183,17 @@ const FillVolumetricPipette = ({
     // ========================================
 
     if (verticalRef.current) {
-      verticalStartScaleRef.current =
-        0
+
+      verticalStartScaleRef.current = 0
 
       verticalRef.current.scale.y = 0
 
-      verticalRef.current.visible =
-        false
+      verticalRef.current.visible = false
 
       verticalRef.current.updateMatrixWorld(
         true
       )
+
     }
 
     // ========================================
@@ -208,14 +204,12 @@ const FillVolumetricPipette = ({
 
     verticalProgressRef.current = 0
 
-    isLiquidFinishedRef.current =
-      false
+    isLiquidFinishedRef.current = false
 
-    isFinishedRef.current =
-      false
+    isFinishedRef.current = false
 
     console.log(
-      "🧪 Volumetric pipette filling started"
+      "Volumetric pipette filling started"
     )
 
     console.log(
@@ -242,6 +236,7 @@ const FillVolumetricPipette = ({
       "Other liquid target:",
       decreaseAmount
     )
+
   }, [
     modelRef,
     otherModelRef,
@@ -255,6 +250,7 @@ const FillVolumetricPipette = ({
   // ==========================================
 
   const finishTransfer = () => {
+
     if (isFinishedRef.current) return
 
     isFinishedRef.current = true
@@ -264,12 +260,13 @@ const FillVolumetricPipette = ({
     // ========================================
 
     if (liquidRef.current) {
-      liquidRef.current.scale.y =
-        amount
+
+      liquidRef.current.scale.y = amount
 
       liquidRef.current.updateMatrixWorld(
         true
       )
+
     }
 
     // ========================================
@@ -277,15 +274,16 @@ const FillVolumetricPipette = ({
     // ========================================
 
     if (verticalRef.current) {
+
       verticalRef.current.scale.y =
         verticalAmount
 
-      verticalRef.current.visible =
-        true
+      verticalRef.current.visible = true
 
       verticalRef.current.updateMatrixWorld(
         true
       )
+
     }
 
     // ========================================
@@ -293,21 +291,25 @@ const FillVolumetricPipette = ({
     // ========================================
 
     if (otherLiquidRef.current) {
+
       otherLiquidRef.current.scale.y =
         decreaseAmount
 
       if (decreaseAmount <= 0) {
+
         otherLiquidRef.current.visible =
           false
+
       }
 
       otherLiquidRef.current.updateMatrixWorld(
         true
       )
+
     }
 
     console.log(
-      "✅ Full liquid transfer finished"
+      "Full liquid transfer finished"
     )
 
     console.log(
@@ -325,9 +327,40 @@ const FillVolumetricPipette = ({
       otherLiquidRef.current?.scale.y
     )
 
+    // ========================================
+    // MARK PIPETTE AS FILLED
+    // ========================================
+
     setIsVolumetricPipetteFilled(true)
 
+    // ========================================
+    // ADVANCE LESSON AFTER FILLING IS COMPLETE
+    // ========================================
+
+    if (selectedLesson === 11 && lessonStep === 9) {
+      setLessonStep(11)
+    }
+        if (
+          selectedLesson === 11 &&
+          lessonStep === 37
+        ) {
+          setLessonStep(39)
+        }
+    if (
+      selectedLesson === 12.2 &&
+      lessonStep === 93
+    ) {
+
+      setLessonStep(94)
+
+    }
+
+    // ========================================
+    // STOP FILLING
+    // ========================================
+
     setFillVolumetricPipette(false)
+
   }
 
   // ==========================================
@@ -335,6 +368,7 @@ const FillVolumetricPipette = ({
   // ==========================================
 
   useFrame((_, delta) => {
+
     if (
       !liquidRef.current ||
       !otherLiquidRef.current
@@ -348,21 +382,18 @@ const FillVolumetricPipette = ({
 
     // ========================================
     // STAGE 1
-    //
     // NORMAL LIQUID FILLS FIRST
     // ========================================
 
-    if (
-      !isLiquidFinishedRef.current
-    ) {
+    if (!isLiquidFinishedRef.current) {
+
       liquidProgressRef.current +=
         fillSpeed * delta
 
-      const progress =
-        Math.min(
-          liquidProgressRef.current,
-          1
-        )
+      const progress = Math.min(
+        liquidProgressRef.current,
+        1
+      )
 
       // ======================================
       // NORMAL LIQUID SCALE UP
@@ -374,11 +405,10 @@ const FillVolumetricPipette = ({
           amount -
           liquidStartScaleRef.current
         ) *
-          progress
+        progress
 
       // ======================================
       // OTHER LIQUID
-      //
       // DECREASE FIRST 50%
       // ======================================
 
@@ -391,7 +421,7 @@ const FillVolumetricPipette = ({
           decreaseAmount -
           otherStartScaleRef.current
         ) *
-          totalProgress
+        totalProgress
 
       // ======================================
       // UPDATE
@@ -410,14 +440,14 @@ const FillVolumetricPipette = ({
       // ======================================
 
       if (progress >= 1) {
-        liquidRef.current.scale.y =
-          amount
+
+        liquidRef.current.scale.y = amount
 
         isLiquidFinishedRef.current =
           true
 
         console.log(
-          "✅ Normal pipette liquid filled"
+          "Normal pipette liquid filled"
         )
 
         // ====================================
@@ -425,40 +455,41 @@ const FillVolumetricPipette = ({
         // ====================================
 
         if (verticalRef.current) {
-          verticalRef.current.scale.y =
-            0
 
-          verticalRef.current.visible =
-            true
+          verticalRef.current.scale.y = 0
+
+          verticalRef.current.visible = true
 
           verticalRef.current.updateMatrixWorld(
             true
           )
 
           console.log(
-            "⬆️ Vertical filling started"
+            "Vertical filling started"
           )
+
         }
+
       }
 
       return
+
     }
 
     // ========================================
     // STAGE 2
-    //
     // VERTICAL FILLS AFTER NORMAL LIQUID
     // ========================================
 
     if (verticalRef.current) {
+
       verticalProgressRef.current +=
         fillSpeed * delta
 
-      const verticalProgress =
-        Math.min(
-          verticalProgressRef.current,
-          1
-        )
+      const verticalProgress = Math.min(
+        verticalProgressRef.current,
+        1
+      )
 
       // ======================================
       // VERTICAL SCALE UP
@@ -470,17 +501,15 @@ const FillVolumetricPipette = ({
           verticalAmount -
           verticalStartScaleRef.current
         ) *
-          verticalProgress
+        verticalProgress
 
       // ======================================
       // OTHER LIQUID
-      //
       // DECREASE SECOND 50%
       // ======================================
 
       const totalProgress =
-        0.5 +
-        verticalProgress * 0.5
+        0.5 + verticalProgress * 0.5
 
       otherLiquidRef.current.scale.y =
         otherStartScaleRef.current +
@@ -488,7 +517,7 @@ const FillVolumetricPipette = ({
           decreaseAmount -
           otherStartScaleRef.current
         ) *
-          totalProgress
+        totalProgress
 
       // ======================================
       // UPDATE
@@ -507,6 +536,7 @@ const FillVolumetricPipette = ({
       // ======================================
 
       if (verticalProgress >= 1) {
+
         verticalRef.current.scale.y =
           verticalAmount
 
@@ -514,7 +544,9 @@ const FillVolumetricPipette = ({
           decreaseAmount
 
         finishTransfer()
+
       }
+
     }
 
     // ========================================
@@ -522,11 +554,14 @@ const FillVolumetricPipette = ({
     // ========================================
 
     else {
+
       otherLiquidRef.current.scale.y =
         decreaseAmount
 
       finishTransfer()
+
     }
+
   })
 
   return null

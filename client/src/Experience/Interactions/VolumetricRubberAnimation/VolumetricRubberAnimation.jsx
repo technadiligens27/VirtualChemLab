@@ -210,12 +210,12 @@ const VolumetricRubberAnimation = ({
           setLessonStep(36)
         }
 
-        if (
-          selectedLesson === 11 &&
-          lessonStep === 42
-        ) {
-          setLessonStep(43)
-        }
+        // if (
+        //   selectedLesson === 11 &&
+        //   lessonStep === 42
+        // ) {
+        //   setLessonStep(43)
+        // }
 
         if (
           selectedLesson === 12.2 &&
@@ -258,12 +258,12 @@ const VolumetricRubberAnimation = ({
       if (fullyReleased) {
         console.log("Filler fully released")
 
-        if (
-          selectedLesson === 11 &&
-          lessonStep === 37
-        ) {
-          setLessonStep(38)
-        }
+        // if (
+        //   selectedLesson === 11 &&
+        //   lessonStep === 37
+        // ) {
+        //   setLessonStep(38)
+        // }
 
         if (
           selectedLesson === 12.2 &&

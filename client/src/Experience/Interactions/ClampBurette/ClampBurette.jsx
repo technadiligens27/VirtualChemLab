@@ -55,7 +55,7 @@ const ClampBurette = () => {
 
   useEffect(() => {
     if (selectedLesson === 11.1 &&lessonStep === 66) {
-      setLessonStep(67)
+      setLessonStep(68)
     }
   }, [selectedLesson,lessonStep,setLessonStep])  
 

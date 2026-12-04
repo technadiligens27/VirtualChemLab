@@ -787,7 +787,7 @@ const guidelineData = [
               <DialogBox
                 text={
                   <>
-                    Pick up the <strong>Distilled Water Bottle</strong> with your <strong>Left hand</strong>.
+                    Pick up the <strong>Distilled Water Bottle</strong>
                   </>
                 }
               />

@@ -15,6 +15,7 @@ import {guidelineData} from "../../Data/SulfamicNaOHTitrationData/SulfamicNaOHTi
 
 import SulfamicAcidNaOHTitration03 from "./SulfamicAcidNaOHTitration03.jsx"
 import SulfamicTitrationLiveDataPanel from "./SulfamicTitrationLiveDataPanel/SulfamicTitrationLiveDataPanel.jsx"
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx"
 
 
 const SulfamicAcidNaOHTitration02 = () => {
@@ -373,6 +374,143 @@ const SulfamicAcidNaOHTitration02 = () => {
 
   return (
     <>
+
+
+
+<ExperimentTaskSidebar
+  title="Sulfamic Acid–NaOH Titration"
+
+  tasks={[
+    // =========================================
+    // PART 1 — SELECTED LESSON 12
+    // =========================================
+
+    {
+      id: 1,
+      text: "Weigh the empty test tube",
+      selectedLesson: 12,
+      startStep: 3,
+      completedStep: 7,
+      completedInLessons: [12.1, 12.2],
+    },
+    {
+      id: 2,
+      text: "Add and weigh the sulfamic acid",
+      selectedLesson: 12,
+      startStep: 7,
+      completedStep: 15,
+      completedInLessons: [12.1, 12.2],
+    },
+    {
+      id: 3,
+      text: "Transfer sulfamic acid into the beaker containing water",
+      selectedLesson: 12,
+      startStep: 15,
+      completedStep: 22,
+      completedInLessons: [12.1, 12.2],
+    },
+
+    // =========================================
+    // PART 2 — SELECTED LESSON 12.1
+    // =========================================
+
+    {
+      id: 4,
+      text: "Stir and dissolve the sulfamic acid",
+      selectedLesson: 12.1,
+      startStep: 22,
+      completedStep: 26,
+      completedInLessons: [12.2],
+    },
+    {
+      id: 5,
+      text: "Transfer the solution into the volumetric flask",
+      selectedLesson: 12.1,
+      startStep: 26,
+      completedStep: 30,
+      completedInLessons: [12.2],
+    },
+    {
+      id: 6,
+      text: "Rinse the beaker and transfer the washings",
+      selectedLesson: 12.1,
+      startStep: 30,
+      completedStep: 42,
+      completedInLessons: [12.2],
+    },
+    {
+      id: 7,
+      text: "Fill the volumetric flask to the 250 cm³ mark",
+      selectedLesson: 12.1,
+      startStep: 42,
+      completedStep: 43,
+      completedInLessons: [12.2],
+    },
+    {
+      id: 8,
+      text: "Place the bung and mix the standard solution",
+      selectedLesson: 12.1,
+      startStep: 43,
+      completedStep: 49.5,
+      completedInLessons: [12.2],
+    },
+
+    // =========================================
+    // PART 3 — SELECTED LESSON 12.2
+    // =========================================
+
+    {
+      id: 9,
+      text: "Fill and clamp the burette",
+      selectedLesson: 12.2,
+      startStep: 50,
+      completedStep: 63,
+    },
+    {
+      id: 10,
+      text: "Measure the sodium hydroxide solution using the pipette",
+      selectedLesson: 12.2,
+      startStep: 63,
+      completedStep: 72,
+    },
+    {
+      id: 11,
+      text: "Transfer sodium hydroxide into the conical flask",
+      selectedLesson: 12.2,
+      startStep: 72,
+      completedStep: 77,
+    },
+    {
+      id: 12,
+      text: "Add methyl orange indicator",
+      selectedLesson: 12.2,
+      startStep: 77,
+      completedStep: 82,
+    },
+    {
+      id: 13,
+      text: "Perform the first titration",
+      selectedLesson: 12.2,
+      startStep: 82,
+      completedStep: 86,
+    },
+    {
+      id: 14,
+      text: "Clean the apparatus and prepare for the second titration",
+      selectedLesson: 12.2,
+      startStep: 86,
+      completedStep: 101,
+    },
+    {
+      id: 15,
+      text: "Perform the second titration",
+      selectedLesson: 12.2,
+      startStep: 101,
+      completedStep: 104,
+    },
+  ]}
+/>
+
 
       {/* =====================================================
           GUIDELINE 4

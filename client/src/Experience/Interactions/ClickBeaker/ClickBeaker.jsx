@@ -607,7 +607,7 @@ const ClickObject = () => {
     }
 
     if(lessonStep===85 && selectedLesson===12.2){
-      setLessonStep(86);      
+      setLessonStep(87);      
     }
 
     setSelectedObject(null)
@@ -680,6 +680,12 @@ const ClickObject = () => {
       "moved to right hand"
     )
   }
+
+  useEffect(()=>{
+    if(selectedLesson==11.1 && lessonStep==66){
+      setIsClampInCenter(true)
+    }
+  },[selectedLesson,lessonStep])
 
 
   const handlePlaceBuretteInCentre = () => {
@@ -4188,8 +4194,11 @@ const disposeCup = () => {
     if(selectedLesson==14.1 && lessonStep==33){
       setIsClampInCenter(true)
     }
-    
+  
   },[selectedLesson,lessonStep])
+
+  
+
 
   const handleRemoveClampFromCenter = () => {
     const isAllowedStep = (selectedLesson === 8 && lessonStep === 29) ||
@@ -4451,7 +4460,14 @@ const disposeCup = () => {
     setSelectedObject(null)
   }
 
-  
+  useEffect(()=>{
+    if(lessonStep==87 && selectedLesson==12.2){
+      setIsClampInCenter(false)
+    }
+    if(selectedLesson==11.1 && lessonStep==56){
+      setIsClampInCenter(false)
+    }  
+  },[selectedLesson,lessonStep])
 
 
   const renderClampTableButtons=()=>{
@@ -4859,6 +4875,22 @@ const disposeCup = () => {
     setIsVolumetricPipetteMode(true)
     setSelectedObject(null)
   }
+
+  useEffect(()=>{
+    if(selectedLesson==11&& lessonStep==11){
+      setIsVolumetricPipetteMode(false)
+    }
+    if(selectedLesson==11 && lessonStep==16){
+      setIsVolumetricPipetteMode(false)
+    }
+    if(selectedLesson==11 && lessonStep==39){
+      setIsVolumetricPipetteMode(false)
+    }
+    if(selectedLesson==11 && lessonStep==44){
+      setIsVolumetricPipetteMode(false)
+    }
+
+  },[selectedLesson,lessonStep])
 
   const removeVolumetricPippeteMode = () => {
     const isAllowedStep =

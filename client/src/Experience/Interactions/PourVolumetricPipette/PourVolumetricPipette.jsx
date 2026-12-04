@@ -291,7 +291,14 @@ const PourVolumetricPipette = ({
       selectedLesson === 11 &&
       lessonStep === 14
     ) {
-      setLessonStep(15)
+      setLessonStep(16)
+    }
+
+    if (
+      selectedLesson === 11 &&
+      lessonStep === 42
+    ) {
+      setLessonStep(44)
     }
 
     if (

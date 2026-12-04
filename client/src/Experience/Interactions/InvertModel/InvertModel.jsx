@@ -389,7 +389,7 @@ const InvertModel = ({
         selectedLesson === 11 &&
         lessonStep === 25
       ) {
-        setLessonStep(26)
+        setLessonStep(30)
       }
 
       if (
@@ -407,7 +407,8 @@ const InvertModel = ({
       }
 
       if(selectedLesson===12.1 && lessonStep===45){
-        setLessonStep(46)
+        setLessonStep(50)
+        setSelectedLesson(12.2)
       }
 
       if(selectedLesson===12.1 && lessonStep===47){
