@@ -322,14 +322,14 @@ const PhenopthalinePourDroplets = ({
         selectedLesson === 11.1 &&
         lessonStep === 47
       ) {
-        setLessonStep(48)
+        setLessonStep(49)
       }
 
       if (
         selectedLesson === 11.1 &&
         lessonStep === 60
       ) {
-        setLessonStep(61)
+        setLessonStep(62)
       }
 
       if (

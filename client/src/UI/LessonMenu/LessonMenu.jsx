@@ -199,14 +199,14 @@ const LessonMenu = () => {
       difficultyClass: "hard",
     },
 
-    {
-      id: 11.1,
-      name: "HCl Titration Part 2",
-      imgPath: "./AlkaliTest.webp",
-      text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
-      number: 11.1,
-      divider: "purple",
-    },
+    // {
+    //   id: 11.1,
+    //   name: "HCl Titration Part 2",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
+    //   number: 11.1,
+    //   divider: "purple",
+    // },
 
     {
       id: 12,
@@ -446,7 +446,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
+                const isLessonLocked = ![8,15,9].includes(lesson.id)
 
                 return (
                   <div

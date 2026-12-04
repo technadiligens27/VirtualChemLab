@@ -871,7 +871,7 @@ const guidelineData = [
               <DialogBox
                 text={
                   <>
-                    <strong>Scroll down</strong> to invert the <strong>volumetric flask</strong>. <strong>Inversion 1 of 3</strong>.
+                    <strong>Scroll down</strong> to invert the <strong>volumetric flask</strong>
                   </>
                 }
               />
@@ -881,7 +881,7 @@ const guidelineData = [
               <DialogBox
                 text={
                   <>
-                    <strong>Scroll up</strong> to return the <strong>volumetric flask</strong> upright. <strong>Inversion 1 of 3 complete</strong>.
+                    <strong>Scroll up</strong> to return the <strong>volumetric flask</strong> upright
                   </>
                 }
               />

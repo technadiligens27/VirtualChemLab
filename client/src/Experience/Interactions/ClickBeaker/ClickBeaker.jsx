@@ -1758,7 +1758,7 @@ const ClickObject = () => {
     selectedLesson === 11.1 &&
     lessonStep === 49
   ) {
-    setLessonStep(50)
+    setLessonStep(51)
   }
 
   if (
@@ -1887,6 +1887,12 @@ const ClickObject = () => {
     )
   })
 }
+
+useEffect(() => {
+  if (selectedLesson === 11 && lessonStep === 12 && selectedRightHand?.name === "main-normal-beaker") {
+    keepBackOnTable("right")
+  }
+}, [selectedLesson,lessonStep,selectedRightHand])
 
   const getWorldPopupPosition = (objectRef) => {
     const worldPosition = new THREE.Vector3()
@@ -4194,7 +4200,9 @@ const disposeCup = () => {
     if(selectedLesson==14.1 && lessonStep==33){
       setIsClampInCenter(true)
     }
-  
+     if(selectedLesson==11.1 && lessonStep==51){
+      setIsClampInCenter(true)
+    } 
   },[selectedLesson,lessonStep])
 
   
@@ -4981,6 +4989,16 @@ const disposeCup = () => {
     }
   
   }
+
+
+  useEffect(()=>{
+    if(selectedLesson==11.1 && lessonStep ==49){
+      setIsPhenopthalinePourMode(false)
+    }
+    if(selectedLesson==11.1 && lessonStep==62){
+       setIsPhenopthalinePourMode(false)     
+    }
+  },[selectedLesson,lessonStep])
 
   const handleRemovePhenopthalinPourMode = () => {
       const isValid =
