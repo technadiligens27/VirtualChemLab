@@ -22,6 +22,9 @@ const PhenopthalinePourDroplets = ({
 }) => {
   const {
     setPourDroplets,
+    mobilePhenopthalinePour,
+    setMobilePhenopthalinePour,
+    isTouchDevice,
   } = useContext(InteractionContext)
 
   const {
@@ -188,6 +191,22 @@ const PhenopthalinePourDroplets = ({
   // ==========================================
 
   useFrame((_, delta) => {
+
+    // ========================================
+    // MOBILE POURING CONDITION
+    // ========================================
+
+    if (
+      isTouchDevice &&
+      !mobilePhenopthalinePour
+    ) {
+      return
+    }
+
+    // ========================================
+    // EXISTING ANIMATION LOGIC
+    // ========================================
+
     if (isFinishedRef.current) {
       return
     }
@@ -346,8 +365,15 @@ const PhenopthalinePourDroplets = ({
         setLessonStep(100.4)
       }
 
-
       setPourDroplets(false)
+
+      // ======================================
+      // RESET MOBILE POURING
+      // ======================================
+
+      if (isTouchDevice) {
+        setMobilePhenopthalinePour(false)
+      }
     }
   })
 

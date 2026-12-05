@@ -446,7 +446,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,11,11.1].includes(lesson.id)
 
                 return (
                   <div

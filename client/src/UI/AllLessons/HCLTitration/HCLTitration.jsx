@@ -1,4 +1,4 @@
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext";
 import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext";
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext";
@@ -17,8 +17,8 @@ import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 const HCLTitration = ()=>{
 
 
-  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,isTouchDevice,
-    showEnthalyResultOne,setShowEnthalyResultOne,setIsVolumetricPipetteFilled,setMobileSqueezePipette} = useContext(InteractionContext)
+  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,isTouchDevice,setIsPipetteMode,setIsVolumetricPipetteMode,
+    showEnthalyResultOne,setShowEnthalyResultOne,setIsVolumetricPipetteFilled,setMobileSqueezePipette,setMobileInvertModel} = useContext(InteractionContext)
     
   const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setShowApparatus,showApparatus} = useContext(MainGuidelineContext);
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef} = useContext(ModelContext)  
@@ -355,6 +355,13 @@ const guidelineData = [
     },
   },
 ]
+
+  useEffect(()=>{
+    if(lessonStep==24){
+      setMobileSqueezePipette(false);
+    }
+  },[lessonStep])
+
     return(
         <>
 
@@ -685,7 +692,7 @@ const guidelineData = [
               />
               }            
             
-          {lessonStep === 8 && (
+          {lessonStep === 8 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -694,8 +701,28 @@ const guidelineData = [
               }
             />
           )}
+          {lessonStep === 8 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                 <strong>Enter Pipette Mode</strong>.
+                </>
+              }
+            />
+          )}
 
-          {lessonStep === 9 && (
+          {isTouchDevice &&
+            lessonStep === 8 &&
+              <MobileDialogBox
+                button1Text="Enter Pipette Mode"
+                onbtnClick={() => {
+                  setIsVolumetricPipetteMode(true)
+                }}
+              />
+              }  
+
+
+          {lessonStep === 9 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -704,6 +731,26 @@ const guidelineData = [
               }
             />
           )}
+          {lessonStep === 9 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  Release the <strong>Pipette Filler</strong> and draw <strong>hydrochloric acid</strong> into the pipette.
+                </>
+              }
+            />
+          )}
+
+          {isTouchDevice &&
+            lessonStep === 9 &&
+              <MobileDialogBox
+                button1Text="Release"
+                onbtnClick={() => {
+                  setMobileSqueezePipette(false)
+                }}
+              />
+              } 
+
 
           {lessonStep === 10 && (
             <DialogBox
@@ -739,7 +786,7 @@ const guidelineData = [
             />
           )}
 
-          {lessonStep === 13 && (
+          {lessonStep === 13 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -749,7 +796,26 @@ const guidelineData = [
             />
           )}
 
-          {lessonStep === 14 && (
+          {lessonStep === 13 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  <strong>Enter Pipette Mode</strong>.
+                </>
+              }
+            />
+          )}
+          {isTouchDevice &&
+            lessonStep === 13 &&
+              <MobileDialogBox
+                button1Text="Enter Pipette Mode"
+                onbtnClick={() => {
+                  setIsVolumetricPipetteMode(true)
+                }}
+              />
+              }  
+
+          {lessonStep === 14 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -757,7 +823,29 @@ const guidelineData = [
                 </>
               }
             />
-          )}
+          )}                   
+
+
+          {lessonStep === 14 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                <strong>Squeeze</strong> the <strong>pipette filler</strong>.
+                </>
+              }
+            />
+          )} 
+
+          {isTouchDevice &&
+            lessonStep === 14&&
+              <MobileDialogBox
+                button1Text="Squeeze"
+                onbtnClick={() => {
+                  setMobileSqueezePipette(true)
+                }}
+              />
+              }   
+
 
           {lessonStep === 15 && (
             <DialogBox
@@ -813,7 +901,7 @@ const guidelineData = [
               />
             )}
 
-            {lessonStep === 20 && (
+            {lessonStep === 20 && !isTouchDevice  && (
               <DialogBox
                 text={
                   <>
@@ -822,6 +910,26 @@ const guidelineData = [
                 }
               />
             )}
+            {lessonStep === 20 && isTouchDevice  &&  (
+              <DialogBox
+                text={
+                  <>
+                     <strong>Enter Pour Mode</strong>.
+                  </>
+                }
+              />
+            )}
+
+
+          {isTouchDevice &&
+            lessonStep === 20 &&
+              <MobileDialogBox
+                button1Text="Pour Mode"
+                onbtnClick={() => {
+                  setLessonStep(21)
+                }}
+              />
+              }  
 
             {lessonStep === 21 && (
               <DialogBox
@@ -830,6 +938,14 @@ const guidelineData = [
                     <strong>Scroll down</strong> to pour the <strong>distilled water</strong> into the <strong>volumetric flask</strong>.
                   </>
                 }
+              />
+            )}
+          {isTouchDevice && lessonStep === 21  && (
+            <MobileDialogBox
+              button1Text="Pour"
+              onbtnClick={() => {
+                setMobilePour(true)
+              }}
               />
             )}
 
@@ -867,7 +983,7 @@ const guidelineData = [
               />
             )}
 
-            {lessonStep === 24 && (
+            {lessonStep === 24 && !isTouchDevice && (
               <DialogBox
                 text={
                   <>
@@ -877,7 +993,25 @@ const guidelineData = [
               />
             )}
 
-            {lessonStep === 25 && (
+            {lessonStep === 24 && isTouchDevice &&  (
+              <DialogBox
+                text={
+                  <>
+                    <strong>Invert</strong> the <strong>volumetric flask</strong>
+                  </>
+                }
+              />
+            )}
+          {isTouchDevice && lessonStep === 24  && (
+            <MobileDialogBox
+              button1Text="Invert"
+              onbtnClick={() => {
+                setMobileInvertModel(true)
+              }}
+              />
+            )}
+
+            {lessonStep === 25 && !isTouchDevice && (
               <DialogBox
                 text={
                   <>
@@ -886,6 +1020,25 @@ const guidelineData = [
                 }
               />
             )}
+
+            {lessonStep === 25 && isTouchDevice && (
+              <DialogBox
+                text={
+                  <>
+                    Return the <strong>Volumetric Flask Upright</strong> 
+                  </>
+                }
+              />
+            )}
+          {isTouchDevice && lessonStep === 25  && (
+            <MobileDialogBox
+              button1Text="Upright"
+              onbtnClick={() => {
+                setMobileInvertModel(false)
+              }}
+              />
+            )}
+
 
             {lessonStep === 26 && (
               <DialogBox
@@ -986,7 +1139,7 @@ const guidelineData = [
             />
           )}
 
-          {lessonStep === 35 && (
+          {lessonStep === 35 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -995,8 +1148,27 @@ const guidelineData = [
               }
             />
           )}
+          {lessonStep === 35  && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  <strong>Squeeze</strong> the <strong>Pipette Filler</strong>.
+                </>
+              }
+            />
+          )}
 
-          {lessonStep === 36 && (
+          {isTouchDevice && lessonStep === 35  && (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+              />
+            )}
+
+
+          {lessonStep === 36 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -1005,8 +1177,26 @@ const guidelineData = [
               }
             />
           )}
+          {lessonStep === 36 && isTouchDevice &&(
+            <DialogBox
+              text={
+                <>
+                  Select Enter <strong>Pipette Mode</strong>.
+                </>
+              }
+            />
+          )}
 
-          {lessonStep === 37 && (
+          {isTouchDevice && lessonStep === 36  && (
+            <MobileDialogBox
+              button1Text="Enter Pipette Mode"
+              onbtnClick={() => {
+                setIsVolumetricPipetteMode(true)
+              }}
+              />
+            )}
+
+          {lessonStep === 37 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -1016,6 +1206,24 @@ const guidelineData = [
             />
           )}
 
+          {lessonStep === 37 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  <strong>Release</strong> the <strong>Pipette Filler</strong>.
+                </>
+              }
+            />
+          )}
+
+          {isTouchDevice && lessonStep === 37  && (
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+              />
+            )}
           {lessonStep === 38 && (
             <DialogBox
               text={
@@ -1046,7 +1254,7 @@ const guidelineData = [
             />
           )}
 
-          {lessonStep === 41 && (
+          {lessonStep === 41 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -1056,7 +1264,26 @@ const guidelineData = [
             />
           )}
 
-          {lessonStep === 42 && (
+          {lessonStep === 41 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  <strong>Enter Pipette Mode</strong>.
+                </>
+              }
+            />
+          )}
+
+          {isTouchDevice && lessonStep === 41  && (
+            <MobileDialogBox
+              button1Text="Enter Pipette Mode"
+              onbtnClick={() => {
+                setIsVolumetricPipetteMode(true)
+              }}
+              />
+            )}
+
+          {lessonStep === 42 && !isTouchDevice && (
             <DialogBox
               text={
                 <>
@@ -1066,6 +1293,24 @@ const guidelineData = [
             />
           )}
 
+          {lessonStep === 42 && isTouchDevice && (
+            <DialogBox
+              text={
+                <>
+                  <strong>Squeeze Pipette Filler</strong> 
+                </>
+              }
+            />
+          )}
+
+          {isTouchDevice && lessonStep === 42  && (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+              />
+            )}
           {lessonStep === 43 && (
             <DialogBox
               text={

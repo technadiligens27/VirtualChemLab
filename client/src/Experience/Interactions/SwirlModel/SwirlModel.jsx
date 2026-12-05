@@ -5,23 +5,17 @@ import {
   useState,
 } from "react"
 
-import {
-  useFrame,
-} from "@react-three/fiber"
+import { useFrame } from "@react-three/fiber"
 
 import * as THREE from "three"
 
-import {
-  MainGuidelineContext,
-} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
 import ChlorinationSeparatingFunnelColorChange from "../ChlorinationSeparatingFunnelColorChange/ChlorinationSeparatingFunnelColorChange"
 
-import {
-  ModelContext,
-} from "../../../Contexts/ModelContext/ModelContext"
-import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
+import { ModelContext } from "../../../Contexts/ModelContext/ModelContext"
 
+import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
 
 const SwirlModel = ({
   modelRef,
@@ -35,27 +29,33 @@ const SwirlModel = ({
   useTargetSwirls = false,
   targetSwirls = 3,
 
+  // =========================================
+  // AUTOMATIC SWIRLING PARAMETERS — NEW
+  // =========================================
+
+  autoSwirl = false,
+  useAutoSwirl = false,
+
   // Extra movement applied to all children.
   liquidSwirlAmount = 0.03,
   liquidSwirlSpeed = 1.4,
 }) => {
+
   const {
     selectedLesson,
     lessonStep,
     setLessonStep,
-  } = useContext(
-    MainGuidelineContext
-  )
+  } = useContext(MainGuidelineContext)
 
-  const {setMobileSwirl,isTouchDevice,mobileSwirl} = useContext(InteractionContext)
-
+  const {
+    setMobileSwirl,
+    isTouchDevice,
+    mobileSwirl,
+  } = useContext(InteractionContext)
 
   const {
     seperatingFunnelRef,
-  } = useContext(
-    ModelContext
-  )
-
+  } = useContext(ModelContext)
 
   // =========================================
   // REACT SWIRL STATE
@@ -65,7 +65,6 @@ const SwirlModel = ({
     isSwirling,
     setIsSwirling,
   ] = useState(false)
-
 
   // =========================================
   // ANIMATION REFS
@@ -92,7 +91,6 @@ const SwirlModel = ({
   const lessonAdvancedRef =
     useRef(false)
 
-
   const originalRotationRef =
     useRef({
       x: 0,
@@ -100,30 +98,28 @@ const SwirlModel = ({
       z: 0,
     })
 
-
   // Shared group containing every direct
   // child of the model.
+
   const allChildrenGroupRef =
     useRef(null)
-
 
   // =========================================
   // INITIALIZE
   // =========================================
 
   useEffect(() => {
+
     const model =
       modelRef?.current
 
     if (!model) return
-
 
     originalRotationRef.current = {
       x: model.rotation.x,
       y: model.rotation.y,
       z: model.rotation.z,
     }
-
 
     // =========================================
     // STORE ORIGINAL CHILDREN
@@ -133,10 +129,10 @@ const SwirlModel = ({
       ...model.children,
     ]
 
-
     const originalChildrenData =
       originalChildren.map(
         (child) => ({
+
           child,
 
           position:
@@ -147,15 +143,14 @@ const SwirlModel = ({
 
           scale:
             child.scale.clone(),
+
         })
       )
-
 
     model.updateWorldMatrix(
       true,
       true
     )
-
 
     // =========================================
     // FIND SHARED CENTRE
@@ -164,15 +159,13 @@ const SwirlModel = ({
     const bounds =
       new THREE.Box3()
 
-
     originalChildren.forEach(
       (child) => {
-        bounds.expandByObject(
-          child
-        )
+
+        bounds.expandByObject(child)
+
       }
     )
-
 
     const sharedCentre =
       bounds.isEmpty()
@@ -181,11 +174,9 @@ const SwirlModel = ({
             new THREE.Vector3()
           )
 
-
     model.worldToLocal(
       sharedCentre
     )
-
 
     // =========================================
     // CREATE SHARED CHILD GROUP
@@ -194,20 +185,16 @@ const SwirlModel = ({
     const allChildrenGroup =
       new THREE.Group()
 
-
     allChildrenGroup.name =
       "all-children-swirl-group"
-
 
     allChildrenGroup.position.copy(
       sharedCentre
     )
 
-
     model.add(
       allChildrenGroup
     )
-
 
     // =========================================
     // ATTACH ALL CHILDREN
@@ -215,16 +202,14 @@ const SwirlModel = ({
 
     originalChildren.forEach(
       (child) => {
-        allChildrenGroup.attach(
-          child
-        )
+
+        allChildrenGroup.attach(child)
+
       }
     )
 
-
     allChildrenGroupRef.current =
       allChildrenGroup
-
 
     // =========================================
     // RESET ANIMATION STATE
@@ -253,17 +238,17 @@ const SwirlModel = ({
     timeSinceLastScrollRef.current =
       0
 
-
     // =========================================
     // CLEANUP
     // =========================================
 
     return () => {
+
       const currentGroup =
         allChildrenGroupRef.current
 
-
       if (currentGroup) {
+
         originalChildrenData.forEach(
           ({
             child,
@@ -271,11 +256,11 @@ const SwirlModel = ({
             quaternion,
             scale,
           }) => {
+
             // Restore child directly
             // under original model.
-            model.add(
-              child
-            )
+
+            model.add(child)
 
             child.position.copy(
               position
@@ -288,13 +273,13 @@ const SwirlModel = ({
             child.scale.copy(
               scale
             )
+
           }
         )
 
-
         currentGroup.removeFromParent()
-      }
 
+      }
 
       allChildrenGroupRef.current =
         null
@@ -303,88 +288,136 @@ const SwirlModel = ({
         false
 
       setIsSwirling(false)
+
     }
+
   }, [
     modelRef,
     useTargetSwirls,
     targetSwirls,
   ])
 
+  // =========================================
+  // MOBILE SWIRL BUTTON
+  // =========================================
 
-// =========================================
-// MOBILE SWIRL BUTTON
-// =========================================
+  useEffect(() => {
 
-useEffect(() => {
-  if (!isTouchDevice) return
+    if (!isTouchDevice) return
 
-  if (!allChildrenGroupRef.current) return
+    if (!allChildrenGroupRef.current) return
 
-  setMobileSwirl(false)
-
-
-  return () => {
     setMobileSwirl(false)
-  }
 
-}, [
-  isTouchDevice,
-  modelRef,
-  useTargetSwirls,
-  targetSwirls,
-  setMobileSwirl,
-])
+    return () => {
 
-// =========================================
-// START MOBILE SWIRLING
-// =========================================
+      setMobileSwirl(false)
 
-useEffect(() => {
+    }
 
-  if (!isTouchDevice) return
+  }, [
+    isTouchDevice,
+    modelRef,
+    useTargetSwirls,
+    targetSwirls,
+    setMobileSwirl,
+  ])
 
-  if (!mobileSwirl) return
+  // =========================================
+  // START MOBILE SWIRLING
+  // =========================================
 
-  if (!modelRef?.current) return
+  useEffect(() => {
 
-  if (!allChildrenGroupRef.current) return
+    // Automatic swirling uses separate logic.
 
-  if (hasFinishedRef.current) return
+    if (!isTouchDevice || useAutoSwirl) {
+      return
+    }
 
-  isSwirlingRef.current = true
+    if (!mobileSwirl) return
 
-  setIsSwirling(true)
+    if (!modelRef?.current) return
 
-  timeSinceLastScrollRef.current = 0
+    if (!allChildrenGroupRef.current) return
 
+    if (hasFinishedRef.current) return
 
-}, [
-  isTouchDevice,
-  mobileSwirl,
-  modelRef,
-])
+    isSwirlingRef.current =
+      true
+
+    setIsSwirling(true)
+
+    timeSinceLastScrollRef.current =
+      0
+
+  }, [
+    isTouchDevice,
+    mobileSwirl,
+    modelRef,
+    useAutoSwirl,
+  ])
+
+  // =========================================
+  // AUTOMATIC SWIRLING — NEW
+  // =========================================
+
+  useEffect(() => {
+
+    if (!isTouchDevice || !useAutoSwirl) {
+      return
+    }
+
+    if (!modelRef?.current) return
+
+    if (!allChildrenGroupRef.current) return
+
+    if (hasFinishedRef.current) return
+
+    isSwirlingRef.current =
+      autoSwirl
+
+    setIsSwirling(autoSwirl)
+
+    if (autoSwirl) {
+
+      timeSinceLastScrollRef.current =
+        0
+
+    }
+
+  }, [
+    isTouchDevice,
+    useAutoSwirl,
+    autoSwirl,
+    modelRef,
+  ])
+
   // =========================================
   // MOUSE WHEEL
   // =========================================
 
   useEffect(() => {
+
     const handleWheel = () => {
-      if (
-        !modelRef?.current
-      ) {
+
+      if (isTouchDevice && useAutoSwirl) {
         return
       }
 
+      if (!modelRef?.current) {
+        return
+      }
 
       // Do not start swirling again after
       // the target has been completed.
+
       if (
         useTargetSwirls &&
         hasFinishedRef.current
       ) {
         return
       }
-
 
       // =========================================
       // START SWIRLING
@@ -395,11 +428,10 @@ useEffect(() => {
 
       setIsSwirling(true)
 
-
       timeSinceLastScrollRef.current =
         0
-    }
 
+    }
 
     window.addEventListener(
       "wheel",
@@ -409,34 +441,35 @@ useEffect(() => {
       }
     )
 
-
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleWheel
       )
+
     }
+
   }, [
     modelRef,
     useTargetSwirls,
+    isTouchDevice,
+    useAutoSwirl,
   ])
-
 
   // =========================================
   // ANIMATION
   // =========================================
 
   useFrame((_, delta) => {
+
     const model =
       modelRef?.current
 
-
     if (!model) return
-
 
     const allChildrenGroup =
       allChildrenGroupRef.current
-
 
     // =========================================
     // SWIRLING
@@ -446,18 +479,16 @@ useEffect(() => {
       isSwirlingRef.current &&
       !hasFinishedRef.current
     ) {
+
       swirlTimeRef.current +=
         delta *
         swirlSpeed
 
-
       timeSinceLastScrollRef.current +=
         delta
 
-
       const angle =
         swirlTimeRef.current
-
 
       // =========================================
       // SWIRL MAIN MODEL
@@ -468,100 +499,86 @@ useEffect(() => {
         Math.sin(angle) *
           swirlAmount
 
-
       model.rotation.z =
         originalRotationRef.current.z +
         Math.cos(angle) *
           swirlAmount
-
 
       // =========================================
       // SWIRL CHILD GROUP
       // =========================================
 
       if (allChildrenGroup) {
+
         const childAngle =
           angle *
           liquidSwirlSpeed
 
-
         allChildrenGroup.rotation.x =
-          Math.sin(
-            childAngle
-          ) *
+          Math.sin(childAngle) *
           liquidSwirlAmount
-
 
         allChildrenGroup.rotation.z =
-          Math.cos(
-            childAngle
-          ) *
+          Math.cos(childAngle) *
           liquidSwirlAmount
-      }
 
+      }
 
       // =========================================
       // TARGET SWIRL MODE
       // =========================================
 
       if (useTargetSwirls) {
+
         const completedSwirls =
           Math.floor(
             swirlTimeRef.current /
-              (
-                Math.PI *
-                2
-              )
+              (Math.PI * 2)
           )
-
 
         if (
           completedSwirls >
           completedSwirlsRef.current
         ) {
+
           completedSwirlsRef.current =
             completedSwirls
-
 
           console.log(
             "Swirl completed:",
             completedSwirlsRef.current
           )
-        }
 
+        }
 
         if (
           completedSwirlsRef.current >=
           targetSwirls
         ) {
+
           hasFinishedRef.current =
             true
-
 
           isSwirlingRef.current =
             false
 
           setIsSwirling(false)
 
-
           isReturningAfterFinishRef.current =
             true
-
 
           console.log(
             `✅ ${targetSwirls} swirls completed`
           )
 
-
           console.log(
             "Returning to original rotation..."
           )
 
-
           return
         }
-      }
 
+      }
 
       // =========================================
       // STOP WHEN USER STOPS SCROLLING
@@ -572,14 +589,16 @@ useEffect(() => {
         timeSinceLastScrollRef.current >=
           stopDelay
       ) {
-        isSwirlingRef.current = false
+
+        isSwirlingRef.current =
+          false
 
         setIsSwirling(false)
+
       }
 
       return
     }
-
 
     // =========================================
     // RETURN MODEL
@@ -588,10 +607,9 @@ useEffect(() => {
     const returnFactor =
       Math.min(
         returnSpeed *
-          delta,
+        delta,
         1
       )
-
 
     model.rotation.x +=
       (
@@ -600,14 +618,12 @@ useEffect(() => {
       ) *
       returnFactor
 
-
     model.rotation.y +=
       (
         originalRotationRef.current.y -
         model.rotation.y
       ) *
       returnFactor
-
 
     model.rotation.z +=
       (
@@ -616,19 +632,18 @@ useEffect(() => {
       ) *
       returnFactor
 
-
     // =========================================
     // RETURN CHILDREN
     // =========================================
 
     if (allChildrenGroup) {
+
       allChildrenGroup.rotation.x +=
         (
           0 -
           allChildrenGroup.rotation.x
         ) *
         returnFactor
-
 
       allChildrenGroup.rotation.y +=
         (
@@ -637,15 +652,14 @@ useEffect(() => {
         ) *
         returnFactor
 
-
       allChildrenGroup.rotation.z +=
         (
           0 -
           allChildrenGroup.rotation.z
         ) *
         returnFactor
-    }
 
+    }
 
     // =========================================
     // DIFFERENCE FROM ORIGINAL ROTATION
@@ -657,13 +671,11 @@ useEffect(() => {
         originalRotationRef.current.x
       )
 
-
     const yDifference =
       Math.abs(
         model.rotation.y -
         originalRotationRef.current.y
       )
-
 
     const zDifference =
       Math.abs(
@@ -671,34 +683,31 @@ useEffect(() => {
         originalRotationRef.current.z
       )
 
-
     // =========================================
     // FULLY RETURNED
     // =========================================
 
     if (
-      xDifference <
-        0.001 &&
-      yDifference <
-        0.001 &&
-      zDifference <
-        0.001
+      xDifference < 0.001 &&
+      yDifference < 0.001 &&
+      zDifference < 0.001
     ) {
+
       model.rotation.set(
         originalRotationRef.current.x,
         originalRotationRef.current.y,
         originalRotationRef.current.z
       )
 
-
       if (allChildrenGroup) {
+
         allChildrenGroup.rotation.set(
           0,
           0,
           0
         )
-      }
 
+      }
 
       // =========================================
       // TARGET SWIRLS FINISHED
@@ -708,14 +717,13 @@ useEffect(() => {
         useTargetSwirls &&
         isReturningAfterFinishRef.current
       ) {
+
         isReturningAfterFinishRef.current =
           false
-
 
         console.log(
           "✅ Returned to original rotation"
         )
-
 
         // =========================================
         // LESSON 14 — STEP 21
@@ -723,19 +731,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14 &&
-          lessonStep ===
-            21
+          selectedLesson === 14 &&
+          lessonStep === 21
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            22
-          )
-        }
+          setLessonStep(22)
 
+        }
 
         // =========================================
         // LESSON 12.1 — STEP 32
@@ -743,19 +748,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            12.1 &&
-          lessonStep ===
-            32
+          selectedLesson === 12.1 &&
+          lessonStep === 32
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            33
-          )
-        }
+          setLessonStep(33)
 
+        }
 
         // =========================================
         // LESSON 12.1 — STEP 38
@@ -763,19 +765,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            12.1 &&
-          lessonStep ===
-            38
+          selectedLesson === 12.1 &&
+          lessonStep === 38
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            39
-          )
-        }
+          setLessonStep(39)
 
+        }
 
         // =========================================
         // LESSON 14 — STEP 17
@@ -783,19 +782,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14 &&
-          lessonStep ===
-            17
+          selectedLesson === 14 &&
+          lessonStep === 17
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            18
-          )
-        }
+          setLessonStep(18)
 
+        }
 
         // =========================================
         // LESSON 14 — STEP 15
@@ -803,19 +799,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14 &&
-          lessonStep ===
-            15
+          selectedLesson === 14 &&
+          lessonStep === 15
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            16
-          )
-        }
+          setLessonStep(16)
 
+        }
 
         // =========================================
         // LESSON 14.1 — STEP 32
@@ -823,19 +816,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14.1 &&
-          lessonStep ===
-            32
+          selectedLesson === 14.1 &&
+          lessonStep === 32
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            33
-          )
-        }
+          setLessonStep(33)
 
+        }
 
         // =========================================
         // LESSON 14.1 — STEP 53
@@ -843,19 +833,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14.1 &&
-          lessonStep ===
-            53
+          selectedLesson === 14.1 &&
+          lessonStep === 53
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            53.1
-          )
-        }
+          setLessonStep(53.1)
 
+        }
 
         // =========================================
         // LESSON 14.1 — STEP 56
@@ -863,19 +850,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14.1 &&
-          lessonStep ===
-            56
+          selectedLesson === 14.1 &&
+          lessonStep === 56
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            56.1
-          )
-        }
+          setLessonStep(56.1)
 
+        }
 
         // =========================================
         // LESSON 14.2 — STEP 72
@@ -883,19 +867,16 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14.2 &&
-          lessonStep ===
-            72
+          selectedLesson === 14.2 &&
+          lessonStep === 72
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            73
-          )
-        }
+          setLessonStep(73)
 
+        }
 
         // =========================================
         // LESSON 14.2 — STEP 76
@@ -903,44 +884,56 @@ useEffect(() => {
 
         if (
           !lessonAdvancedRef.current &&
-          selectedLesson ===
-            14.2 &&
-          lessonStep ===
-            76
+          selectedLesson === 14.2 &&
+          lessonStep === 76
         ) {
+
           lessonAdvancedRef.current =
             true
 
-          setLessonStep(
-            77
-          )
-        }
+          setLessonStep(77)
 
+        }
 
         // =========================================
         // LESSON 14.3 — STEP 92
         // =========================================
 
         if (
-          !lessonAdvancedRef.current && selectedLesson === 14.3 & lessonStep === 92
+          !lessonAdvancedRef.current &&
+          selectedLesson === 14.3 &
+          lessonStep === 92
         ) {
-          lessonAdvancedRef.current = true
+
+          lessonAdvancedRef.current =
+            true
+
           setLessonStep(93)
+
         }
+
+        // =========================================
+        // LESSON 15 — STEP 13
+        // =========================================
 
         if (
-          !lessonAdvancedRef.current && selectedLesson === 15 & lessonStep === 13
+          !lessonAdvancedRef.current &&
+          selectedLesson === 15 &
+          lessonStep === 13
         ) {
-          lessonAdvancedRef.current = true
+
+          lessonAdvancedRef.current =
+            true
+
           setLessonStep(14)
+
         }
 
-
-
       }
-    }
-  })
 
+    }
+
+  })
 
   // =========================================
   // RENDER
@@ -955,28 +948,22 @@ useEffect(() => {
       ====================================== */}
 
       {isSwirling &&
-        selectedLesson ===
-          14.1 &&
-        [53,56].includes(lessonStep) && (
+        selectedLesson === 14.1 &&
+        [53, 56].includes(lessonStep) && (
+
           <ChlorinationSeparatingFunnelColorChange
-            modelRef={
-              seperatingFunnelRef
-            }
+            modelRef={seperatingFunnelRef}
 
             upperLiquidColor="#DDE6A6"
 
             bottomLiquidColor="#DDE6A6"
 
-            colorChangeDelay={
-              0.5
-            }
+            colorChangeDelay={0.5}
 
-            colorChangeDuration={
-              0.5
-            }
+            colorChangeDuration={0.5}
           />
-        )}
 
+        )}
 
       {/* ======================================
           LESSON 14.2
@@ -984,28 +971,21 @@ useEffect(() => {
       ====================================== */}
 
       {isSwirling &&
-        selectedLesson ===
-          14.2 &&
-        [72, 76].includes(
-          lessonStep
-        ) && (
+        selectedLesson === 14.2 &&
+        [72, 76].includes(lessonStep) && (
+
           <ChlorinationSeparatingFunnelColorChange
-            modelRef={
-              seperatingFunnelRef
-            }
+            modelRef={seperatingFunnelRef}
 
             upperLiquidColor="#DDE6A6"
 
             bottomLiquidColor="#DDE6A6"
 
-            colorChangeDelay={
-              0.5
-            }
+            colorChangeDelay={0.5}
 
-            colorChangeDuration={
-              0.5
-            }
+            colorChangeDuration={0.5}
           />
+
         )}
 
     </>

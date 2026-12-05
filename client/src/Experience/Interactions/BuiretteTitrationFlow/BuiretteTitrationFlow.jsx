@@ -5,30 +5,19 @@ import {
   useState,
 } from "react"
 
-import {
-  useFrame,
-} from "@react-three/fiber"
+import { useFrame } from "@react-three/fiber"
 
 import * as THREE from "three"
 
-import {
-  ModelContext,
-} from "../../../Contexts/ModelContext/ModelContext"
+import { ModelContext } from "../../../Contexts/ModelContext/ModelContext"
 
-import {
-  InteractionContext,
-} from "../../../Contexts/InteractionContext/InteractionContext"
+import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
 
-import HCLTitrationReaction
-  from "../../AllReactions/HCLTitrationReaction/HCLTitrationReaction"
+import HCLTitrationReaction from "../../AllReactions/HCLTitrationReaction/HCLTitrationReaction"
 
-import SwirlModel
-  from "../SwirlModel/SwirlModel"
+import SwirlModel from "../SwirlModel/SwirlModel"
 
-import {
-  MainGuidelineContext,
-} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
-
+import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
 const BuiretteTitrationFlow = ({
   modelRef,
@@ -37,8 +26,6 @@ const BuiretteTitrationFlow = ({
 
   totalLiquidDecreasePercent = 80,
 
-  // Direct liquid scale decrease amount.
-  // If provided, overrides totalLiquidDecreasePercent.
   liquidDecreaseAmount = null,
 
   dropletDecreasePercent = 12,
@@ -62,10 +49,7 @@ const BuiretteTitrationFlow = ({
 
   const {
     conicalBeakerRef,
-  } = useContext(
-    ModelContext
-  )
-
+  } = useContext(ModelContext)
 
   const {
     showHCLTitrationReaction,
@@ -73,27 +57,19 @@ const BuiretteTitrationFlow = ({
 
     showSulfamicAcidNaOHTitration,
     setShowSulfamicAcidNaOHTitration,
-  } = useContext(
-    InteractionContext
-  )
 
+    showSwirlModel,
+    setShowSwirlModel,
+
+    isTouchDevice,
+    mobileStartTitration,
+    setMobileStartTitration,
+
+  } = useContext(InteractionContext)
 
   const {
     selectedLesson,
-  } = useContext(
-    MainGuidelineContext
-  )
-
-
-  // =====================================================
-  // SWIRL MODEL
-  // =====================================================
-
-  const [
-    showSwirlModel,
-    setShowSwirlModel,
-  ] = useState(false)
-
+  } = useContext(MainGuidelineContext)
 
   // =====================================================
   // REACTION STATE
@@ -104,30 +80,23 @@ const BuiretteTitrationFlow = ({
     setReactionPhase,
   ] = useState("idle")
 
-
   const [
     endpointConfirmed,
     setEndpointConfirmed,
   ] = useState(false)
 
-
   // =====================================================
   // BURETTE REFS
   // =====================================================
 
-  const liquidRef =
-    useRef(null)
+  const liquidRef = useRef(null)
 
-  const pourRef =
-    useRef(null)
+  const pourRef = useRef(null)
 
-  const dropletsRef =
-    useRef([])
-
+  const dropletsRef = useRef([])
 
   const originalDropletPositionsRef =
     useRef([])
-
 
   // =====================================================
   // CONICAL FLASK ORIGINAL ROTATION
@@ -135,7 +104,6 @@ const BuiretteTitrationFlow = ({
 
   const originalConicalQuaternionRef =
     useRef(null)
-
 
   // =====================================================
   // SAVE + RESTORE CONICAL FLASK ROTATION
@@ -147,11 +115,8 @@ const BuiretteTitrationFlow = ({
 
     if (!conical) return
 
-
-    // Save rotation when this component mounts.
     originalConicalQuaternionRef.current =
       conical.quaternion.clone()
-
 
     return () => {
       if (
@@ -161,27 +126,19 @@ const BuiretteTitrationFlow = ({
         return
       }
 
-
-      // Restore ONLY the conical flask rotation.
       conical.quaternion.copy(
         originalConicalQuaternionRef.current
       )
 
-
       conical.updateMatrix()
-      conical.updateMatrixWorld(
-        true
-      )
 
+      conical.updateMatrixWorld(true)
 
       console.log(
         "✅ Conical flask rotation restored"
       )
     }
-  }, [
-    conicalBeakerRef,
-  ])
-
+  }, [conicalBeakerRef])
 
   // =====================================================
   // BURETTE LIQUID SCALES
@@ -195,7 +152,6 @@ const BuiretteTitrationFlow = ({
 
   const finalLiquidScaleRef =
     useRef(0)
-
 
   // =====================================================
   // ANIMATION STATE
@@ -213,7 +169,6 @@ const BuiretteTitrationFlow = ({
   const dropletPhaseStartedRef =
     useRef(false)
 
-
   // =====================================================
   // SHARED TITRATION PROGRESS
   // =====================================================
@@ -221,88 +176,64 @@ const BuiretteTitrationFlow = ({
   const titrationProgressRef =
     useRef(0)
 
-
   // =====================================================
   // FIND BURETTE CHILDREN
   // =====================================================
 
   useEffect(() => {
+
     if (!modelRef?.current) {
       return
     }
 
-
     const model =
       modelRef.current
 
+    let liquidObject = null
 
-    let liquidObject =
-      null
+    let pourObject = null
 
-    let pourObject =
-      null
+    const foundDroplets = []
 
+    model.traverse((child) => {
 
-    const foundDroplets =
-      []
+      const childName =
+        child.name?.toLowerCase() || ""
 
+      // =============================================
+      // LIQUID
+      // =============================================
 
-    model.traverse(
-      (child) => {
-
-        const childName =
-          child.name
-            ?.toLowerCase() ||
-          ""
-
-
-        // =============================================
-        // LIQUID
-        // =============================================
-
-        if (
-          child.isMesh &&
-          childName.includes(
-            "liquid"
-          )
-        ) {
-          liquidObject =
-            child
-        }
-
-
-        // =============================================
-        // POUR STREAM
-        // =============================================
-
-        if (
-          child.isMesh &&
-          childName.includes(
-            "pour"
-          )
-        ) {
-          pourObject =
-            child
-        }
-
-
-        // =============================================
-        // DROPLETS
-        // =============================================
-
-        if (
-          child.isMesh &&
-          childName.includes(
-            "droplet"
-          )
-        ) {
-          foundDroplets.push(
-            child
-          )
-        }
+      if (
+        child.isMesh &&
+        childName.includes("liquid")
+      ) {
+        liquidObject = child
       }
-    )
 
+      // =============================================
+      // POUR STREAM
+      // =============================================
+
+      if (
+        child.isMesh &&
+        childName.includes("pour")
+      ) {
+        pourObject = child
+      }
+
+      // =============================================
+      // DROPLETS
+      // =============================================
+
+      if (
+        child.isMesh &&
+        childName.includes("droplet")
+      ) {
+        foundDroplets.push(child)
+      }
+
+    })
 
     // =================================================
     // BURETTE LIQUID
@@ -316,10 +247,8 @@ const BuiretteTitrationFlow = ({
       return
     }
 
-
     liquidRef.current =
       liquidObject
-
 
     // =================================================
     // STARTING SCALE
@@ -328,25 +257,18 @@ const BuiretteTitrationFlow = ({
     const currentScale =
       liquidObject.scale.y
 
-
     startLiquidScaleRef.current =
       currentScale
-
 
     // =================================================
     // TOTAL LIQUID DECREASE
     // =================================================
 
     const totalDecrease =
-      liquidDecreaseAmount !==
-      null
+      liquidDecreaseAmount !== null
         ? liquidDecreaseAmount
         : currentScale *
-          (
-            totalLiquidDecreasePercent /
-            100
-          )
-
+          (totalLiquidDecreasePercent / 100)
 
     // =================================================
     // SPLIT STREAM / DROPLETS
@@ -354,16 +276,11 @@ const BuiretteTitrationFlow = ({
 
     const dropletDecrease =
       totalDecrease *
-      (
-        dropletDecreasePercent /
-        100
-      )
-
+      (dropletDecreasePercent / 100)
 
     const streamDecrease =
       totalDecrease -
       dropletDecrease
-
 
     // =================================================
     // STREAM END SCALE
@@ -371,11 +288,9 @@ const BuiretteTitrationFlow = ({
 
     streamEndScaleRef.current =
       Math.max(
-        currentScale -
-          streamDecrease,
+        currentScale - streamDecrease,
         0
       )
-
 
     // =================================================
     // FINAL LIQUID SCALE
@@ -383,11 +298,9 @@ const BuiretteTitrationFlow = ({
 
     finalLiquidScaleRef.current =
       Math.max(
-        currentScale -
-          totalDecrease,
+        currentScale - totalDecrease,
         0
       )
-
 
     console.log(
       "Starting BURETTE scale:",
@@ -419,12 +332,12 @@ const BuiretteTitrationFlow = ({
       finalLiquidScaleRef.current
     )
 
-
     // =================================================
     // POUR STREAM
     // =================================================
 
     if (pourObject) {
+
       pourRef.current =
         pourObject
 
@@ -433,12 +346,14 @@ const BuiretteTitrationFlow = ({
 
       pourObject.scale.y =
         0
+
     } else {
+
       console.log(
         "❌ Burette pour child not found"
       )
-    }
 
+    }
 
     // =================================================
     // DROPLETS
@@ -450,10 +365,8 @@ const BuiretteTitrationFlow = ({
         dropletCount
       )
 
-
     dropletsRef.current =
       selectedDroplets
-
 
     originalDropletPositionsRef.current =
       selectedDroplets.map(
@@ -461,48 +374,31 @@ const BuiretteTitrationFlow = ({
           droplet.position.clone()
       )
 
-
     selectedDroplets.forEach(
       (droplet) => {
-        droplet.visible =
-          false
+        droplet.visible = false
       }
     )
-
 
     // =================================================
     // RESET
     // =================================================
 
-    elapsedTimeRef.current =
-      0
+    elapsedTimeRef.current = 0
 
-    titrationProgressRef.current =
-      0
+    titrationProgressRef.current = 0
 
-    isStartedRef.current =
-      false
+    isStartedRef.current = false
 
-    finishedRef.current =
-      false
+    finishedRef.current = false
 
-    dropletPhaseStartedRef.current =
-      false
+    dropletPhaseStartedRef.current = false
 
+    setReactionPhase("idle")
 
-    setReactionPhase(
-      "idle"
-    )
+    setEndpointConfirmed(false)
 
-    setEndpointConfirmed(
-      false
-    )
-
-
-    console.log(
-      "✅ Titration ready"
-    )
-
+    console.log("✅ Titration ready")
 
     // =================================================
     // CLEANUP
@@ -510,47 +406,39 @@ const BuiretteTitrationFlow = ({
 
     return () => {
 
-      if (
-        pourRef.current
-      ) {
+      if (pourRef.current) {
+
         pourRef.current.visible =
           false
 
         pourRef.current.scale.y =
           0
+
       }
 
-
       dropletsRef.current.forEach(
-        (
-          droplet,
-          index
-        ) => {
+        (droplet, index) => {
 
           const originalPosition =
-            originalDropletPositionsRef
-              .current[index]
+            originalDropletPositionsRef.current[index]
 
+          if (originalPosition) {
 
-          if (
-            originalPosition
-          ) {
             droplet.position.copy(
               originalPosition
             )
+
           }
 
+          droplet.visible = false
 
-          droplet.visible =
-            false
+          droplet.updateMatrixWorld(true)
 
-
-          droplet.updateMatrixWorld(
-            true
-          )
         }
       )
+
     }
+
   }, [
     modelRef,
     totalLiquidDecreasePercent,
@@ -559,45 +447,19 @@ const BuiretteTitrationFlow = ({
     dropletCount,
   ])
 
-
   // =====================================================
-  // START TITRATION ON SCROLL DOWN
+  // START TITRATION — DESKTOP AND MOBILE
   // =====================================================
 
   useEffect(() => {
 
-    const handleWheel = (
-      event
-    ) => {
+    const startTitration = () => {
 
-      if (
-        event.deltaY <=
-        0
-      ) {
-        return
-      }
+      if (isStartedRef.current) return
 
+      if (finishedRef.current) return
 
-      if (
-        isStartedRef.current
-      ) {
-        return
-      }
-
-
-      if (
-        finishedRef.current
-      ) {
-        return
-      }
-
-
-      if (
-        !liquidRef.current
-      ) {
-        return
-      }
-
+      if (!liquidRef.current) return
 
       // ===============================================
       // START
@@ -615,65 +477,84 @@ const BuiretteTitrationFlow = ({
       dropletPhaseStartedRef.current =
         false
 
-
-      setEndpointConfirmed(
-        false
-      )
-
+      setEndpointConfirmed(false)
 
       // ===============================================
       // HCL TITRATION
       // ===============================================
 
       if (
-        [11.1, 11].includes(
-          selectedLesson
-        )
+        [11.1, 11].includes(selectedLesson)
       ) {
-        setShowHCLTitrationReaction(
-          true
-        )
-      }
 
+        setShowHCLTitrationReaction(true)
+
+      }
 
       // ===============================================
       // SULFAMIC ACID + NAOH
       // ===============================================
 
       if (
-        [12.2].includes(
-          selectedLesson
-        )
+        [12.2].includes(selectedLesson)
       ) {
-        setShowSulfamicAcidNaOHTitration(
-          true
-        )
-      }
 
+        setShowSulfamicAcidNaOHTitration(true)
+
+      }
 
       // ===============================================
       // SWIRL
       // ===============================================
 
-      setShowSwirlModel(
-        true
-      )
-
+      setShowSwirlModel(true)
 
       // ===============================================
       // REACTION PHASE
       // ===============================================
 
-      setReactionPhase(
-        "stream"
-      )
+      setReactionPhase("stream")
 
+      console.log("✅ Titration started")
 
-      console.log(
-        "✅ Titration started"
-      )
+      // ===============================================
+      // RESET MOBILE TRIGGER
+      // ===============================================
+
+      if (isTouchDevice) {
+
+        setMobileStartTitration(false)
+
+      }
+
     }
 
+    // ===============================================
+    // MOBILE
+    // ===============================================
+
+    if (isTouchDevice) {
+
+      if (mobileStartTitration === true) {
+
+        startTitration()
+
+      }
+
+      return
+    }
+
+    // ===============================================
+    // DESKTOP SCROLL
+    // ===============================================
+
+    const handleWheel = (event) => {
+
+      if (event.deltaY <= 0) return
+
+      startTitration()
+
+    }
 
     window.addEventListener(
       "wheel",
@@ -683,391 +564,315 @@ const BuiretteTitrationFlow = ({
       }
     )
 
-
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleWheel
       )
+
     }
+
   }, [
     selectedLesson,
     setShowHCLTitrationReaction,
     setShowSulfamicAcidNaOHTitration,
+    setShowSwirlModel,
+    isTouchDevice,
+    mobileStartTitration,
+    setMobileStartTitration,
   ])
-
 
   // =====================================================
   // TITRATION ANIMATION
   // =====================================================
 
-  useFrame(
-    (
-      _,
+  useFrame((_, delta) => {
+
+    if (!isStartedRef.current) {
+      return
+    }
+
+    if (finishedRef.current) {
+      return
+    }
+
+    const liquid =
+      liquidRef.current
+
+    if (!liquid) {
+      return
+    }
+
+    // =================================================
+    // TIME
+    // =================================================
+
+    elapsedTimeRef.current +=
       delta
-    ) => {
 
-      if (
-        !isStartedRef.current
-      ) {
-        return
+    const elapsed =
+      elapsedTimeRef.current
+
+    // =================================================
+    // SHARED PROGRESS
+    // =================================================
+
+    titrationProgressRef.current =
+      Math.min(
+        elapsed / totalTime,
+        1
+      )
+
+    // =================================================
+    // PHASE TIMES
+    // =================================================
+
+    const streamTime =
+      totalTime *
+      streamTimeRatio
+
+    const dropletTime =
+      totalTime -
+      streamTime
+
+    // =================================================
+    // PHASE 1 — STREAM
+    // =================================================
+
+    if (elapsed < streamTime) {
+
+      if (pourRef.current) {
+
+        pourRef.current.visible =
+          true
+
+        pourRef.current.scale.y =
+          THREE.MathUtils.damp(
+            pourRef.current.scale.y,
+            pourScaleY,
+            pourSmoothSpeed,
+            delta
+          )
+
       }
 
-
-      if (
-        finishedRef.current
-      ) {
-        return
-      }
-
-
-      const liquid =
-        liquidRef.current
-
-
-      if (!liquid) {
-        return
-      }
-
-
-      // =================================================
-      // TIME
-      // =================================================
-
-      elapsedTimeRef.current +=
-        delta
-
-
-      const elapsed =
-        elapsedTimeRef.current
-
-
-      // =================================================
-      // SHARED PROGRESS
-      // =================================================
-
-      titrationProgressRef.current =
+      const streamProgress =
         Math.min(
-          elapsed /
-            totalTime,
+          elapsed / streamTime,
           1
         )
 
+      liquid.scale.y =
+        THREE.MathUtils.lerp(
+          startLiquidScaleRef.current,
+          streamEndScaleRef.current,
+          streamProgress
+        )
 
-      // =================================================
-      // PHASE TIMES
-      // =================================================
+      liquid.updateMatrixWorld(true)
 
-      const streamTime =
-        totalTime *
-        streamTimeRatio
+      return
+    }
 
+    // =================================================
+    // PHASE 2 — FINAL DROPLETS
+    // =================================================
 
-      const dropletTime =
-        totalTime -
-        streamTime
+    if (!dropletPhaseStartedRef.current) {
 
+      dropletPhaseStartedRef.current =
+        true
 
-      // =================================================
-      // PHASE 1 — STREAM
-      // =================================================
+      setReactionPhase("droplets")
 
-      if (
-        elapsed <
-        streamTime
-      ) {
+      console.log(
+        "💧 Reaction phase: DROPLETS"
+      )
 
-        if (
-          pourRef.current
-        ) {
-          pourRef.current.visible =
-            true
+    }
 
+    // =================================================
+    // STREAM OFF
+    // =================================================
 
-          pourRef.current.scale.y =
-            THREE.MathUtils.damp(
-              pourRef.current.scale.y,
-              pourScaleY,
-              pourSmoothSpeed,
-              delta
-            )
+    if (pourRef.current) {
+
+      pourRef.current.visible =
+        false
+
+      pourRef.current.scale.y =
+        0
+
+    }
+
+    const dropletElapsed =
+      elapsed -
+      streamTime
+
+    const dropletProgress =
+      Math.min(
+        dropletElapsed / dropletTime,
+        1
+      )
+
+    // =================================================
+    // BURETTE LIQUID
+    // =================================================
+
+    liquid.scale.y =
+      THREE.MathUtils.lerp(
+        streamEndScaleRef.current,
+        finalLiquidScaleRef.current,
+        dropletProgress
+      )
+
+    liquid.updateMatrixWorld(true)
+
+    // =================================================
+    // DROPLET ANIMATION
+    // =================================================
+
+    let finishedDroplets = 0
+
+    dropletsRef.current.forEach(
+      (droplet, index) => {
+
+        const originalPosition =
+          originalDropletPositionsRef.current[index]
+
+        if (!originalPosition) {
+          return
         }
 
+        const startTime =
+          index *
+          dropletDelay
 
-        const streamProgress =
-          Math.min(
-            elapsed /
-              streamTime,
-            1
-          )
+        if (dropletElapsed < startTime) {
 
+          droplet.visible = false
 
-        liquid.scale.y =
-          THREE.MathUtils.lerp(
-            startLiquidScaleRef.current,
-            streamEndScaleRef.current,
-            streamProgress
-          )
+          return
+        }
 
+        // =============================================
+        // SHOW DROPLET
+        // =============================================
 
-        liquid.updateMatrixWorld(
-          true
-        )
+        droplet.visible = true
 
+        droplet.traverse((child) => {
 
-        return
+          child.visible = true
+
+        })
+
+        // =============================================
+        // FALL
+        // =============================================
+
+        const targetY =
+          originalPosition.y -
+          dropletFallDistance
+
+        droplet.position.y -=
+          dropletFallSpeed *
+          delta
+
+        if (
+          droplet.position.y <= targetY
+        ) {
+
+          droplet.position.y =
+            targetY
+
+          droplet.visible =
+            false
+
+          finishedDroplets += 1
+
+        }
+
+        droplet.updateMatrixWorld(true)
+
       }
+    )
 
+    // =================================================
+    // ENDPOINT REACHED
+    // =================================================
 
-      // =================================================
-      // PHASE 2 — FINAL DROPLETS
-      // =================================================
+    if (
+      dropletProgress >= 1 &&
+      finishedDroplets ===
+        dropletsRef.current.length
+    ) {
 
-      if (
-        !dropletPhaseStartedRef.current
-      ) {
-        dropletPhaseStartedRef.current =
-          true
+      finishedRef.current =
+        true
 
+      isStartedRef.current =
+        false
 
-        setReactionPhase(
-          "droplets"
-        )
+      titrationProgressRef.current =
+        1
 
+      // ===============================================
+      // FORCE FINAL BURETTE SCALE
+      // ===============================================
 
-        console.log(
-          "💧 Reaction phase: DROPLETS"
-        )
-      }
+      liquid.scale.y =
+        finalLiquidScaleRef.current
 
+      liquid.updateMatrixWorld(true)
 
-      // =================================================
+      // ===============================================
+      // ENDPOINT PHASE
+      // ===============================================
+
+      setReactionPhase("endpoint")
+
+      // ===============================================
       // STREAM OFF
-      // =================================================
+      // ===============================================
 
-      if (
-        pourRef.current
-      ) {
+      if (pourRef.current) {
+
         pourRef.current.visible =
           false
 
         pourRef.current.scale.y =
           0
+
       }
 
-
-      const dropletElapsed =
-        elapsed -
-        streamTime
-
-
-      const dropletProgress =
-        Math.min(
-          dropletElapsed /
-            dropletTime,
-          1
-        )
-
-
-      // =================================================
-      // BURETTE LIQUID
-      // =================================================
-
-      liquid.scale.y =
-        THREE.MathUtils.lerp(
-          streamEndScaleRef.current,
-          finalLiquidScaleRef.current,
-          dropletProgress
-        )
-
-
-      liquid.updateMatrixWorld(
-        true
-      )
-
-
-      // =================================================
-      // DROPLET ANIMATION
-      // =================================================
-
-      let finishedDroplets =
-        0
-
+      // ===============================================
+      // DROPLETS OFF
+      // ===============================================
 
       dropletsRef.current.forEach(
-        (
-          droplet,
-          index
-        ) => {
-
-          const originalPosition =
-            originalDropletPositionsRef
-              .current[index]
-
-
-          if (
-            !originalPosition
-          ) {
-            return
-          }
-
-
-          const startTime =
-            index *
-            dropletDelay
-
-
-          if (
-            dropletElapsed <
-            startTime
-          ) {
-            droplet.visible =
-              false
-
-            return
-          }
-
-
-          // =============================================
-          // SHOW DROPLET
-          // =============================================
-
-          droplet.visible =
-            true
-
-
-          droplet.traverse(
-            (child) => {
-              child.visible =
-                true
-            }
-          )
-
-
-          // =============================================
-          // FALL
-          // =============================================
-
-          const targetY =
-            originalPosition.y -
-            dropletFallDistance
-
-
-          droplet.position.y -=
-            dropletFallSpeed *
-            delta
-
-
-          if (
-            droplet.position.y <=
-            targetY
-          ) {
-            droplet.position.y =
-              targetY
-
-            droplet.visible =
-              false
-
-            finishedDroplets +=
-              1
-          }
-
-
-          droplet.updateMatrixWorld(
-            true
-          )
+        (droplet) => {
+          droplet.visible = false
         }
       )
 
+      console.log(
+        "🌸 Endpoint visual started"
+      )
 
-      // =================================================
-      // ENDPOINT REACHED
-      // =================================================
+      console.log(
+        `⏱️ Starting ${endpointHoldTime}-second endpoint timer`
+      )
 
-      if (
-        dropletProgress >=
-          1 &&
-        finishedDroplets ===
-          dropletsRef.current.length
-      ) {
+      console.log(
+        "Final BURETTE liquid scale:",
+        liquid.scale.y
+      )
 
-        finishedRef.current =
-          true
-
-        isStartedRef.current =
-          false
-
-        titrationProgressRef.current =
-          1
-
-
-        // ===============================================
-        // FORCE FINAL BURETTE SCALE
-        // ===============================================
-
-        liquid.scale.y =
-          finalLiquidScaleRef.current
-
-
-        liquid.updateMatrixWorld(
-          true
-        )
-
-
-        // ===============================================
-        // ENDPOINT PHASE
-        // ===============================================
-
-        setReactionPhase(
-          "endpoint"
-        )
-
-
-        // ===============================================
-        // STREAM OFF
-        // ===============================================
-
-        if (
-          pourRef.current
-        ) {
-          pourRef.current.visible =
-            false
-
-          pourRef.current.scale.y =
-            0
-        }
-
-
-        // ===============================================
-        // DROPLETS OFF
-        // ===============================================
-
-        dropletsRef.current.forEach(
-          (droplet) => {
-            droplet.visible =
-              false
-          }
-        )
-
-
-        console.log(
-          "🌸 Endpoint visual started"
-        )
-
-
-        console.log(
-          `⏱️ Starting ${endpointHoldTime}-second endpoint timer`
-        )
-
-
-        console.log(
-          "Final BURETTE liquid scale:",
-          liquid.scale.y
-        )
-      }
     }
-  )
 
+  })
 
   // =====================================================
   // ENDPOINT CONFIRMATION TIMER
@@ -1075,52 +880,34 @@ const BuiretteTitrationFlow = ({
 
   useEffect(() => {
 
-    if (
-      reactionPhase !==
-      "endpoint"
-    ) {
+    if (reactionPhase !== "endpoint") {
       return
     }
 
+    setEndpointConfirmed(false)
 
-    setEndpointConfirmed(
-      false
-    )
+    const timer = setTimeout(() => {
 
+      setEndpointConfirmed(true)
 
-    const timer =
-      setTimeout(
-        () => {
+      console.log("✅ Endpoint reached")
 
-          setEndpointConfirmed(
-            true
-          )
-
-
-          console.log(
-            "✅ Endpoint reached"
-          )
-
-
-          console.log(
-            `✅ Endpoint persisted for ${endpointHoldTime} seconds`
-          )
-        },
-        endpointHoldTime *
-          1000
+      console.log(
+        `✅ Endpoint persisted for ${endpointHoldTime} seconds`
       )
 
+    }, endpointHoldTime * 1000)
 
     return () => {
-      clearTimeout(
-        timer
-      )
+
+      clearTimeout(timer)
+
     }
+
   }, [
     reactionPhase,
     endpointHoldTime,
   ])
-
 
   // =====================================================
   // RENDER
@@ -1129,124 +916,90 @@ const BuiretteTitrationFlow = ({
   return (
     <>
 
-      {/* =============================================
-          HCL TITRATION
-      ============================================= */}
+      {/* HCL TITRATION */}
 
       {showHCLTitrationReaction && (
         <HCLTitrationReaction
-          modelRef={
-            conicalBeakerRef
-          }
+          modelRef={conicalBeakerRef}
 
           amount={0.1}
 
-          progressRef={
-            titrationProgressRef
-          }
+          progressRef={titrationProgressRef}
 
-          reactionPhase={
-            reactionPhase
-          }
+          reactionPhase={reactionPhase}
 
-          endpointConfirmed={
-            endpointConfirmed
-          }
+          endpointConfirmed={endpointConfirmed}
 
           streamCloudColor="#FF6FA8"
 
-          streamCloudOpacity={
-            0.32
-          }
+          streamCloudOpacity={0.32}
 
           dropletCloudColor="#ff7db3"
 
-          dropletCloudOpacity={
-            0.5
-          }
+          dropletCloudOpacity={0.5}
 
           cloudShowSpeed={5}
 
-          cloudFadeSpeed={
-            2.5
-          }
+          cloudFadeSpeed={2.5}
 
           endpointColor="#F3AFC8"
 
-          endpointOpacity={
-            0.38
-          }
+          endpointOpacity={0.38}
 
-          endpointColorSpeed={
-            1.2
-          }
+          endpointColorSpeed={1.2}
         />
       )}
 
-
-      {/* =============================================
-          SULFAMIC ACID + NaOH
-      ============================================= */}
+      {/* SULFAMIC ACID + NAOH */}
 
       {showSulfamicAcidNaOHTitration && (
         <HCLTitrationReaction
-          modelRef={
-            conicalBeakerRef
-          }
+          modelRef={conicalBeakerRef}
 
           amount={0.1}
 
-          progressRef={
-            titrationProgressRef
-          }
+          progressRef={titrationProgressRef}
 
-          reactionPhase={
-            reactionPhase
-          }
+          reactionPhase={reactionPhase}
 
-          endpointConfirmed={
-            endpointConfirmed
-          }
+          endpointConfirmed={endpointConfirmed}
 
           streamCloudColor="#F28C28"
 
-          streamCloudOpacity={
-            0.3
-          }
+          streamCloudOpacity={0.3}
 
           dropletCloudColor="#E45A2A"
 
-          dropletCloudOpacity={
-            0.45
-          }
+          dropletCloudOpacity={0.45}
 
           cloudShowSpeed={5}
 
-          cloudFadeSpeed={
-            2.5
-          }
+          cloudFadeSpeed={2.5}
 
           endpointColor="#F28C28"
 
-          endpointOpacity={
-            0.42
-          }
+          endpointOpacity={0.42}
 
-          endpointColorSpeed={
-            1.2
-          }
+          endpointColorSpeed={1.2}
         />
       )}
 
-
       {/* =============================================
-          SWIRL MODEL
+          SWIRL MODEL — MOBILE SUPPORT
       ============================================= */}
 
       {showSwirlModel && (
         <SwirlModel
-          modelRef={
-            conicalBeakerRef
+          modelRef={conicalBeakerRef}
+
+          useAutoSwirl={isTouchDevice}
+
+          autoSwirl={
+            isTouchDevice &&
+            (
+              reactionPhase === "stream" ||
+              reactionPhase === "droplets"
+            )
           }
         />
       )}
@@ -1254,6 +1007,5 @@ const BuiretteTitrationFlow = ({
     </>
   )
 }
-
 
 export default BuiretteTitrationFlow

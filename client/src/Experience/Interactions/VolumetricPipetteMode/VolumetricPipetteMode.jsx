@@ -8,14 +8,24 @@ import * as THREE from "three"
 
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext"
 import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
 
 const VolumetricPipetteMode = ({
   modelRef,
+
+  // Desktop parameters
   xOffset = 0,
   yOffset = 2.5,
   modelYOffset = -0.6,
   modelScale = 0.8,
   pipetteScale = 0.5,
+
+  // Mobile parameters
+  mobileXOffset = xOffset,
+  mobileYOffset = 2,
+  mobileModelYOffset = -0.9,
+  mobileModelScale = 0.5,
+  mobilePipetteScale = 0.35,
 }) => {
   const {
     volumetricPipetteRef,
@@ -24,6 +34,8 @@ const VolumetricPipetteMode = ({
     ModelContext
   )
 
+  const {isTouchDevice} = useContext(InteractionContext)
+
   const {
     selectedLesson,
     lessonStep,
@@ -31,6 +43,25 @@ const VolumetricPipetteMode = ({
   } = useContext(
     MainGuidelineContext
   )
+
+  // =========================================================
+  // DEVICE SPECIFIC PARAMETERS
+  // =========================================================
+
+  const activeXOffset =
+    isTouchDevice ? mobileXOffset : xOffset
+
+  const activeYOffset =
+    isTouchDevice ? mobileYOffset : yOffset
+
+  const activeModelYOffset =
+    isTouchDevice ? mobileModelYOffset : modelYOffset
+
+  const activeModelScale =
+    isTouchDevice ? mobileModelScale : modelScale
+
+  const activePipetteScale =
+    isTouchDevice ? mobilePipetteScale : pipetteScale
 
   const originalPipettePositionRef =
     useRef(null)
@@ -73,11 +104,13 @@ const VolumetricPipetteMode = ({
 
     // Store whatever visibility it had
     // BEFORE entering mode
+
     originalBungVisibilityRef.current =
       volumetricBung.current.visible
 
     // While in Volumetric Pipette Mode,
     // bung is always hidden
+
     volumetricBung.current.visible =
       false
 
@@ -89,6 +122,7 @@ const VolumetricPipetteMode = ({
       }
 
       // Restore exactly what it was before
+
       volumetricBung.current.visible =
         originalBungVisibilityRef.current
     }
@@ -279,12 +313,12 @@ const VolumetricPipetteMode = ({
       0
 
     model.position.y +=
-      modelYOffset
+      activeModelYOffset
 
     model.scale.set(
-      modelScale,
-      modelScale,
-      modelScale
+      activeModelScale,
+      activeModelScale,
+      activeModelScale
     )
 
     // =======================================================
@@ -292,9 +326,9 @@ const VolumetricPipetteMode = ({
     // =======================================================
 
     pipette.scale.set(
-      pipetteScale,
-      pipetteScale,
-      pipetteScale
+      activePipetteScale,
+      activePipetteScale,
+      activePipetteScale
     )
 
     // =======================================================
@@ -341,10 +375,10 @@ const VolumetricPipetteMode = ({
     )
 
     position.x +=
-      xOffset
+      activeXOffset
 
     position.y +=
-      yOffset
+      activeYOffset
 
     pipette.position.copy(
       position
@@ -398,11 +432,11 @@ const VolumetricPipetteMode = ({
   }, [
     modelRef,
     volumetricPipetteRef,
-    xOffset,
-    yOffset,
-    modelYOffset,
-    modelScale,
-    pipetteScale,
+    activeXOffset,
+    activeYOffset,
+    activeModelYOffset,
+    activeModelScale,
+    activePipetteScale,
   ])
 
   return null

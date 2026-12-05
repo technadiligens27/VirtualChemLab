@@ -243,7 +243,11 @@ const [feedbackAnswers,setFeedbackAnswers] = useState({
   const [mobileDip, setMobileDip] = useState(false);
   const [mobileMove,setMobileMove] = useState(false);
   const [mobileSqueezePipette,setMobileSqueezePipette] = useState(false);
-
+  const [mobileInvertModel,setMobileInvertModel] = useState(false);
+  const [mobileUprightModel,setMobileUprightModel] = useState(false);
+  const [mobilePhenopthalinePour,setMobilePhenopthalinePour] = useState(false);
+  const [showSwirlModel,setShowSwirlModel] = useState(false)
+  const [mobileStartTitration, setMobileStartTitration] = useState(false)
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(pointer: coarse)")
@@ -557,7 +561,12 @@ setShowFeedBackForm(false);
 setMobileSwirl(false);
 setMobileDip(false);
 setMobileMove(false);
-setMobileSqueezePipette(false)
+setMobileSqueezePipette(false);
+setMobileInvertModel(false);
+setMobileUprightModel(false);
+setMobilePhenopthalinePour(false);
+setShowSwirlModel(false);
+setMobileStartTitration(false)
 }
   return (
     <InteractionContext.Provider
@@ -672,7 +681,9 @@ setMobileSqueezePipette(false)
         mobileChairSlide,setMobileChairSlide,showMobilePourButton, setShowMobilePourButton,
         mobilePour, setMobilePour,mobilePouringModeHand, setMobilePouringModeHand,
         mobileSwirl,setMobileSwirl,mobileDip, setMobileDip,mobileDip, setMobileDip,mobileMove,setMobileMove,
-        mobileSqueezePipette,setMobileSqueezePipette
+        mobileSqueezePipette,setMobileSqueezePipette,mobilePhenopthalinePour,setMobilePhenopthalinePour,
+        mobileInvertModel,setMobileInvertModel,mobileUprightModel,setMobileUprightModel,
+        showSwirlModel,setShowSwirlModel,mobileStartTitration, setMobileStartTitration
       }}
     >
       {children}

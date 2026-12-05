@@ -25,31 +25,53 @@ import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/Mai
 import PourPowderFromTestube from "../PourPowderFromTestube/PourPowderFromTestube"
 
 const PouringMode02 = ({
-  pourModelRef,
+pourModelRef,
   receiveModelRef,
-  receiveModelBaseX=0.7,
+  receiveModelBaseX = 0.7,
   hand,
 
-  // Pour model offset from mouth.
+  // Desktop pour model offsets
   pourModelXOffset = 0,
   pourModelYOffset = 0,
   pourModelZOffset = 0,
 
   pourModelScale = 1,
 
-  // Fixed pour-model rotation.
+  // Desktop pour model rotation
   pourModelXRotation = 0,
   pourModelYRotation = 0,
   pourModelZRotation = 0,
 
-  // Receiving-model offsets.
+  // Desktop receiving model offsets
   receiveModelXOffset = 0,
   receiveModelYOffset = 0,
   receiveModelZOffset = 0,
 
   receiveModelScale = 1,
 
-  // Scroll rotation settings.
+  // ==========================================
+  // MOBILE PARAMETERS
+  // ==========================================
+
+  mobileReceiveModelBaseX = receiveModelBaseX,
+
+  mobilePourModelXOffset = pourModelXOffset,
+  mobilePourModelYOffset = pourModelYOffset,
+  mobilePourModelZOffset = pourModelZOffset,
+
+  mobilePourModelScale = pourModelScale,
+
+  mobilePourModelXRotation = pourModelXRotation,
+  mobilePourModelYRotation = pourModelYRotation,
+  mobilePourModelZRotation = pourModelZRotation,
+
+  mobileReceiveModelXOffset = receiveModelXOffset,
+  mobileReceiveModelYOffset = receiveModelYOffset,
+  mobileReceiveModelZOffset = receiveModelZOffset,
+
+  mobileReceiveModelScale = receiveModelScale,
+
+  // Existing scroll rotation settings
   maximumRotation = Math.PI / 5,
   rotationSpeed = 0.15,
 }) => {
@@ -78,7 +100,57 @@ const PouringMode02 = ({
   const {selectedLesson,lessonStep} = useContext(MainGuidelineContext)
 
   console.log("PouringMode02")
+// ==========================================
+// DEVICE SPECIFIC PARAMETERS
+// ==========================================
 
+const activeReceiveModelBaseX = isTouchDevice
+  ? mobileReceiveModelBaseX
+  : receiveModelBaseX
+
+const activePourModelXOffset = isTouchDevice
+  ? mobilePourModelXOffset
+  : pourModelXOffset
+
+const activePourModelYOffset = isTouchDevice
+  ? mobilePourModelYOffset
+  : pourModelYOffset
+
+const activePourModelZOffset = isTouchDevice
+  ? mobilePourModelZOffset
+  : pourModelZOffset
+
+const activePourModelScale = isTouchDevice
+  ? mobilePourModelScale
+  : pourModelScale
+
+const activePourModelXRotation = isTouchDevice
+  ? mobilePourModelXRotation
+  : pourModelXRotation
+
+const activePourModelYRotation = isTouchDevice
+  ? mobilePourModelYRotation
+  : pourModelYRotation
+
+const activePourModelZRotation = isTouchDevice
+  ? mobilePourModelZRotation
+  : pourModelZRotation
+
+const activeReceiveModelXOffset = isTouchDevice
+  ? mobileReceiveModelXOffset
+  : receiveModelXOffset
+
+const activeReceiveModelYOffset = isTouchDevice
+  ? mobileReceiveModelYOffset
+  : receiveModelYOffset
+
+const activeReceiveModelZOffset = isTouchDevice
+  ? mobileReceiveModelZOffset
+  : receiveModelZOffset
+
+const activeReceiveModelScale = isTouchDevice
+  ? mobileReceiveModelScale
+  : receiveModelScale
 
   // ==========================================
   // POSITION AND SCALE MODELS
@@ -234,27 +306,28 @@ const PouringMode02 = ({
     // ========================================
 
     receiveModel.position.set(
-      originalReceiveState.position.x +
-        receiveModelXOffset,
+        originalReceiveState.position.x +
+          activeReceiveModelXOffset,
 
-      originalReceiveState.position.y +
-        receiveModelYOffset,
+        originalReceiveState.position.y +
+          activeReceiveModelYOffset,
 
-      originalReceiveState.position.z +
-        receiveModelZOffset
-    )
+        originalReceiveState.position.z +
+          activeReceiveModelZOffset
+      )
 
     receiveModel.scale.copy(
       originalReceiveState.scale
     )
 
     receiveModel.scale.multiplyScalar(
-      receiveModelScale
+      activeReceiveModelScale
     )
 
     // Keep this if you want the receiving
     // model's X position forced to zero.
-    receiveModel.position.x = receiveModelBaseX
+    receiveModel.position.x =
+      activeReceiveModelBaseX
 
     receiveModel.updateMatrix()
     receiveModel.updateMatrixWorld(true)
@@ -285,13 +358,13 @@ const PouringMode02 = ({
     // It is not attached to the mouth.
     pourModel.position.set(
       mouthLocalPosition.x +
-        pourModelXOffset,
+        activePourModelXOffset,
 
       mouthLocalPosition.y +
-        pourModelYOffset,
+        activePourModelYOffset,
 
       mouthLocalPosition.z +
-        pourModelZOffset
+        activePourModelZOffset
     )
 
     // ========================================
@@ -303,25 +376,24 @@ const PouringMode02 = ({
     )
 
     pourModel.scale.multiplyScalar(
-      pourModelScale
+      activePourModelScale
     )
 
     // ========================================
     // APPLY FIXED ROTATION
     // ========================================
-
     pourModel.quaternion.copy(
       originalPourState.quaternion
     )
 
     pourModel.rotation.x +=
-      pourModelXRotation
+      activePourModelXRotation
 
     pourModel.rotation.y +=
-      pourModelYRotation
+      activePourModelYRotation
 
     pourModel.rotation.z +=
-      pourModelZRotation
+      activePourModelZRotation
 
     pourModel.updateMatrix()
     pourModel.updateMatrixWorld(true)
@@ -437,22 +509,24 @@ const PouringMode02 = ({
       receiveModel.updateMatrixWorld(true)
     }
   }, [
-    pourModelRef,
-    receiveModelRef,
+  pourModelRef,
+  receiveModelRef,
 
-    pourModelXOffset,
-    pourModelYOffset,
-    pourModelZOffset,
-    pourModelScale,
+  activeReceiveModelBaseX,
 
-    pourModelXRotation,
-    pourModelYRotation,
-    pourModelZRotation,
+  activePourModelXOffset,
+  activePourModelYOffset,
+  activePourModelZOffset,
+  activePourModelScale,
 
-    receiveModelXOffset,
-    receiveModelYOffset,
-    receiveModelZOffset,
-    receiveModelScale,
+  activePourModelXRotation,
+  activePourModelYRotation,
+  activePourModelZRotation,
+
+  activeReceiveModelXOffset,
+  activeReceiveModelYOffset,
+  activeReceiveModelZOffset,
+  activeReceiveModelScale,
   ])
 
   // ==========================================

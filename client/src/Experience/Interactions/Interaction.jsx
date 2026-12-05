@@ -283,7 +283,9 @@ useEffect(() => {
         <VolumetricPipetteMode modelRef={normalBeakerRef} modelScale ={ 0.5} pipetteScale = {0.4}  modelYOffset={-1.5}/>
       }
       {isVolumetricPipetteMode && selectedLeftHand?.name === 'volumetric-pipette' && selectedRightHand?.name === 'volumetric-flask' &&
-        <VolumetricPipetteMode  yOffset={3.5} modelRef={volumetricRef} modelScale ={ 0.6} pipetteScale = {0.3} decreaseAmount={0.2}  modelYOffset={-1.3}/>
+        <VolumetricPipetteMode  yOffset={3.5} modelRef={volumetricRef} modelScale ={ 0.6} pipetteScale = {0.3} decreaseAmount={0.2}  modelYOffset={-1.3}
+         mobilePipetteScale={0.3} mobileModelYOffset={-0.5}
+        />
       }
       {isVolumetricPipetteMode && selectedLeftHand?.name === 'volumetric-pipette' && selectedRightHand?.name === 'main-Conical-Flask' &&
         <VolumetricPipetteMode  yOffset={3} modelRef={conicalBeakerRef} modelScale ={ 0.5} pipetteScale = {0.4}  modelYOffset={-1.5}/>
@@ -626,7 +628,8 @@ useEffect(() => {
           pourModelXOffset = {-2.5}
           pourModelYOffset = {-2.5}
           pourModelZOffset = {0}
-
+          mobilePourModelXOffset = {-2}
+          mobilePourModelYOffset = {-2.3}
         
         />
       }

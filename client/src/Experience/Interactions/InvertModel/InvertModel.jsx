@@ -7,6 +7,7 @@ import {
 import { useFrame } from "@react-three/fiber"
 
 import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
 
 const InvertModel = ({
   modelRef,
@@ -17,8 +18,14 @@ const InvertModel = ({
   const {
     selectedLesson,
     lessonStep,
-    setLessonStep,setSelectedLesson
+    setLessonStep,
+    setSelectedLesson,
   } = useContext(MainGuidelineContext)
+
+  const {
+    isTouchDevice,
+    mobileInvertModel,
+  } = useContext(InteractionContext)
 
   const targetRotationRef = useRef(0)
 
@@ -122,10 +129,103 @@ const InvertModel = ({
   }, [modelRef])
 
   // ==========================================
+  // MOBILE INVERT AND UPRIGHT
+  // ==========================================
+
+  useEffect(() => {
+
+    if (!isTouchDevice) return
+
+    if (!modelRef?.current) return
+
+    // ========================================
+    // TRUE = TURN UPSIDE DOWN
+    // ========================================
+
+    if (mobileInvertModel === true) {
+
+      if (
+        targetRotationRef.current === Math.PI
+      ) {
+        return
+      }
+
+      targetRotationRef.current =
+        Math.PI
+
+      reachedPositionRef.current =
+        null
+
+      // Show vertical FIRST
+
+      if (verticalRef.current) {
+
+        verticalRef.current.visible =
+          true
+
+        verticalTargetScaleRef.current =
+          1
+
+      }
+
+      // Liquid grows to full scale
+
+      liquidTargetScaleRef.current =
+        1
+
+    }
+
+    // ========================================
+    // FALSE = RETURN TO NORMAL
+    // ========================================
+
+    if (mobileInvertModel === false) {
+
+      if (
+        targetRotationRef.current === 0
+      ) {
+        return
+      }
+
+      targetRotationRef.current =
+        0
+
+      reachedPositionRef.current =
+        null
+
+      // Hide vertical FIRST
+
+      if (verticalRef.current) {
+
+        verticalRef.current.visible =
+          false
+
+        verticalTargetScaleRef.current =
+          0
+
+      }
+
+      // Liquid returns to original scale
+
+      liquidTargetScaleRef.current =
+        liquidOriginalScaleRef.current
+
+    }
+
+  }, [
+    mobileInvertModel,
+    isTouchDevice,
+    modelRef,
+  ])
+
+  // ==========================================
   // SCROLL
   // ==========================================
 
   useEffect(() => {
+
+    if (isTouchDevice) return
+
     const handleWheel = (event) => {
       if (!modelRef?.current) return
 
@@ -193,7 +293,10 @@ const InvertModel = ({
         handleWheel
       )
     }
-  }, [modelRef])
+  }, [
+    modelRef,
+    isTouchDevice,
+  ])
 
   // ==========================================
   // ANIMATION
@@ -341,15 +444,24 @@ const InvertModel = ({
         setLessonStep(29)
       }
 
-      if(selectedLesson===12.1 && lessonStep===44){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 44
+      ) {
         setLessonStep(45)
       }
 
-      if(selectedLesson===12.1 && lessonStep===46){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 46
+      ) {
         setLessonStep(47)
       }
 
-      if(selectedLesson===12.1 && lessonStep===48){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 48
+      ) {
         setLessonStep(49)
       }
 
@@ -406,16 +518,25 @@ const InvertModel = ({
         setLessonStep(30)
       }
 
-      if(selectedLesson===12.1 && lessonStep===45){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 45
+      ) {
         setLessonStep(50)
         setSelectedLesson(12.2)
       }
 
-      if(selectedLesson===12.1 && lessonStep===47){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 47
+      ) {
         setLessonStep(48)
       }
 
-      if(selectedLesson===12.1 && lessonStep===49){
+      if (
+        selectedLesson === 12.1 &&
+        lessonStep === 49
+      ) {
         setLessonStep(49.5)
         setSelectedLesson(12.2)
       }

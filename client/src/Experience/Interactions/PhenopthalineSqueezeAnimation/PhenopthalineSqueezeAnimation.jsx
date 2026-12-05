@@ -9,8 +9,18 @@ const PhenopthalineSqueezeAnimation = ({
   squeezeAmount = 0.08,
   squeezeSpeed = 8,
 }) => {
-  const {pourDroplets,setPourDroplets} = useContext(InteractionContext)
-  const {selectedLesson,lessonStep,setLessonStep} = useContext(MainGuidelineContext)
+  const {
+    pourDroplets,
+    setPourDroplets,
+    isTouchDevice,
+    mobilePhenopthalinePour,
+  } = useContext(InteractionContext)
+
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
 
   const bottomRef = useRef(null)
 
@@ -55,6 +65,10 @@ const PhenopthalineSqueezeAnimation = ({
     )
 
     const handleWheel = (event) => {
+
+      // Ignore mouse wheel on touch devices
+      if (isTouchDevice) return
+
       if (!bottomRef.current) return
 
       const originalX =
@@ -112,7 +126,54 @@ const PhenopthalineSqueezeAnimation = ({
   }, [
     modelRef,
     squeezeAmount,
+    isTouchDevice,
   ])
+
+  // =====================================
+  // MOBILE SQUEEZE AND RELEASE — NEW
+  // =====================================
+
+  useEffect(() => {
+    if (!isTouchDevice) return
+
+    if (!bottomRef.current) return
+
+    const originalX =
+      originalScaleXRef.current
+
+    if (originalX === null) return
+
+    // TRUE = SQUEEZE
+
+    if (mobilePhenopthalinePour === true) {
+
+      targetScaleXRef.current =
+        originalX - squeezeAmount
+
+      fullySqueezedLoggedRef.current = false
+      fullyReleasedLoggedRef.current = false
+    }
+
+    // FALSE = RELEASE
+
+    if (mobilePhenopthalinePour === false) {
+
+      targetScaleXRef.current =
+        originalX
+
+      fullyReleasedLoggedRef.current = false
+    }
+
+  }, [
+    isTouchDevice,
+    mobilePhenopthalinePour,
+    squeezeAmount,
+    modelRef,
+  ])
+
+  // =====================================
+  // EXISTING ANIMATION
+  // =====================================
 
   useFrame((_, delta) => {
     if (!bottomRef.current) return
@@ -161,12 +222,10 @@ const PhenopthalineSqueezeAnimation = ({
       fullySqueezedLoggedRef.current = true
 
       setPourDroplets(true)
-  
+
       console.log(
         "✅ Phenolphthalein FULLY SQUEEZED"
       )
-
-
     }
 
     // =====================================
@@ -194,7 +253,11 @@ const PhenopthalineSqueezeAnimation = ({
 
   return (
     <>
-        {pourDroplets && <PhenopthalinePourDroplets modelRef={modelRef}/>}
+      {pourDroplets && (
+        <PhenopthalinePourDroplets
+          modelRef={modelRef}
+        />
+      )}
     </>
   )
 }

@@ -15,12 +15,13 @@ import QuestionCard from "../../QuestionCard/QuestionCard.jsx"
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
 import {useResetLesson} from "../../../UI/ResetLessonButton/ResetLessonButton.jsx"
 import HCLTitrationSummary from "../../Summary/HCLTitrationSummary/HCLTitrationSummary.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 const HCLTitration2 = () => {
   const {
     setIsVolumetricPipetteFilled,
-    setIsBuiretteClamped,
-    setSelectedRightHand,showQuestionCardNo,setShowQuestionCardNo
+    setIsBuiretteClamped,isTouchDevice,setMobilePhenopthalinePour,setShowSwirlModel,setMobileStartTitration,
+    setSelectedRightHand,showQuestionCardNo,setShowQuestionCardNo,setIsPhenopthalinePourMode
   } = useContext(InteractionContext)
 
   const {
@@ -38,6 +39,7 @@ const HCLTitration2 = () => {
     volumetricBung,
     volumetricRef,
   } = useContext(ModelContext)
+
 
   useEffect(()=>{
     if(lessonStep==71){
@@ -717,7 +719,7 @@ const resetLesson = useResetLesson()
       />
     )}
 
-    {lessonStep === 46 && (
+    {lessonStep === 46 && !isTouchDevice && (
       <DialogBox
         text={
           <>
@@ -726,8 +728,27 @@ const resetLesson = useResetLesson()
         }
       />
     )}
+    {lessonStep === 46 && isTouchDevice && (
+      <DialogBox
+        text={
+          <>
+            Select <strong>Pour Mode</strong>.
+          </>
+        }
+      />
+    )}
 
-    {lessonStep === 47 && (
+
+          {isTouchDevice && lessonStep === 46  && (
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setIsPhenopthalinePourMode(true)
+              }}
+              />
+            )}
+
+    {lessonStep === 47 && !isTouchDevice &&(
       <DialogBox
         text={
           <>
@@ -737,6 +758,24 @@ const resetLesson = useResetLesson()
       />
     )}
 
+    {lessonStep === 47 && isTouchDevice &&(
+      <DialogBox
+        text={
+          <>
+            <strong>Squeeze</strong> the dropper to add <strong>2–3 drops</strong> of <strong>Phenolphthalein</strong>.
+          </>
+        }
+      />
+    )}
+
+    {isTouchDevice && lessonStep === 47  && (
+      <MobileDialogBox
+        button1Text="Squeeze"
+        onbtnClick={() => {
+        setMobilePhenopthalinePour(true)
+        }}
+      />
+   )}
     {lessonStep === 48 && (
       <DialogBox
         text={
@@ -782,7 +821,7 @@ const resetLesson = useResetLesson()
         />
       )}
 
-      {lessonStep === 52 && (
+      {lessonStep === 52 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -791,6 +830,26 @@ const resetLesson = useResetLesson()
           }
         />
       )}
+      {lessonStep === 52 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+             <strong>Pour</strong> and <strong>Swirl the Conical Flask</strong>.
+            </>
+          }
+        />
+      )}
+
+    {isTouchDevice && lessonStep === 52  && (
+      <MobileDialogBox
+        button1Text="Pour & Swirl"
+        onbtnClick={() => {
+        setMobileStartTitration(true)
+        }}
+      />
+   )}
+
+
 
       {lessonStep === 53 && (
         <DialogBox
@@ -873,7 +932,7 @@ const resetLesson = useResetLesson()
         />
       )}
 
-      {lessonStep === 59 && (
+      {lessonStep === 59 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -882,8 +941,27 @@ const resetLesson = useResetLesson()
           }
         />
       )}
+    {lessonStep === 59 && isTouchDevice && (
+      <DialogBox
+        text={
+          <>
+            Select <strong>Pour Mode</strong>.
+          </>
+        }
+      />
+    )}
 
-      {lessonStep === 60 && (
+
+          {isTouchDevice && lessonStep === 59  && (
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setIsPhenopthalinePourMode(true)
+              }}
+              />
+            )}
+
+      {lessonStep === 60 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -892,7 +970,24 @@ const resetLesson = useResetLesson()
           }
         />
       )}
+    {lessonStep === 60 && isTouchDevice &&(
+      <DialogBox
+        text={
+          <>
+            <strong>Squeeze</strong> the dropper to add <strong>2–3 drops</strong> of <strong>Phenolphthalein</strong>.
+          </>
+        }
+      />
+    )}
 
+    {isTouchDevice && lessonStep === 60  && (
+      <MobileDialogBox
+        button1Text="Squeeze"
+        onbtnClick={() => {
+        setMobilePhenopthalinePour(true)
+        }}
+      />
+   )}
       {lessonStep === 61 && (
         <DialogBox
           text={
@@ -983,7 +1078,7 @@ const resetLesson = useResetLesson()
       )}
 
 
-      {lessonStep === 69 && (
+      {lessonStep === 69 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -992,6 +1087,26 @@ const resetLesson = useResetLesson()
           }
         />
       )}              
+
+      {lessonStep === 69 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+             <strong>Pour</strong> and <strong>Swirl the Conical Flask</strong>.
+            </>
+          }
+        />
+      )}
+
+    {isTouchDevice && lessonStep === 69  && (
+      <MobileDialogBox
+        button1Text="Pour & Swirl"
+        onbtnClick={() => {
+        setMobileStartTitration(true)
+        }}
+      />
+   )}
+
 
       {/* {lessonStep === 70 && (<TitreValueRecorded
         titreValue ={24.7}
