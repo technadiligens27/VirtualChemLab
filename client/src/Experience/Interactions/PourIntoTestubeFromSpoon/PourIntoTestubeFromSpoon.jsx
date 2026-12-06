@@ -1334,7 +1334,7 @@ if (isTouchDevice) {
     ) {
 
       setLessonStep(
-        11
+        12
       )
     }
 

@@ -7,7 +7,7 @@ const AllExplanationLesson12 = ()=>{
     const {lessonStep,setIsExplanationOpen,isExplanationOpen} = useContext(MainGuidelineContext);
 
     useEffect(()=>{
-        if([4,6,9,13,18,23,32,38,42,43,53,54,56,61,66,67,73,76,78,85,87,103,104].includes(lessonStep)){
+        if([5,6,9,13,18,23,32,38,42,43,53,54,56,61,66,67,73,76,78,85,87,103,104].includes(lessonStep)){
             setIsExplanationOpen(true)
         }
     },[lessonStep])
@@ -22,7 +22,7 @@ const AllExplanationLesson12 = ()=>{
     return(
         <>
 
-           {lessonStep==4 && <Explanations
+           {lessonStep==5 && <Explanations
             text={
                 <>
             Let’s start by weighing the <strong>test tube</strong>.    

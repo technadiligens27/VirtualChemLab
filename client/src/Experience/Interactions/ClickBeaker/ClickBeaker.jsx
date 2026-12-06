@@ -4900,6 +4900,52 @@ const disposeCup = () => {
 
   },[selectedLesson,lessonStep])
 
+
+const autoKeepBackOnTable = (hand, nextStep, objectName) => {
+
+  const handData = getHandData(hand)
+
+  if (!handData?.ref?.current) return
+
+  if (objectName && handData.name !== objectName) return
+
+  const object = handData.ref.current
+
+  const originalParent = handData.originalParent
+  const originalPosition = handData.originalPosition.clone()
+  const originalRotation = handData.originalRotation.clone()
+
+  if (!originalParent) return
+
+  // Release the held object
+  clearHandData(hand)
+  setSelectedObject(null)
+
+  // Restore object to the table
+  requestAnimationFrame(() => {
+
+    originalParent.add(object)
+
+    object.position.copy(originalPosition)
+    object.rotation.copy(originalRotation)
+    object.scale.set(1, 1, 1)
+
+    object.visible = true
+    object.updateMatrixWorld(true)
+
+    // Advance to desired lesson step
+    setLessonStep(nextStep)
+
+  })
+}
+
+useEffect(()=>{
+  // if(selectedLesson==12 && lessonStep ==12){
+  //     autoKeepBackOnTable("right",14,"main-spoon")
+  // }
+},[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
+
+
   const removeVolumetricPippeteMode = () => {
     const isAllowedStep =
       (selectedLesson === 11 && [10, 15, 38, 43].includes(lessonStep)) ||

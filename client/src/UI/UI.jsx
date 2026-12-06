@@ -690,6 +690,7 @@ useEffect(() => {
     setIsMainGuideline(true)
     setSelectedMainGuideline(2)
   }, [])
+  
 
   return (
     <>    

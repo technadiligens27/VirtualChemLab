@@ -356,13 +356,18 @@ const FlameTest = ()=>{
               />
           )}          
 
-        {lessonStep == 11 && <DialogBox text={
+        {lessonStep == 11 && !isTouchDevice && <DialogBox text={
           <>
           <strong>Scroll Down</strong> to <strong>Pour </strong>
           </>
           } 
         />}
-
+        {lessonStep == 11 && isTouchDevice && <DialogBox text={
+          <>
+          <strong>Pour </strong>From Water Bottle
+          </>
+          } 
+        />}
         {lessonStep == 12 && <DialogBox text={
           <>
           Keep <strong>Water Bottle</strong> back on the<strong> Table </strong>
@@ -436,17 +441,22 @@ const FlameTest = ()=>{
           )}              
 
 
-        {lessonStep == 17 && <DialogBox text={
+        {lessonStep == 17 && !isTouchDevice && <DialogBox text={
           <>
          <strong>Scroll Upwards Continously</strong> to <strong>remove</strong> the <strong>Nichrome Wire</strong>
           </>
           } 
         />}
-
+        {lessonStep == 17 && isTouchDevice && <DialogBox text={
+          <>
+         <strong>Remove</strong> the <strong>Nichrome Wire</strong>
+          </>
+          } 
+        />}
                 {isTouchDevice &&
             lessonStep === 17 && (
               <MobileDialogBox
-                button1Text="Undip"
+                button1Text="Remove"
                 onbtnClick={() => {
         setMobileDip(true)
                 }}
@@ -502,21 +512,21 @@ const FlameTest = ()=>{
               />
           )} 
 
-        {lessonStep == 19 && <DialogBox text={
-          <>
-         <strong>Scroll Down Continously</strong> to <strong>Heat</strong> the Nichrome Wire 
-          </>
-          } 
-        />}
 
 
-        {lessonStep == 20 && <DialogBox text={
+
+        {lessonStep == 20 && !isTouchDevice &&<DialogBox text={
           <>
          <strong>Scroll Up Continously</strong> to <strong>Remove</strong> the <strong>Nichrome Wire</strong> 
           </>
           } 
         />}
-
+        {lessonStep == 20 && isTouchDevice && <DialogBox text={
+          <>
+         <strong>Remove</strong> the <strong>Nichrome Wire</strong> 
+          </>
+          } 
+        />}
           {isTouchDevice &&
             lessonStep === 20 && (
               <MobileDialogBox

@@ -1357,7 +1357,7 @@ const HoldLeft = ({
       selectedLesson === 12 &&
       lessonStep === 3
     ) {
-      setLessonStep(4)
+      setLessonStep(5)
     }
   }, [
     selectedLesson,

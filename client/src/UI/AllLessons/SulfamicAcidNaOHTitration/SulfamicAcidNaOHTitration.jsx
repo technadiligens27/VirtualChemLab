@@ -29,6 +29,8 @@ const SulfamicAcidNaOHTitration = () => {
     showEnthalyResultOne,
     setShowEnthalyResultOne,
     setIsVolumetricPipetteFilled,
+    setIsBalancePlaced,
+    setIsPourIntoTestube
   } = useContext(InteractionContext)
 
   const {
@@ -57,6 +59,16 @@ const SulfamicAcidNaOHTitration = () => {
     }
     
   },[waterBottleRef,naohBottleRef])
+
+
+  useEffect(()=>{
+    if(lessonStep==5){
+      setIsBalancePlaced(true)
+    }
+    if(lessonStep==12){
+      setIsPourIntoTestube(false)
+    }
+  },[lessonStep])
 
   return (
     <>

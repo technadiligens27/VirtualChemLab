@@ -16,6 +16,7 @@ import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx"
 import {useResetLesson} from "../../../UI/ResetLessonButton/ResetLessonButton.jsx"
 import HCLTitrationSummary from "../../Summary/HCLTitrationSummary/HCLTitrationSummary.jsx"
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx"
 
 const HCLTitration2 = () => {
   const {
@@ -587,11 +588,145 @@ const resetLesson = useResetLesson()
     setIsVolumetricPipetteFilled,
   ])
 
+
+  useEffect(()=>{
+    if(lessonStep==54){
+      setMobileStartTitration(false)
+    }
+  },[lessonStep])
+
   // =========================================================
   // GUIDELINES
   // =========================================================
   return (
     <>
+
+      <ExperimentTaskSidebar
+        title="Hydrochloric Acid Titration"
+
+        tasks={[
+          // ==========================================
+          // PART 1 — PREPARATION
+          // ==========================================
+
+          {
+            id: 1,
+            text: "Prepare the hydrochloric acid",
+            selectedLesson: 11,
+            startStep: 3,
+            completedStep: 6,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 2,
+            text: "Measure hydrochloric acid using the volumetric pipette",
+            selectedLesson: 11,
+            startStep: 6,
+            completedStep: 12,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 3,
+            text: "Transfer the acid into the volumetric flask",
+            selectedLesson: 11,
+            startStep: 12,
+            completedStep: 17,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 4,
+            text: "Dilute the hydrochloric acid with distilled water",
+            selectedLesson: 11,
+            startStep: 17,
+            completedStep: 23.5,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 5,
+            text: "Mix the diluted hydrochloric acid",
+            selectedLesson: 11,
+            startStep: 23.5,
+            completedStep: 30,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 6,
+            text: "Fill and clamp the burette",
+            selectedLesson: 11,
+            startStep: 30,
+            completedStep: 34,
+            completedInLessons: [11.1],
+          },
+
+          {
+            id: 7,
+            text: "Transfer diluted hydrochloric acid into the conical flask",
+            selectedLesson: 11,
+            startStep: 34,
+            completedStep: 45,
+            completedInLessons: [11.1],
+          },
+
+          // ==========================================
+          // PART 2 — TITRATION
+          // ==========================================
+
+          {
+            id: 8,
+            text: "Add phenolphthalein indicator",
+            selectedLesson: 11.1,
+            startStep: 45,
+            completedStep: 50,
+          },
+
+          {
+            id: 9,
+            text: "Perform the first titration",
+            selectedLesson: 11.1,
+            startStep: 50,
+            completedStep: 54,
+          },
+
+          {
+            id: 10,
+            text: "Clean and prepare the conical flask",
+            selectedLesson: 11.1,
+            startStep: 54,
+            completedStep: 58,
+          },
+
+          {
+            id: 11,
+            text: "Add fresh phenolphthalein indicator",
+            selectedLesson: 11.1,
+            startStep: 58,
+            completedStep: 63,
+          },
+
+          {
+            id: 12,
+            text: "Refill and prepare the burette",
+            selectedLesson: 11.1,
+            startStep: 63,
+            completedStep: 68,
+          },
+
+          {
+            id: 13,
+            text: "Perform the second titration",
+            selectedLesson: 11.1,
+            startStep: 68,
+            completedStep: 71,
+          },
+        ]}
+      />
+
+
           {/* <HCLTitrationLiveDataPanel
             normalBeakerAmount={lessonStep >= 10 ? 0 : lessonStep >= 6 ? 25 : null}
 
