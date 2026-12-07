@@ -646,6 +646,7 @@ useEffect(() => {
           pourModelScale={0.9}
           receiveModelScale={0.9}
           receiveModelYOffset={-0.5}
+          mobilePourModelXOffset={-1.8}
         />
       }  
 
@@ -662,6 +663,9 @@ useEffect(() => {
           receiveModelScale={0.8}
           receiveModelYOffset={-0.5}
           receiveModelBaseX={-0.8}
+          mobilePourModelXOffset={1.2}
+          mobilePourModelYOffset={0}
+
         />
       }       
 

@@ -291,12 +291,12 @@ const VolumetricRubberAnimation = ({
         //   setLessonStep(38)
         // }
 
-        if (
-          selectedLesson === 12.2 &&
-          lessonStep === 69
-        ) {
-          setLessonStep(70)
-        }
+        // if (
+        //   selectedLesson === 12.2 &&
+        //   lessonStep === 69
+        // ) {
+        //   setLessonStep(70)
+        // }
 
         if (
           isVolumetricPipetteMode &&

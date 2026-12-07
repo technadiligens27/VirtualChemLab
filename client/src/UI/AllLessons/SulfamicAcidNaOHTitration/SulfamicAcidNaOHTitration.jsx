@@ -20,6 +20,7 @@ import { safetyInstructionData } from "../../Data/SafetyInstruction/SafetyInstru
 import SulfamicTitrationLiveDataPanel from "./SulfamicTitrationLiveDataPanel/SulfamicTitrationLiveDataPanel.jsx"
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx"
 import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 const SulfamicAcidNaOHTitration = () => {
   const {
@@ -30,7 +31,8 @@ const SulfamicAcidNaOHTitration = () => {
     setShowEnthalyResultOne,
     setIsVolumetricPipetteFilled,
     setIsBalancePlaced,
-    setIsPourIntoTestube
+    setIsPourIntoTestube,
+    isTouchDevice,
   } = useContext(InteractionContext)
 
   const {
@@ -67,6 +69,9 @@ const SulfamicAcidNaOHTitration = () => {
     }
     if(lessonStep==12){
       setIsPourIntoTestube(false)
+    }
+    if(lessonStep==24.5){
+      setIsStirMode(false)
     }
   },[lessonStep])
 
@@ -544,7 +549,7 @@ const SulfamicAcidNaOHTitration = () => {
         />
       )}
 
-      {lessonStep === 9 && (
+      {lessonStep === 9 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -555,13 +560,47 @@ const SulfamicAcidNaOHTitration = () => {
         />
       )}
 
-      {lessonStep === 10 && (
+      {lessonStep === 9 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+             <strong>Enter Pour Mode</strong>
+            </>
+          }
+        />
+      )}
+
+      {isTouchDevice && lessonStep === 9 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+              setIsPourIntoTestube(true)
+            }}
+          />
+      )}     
+
+
+
+      {lessonStep === 10 && !isTouchDevice &&(
         <DialogBox
         text={
           <>
             <strong>Scroll Down</strong> to pour the{" "}
             <strong>sulfamic acid</strong> into the{" "}
             <strong>test tube</strong>.
+          </>
+        }
+        />
+      )}
+
+      {lessonStep === 10 && isTouchDevice &&(
+        <DialogBox
+        text={
+          <>
+            <strong>Pour</strong> the{" "}
+            <strong>Sulfamic Acid</strong> into the{" "}
+            <strong>Test Tube</strong>.
           </>
         }
         />
@@ -657,7 +696,7 @@ const SulfamicAcidNaOHTitration = () => {
         />
       )}
 
-      {lessonStep === 18 && (
+      {lessonStep === 18 && !isTouchDevice &&(
         <DialogBox
           text={
             <>
@@ -668,7 +707,27 @@ const SulfamicAcidNaOHTitration = () => {
         />
       )}
 
-      {lessonStep === 19 && (
+      {lessonStep === 18 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              Enter <strong>Pour Mode</strong>
+            </>
+          }
+        />
+      )}
+
+      {isTouchDevice && lessonStep === 18 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+              setLessonStep(19)
+            }}
+          />
+      )}      
+
+      {lessonStep === 19 && !isTouchDevice &&(
         <DialogBox
           text={
             <>
@@ -677,6 +736,17 @@ const SulfamicAcidNaOHTitration = () => {
           }
         />
       )}
+
+      {lessonStep === 19 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              <strong>Pour</strong> the <strong>Sulfamic Acid</strong> into the beaker
+            </>
+          }
+        />
+      )}
+
 
       {lessonStep === 20 && (
           <DialogBox

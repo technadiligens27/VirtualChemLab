@@ -362,7 +362,7 @@ const PhenopthalinePourDroplets = ({
         selectedLesson === 12.2 &&
         lessonStep === 100.3
       ) {
-        setLessonStep(100.4)
+        setLessonStep(100.5)
       }
 
       setPourDroplets(false)

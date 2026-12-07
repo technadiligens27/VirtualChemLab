@@ -1322,7 +1322,7 @@ const ClickObject = () => {
     selectedLesson === 12.2 &&
     lessonStep === 81
   ) {
-    setLessonStep(82)
+    setLessonStep(83)
   }
 
   if (
@@ -1430,11 +1430,11 @@ const ClickObject = () => {
   }
 
   if (
-    selectedLesson === 12.2&&
+    selectedLesson === 12.2 &&
     lessonStep === 100.5 &&
     handData.name === "methyl-dropper-bottle"
   ) {
-    setLessonStep(101)
+    setLessonStep(102)
   }
 
   // =====================================================
@@ -4901,7 +4901,12 @@ const disposeCup = () => {
   },[selectedLesson,lessonStep])
 
 
-const autoKeepBackOnTable = (hand, nextStep, objectName) => {
+const autoKeepBackOnTable = (
+  hand,
+  nextStep,
+  objectName,
+  nextLesson = undefined
+) => {
 
   const handData = getHandData(hand)
 
@@ -4933,6 +4938,11 @@ const autoKeepBackOnTable = (hand, nextStep, objectName) => {
     object.visible = true
     object.updateMatrixWorld(true)
 
+    // Change selected lesson only if provided
+    if (nextLesson !== undefined) {
+      setSelectedLesson(nextLesson)
+    }
+
     // Advance to desired lesson step
     setLessonStep(nextStep)
 
@@ -4940,9 +4950,24 @@ const autoKeepBackOnTable = (hand, nextStep, objectName) => {
 }
 
 useEffect(()=>{
-  // if(selectedLesson==12 && lessonStep ==12){
-  //     autoKeepBackOnTable("right",14,"main-spoon")
-  // }
+  if(selectedLesson==12 && lessonStep ==13){
+      autoKeepBackOnTable("right",14,"main-spoon")
+  }
+  if(selectedLesson==12 && lessonStep ==21){
+      autoKeepBackOnTable("right",22,"'main-testube-01",12.1)
+  }
+  if(selectedLesson==12.1 && lessonStep ==25){
+      autoKeepBackOnTable("right",26,"main-spoon")
+  }
+  if(selectedLesson==12.2 && lessonStep ==50){
+      autoKeepBackOnTable("left",51,"main-normal-beaker")
+  }
+  if(selectedLesson==12.2 && lessonStep ==62){
+      autoKeepBackOnTable("right",63,"main-funnel")
+  }
+  if(selectedLesson==12.2 && lessonStep ==71){
+      autoKeepBackOnTable("right",72,"NaOH-bottle")
+  }
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
 
@@ -4975,9 +5000,9 @@ useEffect(()=>{
     }
 
     if (selectedLesson === 12.2) {
-      if (lessonStep === 70) {
-        setLessonStep(71)
-      }
+      // if (lessonStep === 70) {
+      //   setLessonStep(71)
+      // }
 
       if (lessonStep === 75) {
         setLessonStep(76)

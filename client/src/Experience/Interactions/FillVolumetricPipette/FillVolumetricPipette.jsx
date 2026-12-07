@@ -340,19 +340,14 @@ const FillVolumetricPipette = ({
     if (selectedLesson === 11 && lessonStep === 9) {
       setLessonStep(11)
     }
-        if (
-          selectedLesson === 11 &&
-          lessonStep === 37
-        ) {
-          setLessonStep(39)
-        }
-    if (
-      selectedLesson === 12.2 &&
-      lessonStep === 93
-    ) {
-
-      setLessonStep(94)
-
+    if (selectedLesson === 11 && lessonStep === 37) {
+        setLessonStep(39)
+    }
+    if (selectedLesson === 12.2 && lessonStep === 69) {
+      setLessonStep(71)
+    }
+    if (selectedLesson === 12.2 && lessonStep === 93) {
+      setLessonStep(95)
     }
 
     // ========================================

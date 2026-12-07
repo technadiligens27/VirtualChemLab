@@ -16,18 +16,23 @@ const StirMode = ({
   spoonRef,
   beakerRef,
   hand,
+
+  // Mobile stirring speed
+  mobileStirSpeed = 8,
 }) => {
+
   const {
     isStirring,
     setIsStirring,
     isStirMode,
+    isTouchDevice,
   } = useContext(InteractionContext)
 
   const {
     lessonStep,
     setLessonStep,
     selectedLesson,
-    labResetVersionRef,
+    labResetVersionRef
   } = useContext(MainGuidelineContext)
 
   const centerWorldRef = useRef(
@@ -107,6 +112,7 @@ const StirMode = ({
   // =========================================================
 
   useEffect(() => {
+
     if (
       !beakerRef?.current ||
       !spoonRef?.current
@@ -124,6 +130,7 @@ const StirMode = ({
       labResetVersionRef.current
 
     targetAngleRef.current = 0
+
     currentAngleRef.current = 0
 
     foundStirPointRef.current =
@@ -154,11 +161,19 @@ const StirMode = ({
     // -------------------------------------------------------
 
     if (hand === "left") {
-      beaker.position.x -= 2.5
+      if(isTouchDevice){
+       beaker.position.x -= 0.5       
+      }else{
+       beaker.position.x -= 2.5
+      }
     }
 
     if (hand === "right") {
+      if(isTouchDevice){
+       beaker.position.x += 3.3     
+      }else{
       beaker.position.x += 4
+      }
     }
 
     beaker.updateMatrixWorld(true)
@@ -168,17 +183,17 @@ const StirMode = ({
     // -------------------------------------------------------
 
     beaker.traverse((child) => {
+
       const childName =
         child.name?.toLowerCase() || ""
 
       if (
         childName.includes("stir")
       ) {
+
         child.visible = true
 
-        child.updateMatrixWorld(
-          true
-        )
+        child.updateMatrixWorld(true)
 
         child.getWorldPosition(
           centerWorldRef.current
@@ -186,7 +201,9 @@ const StirMode = ({
 
         foundStirPointRef.current =
           true
+
       }
+
     })
 
     // =======================================================
@@ -194,23 +211,27 @@ const StirMode = ({
     // =======================================================
 
     return () => {
+
       setIsStirring(false)
 
       foundStirPointRef.current =
         false
 
       targetAngleRef.current = 0
+
       currentAngleRef.current = 0
 
       if (
         scrollStopTimerRef.current
       ) {
+
         clearTimeout(
           scrollStopTimerRef.current
         )
 
         scrollStopTimerRef.current =
           null
+
       }
 
       const wasFullLabReset =
@@ -222,6 +243,7 @@ const StirMode = ({
       // -----------------------------------------------------
 
       beaker.traverse((child) => {
+
         const childName =
           child.name?.toLowerCase() || ""
 
@@ -230,6 +252,7 @@ const StirMode = ({
         ) {
           child.visible = false
         }
+
       })
 
       // -----------------------------------------------------
@@ -237,6 +260,7 @@ const StirMode = ({
       // -----------------------------------------------------
 
       if (wasFullLabReset) {
+
         originalBeakerParentRef.current =
           null
 
@@ -266,33 +290,41 @@ const StirMode = ({
        * do NOT overwrite the table position with the old
        * camera-relative hand position.
        */
+
       if (
         originalBeakerPositionRef.current &&
         beaker.parent ===
           originalBeakerParentRef.current
       ) {
+
         beaker.position.copy(
           originalBeakerPositionRef.current
         )
+
       }
 
       if (
         originalSpoonPositionRef.current
       ) {
+
         spoon.position.copy(
           originalSpoonPositionRef.current
         )
+
       }
 
       if (
         originalSpoonRotationRef.current
       ) {
+
         spoon.rotation.copy(
           originalSpoonRotationRef.current
         )
+
       }
 
       beaker.updateMatrixWorld(true)
+
       spoon.updateMatrixWorld(true)
 
       originalBeakerParentRef.current =
@@ -306,7 +338,9 @@ const StirMode = ({
 
       originalSpoonRotationRef.current =
         null
+
     }
+
   }, [
     beakerRef,
     spoonRef,
@@ -316,11 +350,16 @@ const StirMode = ({
   ])
 
   // =========================================================
-  // MOUSE WHEEL
+  // MOUSE WHEEL — DESKTOP ONLY
   // =========================================================
 
   useEffect(() => {
+
     const handleWheel = (event) => {
+
+      // Prevent mouse wheel interference on mobile.
+      if (isTouchDevice) return
+
       const labWasReset =
         labResetVersionRef.current !==
         stirStartResetVersionRef.current
@@ -343,15 +382,20 @@ const StirMode = ({
       if (
         scrollStopTimerRef.current
       ) {
+
         clearTimeout(
           scrollStopTimerRef.current
         )
+
       }
 
       scrollStopTimerRef.current =
         setTimeout(() => {
+
           setIsStirring(false)
+
         }, 250)
+
     }
 
     window.addEventListener(
@@ -363,6 +407,7 @@ const StirMode = ({
     )
 
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleWheel
@@ -371,18 +416,23 @@ const StirMode = ({
       if (
         scrollStopTimerRef.current
       ) {
+
         clearTimeout(
           scrollStopTimerRef.current
         )
 
         scrollStopTimerRef.current =
           null
+
       }
+
     }
+
   }, [
     isStirMode,
     setIsStirring,
     labResetVersionRef,
+    isTouchDevice,
   ])
 
   // =========================================================
@@ -390,6 +440,7 @@ const StirMode = ({
   // =========================================================
 
   useFrame((_, delta) => {
+
     const labWasReset =
       labResetVersionRef.current !==
       stirStartResetVersionRef.current
@@ -406,12 +457,34 @@ const StirMode = ({
     const spoon =
       spoonRef.current
 
+    // =======================================================
+    // AUTOMATIC MOBILE STIRRING — NEW
+    // =======================================================
+
+    if (
+      isTouchDevice &&
+      isStirring
+    ) {
+
+      targetAngleRef.current +=
+        mobileStirSpeed * delta
+
+    }
+
+    // =======================================================
+    // SMOOTH ANGLE MOVEMENT
+    // =======================================================
+
     currentAngleRef.current =
       THREE.MathUtils.lerp(
         currentAngleRef.current,
         targetAngleRef.current,
         1 - Math.exp(-8 * delta)
       )
+
+    // =======================================================
+    // CIRCULAR MOVEMENT
+    // =======================================================
 
     const x =
       Math.cos(
@@ -423,30 +496,49 @@ const StirMode = ({
         currentAngleRef.current
       ) * radius
 
+    // =======================================================
+    // CONVERT WORLD POSITION TO LOCAL POSITION
+    // =======================================================
+
     centerLocalRef.current.copy(
       centerWorldRef.current
     )
 
     if (spoon.parent) {
+
       spoon.parent.worldToLocal(
         centerLocalRef.current
       )
+
     }
+
+    // =======================================================
+    // UPDATE SPOON POSITION
+    // =======================================================
 
     spoon.position.set(
       centerLocalRef.current.x + x,
+
       centerLocalRef.current.y +
         heightOffset,
+
       centerLocalRef.current.z + z
     )
+
+    // =======================================================
+    // UPDATE SPOON ROTATION
+    // =======================================================
 
     spoon.lookAt(
       centerWorldRef.current
     )
 
     spoon.rotateX(-1.4285)
+
     spoon.rotateY(-5.3011)
+
     spoon.rotateZ(0.0213)
+
   })
 
   // =========================================================
@@ -465,6 +557,7 @@ const StirMode = ({
     <>
       {isStirMode &&
         !labWasReset && (
+
           <StirReaction
             modelRef={beakerRef}
 
@@ -478,6 +571,7 @@ const StirMode = ({
 
             isActive={isStirring}
           />
+
         )}
     </>
   )

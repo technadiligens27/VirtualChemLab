@@ -7,7 +7,7 @@ const AllExplanationLesson12 = ()=>{
     const {lessonStep,setIsExplanationOpen,isExplanationOpen} = useContext(MainGuidelineContext);
 
     useEffect(()=>{
-        if([5,6,9,13,18,23,32,38,42,43,53,54,56,61,66,67,73,76,78,85,87,103,104].includes(lessonStep)){
+        if([5,6,9,14,18,23,32,38,42,43,53,54,56,61,66,67,73,76,78,85,87,103,104].includes(lessonStep)){
             setIsExplanationOpen(true)
         }
     },[lessonStep])
@@ -56,7 +56,7 @@ const AllExplanationLesson12 = ()=>{
             width="470px"
             />}
 
-           {lessonStep==13 && <Explanations
+           {lessonStep==14 && <Explanations
             text={
                 <>
                 The recorded mass of the <strong>test tube</strong> with <strong>Sulfamic acid</strong> is <strong>24.22 g</strong>.      

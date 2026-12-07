@@ -16,13 +16,14 @@ import {guidelineData} from "../../Data/SulfamicNaOHTitrationData/SulfamicNaOHTi
 import SulfamicAcidNaOHTitration03 from "./SulfamicAcidNaOHTitration03.jsx"
 import SulfamicTitrationLiveDataPanel from "./SulfamicTitrationLiveDataPanel/SulfamicTitrationLiveDataPanel.jsx"
 import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 
 const SulfamicAcidNaOHTitration02 = () => {
   const {
-    setSelectedRightHand,
-    setSelectedLeftHand,selectedLeftHand
-  } = useContext(
+    setSelectedRightHand,setIsStirMode,setIsStirring,
+    setSelectedLeftHand,selectedLeftHand,isTouchDevice,setMobileInvertModel,
+    setMobileSwirl} = useContext(
     InteractionContext
   )
 
@@ -368,6 +369,17 @@ const SulfamicAcidNaOHTitration02 = () => {
   ])
 
 
+  //   useEffect(()=>{
+
+  //   if(lessonStep==24.5){
+  //     setIsStirMode(false)
+  //     setLessonStep(25)
+  //   }
+  // },[lessonStep])
+
+
+
+
   // =========================================================
   // GUIDELINES
   // =========================================================
@@ -548,7 +560,7 @@ const SulfamicAcidNaOHTitration02 = () => {
 
 
       {
-        lessonStep === 23 &&
+        lessonStep === 23 && !isTouchDevice &&
         (
           <DialogBox
             text={
@@ -563,7 +575,32 @@ const SulfamicAcidNaOHTitration02 = () => {
 
 
       {
-        lessonStep === 24 &&
+        lessonStep === 23 && isTouchDevice &&
+        (
+          <DialogBox
+            text={
+              <>
+              <strong>Enter Stir Mode</strong>
+              </>
+              
+            }
+          />
+        )
+      }
+
+
+      {isTouchDevice && lessonStep === 23 &&
+        (
+          <MobileDialogBox
+            button1Text="Stir Mode"
+            onbtnClick={() => {
+             setIsStirMode(true)
+            }}
+          />
+      )} 
+
+      {
+        lessonStep === 24 && !isTouchDevice &&
         (
           <DialogBox
             text={
@@ -576,9 +613,33 @@ const SulfamicAcidNaOHTitration02 = () => {
         )
       }
 
+      {
+        lessonStep === 24 && isTouchDevice &&
+        (
+          <DialogBox
+            text={
+              <>
+                <strong>Stir The Mixture</strong>
+              </>
+              
+            }
+          />
+        )
+      }
+
+      {isTouchDevice && lessonStep === 24 &&
+        (
+          <MobileDialogBox
+            button1Text="Stir "
+            onbtnClick={() => {
+             setIsStirring(true)
+            }}
+          />
+      )} 
+
 
       {
-        lessonStep === 24.5 &&
+        lessonStep === 24.5 && !isTouchDevice &&
         (
           <DialogBox
             text={
@@ -589,6 +650,31 @@ const SulfamicAcidNaOHTitration02 = () => {
           />
         )
       }
+
+      {
+        lessonStep === 24.5 && isTouchDevice &&
+        (
+          <DialogBox
+            text={
+              <>
+               <strong>Exit Stir Mode</strong>
+              </>
+            }
+          />
+        )
+      }
+
+      {isTouchDevice && lessonStep === 24.5 &&
+        (
+          <MobileDialogBox
+            button1Text="Exit Stir Mode "
+            onbtnClick={() => {
+             setIsStirring(false);
+             setIsStirMode(false)
+             setLessonStep(25);
+            }}
+          />
+      )} 
 
 
       {
@@ -644,7 +730,7 @@ const SulfamicAcidNaOHTitration02 = () => {
       }
 
       {
-        lessonStep === 27 &&
+        lessonStep === 27 && !isTouchDevice &&
         (
           <DialogBox
             text={
@@ -658,7 +744,32 @@ const SulfamicAcidNaOHTitration02 = () => {
       }
 
       {
-        lessonStep === 28 &&
+        lessonStep === 27 && isTouchDevice &&
+        (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pour Mode</strong>
+              </>
+              
+            }
+          />
+        )
+      }
+
+      {isTouchDevice && lessonStep === 27 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+             
+             setLessonStep(28);
+            }}
+          />
+      )} 
+
+      {
+        lessonStep === 28 && !isTouchDevice &&
         (
           <DialogBox
             text={
@@ -671,6 +782,22 @@ const SulfamicAcidNaOHTitration02 = () => {
         )
       }
 
+      {
+        lessonStep === 28 && isTouchDevice &&
+        (
+          <DialogBox
+            text={
+              <>
+                <strong>Pour The Mixture</strong>
+              </>
+              
+            }
+          />
+        )
+      }
+
+
+      
 
       {lessonStep === 29 && (
           <DialogBox
@@ -733,7 +860,7 @@ const SulfamicAcidNaOHTitration02 = () => {
       }
 
 
-      {lessonStep === 32 && (
+      {lessonStep === 32 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -744,7 +871,31 @@ const SulfamicAcidNaOHTitration02 = () => {
         />
       )}
 
-      {lessonStep === 33 && (
+
+      {lessonStep === 32 && isTouchDevice  && (
+        <DialogBox
+          text={
+            <>
+              <strong>Swirl The Beaker</strong>
+            </>
+          }
+        />
+      )}
+
+
+      {isTouchDevice && lessonStep === 32 &&
+        (
+          <MobileDialogBox
+            button1Text="Swirl"
+            onbtnClick={() => {             
+             setMobileSwirl(true);
+            }}
+          />
+      )} 
+
+
+
+      {lessonStep === 33 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -755,11 +906,47 @@ const SulfamicAcidNaOHTitration02 = () => {
         />
       )}
 
-      {lessonStep === 34 && (
+
+      {lessonStep === 33 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+             <strong>Enter Pour Mode</strong>.
+            </>
+          }
+        />
+      )}
+
+
+      {isTouchDevice && lessonStep === 33 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {             
+             setLessonStep(34);
+            }}
+          />
+      )} 
+
+      
+
+      {lessonStep === 34 && !isTouchDevice && (
         <DialogBox
           text={
             <>
               <strong>Scroll down</strong> to pour the washings into the volumetric flask.
+            </>
+          }
+        />
+      )}
+
+
+
+      {lessonStep === 34 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+              <strong>Pour</strong> the washings into the volumetric flask.
             </>
           }
         />
@@ -919,27 +1106,70 @@ const SulfamicAcidNaOHTitration02 = () => {
         />
       )}
 
-      {lessonStep === 44 && (
+      {lessonStep === 44 && !isTouchDevice && (
         <DialogBox
           text={
             <>
               <strong>Scroll down</strong> to invert the volumetric flask.{" "}
-              <strong>0/3</strong>
             </>
           }
         />
       )}
 
-      {lessonStep === 45 && (
+      {lessonStep === 44 && isTouchDevice && (
         <DialogBox
           text={
             <>
-              <strong>Scroll up</strong> to return the flask upright.{" "}
-              <strong>0/3</strong>
+             <strong>Invert</strong> the volumetric flask.{" "}
             </>
           }
         />
       )}
+
+
+      {isTouchDevice && lessonStep === 44 &&
+        (
+          <MobileDialogBox
+            button1Text="Invert"
+            onbtnClick={() => {             
+             setMobileInvertModel(true);
+            }}
+          />
+      )} 
+
+
+      {lessonStep === 45 && !isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              <strong>Scroll up</strong> to return the flask upright.{" "}
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 45 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+              Return the flask <strong>Upright</strong>
+            </>
+          }
+        />
+      )}
+
+
+      {isTouchDevice && lessonStep === 45 &&
+        (
+          <MobileDialogBox
+            button1Text="Upright"
+            onbtnClick={() => {             
+             setMobileInvertModel(false);
+            }}
+          />
+      )} 
+
+
 
       {lessonStep === 46 && (
         <DialogBox

@@ -18,7 +18,7 @@ const ModelFocusLesson12 = ()=>{
         {lessonStep==5 && <ModelFocusMode modelRef={testube01Ref} blurResolution={350} blurStrength={3}/> } 
         {lessonStep==6 && <ModelFocusMode modelRefs={[testube01Ref,digitalBalanceRef]} blurResolution={350} blurStrength={3}/> } 
         {lessonStep==9 && <ModelFocusMode modelRef={spoonRef} blurResolution={350} blurStrength={3}/> } 
-        {lessonStep==13 && <ModelFocusMode modelRefs={[testube01Ref,digitalBalanceRef]} blurResolution={350} blurStrength={3}/> } 
+        {lessonStep==14 && <ModelFocusMode modelRefs={[testube01Ref,digitalBalanceRef]} blurResolution={350} blurStrength={3}/> } 
         {lessonStep==18 && <ModelFocusMode modelRef={normalBeakerRef} blurResolution={350} blurStrength={3}/> }
         {lessonStep==23 && <ModelFocusMode modelRef={spoonRef} blurResolution={350} blurStrength={3}/> }         
         {lessonStep==32 && <ModelFocusMode modelRef={normalBeakerRef} blurResolution={350} blurStrength={3}/> }         
