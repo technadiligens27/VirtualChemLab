@@ -45,20 +45,20 @@ const SulfamicSummary = ({
   const meanTitre =
     (trialOne + trialTwo) / 2
 
-  const getClosedPosition = () => {
-    const summary =
-      summaryRef.current
+const getClosedPosition = () => {
+  const summary = summaryRef.current
 
-    if (!summary) {
-      return 0
-    }
+  if (!summary) return 0
 
-    return -(
-      window.innerWidth / 2 +
-      summary.offsetWidth / 2
-    )
-  }
+  const overlay = summary.parentElement
 
+  if (!overlay) return 0
+
+  return -(
+    overlay.clientWidth / 2 +
+    summary.offsetWidth / 2
+  )
+}
   // =========================================================
   // INITIAL SLIDE IN
   // =========================================================

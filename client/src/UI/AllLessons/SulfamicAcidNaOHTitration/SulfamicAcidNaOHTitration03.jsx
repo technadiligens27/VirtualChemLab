@@ -226,6 +226,10 @@ const SulfamicAcidNaOHTitration03 = () => {
       setIsClampInCenter(true)
     }
 
+    if(lessonStep===90){
+      setMobileSqueezePipette(false)
+    }
+
   },[selectedLesson,lessonStep])
 
   
@@ -1118,7 +1122,7 @@ const SulfamicAcidNaOHTitration03 = () => {
       />
     )}
 
-    {lessonStep === 91 && (
+    {lessonStep === 91 && !isTouchDevice &&(
       <DialogBox
         text={
           <>
@@ -1130,7 +1134,29 @@ const SulfamicAcidNaOHTitration03 = () => {
       />
     )}
 
-    {lessonStep === 92 && (
+
+    {lessonStep === 91 && isTouchDevice &&(
+      <DialogBox
+        text={
+          <>
+        <strong>Squeeze Pipette Filler</strong>.
+      </>        
+        }
+      />
+    )}
+
+      {isTouchDevice && lessonStep === 91 &&
+        (
+          <MobileDialogBox
+            button1Text="Squeeze"
+            onbtnClick={() => {             
+             setMobileSqueezePipette(true);
+            }}
+          />
+      )} 
+
+
+    {lessonStep === 92 && !isTouchDevice && (
       <DialogBox
         text={
           <>
@@ -1141,7 +1167,31 @@ const SulfamicAcidNaOHTitration03 = () => {
       />
     )}
 
-    {lessonStep === 93 && (
+
+    {lessonStep === 92 && isTouchDevice && (
+      <DialogBox
+        text={
+          <>
+            <strong>Enter Pipette Mode</strong>.
+          </>
+        }
+      />
+    )}
+
+
+      {isTouchDevice && lessonStep === 92 &&
+        (
+          <MobileDialogBox
+            button1Text="Pipette Mode"
+            onbtnClick={() => {             
+             setIsVolumetricPipetteMode(true);
+            }}
+          />
+      )} 
+
+
+
+    {lessonStep === 93 &&!isTouchDevice &&(
       <DialogBox
         text={
           <>
@@ -1150,6 +1200,28 @@ const SulfamicAcidNaOHTitration03 = () => {
         }
       />
     )}
+
+    {lessonStep === 93 && isTouchDevice &&(
+      <DialogBox
+        text={
+          <>
+            <strong>Release Pipette Filler</strong> to draw the <strong>NaOH solution</strong>
+          </>
+        }
+      />
+    )}
+
+
+    {isTouchDevice && lessonStep === 93 &&
+        (
+          <MobileDialogBox
+            button1Text="Release"
+            onbtnClick={() => {             
+             setMobileSqueezePipette(false);
+            }}
+          />
+      )}
+
 
     {lessonStep === 94 && (
       <DialogBox
@@ -1175,7 +1247,7 @@ const SulfamicAcidNaOHTitration03 = () => {
 
 
       {
-        lessonStep >= 100 &&
+        lessonStep >= 100 && lessonStep <104 &&
         (
           <SulfamicGuidelines
             guidelineData={
@@ -1197,7 +1269,7 @@ const SulfamicAcidNaOHTitration03 = () => {
         />
       )}
 
-      {lessonStep === 97 && (
+      {lessonStep === 97 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -1208,7 +1280,30 @@ const SulfamicAcidNaOHTitration03 = () => {
         />
       )}
 
-      {lessonStep === 98 && (
+      {lessonStep === 97 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+              <strong>Enter Pipette Mode</strong>.
+            </>
+          }
+        />
+      )}
+
+
+    {isTouchDevice && lessonStep === 97 &&
+        (
+          <MobileDialogBox
+            button1Text="Pipette Mode"
+            onbtnClick={() => {             
+             setIsVolumetricPipetteMode(true);
+            }}
+          />
+      )}
+
+
+
+      {lessonStep === 98 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -1217,6 +1312,28 @@ const SulfamicAcidNaOHTitration03 = () => {
           }
         />
       )}
+
+
+      {lessonStep === 98 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+              <strong>Squeeze Pipette Filler</strong> to pour the <strong>NaOH Reagent Bottle</strong>
+            </>
+          }
+        />
+      )}
+
+    {isTouchDevice && lessonStep === 98 &&
+        (
+          <MobileDialogBox
+            button1Text="Squeeze"
+            onbtnClick={() => {             
+             setMobileSqueezePipette(true);
+            }}
+          />
+      )}
+
 
 
       {/* {lessonStep===99 && (<TitreValueRecorded titreValue ={24.7} imageSrc={'./buretteTitre02.webp'}/>)} */}
@@ -1266,7 +1383,7 @@ const SulfamicAcidNaOHTitration03 = () => {
       }
 
       {
-        lessonStep ===100.2 && 
+        lessonStep ===100.2 && !isTouchDevice &&
          (<DialogBox
           text={
             <>
@@ -1277,9 +1394,31 @@ const SulfamicAcidNaOHTitration03 = () => {
         />)
       }
 
+      {
+        lessonStep ===100.2 && isTouchDevice &&
+         (<DialogBox
+          text={
+            <>
+              Click the <strong>Dropper</strong>, then select{" "}
+              <strong>Pour Mode</strong>.
+            </>
+          }
+        />)
+      }
+
+    {isTouchDevice && lessonStep === 100.2 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {             
+             setIsPhenopthalinePourMode(true);
+            }}
+          />
+      )}
+
 
       {
-        lessonStep ===100.3 && 
+        lessonStep ===100.3 && !isTouchDevice &&
          (<DialogBox
           text={
             <>
@@ -1289,6 +1428,28 @@ const SulfamicAcidNaOHTitration03 = () => {
           }
         />)
       }
+
+      {
+        lessonStep ===100.3 && isTouchDevice &&
+         (<DialogBox
+          text={
+            <>
+              <strong> Squeeze </strong> the bottle so we can add <strong>Methyl Orange</strong>
+            </>
+          }
+        />)
+      }
+
+    {isTouchDevice && lessonStep === 100.3 &&
+        (
+          <MobileDialogBox
+            button1Text="Squeeze"
+            onbtnClick={() => {             
+             setMobilePhenopthalinePour(true);
+            }}
+          />
+      )}
+
 
       {
         lessonStep ===100.4 && 
@@ -1339,7 +1500,7 @@ const SulfamicAcidNaOHTitration03 = () => {
         />
       )}
 
-      {lessonStep === 103 && (
+      {lessonStep === 103 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -1347,6 +1508,26 @@ const SulfamicAcidNaOHTitration03 = () => {
             </>
           }
         />
+      )}
+
+      {lessonStep === 103 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+              <strong>Pour</strong> and <strong>Swirl</strong>
+            </>
+          }
+        />
+      )}
+
+    {isTouchDevice && lessonStep === 103 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour & Swirl"
+            onbtnClick={() => {             
+             setMobileStartTitration(true);
+            }}
+          />
       )}
 
 

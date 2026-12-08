@@ -228,23 +228,23 @@ const LessonMenu = () => {
       difficultyClass: "hard",
     },
 
-        {
-          id: 12.1,
-          name: "Sulfamic Acid–NaOH Titration",
-          imgPath: "./AlkaliTest.webp",
-          text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
-          number: 12.1,
-          divider: "purple",
-        },
+    //     {
+    //       id: 12.1,
+    //       name: "Sulfamic Acid–NaOH Titration",
+    //       imgPath: "./AlkaliTest.webp",
+    //       text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
+    //       number: 12.1,
+    //       divider: "purple",
+    //     },
 
-    {
-      id: 12.2,
-      name: "Sulfamic Acid–NaOH Titration",
-      imgPath: "./sulfamicTitrationIcon.webp",
-      text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
-      number: 12.2,
-      divider: "purple",
-    },
+    // {
+    //   id: 12.2,
+    //   name: "Sulfamic Acid–NaOH Titration",
+    //   imgPath: "./sulfamicTitrationIcon.webp",
+    //   text: "Determine the concentration of unknown hydrochloric acid by titration against standardised sodium hydroxide.",
+    //   number: 12.2,
+    //   divider: "purple",
+    // },
 
     {
       id: 13,
@@ -446,7 +446,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,11,12].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (

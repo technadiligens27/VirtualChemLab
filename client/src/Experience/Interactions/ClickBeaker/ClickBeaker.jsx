@@ -4965,9 +4965,9 @@ useEffect(()=>{
   if(selectedLesson==12.2 && lessonStep ==62){
       autoKeepBackOnTable("right",63,"main-funnel")
   }
-  if(selectedLesson==12.2 && lessonStep ==71){
-      autoKeepBackOnTable("right",72,"NaOH-bottle")
-  }
+  // if(selectedLesson==12.2 && lessonStep ==71){
+  //     autoKeepBackOnTable("right",72,"NaOH-bottle")
+  // }
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
 
