@@ -923,11 +923,21 @@ const EnthalpyHessReaction02 = () => {
       )}
 
 
-      {lessonStep === 8 && (
+      {lessonStep === 8 && !isTouchDevice & (
         <DialogBox
           text={
             <>
             Click the <strong>potassium hydrogencarbonate container</strong> and select <strong>Potassium Hydrogencarbonate</strong>.
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 8 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+            Add <strong>Potassium Hydrogencarbonate</strong> to the Spoon.
             </>
           }
         />
@@ -945,7 +955,7 @@ const EnthalpyHessReaction02 = () => {
       )}
 
 
-      {lessonStep === 10 && (
+      {lessonStep === 10 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -955,6 +965,18 @@ const EnthalpyHessReaction02 = () => {
           }
         />
       )}
+
+      {lessonStep === 10 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+               <strong>Pour Into Test Tube</strong>
+
+            </>
+          }
+        />
+      )}
+
 
         {
           lessonStep === 11  && (
@@ -1102,7 +1124,7 @@ const EnthalpyHessReaction02 = () => {
       )}
 
 
-      {lessonStep === 24 && (
+      {lessonStep === 24 && !isTouchDevice & (
         <DialogBox
               text={
                 <>
@@ -1111,6 +1133,18 @@ const EnthalpyHessReaction02 = () => {
               }
         />
       )}
+
+      {lessonStep === 24 &&isTouchDevice & (
+        <DialogBox
+              text={
+                <>
+               <strong>Pour Hydrochloric acid</strong> from the <strong>Burette</strong> into the <strong>Polystyrene cup</strong>
+                </>
+              }
+        />
+      )}
+
+
 
 
       {lessonStep === 25 && (
@@ -1183,7 +1217,7 @@ const EnthalpyHessReaction02 = () => {
       )}
 
 
-      {lessonStep === 31 && (
+      {lessonStep === 31 && !isTouchDevice &&(
         <DialogBox
           text={
                 <>
@@ -1192,18 +1226,30 @@ const EnthalpyHessReaction02 = () => {
               }
         />
       )}
+
+      {lessonStep === 31 && isTouchDevice && (
+        <DialogBox
+          text={
+                <>
+                <strong>Enter Pour Mode</strong>
+                </>
+              }
+        />
+      )}
+
+
       {isTouchDevice &&
          lessonStep === 31 &&
          !pouringModeHand && (
           <MobileDialogBox
-             button1Text="Enter Pouring Mode"
+             button1Text="Pour Mode"
              onbtnClick={() => {
                setMobilePouringModeHand("right")
              }}
            />
      )}
 
-      {lessonStep === 32 && (
+      {lessonStep === 32 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -1213,8 +1259,19 @@ const EnthalpyHessReaction02 = () => {
         />
       )}
 
+      {lessonStep === 32 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+            Gradually <strong>Pour</strong> the <strong>potassium hydrogencarbonate</strong> from the test tube.
+            </>
+          }
+        />
+      )}
 
-      {lessonStep === 33 && (
+
+
+      {lessonStep === 33 && !isTouchDevice && (
         <DialogBox
           text={
             <>
@@ -1224,11 +1281,22 @@ const EnthalpyHessReaction02 = () => {
         />
       )}
 
+      {lessonStep === 33 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+            <strong>Exit Pour Mode</strong>
+            </>
+          }
+        />
+      )}
+
+
       {isTouchDevice &&
         lessonStep === 33 &&
         pouringModeHand && (
           <MobileDialogBox
-            button1Text="Exit Pouring Mode"
+            button1Text="Exit Pour Mode"
             onbtnClick={() => {
               setMobilePouringModeHand(pouringModeHand)
             }}

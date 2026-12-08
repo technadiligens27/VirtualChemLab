@@ -932,7 +932,7 @@ const guidelineData = [
           {isTouchDevice &&
             lessonStep === 13 &&
               <MobileDialogBox
-                button1Text="Enter Pipette Mode"
+                button1Text="Pipette Mode"
                 onbtnClick={() => {
                   setIsVolumetricPipetteMode(true)
                 }}
@@ -1324,7 +1324,7 @@ const guidelineData = [
 
           {isTouchDevice && lessonStep === 36  && (
             <MobileDialogBox
-              button1Text="Enter Pipette Mode"
+              button1Text="Pipette Mode"
               onbtnClick={() => {
                 setIsVolumetricPipetteMode(true)
               }}
@@ -1411,7 +1411,7 @@ const guidelineData = [
 
           {isTouchDevice && lessonStep === 41  && (
             <MobileDialogBox
-              button1Text="Enter Pipette Mode"
+              button1Text="Pipette Mode"
               onbtnClick={() => {
                 setIsVolumetricPipetteMode(true)
               }}

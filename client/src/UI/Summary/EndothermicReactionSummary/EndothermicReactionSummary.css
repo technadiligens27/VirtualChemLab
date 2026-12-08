@@ -11,11 +11,13 @@
   align-items: center;
   justify-content: center;
 
-  padding: 20px;
+  width: 100cqw;
+  height: 100cqh;
+
+  padding: 1.5cqw;
   box-sizing: border-box;
 
   overflow: hidden;
-
   pointer-events: none;
 
   font-family: "Baloo Thambi 2", sans-serif;
@@ -30,6 +32,8 @@
 
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+
+  pointer-events: auto;
 }
 
 .endothermic-summary-overlay-closed {
@@ -45,7 +49,6 @@
   box-sizing: border-box;
 }
 
-
 /* =========================================================
    MAIN CONTAINER
    ========================================================= */
@@ -58,22 +61,26 @@
 
   width: min(86cqw, 1650px);
   height: min(90cqh, 920px);
-  min-height: 0;
 
-  padding: 76px 38px 24px;
+  min-height: 0;
+  max-height: 95cqh;
+
+  padding:
+    clamp(45px, 9cqh, 76px)
+    clamp(14px, 2.6cqw, 38px)
+    clamp(12px, 2.7cqh, 24px);
 
   overflow: visible;
 
   pointer-events: auto;
 
-  border: 10px solid #ffcb4d;
-  border-radius: 34px;
+  border: clamp(5px, 0.7cqw, 10px) solid #ffcb4d;
+  border-radius: clamp(18px, 2.4cqw, 34px);
 
   background: #ffffff;
 
   box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
 }
-
 
 /* =========================================================
    TOP TAB
@@ -81,17 +88,17 @@
 
 .endothermic-summary-tab {
   position: absolute;
-
-  top: -10px;
+  top: calc(-1 * clamp(5px, 0.7cqw, 10px));
   left: 50%;
+
+  z-index: 3;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: min(30cqw, 480px);
-  min-width: 280px;
-  height: 70px;
+  width: clamp(160px, 30cqw, 480px);
+  height: clamp(35px, 8cqh, 70px);
 
   transform: translateX(-50%);
 
@@ -101,10 +108,9 @@
 
   color: #2d1979;
 
-  font-size: 26px;
+  font-size: clamp(18px, 2cqw, 26px);
   font-weight: 800;
 }
-
 
 /* =========================================================
    SIDE TOGGLE
@@ -114,7 +120,7 @@
   position: absolute;
 
   top: 50%;
-  right: -60px;
+  right: calc(-1 * clamp(30px, 4cqw, 60px));
 
   z-index: 5;
 
@@ -122,8 +128,8 @@
   align-items: center;
   justify-content: center;
 
-  width: 60px;
-  height: 150px;
+  width: clamp(30px, 4cqw, 60px);
+  height: clamp(65px, 18cqh, 150px);
 
   padding: 0;
 
@@ -135,6 +141,7 @@
   background: #ffcb4d;
 
   cursor: pointer;
+  pointer-events: auto;
 }
 
 .endothermic-summary-side-toggle:hover {
@@ -142,49 +149,60 @@
 }
 
 .endothermic-summary-side-toggle img {
-  width: 28px;
-  height: 28px;
+  width: clamp(16px, 2cqw, 28px);
+  height: clamp(16px, 2cqw, 28px);
+
+  object-fit: contain;
 
   pointer-events: none;
 }
-
 
 /* =========================================================
    MAIN LAYOUT
    ========================================================= */
 
 .endothermic-summary-layout {
-  display: flex;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.78fr)
+    minmax(0, 1.45fr);
 
   flex: 1;
+
   min-width: 0;
   min-height: 0;
 
-  gap: clamp(18px, 2cqw, 30px);
+  gap: clamp(12px, 2cqw, 30px);
 
   overflow: hidden;
 }
 
-
 /* =========================================================
-   LEFT RESULT CARD — BLUE ENDOTHERMIC COLOURS
+   LEFT RESULT CARD
    ========================================================= */
 
 .endothermic-result-card {
   display: flex;
-  flex: 0 1 31%;
   flex-direction: column;
 
-  min-width: 220px;
+  min-width: 0;
   min-height: 0;
 
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 
   border: 2px solid #8bcce8;
-  border-radius: 20px;
+  border-radius: clamp(10px, 1.4cqw, 20px);
 
   background: #f4fbff;
+
+  overscroll-behavior: contain;
 }
+
+/* =========================================================
+   RESULT HEADER
+   ========================================================= */
 
 .endothermic-result-header {
   display: flex;
@@ -192,10 +210,13 @@
 
   flex-shrink: 0;
 
-  gap: 14px;
+  gap: clamp(6px, 1cqw, 14px);
 
-  min-height: 58px;
-  padding: 10px 22px;
+  min-height: clamp(34px, 7cqh, 58px);
+
+  padding:
+    clamp(6px, 1.2cqh, 10px)
+    clamp(10px, 1.5cqw, 22px);
 
   background: #337ebd;
 
@@ -205,7 +226,7 @@
 .endothermic-result-header h2 {
   margin: 0;
 
-  font-size: clamp(18px, 1.4cqw, 21px);
+  font-size: clamp(14px, 1.4cqw, 21px);
   font-weight: 800;
 }
 
@@ -214,28 +235,35 @@
   align-items: center;
   justify-content: center;
 
-  width: 32px;
-  height: 32px;
+  width: clamp(18px, 2.2cqw, 32px);
+  height: clamp(18px, 2.2cqw, 32px);
 
   flex: 0 0 auto;
 
-  border: 3px solid #ffffff;
+  border: 2px solid #ffffff;
   border-radius: 50%;
 
-  font-size: 19px;
+  font-size: clamp(11px, 1.3cqw, 19px);
 }
+
+/* =========================================================
+   TEMPERATURE AREA
+   ========================================================= */
 
 .endothermic-temperature-area {
   display: flex;
   align-items: center;
   justify-content: center;
 
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
 
-  gap: clamp(12px, 1.5cqw, 24px);
+  min-height: clamp(140px, 30cqh, 310px);
 
-  padding: 18px 14px;
+  gap: clamp(8px, 1.5cqw, 24px);
+
+  padding:
+    clamp(8px, 2cqh, 18px)
+    clamp(6px, 1cqw, 14px);
 
   background: #eaf8ff;
 }
@@ -243,8 +271,8 @@
 .endothermic-thermometer-image {
   display: block;
 
-  width: min(52%, 220px);
-  height: min(100%, 310px);
+  width: min(48%, 220px);
+  height: clamp(100px, 34cqh, 310px);
 
   min-width: 0;
 
@@ -253,48 +281,62 @@
 
 .endothermic-temperature-info {
   display: flex;
-  flex: 1 1 105px;
+
+  flex: 1 1 0;
   flex-direction: column;
 
-  gap: 5px;
+  min-width: 0;
+
+  gap: clamp(3px, 0.6cqh, 5px);
 
   color: #173b74;
 }
 
 .endothermic-temperature-info span {
-  font-size: clamp(13px, 1cqw, 16px);
+  font-size: clamp(11px, 1cqw, 16px);
   font-weight: 700;
 }
 
 .endothermic-temperature-info strong {
   color: #2671b3;
 
-  font-size: clamp(28px, 3cqw, 52px);
-  line-height: 1;
+  font-size: clamp(20px, 2.6cqw, 52px);
+
+  line-height: 1.1;
 }
 
 .endothermic-temperature-info p {
   margin: 0;
 
-  font-size: clamp(13px, 1cqw, 16px);
+  font-size: clamp(11px, 1cqw, 16px);
   line-height: 1.35;
 }
 
+/* =========================================================
+   RESULT LABEL
+   ========================================================= */
+
 .endothermic-label {
-  width: calc(100% - 54px);
+  width: 88%;
 
   flex-shrink: 0;
 
-  margin: 12px auto 8px;
-  padding: 10px 18px;
+  margin:
+    clamp(5px, 1.3cqh, 12px)
+    auto
+    clamp(4px, 0.9cqh, 8px);
 
-  border-radius: 14px;
+  padding:
+    clamp(5px, 1.1cqh, 10px)
+    clamp(8px, 1.2cqw, 18px);
+
+  border-radius: clamp(8px, 1cqw, 14px);
 
   background: #337ebd;
 
   color: #ffffff;
 
-  font-size: clamp(16px, 1.25cqw, 19px);
+  font-size: clamp(13px, 1.25cqw, 19px);
   font-weight: 800;
   text-align: center;
 }
@@ -303,17 +345,25 @@
   flex-shrink: 0;
 
   margin: 0;
-  padding: 8px 28px 18px;
+
+  padding:
+    clamp(4px, 0.9cqh, 8px)
+    clamp(10px, 2cqw, 28px)
+    clamp(8px, 2cqh, 18px);
 
   color: #173b74;
 
-  font-size: clamp(14px, 1.1cqw, 17px);
+  font-size: clamp(12px, 1.1cqw, 17px);
   line-height: 1.35;
 }
 
 .endothermic-result-text strong {
   color: #2671b3;
 }
+
+/* =========================================================
+   EQUATION BOX
+   ========================================================= */
 
 .endothermic-equation-box {
   display: flex;
@@ -323,19 +373,23 @@
 
   flex-shrink: 0;
 
-  gap: 7px;
+  gap: clamp(3px, 0.5cqw, 7px);
 
-  margin: 0 18px 20px;
-  padding: 16px;
+  margin:
+    0
+    clamp(7px, 1.3cqw, 18px)
+    clamp(7px, 2.2cqh, 20px);
+
+  padding: clamp(6px, 1.1cqw, 16px);
 
   border: 2px solid #a8d8ee;
-  border-radius: 14px;
+  border-radius: clamp(8px, 1cqw, 14px);
 
   background: #ffffff;
 
   color: #173b74;
 
-  font-size: clamp(13px, 1cqw, 15px);
+  font-size: clamp(10px, 1cqw, 15px);
   font-weight: 700;
   text-align: center;
 }
@@ -343,9 +397,8 @@
 .endothermic-arrow {
   color: #2671b3;
 
-  font-size: 24px;
+  font-size: clamp(15px, 1.7cqw, 24px);
 }
-
 
 /* =========================================================
    RIGHT CONTENT
@@ -353,43 +406,55 @@
 
 .endothermic-summary-content {
   display: flex;
-  flex: 1 1 0;
   flex-direction: column;
 
   min-width: 0;
   min-height: 0;
 
-  padding-right: 9px;
+  padding-right: clamp(3px, 0.6cqw, 9px);
   padding-bottom: 4px;
 
   overflow-y: auto;
   overflow-x: hidden;
+
+  overscroll-behavior: contain;
 }
 
-.endothermic-summary-content::-webkit-scrollbar {
-  width: 8px;
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+
+.endothermic-summary-content::-webkit-scrollbar,
+.endothermic-result-card::-webkit-scrollbar,
+.endothermic-summary-layout::-webkit-scrollbar {
+  width: clamp(4px, 0.5cqw, 8px);
 }
 
-.endothermic-summary-content::-webkit-scrollbar-track {
+.endothermic-summary-content::-webkit-scrollbar-track,
+.endothermic-result-card::-webkit-scrollbar-track,
+.endothermic-summary-layout::-webkit-scrollbar-track {
   border-radius: 999px;
 
   background: #eee8fa;
 }
 
-.endothermic-summary-content::-webkit-scrollbar-thumb {
+.endothermic-summary-content::-webkit-scrollbar-thumb,
+.endothermic-result-card::-webkit-scrollbar-thumb,
+.endothermic-summary-layout::-webkit-scrollbar-thumb {
   border-radius: 999px;
 
   background: #a88cff;
 }
 
-
 /* =========================================================
-   RIGHT SUMMARY CARDS — SAME AS EXOTHERMIC
+   SUMMARY CARDS
    ========================================================= */
 
 .endothermic-summary-card {
+  min-width: 0;
+
   border: 2px solid #b9dfbb;
-  border-radius: 18px;
+  border-radius: clamp(10px, 1.3cqw, 18px);
 
   background: linear-gradient(
     115deg,
@@ -398,12 +463,16 @@
   );
 
   color: #21165e;
+
+  overflow-wrap: anywhere;
 }
 
 .endothermic-aim-card {
   flex-shrink: 0;
 
-  padding: 10px 18px;
+  padding:
+    clamp(8px, 1.2cqh, 10px)
+    clamp(10px, 1.3cqw, 18px);
 }
 
 .endothermic-summary-card h2 {
@@ -411,15 +480,20 @@
 
   color: #21165e;
 
-  font-size: clamp(19px, 1.5cqw, 22px);
+  font-size: clamp(16px, 1.5cqw, 22px);
   font-weight: 800;
+
+  line-height: 1.2;
 }
 
 .endothermic-heading-line {
-  width: 70px;
-  height: 5px;
+  width: clamp(40px, 5cqw, 70px);
+  height: clamp(3px, 0.6cqh, 5px);
 
-  margin: 8px 0 14px;
+  margin:
+    clamp(4px, 0.9cqh, 8px)
+    0
+    clamp(7px, 1.6cqh, 14px);
 
   border-radius: 999px;
 
@@ -427,52 +501,53 @@
 }
 
 .endothermic-summary-card p {
-  display: flex;
-  align-items: flex-start;
-
-  gap: 12px;
-
   margin: 0;
 
   color: #273044;
 
-  font-size: clamp(14px, 1.1cqw, 16px);
-  line-height: 1.5;
+  font-size: clamp(12px, 1.1cqw, 16px);
+  line-height: 1.45;
 }
 
+.endothermic-aim-card p {
+  display: flex;
+  align-items: flex-start;
+
+  gap: clamp(7px, 0.85cqw, 12px);
+}
 
 /* =========================================================
    LEARNED + OBSERVATIONS
    ========================================================= */
 
 .endothermic-middle-grid {
-  display: flex;
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.2fr)
+    minmax(0, 0.8fr);
+
   align-items: stretch;
 
   flex-shrink: 0;
 
-  gap: 14px;
+  gap: clamp(8px, 1cqw, 14px);
 
-  margin-top: 14px;
+  margin-top: clamp(8px, 1.6cqh, 14px);
 }
 
-.endothermic-learned-card {
-  flex: 1.2 1 0;
-
-  padding: 20px 24px;
-}
-
+.endothermic-learned-card,
 .endothermic-observation-card {
-  flex: 0.8 1 0;
-
-  padding: 20px 24px;
+  padding:
+    clamp(10px, 1.4cqw, 20px)
+    clamp(10px, 1.7cqw, 24px);
 }
 
 .endothermic-learned-card ul {
   display: flex;
   flex-direction: column;
 
-  gap: 12px;
+  gap: clamp(6px, 1.3cqh, 12px);
 
   margin: 0;
   padding: 0;
@@ -484,21 +559,25 @@
   display: flex;
   align-items: flex-start;
 
-  gap: 9px;
+  gap: clamp(5px, 0.65cqw, 9px);
 
   color: #273044;
 
-  font-size: clamp(14px, 1.1cqw, 16px);
+  font-size: clamp(11px, 1.1cqw, 16px);
   line-height: 1.35;
 }
+
+/* =========================================================
+   CHECK ICON
+   ========================================================= */
 
 .endothermic-check {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  width: 22px;
-  height: 22px;
+  width: clamp(16px, 1.6cqw, 22px);
+  height: clamp(16px, 1.6cqw, 22px);
 
   flex: 0 0 auto;
 
@@ -509,15 +588,20 @@
   color: #ffffff;
 
   font-family: Arial, sans-serif;
-  font-size: 14px;
+
+  font-size: clamp(11px, 1cqw, 14px);
   font-weight: 800;
 }
+
+/* =========================================================
+   OBSERVATION LIST
+   ========================================================= */
 
 .endothermic-observation-list {
   display: flex;
   flex-direction: column;
 
-  gap: 10px;
+  gap: clamp(5px, 1.1cqh, 10px);
 }
 
 .endothermic-observation-list div {
@@ -526,7 +610,7 @@
 
   gap: 2px;
 
-  padding-bottom: 9px;
+  padding-bottom: clamp(5px, 1cqh, 9px);
 
   border-bottom: 1px solid #cce6cd;
 }
@@ -540,72 +624,85 @@
 .endothermic-observation-list strong {
   color: #3d235e;
 
-  font-size: clamp(14px, 1cqw, 15px);
+  font-size: clamp(11px, 1cqw, 15px);
 }
 
 .endothermic-observation-list span {
   color: #506070;
 
-  font-size: clamp(13px, 1cqw, 15px);
+  font-size: clamp(10px, 1cqw, 15px);
   line-height: 1.3;
 }
 
-
 /* =========================================================
-   CALCULATION
+   ENERGY CALCULATION
    ========================================================= */
 
 .endothermic-calculation-card {
   flex-shrink: 0;
 
-  margin-top: 14px;
-  padding: 20px 26px;
+  margin-top: clamp(8px, 1.6cqh, 14px);
+
+  padding:
+    clamp(10px, 1.4cqw, 20px)
+    clamp(12px, 1.8cqw, 26px);
 }
 
 .endothermic-calculation-content {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
 
-  gap: clamp(16px, 2cqw, 24px);
+  gap: clamp(8px, 1.7cqw, 24px);
 }
 
 .endothermic-calculation-content > div:first-child {
-  flex: 1 1 0;
+  flex: 1 1 120px;
+
+  min-width: 0;
 }
 
 .endothermic-formula {
   flex: 0 0 auto;
 
-  padding: 12px 22px;
+  padding:
+    clamp(6px, 1.3cqh, 12px)
+    clamp(10px, 1.5cqw, 22px);
 
   border: 2px solid #ffbd88;
-  border-radius: 14px;
+  border-radius: clamp(8px, 1cqw, 14px);
 
   background: #fff7f0;
 
   color: #c84b23;
 
-  font-size: clamp(24px, 2cqw, 35px);
+  font-size: clamp(20px, 2cqw, 35px);
   font-weight: 800;
+
+  text-align: center;
 }
 
 .endothermic-formula-info {
   display: flex;
-  flex: 1 1 0;
+
+  flex: 1 1 150px;
   flex-wrap: wrap;
 
-  gap: 7px 14px;
+  min-width: 0;
+
+  gap:
+    clamp(4px, 0.8cqh, 7px)
+    clamp(7px, 1cqw, 14px);
 
   color: #425466;
 
-  font-size: clamp(14px, 1cqw, 16px);
+  font-size: clamp(11px, 1cqw, 16px);
   line-height: 1.3;
 }
 
 .endothermic-formula-info span {
   flex: 1 1 170px;
 }
-
 
 /* =========================================================
    CONCLUSION
@@ -614,8 +711,11 @@
 .endothermic-conclusion-card {
   flex-shrink: 0;
 
-  margin-top: 14px;
-  padding: 20px 26px;
+  margin-top: clamp(8px, 1.6cqh, 14px);
+
+  padding:
+    clamp(10px, 1.4cqw, 20px)
+    clamp(12px, 1.8cqw, 26px);
 
   border-color: #f0b6a7;
 
@@ -638,7 +738,6 @@
   color: #c84b23;
 }
 
-
 /* =========================================================
    BUTTONS
    ========================================================= */
@@ -646,13 +745,14 @@
 .endothermic-summary-actions {
   display: flex;
   justify-content: flex-end;
+  flex-wrap: wrap;
 
   flex-shrink: 0;
 
-  gap: 14px;
+  gap: clamp(6px, 1cqw, 14px);
 
-  margin-top: 18px;
-  padding-bottom: 2px;
+  margin-top: clamp(8px, 2cqh, 18px);
+  padding-bottom: clamp(5px, 2cqh, 20px);
 }
 
 .endothermic-summary-button {
@@ -660,21 +760,25 @@
   align-items: center;
   justify-content: center;
 
-  min-width: 170px;
-  min-height: 52px;
-  padding: 10px 22px;
+  min-width: clamp(85px, 12cqw, 170px);
+  min-height: clamp(32px, 6cqh, 52px);
+
+  padding:
+    clamp(5px, 1.1cqh, 10px)
+    clamp(10px, 1.5cqw, 22px);
 
   border-radius: 999px;
 
   font-family: "Baloo Thambi 2", sans-serif;
-  font-size: 17px;
+  font-size: clamp(12px, 1.2cqw, 17px);
   font-weight: 800;
 
   cursor: pointer;
 
   transition:
     transform 0.18s ease,
-    box-shadow 0.18s ease;
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
 }
 
 .endothermic-summary-button:hover {
@@ -695,8 +799,12 @@
   color: #4e2a9b;
 }
 
+.endothermic-questions-button:hover {
+  background: #f5efff;
+}
+
 .endothermic-finish-button {
-  gap: 12px;
+  gap: clamp(6px, 0.8cqw, 12px);
 
   border: 3px solid #4e2a9b;
 
@@ -707,130 +815,570 @@
 
 .endothermic-finish-button span {
   font-family: Arial, sans-serif;
-  font-size: 36px;
+
+  font-size: clamp(20px, 2.5cqw, 36px);
   line-height: 0.5;
 }
 
+/* =========================================================
+   TABLET / SMALL LAPTOP
+   ========================================================= */
 
-/* Keep the original desktop layout, with container-relative sizing. */
-.endothermic-result-card { overflow-y: auto; overflow-x: hidden; }
-.endothermic-temperature-area { min-height: 140px; }
-.endothermic-middle-grid > div { min-width: 0; overflow-wrap: anywhere; }
-.endothermic-calculation-content { flex-wrap: wrap; }
-.endothermic-formula-info { min-width: 0; }
-.endothermic-summary-layout,
-.endothermic-result-card,
-.endothermic-summary-content {
-  scrollbar-width: thin;
-  scrollbar-color: #a88cff #eee8fa;
-  overscroll-behavior: contain;
+@container lab (max-width: 1100px) {
+
+  .endothermic-summary-container {
+    width: 90cqw;
+    height: 92cqh;
+
+    padding:
+      clamp(40px, 9cqh, 65px)
+      2cqw
+      2cqh;
+  }
+
+  .endothermic-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.4fr);
+
+    gap: 1.5cqw;
+  }
+
+  .endothermic-temperature-area {
+    flex-direction: column;
+
+    gap: 8px;
+  }
+
+  .endothermic-thermometer-image {
+    width: min(70%, 190px);
+    height: clamp(110px, 27cqh, 240px);
+  }
+
+  .endothermic-temperature-info {
+    flex: 0 0 auto;
+
+    align-items: center;
+    text-align: center;
+  }
+
+  .endothermic-middle-grid {
+    gap: 8px;
+  }
+
+  .endothermic-summary-card h2 {
+    font-size: clamp(16px, 2cqw, 22px);
+  }
+
+  .endothermic-summary-card p,
+  .endothermic-learned-card li {
+    font-size: clamp(12px, 1.3cqw, 15px);
+  }
+
+  .endothermic-calculation-content {
+    gap: 12px;
+  }
 }
 
-/* Smaller laptops */
-@container lab (max-width: 1250px) {
-  .endothermic-summary-container { width: 90cqw; padding: 70px 26px 20px; }
-  .endothermic-summary-tab { height: 60px; font-size: 24px; }
-  .endothermic-summary-side-toggle { width: 48px; right: -48px; height: 125px; }
-  .endothermic-result-card { flex-basis: 34%; }
-  .endothermic-temperature-area { flex-direction: column; gap: 8px; }
-  .endothermic-thermometer-image { width: min(68%, 190px); height: min(65%, 240px); }
-  .endothermic-temperature-info { flex: 0 0 auto; align-items: center; text-align: center; }
-  .endothermic-middle-grid { flex-direction: column; }
-  .endothermic-learned-card, .endothermic-observation-card { flex: 0 0 auto; }
+/* =========================================================
+   MOBILE LANDSCAPE / SHORT CONTAINER
+   ========================================================= */
+
+@container lab (max-height: 500px) {
+
+  .endothermic-summary-overlay {
+    padding: 1cqw;
+  }
+
+  .endothermic-summary-container {
+    width: 90cqw;
+    height: 94cqh;
+
+    padding: 38px 12px 10px;
+
+    border-width: 5px;
+    border-radius: 18px;
+  }
+
+  .endothermic-summary-tab {
+    top: -5px;
+
+    width: 30cqw;
+    height: 32px;
+
+    font-size: 19px;
+
+    border-radius: 0 0 20px 20px;
+  }
+
+  .endothermic-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.5fr);
+
+    gap: 10px;
+  }
+
+  .endothermic-result-card {
+    border-radius: 10px;
+
+    overflow-y: auto;
+  }
+
+  .endothermic-result-header {
+    min-height: 32px;
+
+    padding: 5px 9px;
+
+    gap: 6px;
+  }
+
+  .endothermic-result-header h2 {
+    font-size: 15px;
+  }
+
+  .endothermic-result-icon {
+    width: 20px;
+    height: 20px;
+
+    font-size: 11px;
+  }
+
+  .endothermic-temperature-area {
+    flex: 1 0 auto;
+    flex-direction: row;
+
+    min-height: 100px;
+
+    gap: 6px;
+    padding: 7px;
+  }
+
+  .endothermic-thermometer-image {
+    width: 45%;
+    height: 28cqh;
+
+    min-height: 85px;
+  }
+
+  .endothermic-temperature-info {
+    flex: 1 1 0;
+
+    align-items: flex-start;
+    text-align: left;
+
+    gap: 4px;
+  }
+
+  .endothermic-temperature-info strong {
+    font-size: clamp(20px, 3cqw, 30px);
+  }
+
+  .endothermic-temperature-info span,
+  .endothermic-temperature-info p {
+    font-size: 11px;
+
+    line-height: 1.3;
+  }
+
+  .endothermic-label {
+    width: 90%;
+
+    margin: 5px auto;
+    padding: 5px 8px;
+
+    font-size: 13px;
+  }
+
+  .endothermic-result-text {
+    padding: 5px 10px 8px;
+
+    font-size: 12px;
+  }
+
+  .endothermic-equation-box {
+    margin: 0 7px 7px;
+
+    padding: 5px;
+    gap: 4px;
+
+    border-width: 1px;
+    border-radius: 8px;
+
+    font-size: 10px;
+  }
+
+  .endothermic-arrow {
+    font-size: 16px;
+  }
+
+  .endothermic-aim-card,
+  .endothermic-learned-card,
+  .endothermic-observation-card,
+  .endothermic-calculation-card,
+  .endothermic-conclusion-card {
+    padding: 10px;
+  }
+
+  .endothermic-summary-card h2 {
+    font-size: 17px;
+  }
+
+  .endothermic-summary-card p,
+  .endothermic-learned-card li {
+    font-size: 12px;
+
+    line-height: 1.35;
+  }
+
+  .endothermic-heading-line {
+    width: 40px;
+    height: 3px;
+
+    margin: 4px 0 7px;
+  }
+
+  .endothermic-middle-grid {
+    gap: 8px;
+
+    margin-top: 8px;
+  }
+
+  .endothermic-check {
+    width: 17px;
+    height: 17px;
+
+    font-size: 11px;
+  }
+
+  .endothermic-learned-card ul {
+    gap: 7px;
+  }
+
+  .endothermic-observation-list {
+    gap: 5px;
+  }
+
+  .endothermic-observation-list div {
+    padding-bottom: 5px;
+  }
+
+  .endothermic-observation-list strong {
+    font-size: 12px;
+  }
+
+  .endothermic-observation-list span {
+    font-size: 11px;
+  }
+
+  .endothermic-calculation-card,
+  .endothermic-conclusion-card {
+    margin-top: 8px;
+  }
+
+  .endothermic-calculation-content {
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .endothermic-calculation-content > div:first-child {
+    flex: 1 1 100%;
+  }
+
+  .endothermic-formula {
+    padding: 6px 12px;
+
+    font-size: 22px;
+  }
+
+  .endothermic-formula-info {
+    flex: 1 1 100px;
+    flex-direction: column;
+
+    gap: 4px;
+
+    font-size: 11px;
+  }
+
+  .endothermic-formula-info span {
+    flex: 0 0 auto;
+  }
+
+  .endothermic-summary-actions {
+    margin-top: 8px;
+
+    gap: 5px;
+  }
+
+  .endothermic-summary-button {
+    min-width: 85px;
+    min-height: 34px;
+
+    padding: 5px 10px;
+
+    border-width: 2px;
+
+    font-size: 12px;
+  }
+
+  .endothermic-finish-button span {
+    font-size: 20px;
+  }
+
+  .endothermic-summary-side-toggle {
+    right: -30px;
+
+    width: 30px;
+    height: 70px;
+
+    border-radius: 0 12px 12px 0;
+  }
+
+  .endothermic-summary-side-toggle img {
+    width: 18px;
+    height: 18px;
+  }
 }
 
-/* Compact containers: one scroll area, fixed frame and tab. */
-@container lab (max-width: 1024px) or (max-height: 650px) {
-  .endothermic-summary-overlay { padding: 8px; }
-  .endothermic-summary-container { width: 90cqw; height: 92cqh; padding: 52px 18px 14px; border-width: 6px; border-radius: 25px; }
-  .endothermic-summary-tab { top: -6px; width: 40%; min-width: 0; height: 44px; font-size: 21px; border-radius: 0 0 26px 26px; }
-  .endothermic-summary-side-toggle { width: 38px; right: -38px; height: 100px; border-radius: 0 14px 14px 0; }
-  .endothermic-summary-side-toggle img { width: 22px; height: 22px; }
-  .endothermic-summary-layout { align-items: flex-start; gap: 14px; overflow-y: auto; overflow-x: hidden; padding-right: 5px; }
-  .endothermic-result-card { flex: 0 0 35%; min-width: 0; overflow: hidden; border-radius: 14px; }
-  .endothermic-result-header { min-height: 44px; padding: 8px 12px; gap: 8px; }
-  .endothermic-result-header h2 { font-size: 17px; }
-  .endothermic-result-icon { width: 26px; height: 26px; font-size: 15px; }
-  .endothermic-temperature-area { flex: 0 0 auto; flex-direction: column; min-height: 0; gap: 8px; padding: 12px 8px; }
-  .endothermic-thermometer-image { width: min(80%, 150px); height: 145px; }
-  .endothermic-temperature-info { flex: 0 0 auto; align-items: center; text-align: center; }
-  .endothermic-temperature-info strong { font-size: 34px; }
-  .endothermic-temperature-info span, .endothermic-temperature-info p { font-size: 14px; }
-  .endothermic-label { width: calc(100% - 20px); margin: 8px auto; padding: 8px; font-size: 15px; }
-  .endothermic-result-text { padding: 6px 12px 12px; font-size: 14px; }
-  .endothermic-equation-box { margin: 0 10px 12px; padding: 10px; gap: 5px; font-size: 13px; }
-  .endothermic-summary-content { flex: 1 1 0; overflow: visible; padding: 0; }
-  .endothermic-summary-card { border-radius: 14px; }
-  .endothermic-aim-card, .endothermic-learned-card, .endothermic-observation-card, .endothermic-calculation-card, .endothermic-conclusion-card { padding: 12px 14px; }
-  .endothermic-summary-card h2 { font-size: 19px; }
-  .endothermic-heading-line { width: 55px; height: 4px; margin: 5px 0 8px; }
-  .endothermic-summary-card p, .endothermic-learned-card li { font-size: 15px; line-height: 1.4; gap: 8px; }
-  .endothermic-middle-grid { flex-direction: column; gap: 10px; margin-top: 10px; }
-  .endothermic-learned-card, .endothermic-observation-card { flex: 0 0 auto; }
-  .endothermic-learned-card ul { gap: 7px; }
-  .endothermic-check { width: 19px; height: 19px; font-size: 12px; }
-  .endothermic-observation-list { gap: 8px; }
-  .endothermic-observation-list div { padding-bottom: 7px; }
-  .endothermic-observation-list strong, .endothermic-observation-list span { font-size: 14px; }
-  .endothermic-calculation-card, .endothermic-conclusion-card { margin-top: 10px; }
-  .endothermic-calculation-content { flex-direction: column; align-items: stretch; gap: 10px; }
-  .endothermic-calculation-content > div:first-child { flex: 0 0 auto; }
-  .endothermic-formula { text-align: center; font-size: 25px; padding: 8px 12px; }
-  .endothermic-formula-info { flex: 0 0 auto; flex-direction: column; font-size: 14px; gap: 5px; }
-  .endothermic-formula-info span { flex: 0 0 auto; }
-  .endothermic-summary-actions { margin-top: 12px; gap: 8px; flex-wrap: wrap; }
-  .endothermic-summary-button { min-width: 120px; min-height: 44px; padding: 8px 14px; font-size: 15px; }
-  .endothermic-finish-button span { font-size: 28px; }
+/* =========================================================
+   SMALL LANDSCAPE DEVICES
+   ========================================================= */
+
+@container lab (max-width: 750px) and (max-height: 500px) {
+
+  .endothermic-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.3fr);
+
+    gap: 8px;
+  }
+
+  .endothermic-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .endothermic-temperature-area {
+    flex-direction: column;
+  }
+
+  .endothermic-thermometer-image {
+    width: 65%;
+    height: 25cqh;
+  }
+
+  .endothermic-temperature-info {
+    flex: 0 0 auto;
+
+    align-items: center;
+    text-align: center;
+  }
+
+  .endothermic-calculation-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .endothermic-calculation-content > div:first-child,
+  .endothermic-formula-info {
+    flex: 0 0 auto;
+  }
+
+  .endothermic-summary-actions {
+    justify-content: stretch;
+  }
+
+  .endothermic-summary-button {
+    flex: 1;
+
+    min-width: 0;
+  }
 }
 
-/* Mobile landscape */
-@container lab (max-width: 950px) or (max-height: 450px) {
-  .endothermic-summary-container { width: 92cqw; height: 94cqh; padding: 42px 12px 10px; border-width: 5px; border-radius: 20px; }
-  .endothermic-summary-tab { top: -5px; height: 35px; font-size: 19px; }
-  .endothermic-summary-side-toggle { width: 30px; right: -30px; height: 80px; }
-  .endothermic-summary-side-toggle img { width: 19px; height: 19px; }
-  .endothermic-summary-layout { gap: 10px; }
-  .endothermic-result-card { flex-basis: 38%; }
-  .endothermic-result-header { min-height: 38px; padding: 7px 10px; }
-  .endothermic-result-header h2 { font-size: 16px; }
-  .endothermic-temperature-area { padding: 8px; }
-  .endothermic-thermometer-image { height: 120px; }
-  .endothermic-temperature-info strong { font-size: 30px; }
-  .endothermic-summary-card h2 { font-size: 18px; }
-  .endothermic-summary-card p, .endothermic-learned-card li { font-size: 14px; }
-  .endothermic-aim-card, .endothermic-learned-card, .endothermic-observation-card, .endothermic-calculation-card, .endothermic-conclusion-card { padding: 10px 12px; }
-  .endothermic-summary-button { min-width: 105px; min-height: 40px; font-size: 14px; }
+/* =========================================================
+   EXTRA SHORT LANDSCAPE DEVICES
+   ========================================================= */
+
+@container lab (max-height: 350px) {
+
+  .endothermic-summary-container {
+    height: 95cqh;
+
+    padding: 32px 9px 7px;
+
+    border-width: 4px;
+    border-radius: 16px;
+  }
+
+  .endothermic-summary-tab {
+    top: -4px;
+
+    height: 27px;
+
+    font-size: 17px;
+  }
+
+  .endothermic-summary-side-toggle {
+    width: 25px;
+    right: -25px;
+
+    height: 60px;
+  }
+
+  .endothermic-summary-side-toggle img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .endothermic-summary-layout {
+    gap: 7px;
+  }
+
+  .endothermic-summary-card h2 {
+    font-size: 16px;
+  }
 }
 
-/* Short landscape screens, including browser toolbar space. */
-@container lab (max-width: 700px) or (max-height: 350px) {
-  .endothermic-summary-container { width: 92cqw; height: 95cqh; padding: 37px 10px 8px; border-width: 4px; border-radius: 16px; }
-  .endothermic-summary-tab { top: -4px; height: 30px; font-size: 18px; }
-  .endothermic-summary-side-toggle { width: 25px; right: -25px; height: 65px; }
-  .endothermic-summary-side-toggle img { width: 16px; height: 16px; }
-  .endothermic-summary-layout { gap: 8px; }
-  .endothermic-thermometer-image { height: 105px; }
-  .endothermic-summary-card h2 { font-size: 17px; }
-  .endothermic-summary-button { min-height: 38px; }
+/* =========================================================
+   NARROW PORTRAIT CONTAINER
+   ========================================================= */
+
+@container lab (max-width: 600px) and (min-height: 501px) {
+
+  .endothermic-summary-container {
+    width: 86cqw;
+    height: 92cqh;
+
+    padding: 48px 10px 12px;
+  }
+
+  .endothermic-summary-layout {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding-right: 4px;
+  }
+
+  .endothermic-result-card {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    overflow: visible;
+  }
+
+  .endothermic-temperature-area {
+    flex-direction: row;
+
+    min-height: 150px;
+  }
+
+  .endothermic-thermometer-image {
+    width: 45%;
+    height: 25cqh;
+  }
+
+  .endothermic-temperature-info {
+    flex: 1 1 0;
+
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .endothermic-summary-content {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    overflow: visible;
+
+    padding-right: 0;
+  }
+
+  .endothermic-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .endothermic-summary-tab {
+    width: 65%;
+    height: 38px;
+
+    font-size: 22px;
+  }
+
+  .endothermic-calculation-content {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .endothermic-calculation-content > div:first-child,
+  .endothermic-formula-info {
+    flex: 0 0 auto;
+  }
+
+  .endothermic-formula-info {
+    flex-direction: column;
+  }
+
+  .endothermic-formula-info span {
+    flex: 0 0 auto;
+  }
+
+  .endothermic-summary-actions {
+    flex-direction: column;
+  }
+
+  .endothermic-summary-button {
+    width: 100%;
+
+    min-height: 44px;
+
+    font-size: 15px;
+  }
 }
 
-/* Narrow containers: stack the two columns. */
-@container lab (max-width: 550px) or (orientation: portrait) {
-  .endothermic-summary-container { width: 90cqw; height: 92cqh; }
-  .endothermic-summary-layout { flex-direction: column; align-items: stretch; }
-  .endothermic-result-card, .endothermic-summary-content { flex: 0 0 auto; width: 100%; }
-  .endothermic-temperature-area { flex-direction: row; }
-  .endothermic-thermometer-image { width: min(45%, 130px); height: 130px; }
-  .endothermic-temperature-info { align-items: flex-start; text-align: left; }
-  .endothermic-summary-actions { justify-content: stretch; }
-  .endothermic-summary-button { flex: 1 1 120px; }
-}
+/* =========================================================
+   TOUCH DEVICES
+   ========================================================= */
 
 @media (pointer: coarse) {
-  .endothermic-summary-layout, .endothermic-summary-content, .endothermic-result-card { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
-  .endothermic-summary-button, .endothermic-summary-side-toggle { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-  .endothermic-summary-button:hover { transform: none; box-shadow: none; }
+
+  .endothermic-summary-layout,
+  .endothermic-summary-content,
+  .endothermic-result-card {
+    touch-action: pan-y;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .endothermic-summary-button,
+  .endothermic-summary-side-toggle {
+    touch-action: manipulation;
+
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .endothermic-summary-button:hover {
+    transform: none;
+
+    box-shadow: none;
+  }
 }
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
 @media (prefers-reduced-motion: reduce) {
-  .endothermic-summary-overlay, .endothermic-summary-button { transition: none; }
+
+  .endothermic-summary-overlay,
+  .endothermic-summary-button {
+    transition: none;
+  }
 }
