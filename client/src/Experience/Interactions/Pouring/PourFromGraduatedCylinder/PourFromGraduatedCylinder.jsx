@@ -494,7 +494,7 @@ const PourFromGraduatedCylinder = ({
       selectedLesson === 13 &&
       lessonStep === 3.5
     ) {
-      setLessonStep(3.6)
+      setLessonStep(3.7)
     }
 
     if (
@@ -532,7 +532,7 @@ const PourFromGraduatedCylinder = ({
       setLessonStep(38)
     }
   })
-
+ 
   // =============================================
   // OLD FILL LIQUID SYSTEM
   // Only used when no otherModelRef exists.

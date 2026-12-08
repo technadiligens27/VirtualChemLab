@@ -3,6 +3,18 @@
 ========================================== */
 
 .molar-caco3-overlay {
+  --panel-border: clamp(5px, 1.1cqh, 9px);
+
+  --panel-padding: clamp(6px, 2cqh, 20px);
+
+  --label-height: clamp(34px, 8.5cqh, 68px);
+
+  --side-width: clamp(32px, 7.5cqh, 62px);
+
+  --side-height: clamp(65px, 18cqh, 140px);
+
+  --calculation-indent: clamp(30px, 6.7cqh, 54px);
+
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -15,10 +27,14 @@
   justify-content: center;
 
   padding:
-    20px 85px
-    20px 20px;
+    var(--panel-padding)
+    calc(var(--side-width) + var(--panel-padding))
+    var(--panel-padding)
+    var(--panel-padding);
 
   box-sizing: border-box;
+
+  overflow: hidden;
 
   font-family:
     "Nunito",
@@ -29,35 +45,29 @@
     backdrop-filter 0.4s ease;
 }
 
+.molar-caco3-overlay *,
+.molar-caco3-overlay *::before,
+.molar-caco3-overlay *::after {
+  box-sizing: border-box;
+}
 
 .molar-caco3-overlay-open {
   background-color:
-    rgba(
-      31,
-      20,
-      50,
-      0.25
-    );
+    rgba(31, 20, 50, 0.25);
 
   backdrop-filter: blur(5px);
 
-  -webkit-backdrop-filter:
-    blur(5px);
+  -webkit-backdrop-filter: blur(5px);
 }
 
-
 .molar-caco3-overlay-closed {
-  background-color:
-    transparent;
+  background-color: transparent;
 
-  backdrop-filter:
-    blur(0);
+  backdrop-filter: blur(0);
 
-  -webkit-backdrop-filter:
-    blur(0);
+  -webkit-backdrop-filter: blur(0);
 
-  pointer-events:
-    none;
+  pointer-events: none;
 }
 
 
@@ -68,22 +78,34 @@
 .molar-caco3-wrapper {
   position: relative;
 
-  width: 65vw;
+  width: 65cqw;
 
-  padding: 8px;
+  height: 95cqh;
+
+  max-width: 100%;
+  max-height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    clamp(4px, 1cqh, 8px);
 
   border:
-    9px solid
-    #ffc94d;
+    var(--panel-border)
+    solid #ffc94d;
 
   border-radius:
-    22px;
+    clamp(12px, 2.7cqh, 22px);
 
-  background-color:
-    #fffaf3;
+  background-color: #fffaf3;
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
+
+  overflow: visible;
 }
 
 
@@ -93,26 +115,31 @@
 
 .molar-caco3-inner {
   width: 100%;
-  height: 90vh;
+
+  flex: 1 1 auto;
+
+  min-width: 0;
+  min-height: 0;
 
   display: flex;
   flex-direction: row;
 
+  gap:
+    clamp(8px, 1.5cqw, 20px);
+
   padding:
-    65px 30px
-    25px;
+    calc(var(--label-height) + 4px)
+    clamp(10px, 2.2cqw, 30px)
+    clamp(8px, 3cqh, 25px);
 
   border-radius:
-    15px;
+    clamp(8px, 1.8cqh, 15px);
 
-  background-color:
-    #ffffff;
+  background-color: #ffffff;
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 
-  overflow:
-    hidden;
+  overflow: hidden;
 }
 
 
@@ -123,21 +150,29 @@
 .molar-caco3-label {
   position: absolute;
 
-  top: -9px;
+  top:
+    calc(-1 * var(--panel-border));
+
   left: 50%;
 
   z-index: 2;
 
-  width: 390px;
-  height: 68px;
+  width:
+    min(390px, 75%);
+
+  height: var(--label-height);
 
   display: flex;
   align-items: center;
   justify-content: center;
 
+  padding-inline: 8px;
+
   border-radius:
-    0 0
-    32px 32px;
+    0
+    0
+    clamp(15px, 4cqh, 32px)
+    clamp(15px, 4cqh, 32px);
 
   background:
     linear-gradient(
@@ -150,21 +185,19 @@
     translateX(-50%);
 }
 
-
 .molar-caco3-label h1 {
   margin: 0;
 
-  color:
-    #2f2386;
+  color: #2f2386;
 
   font-size:
-    27px;
+    clamp(15px, 3.4cqh, 27px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  text-align:
-    center;
+  text-align: center;
+
+  line-height: 1.2;
 }
 
 
@@ -173,7 +206,7 @@
 ========================================== */
 
 .molar-caco3-left {
-  width: 55%;
+  flex: 1.22 1 0;
 
   min-width: 0;
   min-height: 0;
@@ -182,10 +215,27 @@
   flex-direction: column;
 
   padding:
-    10px 20px;
+    clamp(4px, 1.2cqh, 10px)
+    clamp(5px, 1.4cqw, 20px);
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #c9b7f5
+    transparent;
+}
+
+.molar-caco3-left > * {
+  flex-shrink: 0;
 }
 
 
@@ -195,16 +245,18 @@
 
 .molar-caco3-heading h1 {
   margin:
-    0 0 18px;
+    0
+    0
+    clamp(7px, 2.2cqh, 18px);
 
-  color:
-    #31247f;
+  color: #31247f;
 
   font-size:
-    25px;
+    clamp(16px, 3.1cqh, 25px);
 
-  font-weight:
-    900;
+  font-weight: 900;
+
+  line-height: 1.25;
 }
 
 
@@ -215,22 +267,24 @@
 .molar-caco3-reading {
   width: 100%;
 
-  min-height: 100px;
+  min-height:
+    clamp(60px, 12.5cqh, 100px);
 
   display: flex;
   align-items: center;
 
-  gap: 28px;
+  gap:
+    clamp(10px, 3.5cqh, 28px);
 
   padding:
-    17px 28px;
+    clamp(7px, 2.1cqh, 17px)
+    clamp(10px, 2cqw, 28px);
 
   border:
-    2px solid
-    #d4c2ff;
+    2px solid #d4c2ff;
 
   border-radius:
-    24px;
+    clamp(12px, 3cqh, 24px);
 
   background:
     linear-gradient(
@@ -239,8 +293,7 @@
       #fbf9ff
     );
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 }
 
 
@@ -249,8 +302,11 @@
 ========================================== */
 
 .molar-caco3-icon {
-  width: 76px;
-  height: 76px;
+  width:
+    clamp(38px, 9.5cqh, 76px);
+
+  height:
+    clamp(38px, 9.5cqh, 76px);
 
   flex-shrink: 0;
 
@@ -268,19 +324,15 @@
     );
 }
 
-
 .molar-caco3-icon span {
-  color:
-    #ffffff;
+  color: #ffffff;
 
   font-size:
-    39px;
+    clamp(20px, 4.8cqh, 39px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  line-height:
-    1;
+  line-height: 1;
 }
 
 
@@ -290,16 +342,16 @@
 
 .molar-caco3-small-label {
   margin:
-    0 0 5px;
+    0
+    0
+    clamp(2px, 0.6cqh, 5px);
 
-  color:
-    #715bb0;
+  color: #715bb0;
 
   font-size:
-    15px;
+    clamp(11px, 1.9cqh, 15px);
 
-  font-weight:
-    800;
+  font-weight: 800;
 }
 
 
@@ -310,23 +362,18 @@
 .molar-caco3-reading h2 {
   margin: 0;
 
-  color:
-    #37228f;
+  color: #37228f;
 
   font-size:
-    40px;
+    clamp(26px, 5cqh, 40px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  line-height:
-    1;
+  line-height: 1;
 }
 
-
 .molar-caco3-reading h2 span {
-  font-size:
-    0.45em;
+  font-size: 0.45em;
 }
 
 
@@ -335,18 +382,20 @@
 ========================================== */
 
 .molar-caco3-explanation {
+  width: 100%;
+
   margin-top:
-    18px;
+    clamp(8px, 2.2cqh, 18px);
 
   padding:
-    18px 24px;
+    clamp(8px, 2.2cqh, 18px)
+    clamp(10px, 1.8cqw, 24px);
 
   border:
-    2px solid
-    #ddd1fa;
+    2px solid #ddd1fa;
 
   border-radius:
-    20px;
+    clamp(10px, 2.5cqh, 20px);
 
   background:
     linear-gradient(
@@ -355,8 +404,7 @@
       #f4f0ff
     );
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 }
 
 
@@ -366,15 +414,19 @@
 
 .molar-caco3-explanation-title {
   display: flex;
+
   align-items: center;
 
-  gap: 14px;
+  gap:
+    clamp(6px, 1.7cqh, 14px);
 }
 
-
 .molar-caco3-info-icon {
-  width: 40px;
-  height: 40px;
+  width:
+    clamp(24px, 5cqh, 40px);
+
+  height:
+    clamp(24px, 5cqh, 40px);
 
   flex-shrink: 0;
 
@@ -391,31 +443,27 @@
       #5d3fc2
     );
 
-  color:
-    #ffffff;
+  color: #ffffff;
 
   font-size:
-    23px;
+    clamp(15px, 2.9cqh, 23px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  font-family:
-    serif;
+  font-family: serif;
 }
-
 
 .molar-caco3-explanation-title h2 {
   margin: 0;
 
-  color:
-    #33237e;
+  color: #33237e;
 
   font-size:
-    22px;
+    clamp(14px, 2.7cqh, 22px);
 
-  font-weight:
-    900;
+  font-weight: 900;
+
+  line-height: 1.25;
 }
 
 
@@ -425,23 +473,21 @@
 
 .molar-caco3-explanation > p {
   margin:
-    14px 0
-    15px 54px;
+    clamp(5px, 1.7cqh, 14px)
+    0
+    clamp(6px, 1.8cqh, 15px)
+    var(--calculation-indent);
 
-  max-width:
-    540px;
+  max-width: 540px;
 
-  color:
-    #5d6d80;
+  color: #5d6d80;
 
   font-size:
-    16px;
+    clamp(11px, 2cqh, 16px);
 
-  font-weight:
-    600;
+  font-weight: 600;
 
-  line-height:
-    1.5;
+  line-height: 1.5;
 }
 
 
@@ -451,17 +497,14 @@
 
 .molar-caco3-divider {
   width:
-    calc(
-      100% - 54px
-    );
+    calc(100% - var(--calculation-indent));
 
   height: 2px;
 
   margin-left:
-    54px;
+    var(--calculation-indent);
 
-  background-color:
-    #dfd5f5;
+  background-color: #dfd5f5;
 }
 
 
@@ -471,27 +514,22 @@
 
 .molar-caco3-calculation {
   margin-top:
-    16px;
+    clamp(6px, 2cqh, 16px);
 
   margin-left:
-    54px;
+    var(--calculation-indent);
 
   padding:
-    14px 16px;
+    clamp(6px, 1.7cqh, 14px)
+    clamp(7px, 2cqh, 16px);
 
   border-radius:
-    14px;
+    clamp(7px, 1.7cqh, 14px);
 
   background-color:
-    rgba(
-      255,
-      255,
-      255,
-      0.72
-    );
+    rgba(255, 255, 255, 0.72);
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 }
 
 
@@ -501,43 +539,40 @@
 
 .molar-caco3-calculation-row {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  gap: 20px;
+  gap:
+    clamp(6px, 2.5cqh, 20px);
 
   padding:
-    7px 0;
+    clamp(3px, 0.9cqh, 7px)
+    0;
 
-  color:
-    #5d6d80;
+  color: #5d6d80;
 
   font-size:
-    16px;
+    clamp(11px, 2cqh, 16px);
 
-  font-weight:
-    700;
+  font-weight: 700;
 }
-
 
 .molar-caco3-calculation-row span {
-  min-width:
-    0;
+  min-width: 0;
 }
 
-
 .molar-caco3-calculation-row strong {
-  flex-shrink:
-    0;
+  flex-shrink: 0;
 
-  color:
-    #37228f;
+  color: #37228f;
 
   font-size:
-    18px;
+    clamp(13px, 2.2cqh, 18px);
 
-  font-weight:
-    900;
+  font-weight: 900;
+
+  white-space: nowrap;
 }
 
 
@@ -548,23 +583,18 @@
 .molar-caco3-minus {
   margin: 0;
 
-  padding-right:
-    3px;
+  padding-right: 3px;
 
-  color:
-    #7655db;
+  color: #7655db;
 
   font-size:
-    27px;
+    clamp(17px, 3.4cqh, 27px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  line-height:
-    1;
+  line-height: 1;
 
-  text-align:
-    right;
+  text-align: right;
 }
 
 
@@ -574,50 +604,45 @@
 
 .molar-caco3-result {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  gap: 20px;
+  gap:
+    clamp(6px, 2.5cqh, 20px);
 
   margin-top:
-    6px;
+    clamp(3px, 0.7cqh, 6px);
 
   padding-top:
-    12px;
+    clamp(5px, 1.5cqh, 12px);
 
   border-top:
-    2px solid
-    #d9cdf5;
+    2px solid #d9cdf5;
 
-  color:
-    #33237e;
+  color: #33237e;
 
   font-size:
-    17px;
+    clamp(12px, 2.1cqh, 17px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 }
-
 
 .molar-caco3-result span {
-  min-width:
-    0;
+  min-width: 0;
 }
 
-
 .molar-caco3-result strong {
-  flex-shrink:
-    0;
+  flex-shrink: 0;
 
-  color:
-    #37228f;
+  color: #37228f;
 
   font-size:
-    23px;
+    clamp(15px, 2.9cqh, 23px);
 
-  font-weight:
-    900;
+  font-weight: 900;
+
+  white-space: nowrap;
 }
 
 
@@ -626,20 +651,26 @@
 ========================================== */
 
 .molar-caco3-button {
+  flex-shrink: 0;
+
   width:
-    210px;
+    min(
+      clamp(110px, 17cqw, 210px),
+      100%
+    );
 
   min-height:
-    52px;
+    clamp(36px, 6.5cqh, 52px);
 
   margin-top:
-    18px;
+    clamp(8px, 2.2cqh, 18px);
 
-  border:
-    none;
+  padding: 5px 12px;
+
+  border: none;
 
   border-radius:
-    20px;
+    clamp(10px, 2.5cqh, 20px);
 
   background:
     linear-gradient(
@@ -648,26 +679,21 @@
       #33207e
     );
 
-  color:
-    #ffffff;
+  color: #ffffff;
 
-  font-family:
-    inherit;
+  font-family: inherit;
 
   font-size:
-    18px;
+    clamp(13px, 2.2cqh, 18px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 
-  cursor:
-    pointer;
+  cursor: pointer;
 
   transition:
     transform 0.25s ease,
     box-shadow 0.25s ease;
 }
-
 
 .molar-caco3-button:hover {
   transform:
@@ -675,14 +701,8 @@
 
   box-shadow:
     0 10px 20px
-    rgba(
-      57,
-      32,
-      137,
-      0.24
-    );
+    rgba(57, 32, 137, 0.24);
 }
-
 
 .molar-caco3-button:active {
   transform:
@@ -697,17 +717,17 @@
 .molar-caco3-right {
   position: relative;
 
-  width: 45%;
+  flex: 1 1 0;
 
   min-width: 0;
   min-height: 0;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 }
 
 
@@ -716,22 +736,19 @@
 ========================================== */
 
 .molar-caco3-right > img {
+  display: block;
+
   width: 80%;
   height: 80%;
 
-  object-fit:
-    contain;
+  min-height: 0;
+
+  object-fit: contain;
 
   filter:
     drop-shadow(
-      0 14px
-      14px
-      rgba(
-        58,
-        54,
-        78,
-        0.14
-      )
+      0 14px 14px
+      rgba(58, 54, 78, 0.14)
     );
 }
 
@@ -741,37 +758,35 @@
 ========================================== */
 
 .molar-caco3-reading-label {
+  --connecting-line-width:
+    clamp(20px, 6.5cqh, 52px);
+
   position: absolute;
 
   top: 42%;
   right: 0;
 
   min-width:
-    175px;
+    clamp(100px, 21.8cqh, 175px);
+
+  max-width: 90%;
 
   padding:
-    12px 16px;
+    clamp(5px, 1.5cqh, 12px)
+    clamp(7px, 2cqh, 16px);
 
   border:
-    2px solid
-    #8b65e6;
+    2px solid #8b65e6;
 
   border-radius:
-    14px;
+    clamp(7px, 1.7cqh, 14px);
 
   background-color:
-    rgba(
-      255,
-      255,
-      255,
-      0.96
-    );
+    rgba(255, 255, 255, 0.96);
 
-  text-align:
-    center;
+  text-align: center;
 
-  box-sizing:
-    border-box;
+  box-sizing: border-box;
 }
 
 
@@ -788,13 +803,11 @@
   right: 100%;
 
   width:
-    52px;
+    var(--connecting-line-width);
 
-  height:
-    2px;
+  height: 2px;
 
-  background-color:
-    #8b65e6;
+  background-color: #8b65e6;
 
   transform:
     translateY(-50%);
@@ -813,21 +826,17 @@
   top: 50%;
 
   right:
-    calc(
-      100% + 47px
-    );
+    calc(var(--connecting-line-width) + 100% - 5px);
 
   width:
-    10px;
+    clamp(6px, 1.2cqh, 10px);
 
   height:
-    10px;
+    clamp(6px, 1.2cqh, 10px);
 
-  border-radius:
-    50%;
+  border-radius: 50%;
 
-  background-color:
-    #8b65e6;
+  background-color: #8b65e6;
 
   transform:
     translateY(-50%);
@@ -839,49 +848,39 @@
 ========================================== */
 
 .molar-caco3-reading-label p {
-  margin:
-    0 0 4px;
+  margin: 0 0 4px;
 
-  color:
-    #5b448f;
+  color: #5b448f;
 
   font-size:
-    14px;
+    clamp(10px, 1.7cqh, 14px);
 
-  font-weight:
-    700;
+  font-weight: 700;
 }
-
 
 .molar-caco3-reading-label h2 {
   margin: 0;
 
-  color:
-    #37228f;
+  color: #37228f;
 
   font-size:
-    21px;
+    clamp(14px, 2.6cqh, 21px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 }
 
-
 .molar-caco3-reading-label strong {
-  display:
-    block;
+  display: block;
 
   margin-top:
-    5px;
+    clamp(2px, 0.6cqh, 5px);
 
-  color:
-    #37228f;
+  color: #37228f;
 
   font-size:
-    18px;
+    clamp(12px, 2.2cqh, 18px);
 
-  font-weight:
-    900;
+  font-weight: 900;
 }
 
 
@@ -893,25 +892,30 @@
   position: absolute;
 
   top: 50%;
-  right: -62px;
+
+  right:
+    calc(-1 * var(--side-width));
 
   z-index: 5;
 
-  width: 62px;
-  height: 140px;
+  width: var(--side-width);
+
+  height: var(--side-height);
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   padding: 0;
 
-  border:
-    none;
+  border: none;
 
   border-radius:
-    0 24px
-    24px 0;
+    0
+    clamp(12px, 3cqh, 24px)
+    clamp(12px, 3cqh, 24px)
+    0;
 
   background:
     linear-gradient(
@@ -920,8 +924,7 @@
       #ffc447
     );
 
-  cursor:
-    pointer;
+  cursor: pointer;
 
   transform:
     translateY(-50%);
@@ -934,415 +937,737 @@
 
 .molar-caco3-side-container img {
   width:
-    34px;
+    clamp(19px, 4.2cqh, 34px);
 
   height:
-    34px;
+    clamp(19px, 4.2cqh, 34px);
 
-  object-fit:
-    contain;
+  object-fit: contain;
 
-  pointer-events:
-    none;
+  pointer-events: none;
 }
-
 
 .molar-caco3-overlay-closed
 .molar-caco3-side-container {
-  pointer-events:
-    auto;
+  pointer-events: auto;
 }
 
 
 /* ==========================================
-   SHORT HEIGHT
+   SCROLLBAR
 ========================================== */
 
-@media (
-  max-height: 760px
-) {
+.molar-caco3-left::-webkit-scrollbar,
+.molar-caco3-inner::-webkit-scrollbar {
+  width: 5px;
+}
+
+.molar-caco3-left::-webkit-scrollbar-track,
+.molar-caco3-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.molar-caco3-left::-webkit-scrollbar-thumb,
+.molar-caco3-inner::-webkit-scrollbar-thumb {
+  background: #c9b7f5;
+
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   CONTAINER — SHORT DESKTOP
+========================================== */
+
+@container lab (max-height: 780px) {
 
   .molar-caco3-overlay {
-    padding-top:
-      12px;
+    --panel-padding: 12px;
 
-    padding-bottom:
-      12px;
+    --label-height:
+      clamp(36px, 8cqh, 60px);
   }
-
 
   .molar-caco3-wrapper {
-    height:
-      calc(
-        100vh - 24px
-      );
+    height: 100%;
   }
-
 
   .molar-caco3-inner {
-    padding-top:
-      58px;
+    padding-bottom: 12px;
   }
-
-
-  .molar-caco3-label {
-    height:
-      60px;
-  }
-
-
-  .molar-caco3-label h1 {
-    font-size:
-      24px;
-  }
-
 
   .molar-caco3-heading h1 {
-    margin-bottom:
-      12px;
+    margin-bottom: 12px;
 
     font-size:
-      22px;
+      clamp(17px, 3cqh, 22px);
   }
-
 
   .molar-caco3-reading {
     min-height:
-      95px;
-
-    padding:
-      12px 22px;
+      clamp(60px, 12cqh, 95px);
   }
-
 
   .molar-caco3-icon {
     width:
-      62px;
+      clamp(38px, 8.5cqh, 62px);
 
     height:
-      62px;
+      clamp(38px, 8.5cqh, 62px);
   }
-
-
-  .molar-caco3-icon span {
-    font-size:
-      32px;
-  }
-
-
-  .molar-caco3-reading h2 {
-    font-size:
-      58px;
-  }
-
 
   .molar-caco3-explanation {
-    margin-top:
-      12px;
-
-    padding:
-      13px 20px;
+    margin-top: 12px;
   }
-
-
-  .molar-caco3-explanation-title h2 {
-    font-size:
-      19px;
-  }
-
-
-  .molar-caco3-explanation > p {
-    margin-top:
-      9px;
-
-    margin-bottom:
-      9px;
-
-    font-size:
-      14px;
-  }
-
-
-  .molar-caco3-calculation {
-    margin-top:
-      10px;
-
-    padding:
-      10px 14px;
-  }
-
-
-  .molar-caco3-calculation-row {
-    padding:
-      4px 0;
-
-    font-size:
-      14px;
-  }
-
-
-  .molar-caco3-calculation-row strong {
-    font-size:
-      16px;
-  }
-
-
-  .molar-caco3-result {
-    padding-top:
-      8px;
-
-    font-size:
-      15px;
-  }
-
-
-  .molar-caco3-result strong {
-    font-size:
-      19px;
-  }
-
 
   .molar-caco3-button {
-    min-height:
-      45px;
-
-    margin-top:
-      12px;
+    margin-top: 12px;
   }
+
 }
 
 
 /* ==========================================
-   TABLET
+   CONTAINER — TABLET
 ========================================== */
 
-@media (
-  max-width: 1050px
-) {
-
-  .molar-caco3-overlay {
-    padding-right:
-      72px;
-  }
-
+@container lab (max-width: 1200px) {
 
   .molar-caco3-wrapper {
-    width:
-      100%;
+    width: 85cqw;
   }
-
 
   .molar-caco3-inner {
-    display:
-      flex;
-
-    flex-direction:
-      row;
-
-    padding-right:
-      18px;
-
-    padding-left:
-      18px;
+    padding-inline: 18px;
   }
-
 
   .molar-caco3-left {
-    width:
-      58%;
+    flex: 1.35 1 0;
 
-    padding-right:
-      10px;
-
-    padding-left:
-      10px;
+    padding-inline: 10px;
   }
-
 
   .molar-caco3-right {
-    width:
-      42%;
+    flex: 1 1 0;
   }
 
+}
 
-  .molar-caco3-reading {
-    gap:
-      20px;
 
-    padding-right:
-      20px;
+/* ==========================================
+   CONTAINER — SMALL TABLET
+========================================== */
 
-    padding-left:
-      20px;
+@container lab (max-width: 1050px) {
+
+  .molar-caco3-wrapper {
+    width: 92cqw;
+
+    max-width: 100%;
   }
 
+  .molar-caco3-inner {
+    padding-inline: 15px;
+
+    gap: 10px;
+  }
+
+  .molar-caco3-left {
+    flex: 1.4 1 0;
+
+    padding-inline: 5px;
+  }
+
+  .molar-caco3-right {
+    flex: 1 1 0;
+  }
 
   .molar-caco3-reading-label {
-    display:
-      none;
+    display: none;
   }
-
 
   .molar-caco3-right > img {
-    width:
-      100%;
-
-    height:
-      88%;
+    width: 100%;
+    height: 88%;
   }
+
 }
 
 
 /* ==========================================
-   MOBILE
+   CONTAINER — SHORT LANDSCAPE
 ========================================== */
 
-@media (
-  max-width: 760px
-) {
+@container lab (max-height: 650px) {
 
   .molar-caco3-overlay {
-    padding:
-      12px
-      60px
-      12px
-      12px;
-  }
+    --panel-padding: 8px;
 
+    --panel-border: 6px;
+
+    --label-height:
+      clamp(32px, 8.5cqh, 52px);
+
+    --calculation-indent: 0px;
+  }
 
   .molar-caco3-wrapper {
-    height:
-      calc(
-        100vh - 24px
-      );
+    width: 82cqw;
 
-    border-width:
-      7px;
+    height: 100%;
+
+    border-radius: 18px;
   }
-
 
   .molar-caco3-inner {
-    display:
-      flex;
-
-    flex-direction:
-      column;
-
     padding:
-      58px
+      calc(var(--label-height) + 3px)
       15px
-      18px;
-
-    overflow-y:
-      auto;
+      10px;
   }
-
 
   .molar-caco3-left {
-    width:
-      100%;
+    padding: 4px 7px;
+  }
+
+  .molar-caco3-heading h1 {
+    margin-bottom: 8px;
+  }
+
+  .molar-caco3-reading {
+    padding: 8px 14px;
+
+    gap: 12px;
+  }
+
+  .molar-caco3-explanation {
+    margin-top: 8px;
+
+    padding: 9px 13px;
+  }
+
+  .molar-caco3-explanation > p {
+    margin-top: 7px;
+    margin-bottom: 7px;
+
+    line-height: 1.4;
+  }
+
+  .molar-caco3-calculation {
+    margin-top: 7px;
+
+    padding: 7px 10px;
+  }
+
+  .molar-caco3-button {
+    margin-top: 9px;
+
+    min-height: 38px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — MOBILE LANDSCAPE
+   ALSO APPLIES TO ROTATED PORTRAIT
+========================================== */
+
+@container lab (max-height: 480px) {
+
+  .molar-caco3-overlay {
+    --panel-border: 5px;
+
+    --panel-padding: 6px;
+
+    --label-height:
+      clamp(30px, 9cqh, 40px);
+
+    --side-width:
+      clamp(32px, 9cqh, 43px);
+
+    --side-height:
+      clamp(65px, 23cqh, 95px);
+
+    --calculation-indent: 0px;
+  }
+
+  /* ========================================
+     WRAPPER
+  ======================================== */
+
+  .molar-caco3-wrapper {
+    width: 92cqw;
+
+    height: 100%;
+
+    max-height: 100%;
+
+    padding: 4px;
+
+    border-radius: 12px;
+  }
+
+  /* ========================================
+     INNER
+  ======================================== */
+
+  .molar-caco3-inner {
+    flex-direction: row;
+
+    gap: 8px;
 
     padding:
-      5px;
+      calc(var(--label-height) + 2px)
+      9px
+      7px;
+
+    border-radius: 8px;
   }
 
-
-  .molar-caco3-right {
-    width:
-      100%;
-
-    min-height:
-      260px;
-
-    margin-top:
-      12px;
-  }
-
+  /* ========================================
+     TOP LABEL
+  ======================================== */
 
   .molar-caco3-label {
-    width:
-      290px;
+    width: min(290px, 75%);
 
-    height:
-      58px;
+    border-radius:
+      0 0 16px 16px;
   }
-
 
   .molar-caco3-label h1 {
     font-size:
-      20px;
+      clamp(14px, 4.3cqh, 19px);
   }
 
+  /* ========================================
+     LEFT SIDE
+  ======================================== */
+
+  .molar-caco3-left {
+    flex: 1.45 1 0;
+
+    min-height: 0;
+
+    padding: 3px 5px;
+
+    overflow-y: auto;
+  }
 
   .molar-caco3-heading h1 {
+    margin-bottom: 6px;
+
     font-size:
-      21px;
+      clamp(14px, 3.9cqh, 19px);
+
+    line-height: 1.2;
   }
 
+  /* ========================================
+     MAIN READING
+  ======================================== */
 
   .molar-caco3-reading {
     min-height:
-      90px;
+      clamp(48px, 15cqh, 65px);
+
+    padding: 6px 10px;
+
+    gap: 10px;
+
+    border-radius: 12px;
   }
 
+  .molar-caco3-icon {
+    width:
+      clamp(30px, 10cqh, 43px);
+
+    height:
+      clamp(30px, 10cqh, 43px);
+  }
+
+  .molar-caco3-icon span {
+    font-size:
+      clamp(18px, 5.6cqh, 24px);
+  }
+
+  .molar-caco3-small-label {
+    margin-bottom: 2px;
+
+    font-size:
+      clamp(10px, 2.9cqh, 12px);
+  }
 
   .molar-caco3-reading h2 {
     font-size:
-      52px;
+      clamp(23px, 7cqh, 32px);
   }
 
+  /* ========================================
+     EXPLANATION
+  ======================================== */
+
+  .molar-caco3-explanation {
+    margin-top: 7px;
+
+    padding: 7px 10px;
+
+    border-radius: 12px;
+  }
+
+  .molar-caco3-explanation-title {
+    gap: 7px;
+  }
+
+  .molar-caco3-info-icon {
+    width: 25px;
+    height: 25px;
+
+    font-size: 15px;
+  }
+
+  .molar-caco3-explanation-title h2 {
+    font-size:
+      clamp(13px, 3.7cqh, 17px);
+  }
 
   .molar-caco3-explanation > p {
-    margin-left:
-      0;
-  }
+    margin: 5px 0 6px;
 
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.35;
+  }
 
   .molar-caco3-divider {
-    width:
-      100%;
+    width: 100%;
 
-    margin-left:
-      0;
+    margin-left: 0;
   }
 
+  /* ========================================
+     CALCULATION
+  ======================================== */
 
   .molar-caco3-calculation {
-    margin-left:
-      0;
+    margin-top: 5px;
+    margin-left: 0;
+
+    padding: 5px 8px;
+
+    border-radius: 8px;
   }
 
+  .molar-caco3-calculation-row {
+    gap: 8px;
+
+    padding: 3px 0;
+
+    font-size:
+      clamp(11px, 3cqh, 13px);
+  }
+
+  .molar-caco3-calculation-row strong {
+    font-size:
+      clamp(12px, 3.5cqh, 15px);
+  }
+
+  .molar-caco3-minus {
+    font-size: 17px;
+  }
+
+  .molar-caco3-result {
+    gap: 8px;
+
+    margin-top: 3px;
+    padding-top: 5px;
+
+    font-size:
+      clamp(12px, 3.2cqh, 14px);
+  }
+
+  .molar-caco3-result strong {
+    font-size:
+      clamp(14px, 4cqh, 18px);
+  }
+
+  /* ========================================
+     CONTINUE BUTTON
+  ======================================== */
+
+  .molar-caco3-button {
+    width:
+      min(150px, 100%);
+
+    min-height: 34px;
+
+    margin-top: 8px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+  }
+
+  /* ========================================
+     RIGHT SIDE
+  ======================================== */
+
+  .molar-caco3-right {
+    flex: 1 1 0;
+
+    min-height: 0;
+  }
 
   .molar-caco3-right > img {
-    width:
-      80%;
+    width: 100%;
+    height: 95%;
 
-    height:
-      260px;
+    object-fit: contain;
+
+    filter:
+      drop-shadow(
+        0 7px 7px
+        rgba(58, 54, 78, 0.14)
+      );
   }
 
+  .molar-caco3-reading-label {
+    display: none;
+  }
+
+  /* ========================================
+     SIDE BUTTON
+  ======================================== */
 
   .molar-caco3-side-container {
-    right:
-      -50px;
-
-    width:
-      50px;
-
-    height:
-      110px;
-
     border-radius:
-      0 18px
-      18px 0;
+      0 14px 14px 0;
   }
-
 
   .molar-caco3-side-container img {
-    width:
-      28px;
+    width: 21px;
+    height: 21px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — VERY SHORT MOBILE LANDSCAPE
+========================================== */
+
+@container lab (max-height: 360px) {
+
+  .molar-caco3-overlay {
+    --panel-padding: 4px;
+
+    --panel-border: 4px;
+
+    --label-height: 29px;
+
+    --side-width: 32px;
+
+    --side-height: 65px;
+  }
+
+  .molar-caco3-wrapper {
+    width: 94cqw;
+
+    padding: 3px;
+
+    border-radius: 10px;
+  }
+
+  .molar-caco3-inner {
+    padding:
+      calc(var(--label-height) + 2px)
+      7px
+      5px;
+
+    gap: 5px;
+  }
+
+  .molar-caco3-label h1 {
+    font-size: 14px;
+  }
+
+  .molar-caco3-heading h1 {
+    font-size: 14px;
+
+    margin-bottom: 5px;
+  }
+
+  .molar-caco3-reading {
+    min-height: 45px;
+
+    padding: 5px 8px;
+  }
+
+  .molar-caco3-icon {
+    width: 30px;
+    height: 30px;
+  }
+
+  .molar-caco3-reading h2 {
+    font-size: 24px;
+  }
+
+  .molar-caco3-explanation {
+    margin-top: 5px;
+
+    padding: 6px 8px;
+  }
+
+  .molar-caco3-explanation-title h2 {
+    font-size: 13px;
+  }
+
+  .molar-caco3-explanation > p {
+    font-size: 11px;
+  }
+
+  .molar-caco3-calculation {
+    padding: 4px 7px;
+  }
+
+  .molar-caco3-calculation-row {
+    padding: 2px 0;
+  }
+
+  .molar-caco3-button {
+    min-height: 32px;
+
+    margin-top: 6px;
+
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — NARROW WIDTH
+   SINGLE COLUMN FALLBACK
+========================================== */
+
+@container lab (max-width: 600px) {
+
+  .molar-caco3-wrapper {
+    width: 100%;
+
+    height: 100%;
+  }
+
+  .molar-caco3-inner {
+    flex-direction: column;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    touch-action: pan-y;
+
+    padding-inline: 10px;
+  }
+
+  .molar-caco3-left {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    min-height: auto;
+
+    overflow: visible;
+
+    padding: 5px;
+  }
+
+  .molar-caco3-right {
+    flex: 0 0 auto;
+
+    width: 100%;
 
     height:
-      28px;
+      clamp(160px, 40cqh, 260px);
+
+    margin-top: 8px;
   }
+
+  .molar-caco3-right > img {
+    width: 90%;
+    height: 100%;
+  }
+
+  .molar-caco3-reading-label {
+    display: none;
+  }
+
+  .molar-caco3-explanation > p {
+    margin-left: 0;
+  }
+
+  .molar-caco3-divider {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .molar-caco3-calculation {
+    margin-left: 0;
+  }
+
+  .molar-caco3-button {
+    width: 100%;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — VERY NARROW WIDTH
+========================================== */
+
+@container lab (max-width: 380px) {
+
+  .molar-caco3-inner {
+    padding-inline: 6px;
+  }
+
+  .molar-caco3-label {
+    width: 90%;
+  }
+
+  .molar-caco3-label h1 {
+    font-size: 14px;
+  }
+
+  .molar-caco3-heading h1 {
+    font-size: 15px;
+  }
+
+  .molar-caco3-reading {
+    gap: 8px;
+
+    padding: 7px;
+  }
+
+  .molar-caco3-explanation {
+    padding: 7px;
+  }
+
+  .molar-caco3-calculation-row {
+    gap: 5px;
+
+    font-size: 11px;
+  }
+
+  .molar-caco3-result {
+    gap: 5px;
+
+    font-size: 12px;
+  }
+
 }

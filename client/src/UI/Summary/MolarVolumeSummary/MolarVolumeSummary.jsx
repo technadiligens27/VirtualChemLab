@@ -1,7 +1,7 @@
 import {
   useLayoutEffect,
   useRef,
-  useState,
+  useState,useEffect
 } from "react"
 
 import {
@@ -33,6 +33,28 @@ const MolarVolumeSummary = ({
     setIsSummaryOpen,
   ] = useState(true)
 
+  // =========================================================
+// PROTECT SUMMARY SCROLLING
+// =========================================================
+
+useEffect(() => {
+  const summary = summaryRef.current
+
+  if (!summary || !isSummaryOpen) return
+
+  const handleWheel = (event) => {
+    event.stopPropagation()
+  }
+
+  summary.addEventListener("wheel", handleWheel, {
+    passive: true,
+  })
+
+  return () => {
+    summary.removeEventListener("wheel", handleWheel)
+  }
+}, [isSummaryOpen])
+
   const molesOfCalciumCarbonate =
     calciumCarbonateMass / 100
 
@@ -44,18 +66,18 @@ const MolarVolumeSummary = ({
     molarVolumeCm3 / 1000
 
   const getClosedPosition = () => {
-    const summary =
-      summaryRef.current
+      const summary =
+        summaryRef.current
 
-    if (!summary) {
-      return 0
+      if (!summary) {
+        return 0
+      }
+
+      return -(
+        summary.offsetLeft +
+        summary.offsetWidth
+      )
     }
-
-    return -(
-      window.innerWidth / 2 +
-      summary.offsetWidth / 2
-    )
-  }
 
   // =========================================================
   // INITIAL SLIDE IN

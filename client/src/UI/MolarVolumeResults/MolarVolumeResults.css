@@ -3,6 +3,14 @@
 ========================================== */
 
 .Molar-results-overlay {
+  --panel-border: clamp(5px, 1.1cqh, 9px);
+  --panel-padding: clamp(6px, 2cqh, 20px);
+
+  --label-height: clamp(34px, 8.5cqh, 68px);
+
+  --side-width: clamp(32px, 7.5cqh, 62px);
+  --side-height: clamp(65px, 18cqh, 140px);
+
   position: fixed;
   inset: 0;
   z-index: 99999;
@@ -14,9 +22,15 @@
   width: 100%;
   height: 100%;
 
-  padding: 20px 20px 20px 20px;
+  padding:
+    var(--panel-padding)
+    calc(var(--side-width) + var(--panel-padding))
+    var(--panel-padding)
+    var(--panel-padding);
 
   box-sizing: border-box;
+
+  overflow: hidden;
 
   font-family: "Nunito", sans-serif;
 
@@ -25,18 +39,28 @@
     backdrop-filter 0.4s ease;
 }
 
+.Molar-results-overlay *,
+.Molar-results-overlay *::before,
+.Molar-results-overlay *::after {
+  box-sizing: border-box;
+}
+
 .Molar-results-overlay-open {
   background-color: rgba(31, 20, 50, 0.25);
+
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
 
 .Molar-results-overlay-closed {
   background-color: transparent;
+
   backdrop-filter: blur(0);
   -webkit-backdrop-filter: blur(0);
+
   pointer-events: none;
 }
+
 
 /* ==========================================
    WRAPPER
@@ -45,31 +69,90 @@
 .Molar-results-wrapper {
   position: relative;
 
-  width: min(1050px, 72vw);
+  width: min(1050px, 72cqw);
 
-  padding: 8px;
+  height: auto;
 
-  border: 9px solid #ffc94d;
-  border-radius: 22px;
+  max-width: 100%;
+  max-height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    clamp(4px, 1cqh, 8px);
+
+  border:
+    var(--panel-border)
+    solid #ffc94d;
+
+  border-radius:
+    clamp(12px, 2.7cqh, 22px);
 
   background-color: #fffaf3;
 
   box-sizing: border-box;
+
+  overflow: visible;
 }
+
+
+/* ==========================================
+   INNER
+========================================== */
 
 .Molar-results-inner {
   width: 100%;
-  max-height: 90vh;
 
-  padding: 20px 38px 28px;
+  flex: 1 1 auto;
 
-  border-radius: 15px;
+  min-width: 0;
+  min-height: 0;
+
+  max-height: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    clamp(8px, 2cqh, 20px)
+    clamp(12px, 2.8cqw, 38px)
+    clamp(10px, 3.5cqh, 28px);
+
+  margin-top:
+    calc(
+      var(--label-height) -
+      var(--panel-border)
+    );
+
+  border-radius:
+    clamp(8px, 1.8cqh, 15px);
 
   background-color: #ffffff;
 
   box-sizing: border-box;
+
   overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #c9b7f5
+    transparent;
 }
+
+.Molar-results-inner > * {
+  flex-shrink: 0;
+}
+
 
 /* ==========================================
    TITLE LABEL
@@ -77,22 +160,38 @@
 
 .Molar-results-label {
   position: absolute;
-  top: -9px;
+
+  top:
+    calc(-1 * var(--panel-border));
+
   left: 50%;
   z-index: 2;
 
-  width: 390px;
-  height: 68px;
+  width: min(390px, 75%);
+
+  height: var(--label-height);
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  border-radius: 0 0 32px 32px;
+  padding-inline: 8px;
 
-  background: linear-gradient(135deg, #ffd35f, #ffc447);
+  border-radius:
+    0
+    0
+    clamp(15px, 4cqh, 32px)
+    clamp(15px, 4cqh, 32px);
 
-  transform: translateX(-50%);
+  background:
+    linear-gradient(
+      135deg,
+      #ffd35f,
+      #ffc447
+    );
+
+  transform:
+    translateX(-50%);
 }
 
 .Molar-results-label h1 {
@@ -100,10 +199,16 @@
 
   color: #2f2386;
 
-  font-size: 27px;
+  font-size:
+    clamp(15px, 3.4cqh, 27px);
+
   font-weight: 900;
+
   text-align: center;
+
+  line-height: 1.2;
 }
+
 
 /* ==========================================
    HEADING
@@ -111,22 +216,36 @@
 
 .Molar-results-heading {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  gap: 28px;
+  gap:
+    clamp(8px, 3.5cqh, 28px);
 
-  margin-bottom: 5px;
+  margin-bottom:
+    clamp(5px, 1cqh, 8px);
+}
+
+.Molar-results-heading > div:first-child {
+  min-width: 0;
 }
 
 .Molar-results-heading p {
-  margin: 0 0 4px;
+  margin:
+    0
+    0
+    clamp(2px, 0.5cqh, 4px);
 
   color: #8066bf;
 
-  font-size: 14px;
+  font-size:
+    clamp(10px, 1.8cqh, 14px);
+
   font-weight: 900;
+
   letter-spacing: 0.08em;
+
   text-transform: uppercase;
 }
 
@@ -135,24 +254,47 @@
 
   color: #31247f;
 
-  font-size: 28px;
+  font-size:
+    clamp(17px, 3.5cqh, 28px);
+
   font-weight: 900;
+
+  line-height: 1.25;
 }
 
+
+/* ==========================================
+   TRIAL COUNT
+========================================== */
+
 .Molar-results-trial-count {
-  min-width: 170px;
+  min-width:
+    clamp(100px, 21cqh, 170px);
+
+  flex-shrink: 0;
 
   display: flex;
   align-items: center;
 
-  gap: 12px;
+  gap:
+    clamp(6px, 1.5cqh, 12px);
 
-  padding: 10px 16px;
+  padding:
+    clamp(5px, 1.3cqh, 10px)
+    clamp(8px, 2cqh, 16px);
 
-  border: 2px solid #d4c2ff;
-  border-radius: 16px;
+  border:
+    2px solid #d4c2ff;
 
-  background: linear-gradient(135deg, #f1ecff, #fbf9ff);
+  border-radius:
+    clamp(8px, 2cqh, 16px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #f1ecff,
+      #fbf9ff
+    );
 
   box-sizing: border-box;
 }
@@ -160,18 +302,25 @@
 .Molar-results-trial-count strong {
   color: #432098;
 
-  font-size: 30px;
+  font-size:
+    clamp(21px, 3.8cqh, 30px);
+
   font-weight: 900;
+
   line-height: 1;
 }
 
 .Molar-results-trial-count span {
   color: #715bb0;
 
-  font-size: 13px;
+  font-size:
+    clamp(10px, 1.7cqh, 13px);
+
   font-weight: 800;
+
   line-height: 1.2;
 }
+
 
 /* ==========================================
    INFORMATION
@@ -181,20 +330,36 @@
   display: flex;
   align-items: center;
 
-  gap: 14px;
+  gap:
+    clamp(6px, 1.8cqh, 14px);
 
-  margin-bottom: 18px;
-  padding: 13px 18px;
+  margin-bottom:
+    clamp(7px, 2.2cqh, 18px);
 
-  border: 2px solid #ddd1fa;
-  border-radius: 16px;
+  padding:
+    clamp(6px, 1.6cqh, 13px)
+    clamp(8px, 2.2cqh, 18px);
 
-  background: linear-gradient(135deg, #fbfaff, #f4f0ff);
+  border:
+    2px solid #ddd1fa;
+
+  border-radius:
+    clamp(8px, 2cqh, 16px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #fbfaff,
+      #f4f0ff
+    );
 }
 
 .Molar-results-info-icon {
-  width: 35px;
-  height: 35px;
+  width:
+    clamp(23px, 4.4cqh, 35px);
+
+  height:
+    clamp(23px, 4.4cqh, 35px);
 
   flex-shrink: 0;
 
@@ -204,12 +369,20 @@
 
   border-radius: 50%;
 
-  background: linear-gradient(135deg, #7654dd, #5d3fc2);
+  background:
+    linear-gradient(
+      135deg,
+      #7654dd,
+      #5d3fc2
+    );
 
   color: #ffffff;
 
   font-family: serif;
-  font-size: 20px;
+
+  font-size:
+    clamp(14px, 2.5cqh, 20px);
+
   font-weight: 900;
 }
 
@@ -218,21 +391,37 @@
 
   color: #5d6d80;
 
-  font-size: 15px;
+  font-size:
+    clamp(11px, 1.9cqh, 15px);
+
   font-weight: 650;
+
   line-height: 1.45;
 }
+
+
+/* ==========================================
+   RESULTS TABLE CONTAINER
+========================================== */
+
+.Molar-results-table-container {
+  width: 100%;
+
+  min-width: 0;
+
+  border:
+    2px solid #d8cdf4;
+
+  border-radius:
+    clamp(9px, 2.5cqh, 20px);
+
+  overflow: hidden;
+}
+
 
 /* ==========================================
    RESULTS TABLE
 ========================================== */
-
-.Molar-results-table-container {
-  border: 2px solid #d8cdf4;
-  border-radius: 20px;
-
-  overflow: hidden;
-}
 
 .Molar-results-table {
   width: 100%;
@@ -242,16 +431,35 @@
   table-layout: fixed;
 }
 
-.Molar-results-table th {
-  padding: 15px 18px;
 
-  background: linear-gradient(135deg, #432098, #33207e);
+/* ==========================================
+   TABLE HEADER
+========================================== */
+
+.Molar-results-table th {
+  padding:
+    clamp(6px, 1.9cqh, 15px)
+    clamp(5px, 1.5cqw, 18px);
+
+  background:
+    linear-gradient(
+      135deg,
+      #432098,
+      #33207e
+    );
 
   color: #ffffff;
 
-  font-size: 16px;
+  font-size:
+    clamp(12px, 2cqh, 16px);
+
   font-weight: 900;
+
   text-align: center;
+
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
 }
 
 .Molar-results-table th:first-child {
@@ -265,20 +473,35 @@
 
   color: #ded3ff;
 
-  font-size: 12px;
+  font-size:
+    clamp(10px, 1.5cqh, 12px);
+
   font-weight: 700;
 }
 
-.Molar-results-table td {
-  padding: 11px 18px;
 
-  border-bottom: 1px solid #e3daf8;
+/* ==========================================
+   TABLE DATA
+========================================== */
+
+.Molar-results-table td {
+  padding:
+    clamp(4px, 1.4cqh, 11px)
+    clamp(5px, 1.5cqw, 18px);
+
+  border-bottom:
+    1px solid #e3daf8;
 
   color: #37228f;
 
-  font-size: 17px;
+  font-size:
+    clamp(13px, 2.1cqh, 17px);
+
   font-weight: 900;
+
   text-align: center;
+
+  line-height: 1.2;
 }
 
 .Molar-results-table tbody tr:nth-child(even) {
@@ -289,11 +512,20 @@
   border-bottom: none;
 }
 
+
+/* ==========================================
+   TRIAL NUMBER
+========================================== */
+
 .Molar-results-trial-number {
-  width: 31px;
-  height: 31px;
+  width:
+    clamp(22px, 3.9cqh, 31px);
+
+  height:
+    clamp(22px, 3.9cqh, 31px);
 
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
@@ -304,26 +536,43 @@
   color: #5d3fc2;
 }
 
+
 /* ==========================================
    FOOTER
 ========================================== */
 
 .Molar-results-footer {
   display: flex;
+
   align-items: center;
   justify-content: space-between;
 
-  gap: 24px;
+  gap:
+    clamp(8px, 3cqh, 24px);
 
-  margin-top: 20px;
+  margin-top:
+    clamp(8px, 2.5cqh, 20px);
+}
+
+
+/* ==========================================
+   NEXT STEP
+========================================== */
+
+.Molar-results-next-step {
+  min-width: 0;
 }
 
 .Molar-results-next-step span {
   color: #8066bf;
 
-  font-size: 12px;
+  font-size:
+    clamp(10px, 1.5cqh, 12px);
+
   font-weight: 900;
+
   letter-spacing: 0.08em;
+
   text-transform: uppercase;
 }
 
@@ -332,40 +581,68 @@
 
   color: #4f5f73;
 
-  font-size: 15px;
+  font-size:
+    clamp(11px, 1.9cqh, 15px);
+
   font-weight: 700;
+
+  line-height: 1.4;
 }
+
+
+/* ==========================================
+   ACTIONS
+========================================== */
 
 .Molar-results-actions {
   flex-shrink: 0;
 
   display: flex;
 
-  gap: 12px;
+  gap:
+    clamp(6px, 1.5cqh, 12px);
 }
+
+
+/* ==========================================
+   BUTTONS
+========================================== */
 
 .Molar-results-auto-button,
 .Molar-results-continue-button {
-  min-width: 165px;
-  min-height: 50px;
+  min-width:
+    clamp(95px, 13cqw, 165px);
 
-  padding: 10px 22px;
+  min-height:
+    clamp(34px, 6.3cqh, 50px);
 
-  border-radius: 18px;
+  padding:
+    clamp(5px, 1.3cqh, 10px)
+    clamp(9px, 2.7cqh, 22px);
+
+  border-radius:
+    clamp(9px, 2.2cqh, 18px);
 
   font-family: inherit;
-  font-size: 16px;
+
+  font-size:
+    clamp(12px, 2cqh, 16px);
+
   font-weight: 900;
+
+  line-height: 1.2;
 
   cursor: pointer;
 
   transition:
     transform 0.25s ease,
-    box-shadow 0.25s ease;
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
 }
 
 .Molar-results-auto-button {
-  border: 2px solid #7654dd;
+  border:
+    2px solid #7654dd;
 
   background-color: #ffffff;
 
@@ -375,16 +652,23 @@
 .Molar-results-continue-button {
   border: none;
 
-  background: linear-gradient(135deg, #432098, #33207e);
+  background:
+    linear-gradient(
+      135deg,
+      #432098,
+      #33207e
+    );
 
   color: #ffffff;
 }
 
-.Molar-results-auto-button:hover,
-.Molar-results-continue-button:hover {
+.Molar-results-auto-button:not(:disabled):hover,
+.Molar-results-continue-button:not(:disabled):hover {
   transform: translateY(-2px);
 
-  box-shadow: 0 10px 20px rgba(57, 32, 137, 0.2);
+  box-shadow:
+    0 10px 20px
+    rgba(57, 32, 137, 0.2);
 }
 
 .Molar-results-auto-button:active,
@@ -392,29 +676,56 @@
   transform: translateY(0);
 }
 
+.Molar-results-auto-button:disabled,
+.Molar-results-continue-button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+
+  box-shadow: none;
+}
+
+
 /* ==========================================
    SIDE TOGGLE BUTTON
 ========================================== */
 
 .Molar-results-side-container {
   position: absolute;
+
   top: 50%;
-  right: -62px;
+
+  right:
+    calc(-1 * var(--side-width));
+
   z-index: 5;
 
-  width: 62px;
-  height: 140px;
+  width: var(--side-width);
+  height: var(--side-height);
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
   padding: 0;
 
   border: none;
-  border-radius: 0 24px 24px 0;
 
-  background: linear-gradient(135deg, #ffd35f, #ffc447);
+  border-radius:
+    0
+    clamp(12px, 3cqh, 24px)
+    clamp(12px, 3cqh, 24px)
+    0;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffd35f,
+      #ffc447
+    );
 
   cursor: pointer;
 
@@ -422,8 +733,11 @@
 }
 
 .Molar-results-side-container img {
-  width: 34px;
-  height: 34px;
+  width:
+    clamp(19px, 4.2cqh, 34px);
+
+  height:
+    clamp(19px, 4.2cqh, 34px);
 
   object-fit: contain;
 
@@ -431,96 +745,610 @@
 }
 
 .Molar-results-overlay-closed
-  .Molar-results-side-container {
+.Molar-results-side-container {
   pointer-events: auto;
 }
 
+
 /* ==========================================
-   RESPONSIVE
+   SCROLLBAR
 ========================================== */
 
-@media (max-height: 760px) {
-  .Molar-results-inner {
-    max-height: calc(100vh - 42px);
-    padding-top: 65px;
+.Molar-results-inner::-webkit-scrollbar {
+  width: 5px;
+}
+
+.Molar-results-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.Molar-results-inner::-webkit-scrollbar-thumb {
+  background: #c9b7f5;
+
+  border-radius: 10px;
+}
+
+
+/* ==========================================
+   CONTAINER — SHORT DESKTOP
+========================================== */
+
+@container lab (max-height: 780px) {
+
+  .Molar-results-overlay {
+    --panel-padding: 12px;
+
+    --label-height:
+      clamp(36px, 8cqh, 60px);
   }
 
-  .Molar-results-table th,
+  .Molar-results-inner {
+    padding-bottom: 15px;
+  }
+
+  .Molar-results-table th {
+    padding-block:
+      clamp(6px, 1.2cqh, 10px);
+  }
+
   .Molar-results-table td {
-    padding-top: 8px;
-    padding-bottom: 8px;
+    padding-block:
+      clamp(4px, 1cqh, 8px);
   }
 
   .Molar-results-info {
     margin-bottom: 12px;
-    padding-top: 9px;
-    padding-bottom: 9px;
+
+    padding-block: 9px;
   }
 
   .Molar-results-footer {
     margin-top: 12px;
   }
+
 }
 
-@media (max-width: 1050px) {
-  .Molar-results-overlay {
-    padding-right: 72px;
-  }
+
+/* ==========================================
+   CONTAINER — TABLET
+========================================== */
+
+@container lab (max-width: 1200px) {
 
   .Molar-results-wrapper {
-    width: 100%;
-  }
-}
-
-@media (max-width: 760px) {
-  .Molar-results-overlay {
-    padding: 12px 60px 12px 12px;
-  }
-
-  .Molar-results-wrapper {
-    border-width: 7px;
+    width: min(88cqw, 1050px);
   }
 
   .Molar-results-inner {
-    max-height: calc(100vh - 24px);
-    padding: 62px 14px 18px;
-  }
-
-  .Molar-results-label {
-    width: 270px;
-    height: 58px;
-  }
-
-  .Molar-results-label h1 {
-    font-size: 21px;
+    padding-inline:
+      clamp(14px, 2.5cqw, 28px);
   }
 
   .Molar-results-heading {
-    align-items: flex-start;
-    flex-direction: column;
-
-    gap: 12px;
+    gap: 16px;
   }
 
-  .Molar-results-heading h1 {
-    font-size: 23px;
+  .Molar-results-actions {
+    gap: 8px;
   }
 
-  .Molar-results-trial-count {
-    width: 100%;
+}
+
+
+/* ==========================================
+   CONTAINER — SMALL TABLET
+========================================== */
+
+@container lab (max-width: 1050px) {
+
+  .Molar-results-wrapper {
+    width: 92cqw;
+
+    max-width: 100%;
   }
 
-  .Molar-results-table-container {
-    overflow-x: auto;
-  }
-
-  .Molar-results-table {
-    min-width: 520px;
+  .Molar-results-inner {
+    padding-inline:
+      clamp(12px, 2.2cqw, 22px);
   }
 
   .Molar-results-footer {
-    align-items: stretch;
+    gap: 12px;
+  }
+
+  .Molar-results-auto-button,
+  .Molar-results-continue-button {
+    min-width:
+      clamp(100px, 14cqw, 145px);
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — SHORT LANDSCAPE
+========================================== */
+
+@container lab (max-height: 650px) {
+
+  .Molar-results-overlay {
+    --panel-padding: 8px;
+
+    --panel-border: 6px;
+
+    --label-height:
+      clamp(32px, 8.5cqh, 52px);
+  }
+
+  .Molar-results-wrapper {
+    width: min(85cqw, 950px);
+
+    max-height: 100%;
+
+    border-radius: 18px;
+  }
+
+  .Molar-results-inner {
+    padding:
+      8px
+      18px
+      10px;
+  }
+
+  .Molar-results-heading {
+    margin-bottom: 7px;
+  }
+
+  .Molar-results-heading h1 {
+    font-size:
+      clamp(16px, 3.5cqh, 23px);
+  }
+
+  .Molar-results-info {
+    padding: 7px 12px;
+
+    margin-bottom: 8px;
+  }
+
+  .Molar-results-table th {
+    padding: 7px 10px;
+  }
+
+  .Molar-results-table td {
+    padding: 5px 10px;
+  }
+
+  .Molar-results-trial-number {
+    width: 24px;
+    height: 24px;
+  }
+
+  .Molar-results-footer {
+    margin-top: 9px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — MOBILE LANDSCAPE
+   ALSO APPLIES TO ROTATED PORTRAIT
+========================================== */
+
+@container lab (max-height: 480px) {
+
+  .Molar-results-overlay {
+    --panel-border: 5px;
+
+    --panel-padding: 6px;
+
+    --label-height:
+      clamp(30px, 9cqh, 40px);
+
+    --side-width:
+      clamp(32px, 9cqh, 43px);
+
+    --side-height:
+      clamp(65px, 23cqh, 95px);
+  }
+
+
+  /* WRAPPER */
+
+  .Molar-results-wrapper {
+    width: min(92cqw, 800px);
+
+    max-height: 100%;
+
+    padding: 4px;
+
+    border-radius: 12px;
+  }
+
+
+  /* INNER */
+
+  .Molar-results-inner {
+    padding:
+      7px
+      12px
+      9px;
+
+    border-radius: 8px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+
+  /* TITLE */
+
+  .Molar-results-label {
+    width: min(270px, 75%);
+
+    border-radius: 0 0 16px 16px;
+  }
+
+  .Molar-results-label h1 {
+    font-size:
+      clamp(14px, 4.3cqh, 19px);
+  }
+
+
+  /* HEADING */
+
+  .Molar-results-heading {
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 6px;
+  }
+
+  .Molar-results-heading p {
+    font-size:
+      clamp(10px, 2.8cqh, 12px);
+  }
+
+  .Molar-results-heading h1 {
+    font-size:
+      clamp(15px, 4.4cqh, 20px);
+  }
+
+
+  /* TRIAL COUNT */
+
+  .Molar-results-trial-count {
+    min-width: 100px;
+
+    width: auto;
+
+    gap: 7px;
+
+    padding: 5px 9px;
+
+    border-radius: 10px;
+  }
+
+  .Molar-results-trial-count strong {
+    font-size:
+      clamp(20px, 6cqh, 26px);
+  }
+
+  .Molar-results-trial-count span {
+    font-size: 10px;
+  }
+
+
+  /* INFORMATION */
+
+  .Molar-results-info {
+    gap: 7px;
+
+    padding: 6px 9px;
+
+    margin-bottom: 7px;
+
+    border-radius: 10px;
+  }
+
+  .Molar-results-info-icon {
+    width: 24px;
+    height: 24px;
+
+    font-size: 15px;
+  }
+
+  .Molar-results-info p {
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.35;
+  }
+
+
+  /* TABLE */
+
+  .Molar-results-table-container {
+    border-radius: 10px;
+
+    overflow: hidden;
+  }
+
+  .Molar-results-table {
+    width: 100%;
+
+    min-width: 0;
+
+    table-layout: fixed;
+  }
+
+  .Molar-results-table th {
+    padding: 6px 7px;
+
+    font-size:
+      clamp(11px, 3.3cqh, 14px);
+  }
+
+  .Molar-results-table th:first-child {
+    width: 18%;
+  }
+
+  .Molar-results-table th span {
+    margin-top: 1px;
+
+    font-size:
+      clamp(10px, 2.7cqh, 11px);
+  }
+
+  .Molar-results-table td {
+    padding: 4px 7px;
+
+    font-size:
+      clamp(12px, 3.5cqh, 15px);
+  }
+
+  .Molar-results-trial-number {
+    width: 22px;
+    height: 22px;
+  }
+
+
+  /* FOOTER */
+
+  .Molar-results-footer {
+    flex-direction: row;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-top: 8px;
+  }
+
+  .Molar-results-next-step span {
+    font-size: 10px;
+  }
+
+  .Molar-results-next-step p {
+    margin-top: 2px;
+
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.3;
+  }
+
+
+  /* ACTIONS */
+
+  .Molar-results-actions {
+    width: auto;
+
+    gap: 6px;
+  }
+
+  .Molar-results-auto-button,
+  .Molar-results-continue-button {
+    min-width:
+      clamp(85px, 14cqw, 120px);
+
+    min-height: 34px;
+
+    padding: 6px 10px;
+
+    border-radius: 10px;
+
+    font-size:
+      clamp(11px, 3.3cqh, 13px);
+  }
+
+
+  /* SIDE TOGGLE */
+
+  .Molar-results-side-container {
+    border-radius: 0 14px 14px 0;
+  }
+
+  .Molar-results-side-container img {
+    width: 21px;
+    height: 21px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — VERY SHORT MOBILE LANDSCAPE
+========================================== */
+
+@container lab (max-height: 360px) {
+
+  .Molar-results-overlay {
+    --panel-padding: 4px;
+
+    --panel-border: 4px;
+
+    --label-height: 28px;
+
+    --side-width: 32px;
+
+    --side-height: 65px;
+  }
+
+  .Molar-results-wrapper {
+    width: min(94cqw, 800px);
+
+    padding: 3px;
+
+    border-radius: 10px;
+  }
+
+  .Molar-results-inner {
+    padding: 5px 10px 7px;
+  }
+
+  .Molar-results-label h1 {
+    font-size: 14px;
+  }
+
+  .Molar-results-heading {
+    gap: 7px;
+
+    margin-bottom: 5px;
+  }
+
+  .Molar-results-heading h1 {
+    font-size: 15px;
+  }
+
+  .Molar-results-heading p {
+    font-size: 10px;
+  }
+
+  .Molar-results-trial-count {
+    min-width: 95px;
+
+    padding: 4px 7px;
+  }
+
+  .Molar-results-trial-count strong {
+    font-size: 20px;
+  }
+
+  .Molar-results-info {
+    padding: 5px 8px;
+
+    margin-bottom: 5px;
+  }
+
+  .Molar-results-info p {
+    font-size: 11px;
+  }
+
+  .Molar-results-info-icon {
+    width: 21px;
+    height: 21px;
+
+    font-size: 13px;
+  }
+
+  .Molar-results-table th {
+    padding: 5px 6px;
+
+    font-size: 11px;
+  }
+
+  .Molar-results-table td {
+    padding: 3px 6px;
+
+    font-size: 12px;
+  }
+
+  .Molar-results-trial-number {
+    width: 20px;
+    height: 20px;
+  }
+
+  .Molar-results-footer {
+    margin-top: 6px;
+  }
+
+  .Molar-results-auto-button,
+  .Molar-results-continue-button {
+    min-height: 32px;
+
+    min-width: 85px;
+
+    padding: 5px 9px;
+
+    font-size: 12px;
+  }
+
+}
+
+
+/* ==========================================
+   CONTAINER — NARROW WIDTH
+========================================== */
+
+@container lab (max-width: 600px) {
+
+  .Molar-results-wrapper {
+    width: 100%;
+
+    max-height: 100%;
+  }
+
+  .Molar-results-inner {
+    padding-inline: 10px;
+  }
+
+  .Molar-results-heading {
+    flex-wrap: wrap;
+
+    gap: 7px;
+  }
+
+  .Molar-results-heading > div:first-child {
+    flex: 1 1 150px;
+  }
+
+  .Molar-results-trial-count {
+    min-width: 90px;
+  }
+
+  .Molar-results-table {
+    width: 100%;
+
+    min-width: 0;
+  }
+
+  .Molar-results-table th:first-child {
+    width: 18%;
+  }
+
+  .Molar-results-table th {
+    padding-inline: 5px;
+
+    font-size:
+      clamp(11px, 2.5cqw, 14px);
+  }
+
+  .Molar-results-table td {
+    padding-inline: 5px;
+  }
+
+  .Molar-results-footer {
     flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 8px;
   }
 
   .Molar-results-actions {
@@ -529,22 +1357,78 @@
 
   .Molar-results-auto-button,
   .Molar-results-continue-button {
-    min-width: 0;
-
     flex: 1;
+
+    min-width: 0;
   }
 
-  .Molar-results-side-container {
-    right: -50px;
+}
 
-    width: 50px;
-    height: 110px;
 
-    border-radius: 0 18px 18px 0;
+/* ==========================================
+   CONTAINER — VERY NARROW WIDTH
+========================================== */
+
+@container lab (max-width: 380px) {
+
+  .Molar-results-inner {
+    padding-inline: 6px;
   }
 
-  .Molar-results-side-container img {
-    width: 28px;
-    height: 28px;
+  .Molar-results-label {
+    width: 90%;
   }
+
+  .Molar-results-label h1 {
+    font-size: 14px;
+  }
+
+  .Molar-results-heading {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .Molar-results-heading > div:first-child {
+    flex: 0 0 auto;
+  }
+
+  .Molar-results-heading h1 {
+    font-size: 15px;
+  }
+
+  .Molar-results-trial-count {
+    width: 100%;
+  }
+
+  .Molar-results-table th {
+    font-size: 10px;
+
+    padding-inline: 3px;
+  }
+
+  .Molar-results-table th span {
+    font-size: 9px;
+  }
+
+  .Molar-results-table td {
+    font-size: 11px;
+
+    padding-inline: 3px;
+  }
+
+  .Molar-results-trial-number {
+    width: 19px;
+    height: 19px;
+  }
+
+  .Molar-results-actions {
+    flex-wrap: wrap;
+  }
+
+  .Molar-results-auto-button,
+  .Molar-results-continue-button {
+    flex: 1 1 100%;
+  }
+
 }

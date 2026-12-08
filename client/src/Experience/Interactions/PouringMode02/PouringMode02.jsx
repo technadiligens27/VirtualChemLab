@@ -23,6 +23,7 @@ import {
 } from "../../../Contexts/ModelContext/ModelContext"
 import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 import PourPowderFromTestube from "../PourPowderFromTestube/PourPowderFromTestube"
+import PourFromGraduatedCylinder from "../Pouring/PourFromGraduatedCylinder/PourFromGraduatedCylinder"
 
 const PouringMode02 = ({
 pourModelRef,
@@ -30,7 +31,7 @@ pourModelRef,
   receiveModelBaseX = 0.7,
   hand,
 
-  // Desktop pour model offsets
+  // Desktop pour model offse
   pourModelXOffset = 0,
   pourModelYOffset = 0,
   pourModelZOffset = 0,
@@ -93,7 +94,7 @@ pourModelRef,
   } = useContext(InteractionContext)
 
   const {conicalBeakerRef02,graduatedBeakerRef,roundBeakerRef,testube01Ref,testube02Ref,waterBottleRef,
-    volumetricRef,normalBeakerRef,mainBuiretteRef,kettleRef,testube03Ref} = useContext(
+    volumetricRef,normalBeakerRef,mainBuiretteRef,kettleRef,testube03Ref,boilingTube01Ref} = useContext(
     ModelContext
   )
 
@@ -931,7 +932,22 @@ useFrame((_, delta) => {
             liquidSpeed={0.25}
             
           />
-        )}         
+        )} 
+
+      {selectedLesson ==13 && hand === "right" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromGraduatedCylinder
+            isPouring={isPouring}
+            otherModelRef={boilingTube01Ref}
+            otherModelAmount={0.6}
+            speed={0.2}
+            otherModelColor={"#f8fafc"}     
+            otherModelOpacity={0.25}       
+          />
+        )}
+
+
 
         
     </>

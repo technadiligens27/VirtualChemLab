@@ -96,7 +96,7 @@ const Interaction = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,isMolarVolumeReaction,isAddFunnelToMode,isPotassiumTransferred,isPlaceInMantle,
     isAddDistillationHead,isInsertThermometer,isInsertCondensor,isFillCondensor,setIsFillCondensor,isMantleTurnedOn,isDropperPlaced,
     isAddWarmWater,isPlaceModelInBeaker,isChlorideIonReaction,isExplanationOpen,setIsExplanationOpen,isModelInHeatingMat,isDipMode,
-    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid
+    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid,
   } = useContext(InteractionContext);
 
   const {testube01Ref,testube02Ref,digitalBalanceRef,normalBeakerRef,mainPolystereneRef,iodobutaneBottleRef,
@@ -717,6 +717,21 @@ useEffect(() => {
         />
       }  
 
+      {
+        selectedLesson===13 && [3.5].includes(lessonStep) && <PouringMode02
+          pourModelRef = {graduatedBeakerRef}
+          receiveModelRef = {boilingTube01Ref}
+          hand={"right"} 
+          pourModelXOffset = {1}
+          pourModelYOffset = {-0.8}
+          pourModelZOffset = {0}        
+          receiveModelXOffset ={0}
+          pourModelScale={0.8}
+          receiveModelScale={0.8}
+          receiveModelYOffset={0}
+          receiveModelBaseX={-0.8}
+        />
+      }
 
       {[15,15.2].includes(selectedLesson) && isModelInHeatingMat && <PlaceModelInHeatingMat modelRef={bunsenBurnerRef}/>}
 

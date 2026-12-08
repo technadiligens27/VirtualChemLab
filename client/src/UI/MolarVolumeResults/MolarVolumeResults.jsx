@@ -87,17 +87,35 @@ const MolarVolumeResults = ({
     visibleResultCount >=
     results.length
 
+
+    useEffect(() => {
+  const panel = panelRef.current
+
+  if (!panel || !isPanelOpen) return
+
+  const handleWheel = (event) => {
+    event.stopPropagation()
+  }
+
+  panel.addEventListener("wheel", handleWheel, {
+    passive: true,
+  })
+
+  return () => {
+    panel.removeEventListener("wheel", handleWheel)
+  }
+}, [isPanelOpen])
+
   const getClosedPosition = () => {
-    const panel =
-      panelRef.current
+    const panel = panelRef.current
 
     if (!panel) {
       return 0
     }
 
     return -(
-      window.innerWidth / 2 +
-      panel.offsetWidth / 2
+      panel.offsetLeft +
+      panel.offsetWidth
     )
   }
 

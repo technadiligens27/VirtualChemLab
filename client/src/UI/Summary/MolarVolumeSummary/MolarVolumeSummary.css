@@ -1,23 +1,44 @@
 /* =========================================================
-   MOLAR VOLUME SUMMARY
-   ========================================================= */
+   MOLAR VOLUME SUMMARY — OVERLAY
+========================================================= */
 
 .molar-summary-overlay {
+  --summary-border: clamp(5px, 1.2cqh, 10px);
+
+  --summary-padding: clamp(6px, 2cqh, 20px);
+
+  --tab-height: clamp(34px, 8.5cqh, 70px);
+
+  --side-width: clamp(32px, 7.5cqh, 60px);
+
+  --side-height: clamp(65px, 18cqh, 150px);
+
   position: fixed;
   inset: 0;
   z-index: 9999;
+
+  width: 100%;
+  height: 100%;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 20px;
+  padding:
+    var(--summary-padding)
+    calc(var(--side-width) + var(--summary-padding))
+    var(--summary-padding)
+    var(--summary-padding);
+
+  box-sizing: border-box;
 
   overflow: hidden;
 
   pointer-events: none;
 
-  font-family: "Baloo Thambi 2", sans-serif;
+  font-family:
+    "Baloo Thambi 2",
+    sans-serif;
 
   transition:
     background-color 0.4s ease,
@@ -28,14 +49,20 @@
   background: rgba(14, 11, 35, 0.72);
 
   backdrop-filter: blur(8px);
+
   -webkit-backdrop-filter: blur(8px);
+
+  pointer-events: auto;
 }
 
 .molar-summary-overlay-closed {
   background: transparent;
 
   backdrop-filter: blur(0);
+
   -webkit-backdrop-filter: blur(0);
+
+  pointer-events: none;
 }
 
 .molar-summary-overlay *,
@@ -47,7 +74,7 @@
 
 /* =========================================================
    MAIN CONTAINER
-   ========================================================= */
+========================================================= */
 
 .molar-summary-container {
   position: relative;
@@ -55,65 +82,107 @@
   display: flex;
   flex-direction: column;
 
-  width: min(86vw, 1650px);
-  height: min(90vh, 920px);
+  width: min(86cqw, 1650px);
+
+  height: min(90cqh, 920px);
+
+  max-width: 100%;
+  max-height: 100%;
+
+  min-width: 0;
   min-height: 0;
 
-  padding: 76px 38px 24px;
+  padding:
+    calc(var(--tab-height) + 6px)
+    clamp(12px, 2cqw, 38px)
+    clamp(10px, 3cqh, 24px);
 
   overflow: visible;
 
   pointer-events: auto;
 
-  border: 10px solid #ffcb4d;
-  border-radius: 34px;
+  border:
+    var(--summary-border)
+    solid #ffcb4d;
+
+  border-radius:
+    clamp(12px, 4.2cqh, 34px);
 
   background: #ffffff;
 
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+  box-shadow:
+    0 24px 80px
+    rgba(0, 0, 0, 0.28);
+}
+
+.molar-summary-overlay-closed
+.molar-summary-container {
+  pointer-events: none;
 }
 
 
 /* =========================================================
    TOP TAB
-   ========================================================= */
+========================================================= */
 
 .molar-summary-tab {
   position: absolute;
 
-  top: -10px;
+  top:
+    calc(-1 * var(--summary-border));
+
   left: 50%;
+
+  z-index: 2;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  width: min(30vw, 480px);
-  min-width: 280px;
-  height: 70px;
+  width:
+    min(30cqw, 480px);
+
+  min-width:
+    min(180px, 80%);
+
+  max-width: 80%;
+
+  height: var(--tab-height);
+
+  padding-inline: 8px;
 
   transform: translateX(-50%);
 
-  border-radius: 0 0 40px 40px;
+  border-radius:
+    0
+    0
+    clamp(15px, 5cqh, 40px)
+    clamp(15px, 5cqh, 40px);
 
   background: #ffcb4d;
 
   color: #2d1979;
 
-  font-size: 26px;
+  font-size:
+    clamp(17px, 3.3cqh, 26px);
+
   font-weight: 800;
+
+  text-align: center;
 }
 
 
 /* =========================================================
    SIDE TOGGLE
-   ========================================================= */
+========================================================= */
 
 .molar-summary-side-toggle {
   position: absolute;
 
   top: 50%;
-  right: -60px;
+
+  right:
+    calc(-1 * var(--side-width));
 
   z-index: 5;
 
@@ -121,15 +190,21 @@
   align-items: center;
   justify-content: center;
 
-  width: 60px;
-  height: 150px;
+  width: var(--side-width);
+
+  height: var(--side-height);
 
   padding: 0;
 
   transform: translateY(-50%);
 
   border: none;
-  border-radius: 0 20px 20px 0;
+
+  border-radius:
+    0
+    clamp(12px, 2.5cqh, 20px)
+    clamp(12px, 2.5cqh, 20px)
+    0;
 
   background: #ffcb4d;
 
@@ -141,25 +216,37 @@
 }
 
 .molar-summary-side-toggle img {
-  width: 28px;
-  height: 28px;
+  width:
+    clamp(18px, 3.5cqh, 28px);
+
+  height:
+    clamp(18px, 3.5cqh, 28px);
+
+  object-fit: contain;
 
   pointer-events: none;
+}
+
+.molar-summary-overlay-closed
+.molar-summary-side-toggle {
+  pointer-events: auto;
 }
 
 
 /* =========================================================
    MAIN LAYOUT
-   ========================================================= */
+========================================================= */
 
 .molar-summary-layout {
   display: flex;
 
-  flex: 1;
+  flex: 1 1 auto;
+
   min-width: 0;
   min-height: 0;
 
-  gap: clamp(18px, 2vw, 30px);
+  gap:
+    clamp(10px, 2cqw, 30px);
 
   overflow: hidden;
 }
@@ -167,34 +254,60 @@
 
 /* =========================================================
    LEFT RESULT CARD
-   ========================================================= */
+========================================================= */
 
 .molar-result-card {
   display: flex;
+
   flex: 0 1 31%;
+
   flex-direction: column;
 
-  min-width: 220px;
+  min-width: 0;
   min-height: 0;
 
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #a88cff
+    #eee8fa;
 
   border: 2px solid #a78aff;
-  border-radius: 20px;
+
+  border-radius:
+    clamp(10px, 2.5cqh, 20px);
 
   background: #fbf9ff;
 }
 
+
+/* =========================================================
+   LEFT RESULT HEADER
+========================================================= */
+
 .molar-result-header {
   display: flex;
+
   align-items: center;
 
   flex-shrink: 0;
 
-  gap: 14px;
+  gap:
+    clamp(6px, 1.8cqh, 14px);
 
-  min-height: 58px;
-  padding: 10px 22px;
+  min-height:
+    clamp(32px, 7.2cqh, 58px);
+
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(9px, 1.8cqw, 22px);
 
   background: #6242b3;
 
@@ -204,72 +317,128 @@
 .molar-result-header h2 {
   margin: 0;
 
-  font-size: clamp(18px, 1.4vw, 21px);
+  font-size:
+    clamp(13px, 2.7cqh, 21px);
+
   font-weight: 800;
+
+  line-height: 1.2;
 }
 
 .molar-result-icon {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  width: 32px;
-  height: 32px;
+  width:
+    clamp(20px, 4cqh, 32px);
+
+  height:
+    clamp(20px, 4cqh, 32px);
 
   flex: 0 0 auto;
 
-  border: 3px solid #ffffff;
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #ffffff;
+
   border-radius: 50%;
 
-  font-size: 19px;
+  font-size:
+    clamp(12px, 2.4cqh, 19px);
 }
+
+
+/* =========================================================
+   GAS COLLECTION AREA
+========================================================= */
 
 .molar-gas-area {
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  flex: 1;
-  min-height: 0;
+  flex: 1 0 auto;
 
-  gap: clamp(12px, 1.5vw, 24px);
+  min-width: 0;
 
-  padding: 18px 14px;
+  min-height:
+    clamp(110px, 24cqh, 200px);
+
+  height:
+    clamp(150px, 36cqh, 310px);
+
+  gap:
+    clamp(6px, 1.5cqw, 24px);
+
+  padding:
+    clamp(8px, 2.2cqh, 18px)
+    clamp(7px, 1.5cqw, 14px);
 
   background: #f3efff;
 }
 
+
+/* =========================================================
+   GAS COLLECTION IMAGE
+========================================================= */
+
 .molar-gas-image {
   display: block;
 
-  width: min(52%, 220px);
-  height: min(100%, 310px);
+  width:
+    min(52%, 220px);
+
+  height: 100%;
+
+  max-height: 310px;
 
   min-width: 0;
+  min-height: 0;
+
+  flex-shrink: 0;
 
   object-fit: contain;
 }
 
+
+/* =========================================================
+   GAS INFORMATION
+========================================================= */
+
 .molar-gas-info {
   display: flex;
+
   flex: 1 1 105px;
+
   flex-direction: column;
 
-  gap: 5px;
+  min-width: 0;
+
+  gap:
+    clamp(2px, 0.6cqh, 5px);
 
   color: #351c7c;
 }
 
 .molar-gas-info span {
-  font-size: clamp(13px, 1vw, 16px);
+  font-size:
+    clamp(11px, 1.8cqh, 16px);
+
   font-weight: 700;
 }
 
 .molar-gas-info strong {
   color: #6135bf;
 
-  font-size: clamp(28px, 3vw, 52px);
+  font-size:
+    clamp(24px, 5.5cqh, 52px);
+
   line-height: 1;
+
+  white-space: nowrap;
 }
 
 .molar-gas-info small {
@@ -279,103 +448,188 @@
 .molar-gas-info p {
   margin: 0;
 
-  font-size: clamp(13px, 1vw, 16px);
+  font-size:
+    clamp(11px, 1.8cqh, 16px);
+
   line-height: 1.35;
 }
 
+
+/* =========================================================
+   GAS LABEL
+========================================================= */
+
 .molar-label {
-  width: calc(100% - 54px);
+  width:
+    calc(
+      100% -
+      clamp(16px, 5cqw, 54px)
+    );
 
   flex-shrink: 0;
 
-  margin: 12px auto 8px;
-  padding: 10px 18px;
+  margin:
+    clamp(6px, 1.5cqh, 12px)
+    auto
+    clamp(4px, 1cqh, 8px);
 
-  border-radius: 14px;
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(8px, 2cqw, 18px);
+
+  border-radius:
+    clamp(7px, 1.7cqh, 14px);
 
   background: #6242b3;
 
   color: #ffffff;
 
-  font-size: clamp(16px, 1.25vw, 19px);
+  font-size:
+    clamp(12px, 2.3cqh, 19px);
+
   font-weight: 800;
+
   text-align: center;
+
+  line-height: 1.25;
 }
+
+
+/* =========================================================
+   RESULT DESCRIPTION
+========================================================= */
 
 .molar-result-text {
   flex-shrink: 0;
 
   margin: 0;
-  padding: 8px 28px 18px;
+
+  padding:
+    clamp(5px, 1cqh, 8px)
+    clamp(10px, 2cqw, 28px)
+    clamp(8px, 2.2cqh, 18px);
 
   color: #351c7c;
 
-  font-size: clamp(14px, 1.1vw, 17px);
+  font-size:
+    clamp(12px, 2cqh, 17px);
+
   line-height: 1.35;
 }
 
+
+/* =========================================================
+   CHEMICAL EQUATION
+========================================================= */
+
 .molar-equation-box {
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   flex-wrap: wrap;
 
   flex-shrink: 0;
 
-  gap: 7px;
+  gap:
+    clamp(3px, 0.9cqh, 7px);
 
-  margin: 0 18px 20px;
-  padding: 16px;
+  margin:
+    0
+    clamp(8px, 1.5cqw, 18px)
+    clamp(8px, 2.5cqh, 20px);
+
+  padding:
+    clamp(6px, 2cqh, 16px);
 
   border: 2px solid #cbbaee;
-  border-radius: 14px;
+
+  border-radius:
+    clamp(7px, 1.7cqh, 14px);
 
   background: #ffffff;
 
   color: #351c7c;
 
-  font-size: clamp(13px, 1vw, 15px);
+  font-size:
+    clamp(11px, 1.8cqh, 15px);
+
   font-weight: 700;
+
   text-align: center;
+
+  line-height: 1.35;
 }
 
 .molar-arrow {
   color: #6135bf;
 
-  font-size: 24px;
+  font-size:
+    clamp(16px, 3cqh, 24px);
 }
 
 
 /* =========================================================
    RIGHT CONTENT
-   ========================================================= */
+========================================================= */
 
 .molar-summary-content {
   display: flex;
+
   flex: 1 1 0;
+
   flex-direction: column;
 
   min-width: 0;
   min-height: 0;
 
-  padding-right: 9px;
+  padding-right:
+    clamp(3px, 0.8cqw, 9px);
+
   padding-bottom: 4px;
 
   overflow-y: auto;
   overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #a88cff
+    #eee8fa;
 }
 
-.molar-summary-content::-webkit-scrollbar {
-  width: 8px;
+.molar-summary-content > * {
+  flex-shrink: 0;
 }
 
-.molar-summary-content::-webkit-scrollbar-track {
+
+/* =========================================================
+   SCROLLBARS
+========================================================= */
+
+.molar-summary-content::-webkit-scrollbar,
+.molar-result-card::-webkit-scrollbar,
+.molar-summary-layout::-webkit-scrollbar {
+  width:
+    clamp(4px, 0.8cqh, 8px);
+}
+
+.molar-summary-content::-webkit-scrollbar-track,
+.molar-result-card::-webkit-scrollbar-track,
+.molar-summary-layout::-webkit-scrollbar-track {
   border-radius: 999px;
 
   background: #eee8fa;
 }
 
-.molar-summary-content::-webkit-scrollbar-thumb {
+.molar-summary-content::-webkit-scrollbar-thumb,
+.molar-result-card::-webkit-scrollbar-thumb,
+.molar-summary-layout::-webkit-scrollbar-thumb {
   border-radius: 999px;
 
   background: #a88cff;
@@ -384,53 +638,92 @@
 
 /* =========================================================
    RIGHT SUMMARY CARDS
-   ========================================================= */
+========================================================= */
 
 .molar-summary-card {
-  border: 2px solid #b9dfbb;
-  border-radius: 18px;
+  min-width: 0;
 
-  background: linear-gradient(
-    115deg,
-    #eaffe9,
-    #f4fff1
-  );
+  border: 2px solid #b9dfbb;
+
+  border-radius:
+    clamp(10px, 2.2cqh, 18px);
+
+  background:
+    linear-gradient(
+      115deg,
+      #eaffe9,
+      #f4fff1
+    );
 
   color: #21165e;
 }
 
+
+/* =========================================================
+   AIM CARD
+========================================================= */
+
 .molar-aim-card {
   flex-shrink: 0;
 
-  padding: 10px 18px;
+  padding:
+    clamp(8px, 1.2cqh, 10px)
+    clamp(10px, 1.8cqw, 18px);
 }
+
+
+/* =========================================================
+   CARD HEADINGS
+========================================================= */
 
 .molar-summary-card h2 {
   margin: 0;
 
   color: #21165e;
 
-  font-size: clamp(19px, 1.5vw, 22px);
+  font-size:
+    clamp(15px, 2.8cqh, 22px);
+
   font-weight: 800;
+
+  line-height: 1.25;
 }
 
-.molar-heading-line {
-  width: 70px;
-  height: 5px;
 
-  margin: 8px 0 14px;
+/* =========================================================
+   HEADING LINE
+========================================================= */
+
+.molar-heading-line {
+  width:
+    clamp(35px, 8.7cqh, 70px);
+
+  height:
+    clamp(3px, 0.6cqh, 5px);
+
+  margin:
+    clamp(4px, 1cqh, 8px)
+    0
+    clamp(6px, 1.7cqh, 14px);
 
   border-radius: 999px;
 
   background: #a88cff;
 }
 
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
 .molar-summary-card p {
   margin: 0;
 
   color: #273044;
 
-  font-size: clamp(14px, 1.1vw, 16px);
+  font-size:
+    clamp(12px, 2cqh, 16px);
+
   line-height: 1.5;
 }
 
@@ -441,36 +734,66 @@
 
 /* =========================================================
    LEARNED + OBSERVATIONS
-   ========================================================= */
+========================================================= */
 
 .molar-middle-grid {
   display: flex;
+
   align-items: stretch;
 
   flex-shrink: 0;
 
-  gap: 14px;
+  min-width: 0;
 
-  margin-top: 14px;
+  gap:
+    clamp(8px, 1.7cqh, 14px);
+
+  margin-top:
+    clamp(8px, 1.7cqh, 14px);
 }
+
+
+/* =========================================================
+   WHAT WE LEARNED
+========================================================= */
 
 .molar-learned-card {
   flex: 1.2 1 0;
 
-  padding: 20px 24px;
+  min-width: 0;
+
+  padding:
+    clamp(9px, 2.5cqh, 20px)
+    clamp(11px, 2cqw, 24px);
 }
+
+
+/* =========================================================
+   KEY OBSERVATIONS
+========================================================= */
 
 .molar-observation-card {
   flex: 0.8 1 0;
 
-  padding: 20px 24px;
+  min-width: 0;
+
+  padding:
+    clamp(9px, 2.5cqh, 20px)
+    clamp(11px, 2cqw, 24px);
 }
+
+
+/* =========================================================
+   LEARNED LIST
+========================================================= */
 
 .molar-learned-card ul {
   display: flex;
+
   flex-direction: column;
 
-  gap: 12px;
+  gap:
+    clamp(6px, 1.5cqh, 12px);
 
   margin: 0;
   padding: 0;
@@ -480,23 +803,36 @@
 
 .molar-learned-card li {
   display: flex;
+
   align-items: flex-start;
 
-  gap: 9px;
+  gap:
+    clamp(5px, 1.1cqh, 9px);
 
   color: #273044;
 
-  font-size: clamp(14px, 1.1vw, 16px);
+  font-size:
+    clamp(12px, 2cqh, 16px);
+
   line-height: 1.35;
 }
 
+
+/* =========================================================
+   GREEN CHECK ICON
+========================================================= */
+
 .molar-check {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  width: 22px;
-  height: 22px;
+  width:
+    clamp(15px, 2.8cqh, 22px);
+
+  height:
+    clamp(15px, 2.8cqh, 22px);
 
   flex: 0 0 auto;
 
@@ -507,26 +843,41 @@
   color: #ffffff;
 
   font-family: Arial, sans-serif;
-  font-size: 14px;
+
+  font-size:
+    clamp(10px, 1.8cqh, 14px);
+
   font-weight: 800;
+
+  vertical-align: middle;
 }
+
+
+/* =========================================================
+   OBSERVATION LIST
+========================================================= */
 
 .molar-observation-list {
   display: flex;
+
   flex-direction: column;
 
-  gap: 10px;
+  gap:
+    clamp(5px, 1.2cqh, 10px);
 }
 
 .molar-observation-list div {
   display: flex;
+
   flex-direction: column;
 
   gap: 2px;
 
-  padding-bottom: 9px;
+  padding-bottom:
+    clamp(4px, 1.1cqh, 9px);
 
-  border-bottom: 1px solid #cce6cd;
+  border-bottom:
+    1px solid #cce6cd;
 }
 
 .molar-observation-list div:last-child {
@@ -538,92 +889,126 @@
 .molar-observation-list strong {
   color: #3d235e;
 
-  font-size: clamp(14px, 1vw, 15px);
+  font-size:
+    clamp(12px, 1.9cqh, 15px);
 }
 
 .molar-observation-list span {
   color: #506070;
 
-  font-size: clamp(13px, 1vw, 15px);
+  font-size:
+    clamp(11px, 1.8cqh, 15px);
+
   line-height: 1.3;
 }
 
 
 /* =========================================================
-   CALCULATION
-   ========================================================= */
+   CALCULATION CARD
+   Retained for future use
+========================================================= */
 
 .molar-calculation-card {
   flex-shrink: 0;
 
-  margin-top: 14px;
-  padding: 20px 26px;
+  margin-top:
+    clamp(8px, 1.7cqh, 14px);
+
+  padding:
+    clamp(9px, 2.5cqh, 20px)
+    clamp(11px, 2.2cqw, 26px);
 }
 
 .molar-calculation-content {
   display: flex;
+
   align-items: center;
 
-  gap: clamp(16px, 2vw, 24px);
+  gap:
+    clamp(8px, 2cqw, 24px);
 }
 
 .molar-calculation-content > div:first-child {
   flex: 1 1 0;
+
+  min-width: 0;
 }
 
 .molar-formula {
   flex: 0 0 auto;
 
-  padding: 12px 22px;
+  padding:
+    clamp(7px, 1.5cqh, 12px)
+    clamp(10px, 2cqw, 22px);
 
   border: 2px solid #ffbd88;
-  border-radius: 14px;
+
+  border-radius:
+    clamp(8px, 1.7cqh, 14px);
 
   background: #fff7f0;
 
   color: #c84b23;
 
-  font-size: clamp(24px, 2vw, 35px);
+  font-size:
+    clamp(18px, 4.3cqh, 35px);
+
   font-weight: 800;
+
+  line-height: 1.25;
 }
 
 .molar-formula-info {
   display: flex;
+
   flex: 1 1 0;
+
   flex-wrap: wrap;
 
-  gap: 7px 14px;
+  gap:
+    clamp(4px, 0.9cqh, 7px)
+    clamp(7px, 1.2cqw, 14px);
 
-  margin-top: 16px;
+  margin-top:
+    clamp(7px, 2cqh, 16px);
 
   color: #425466;
 
-  font-size: clamp(14px, 1vw, 16px);
+  font-size:
+    clamp(11px, 2cqh, 16px);
+
   line-height: 1.3;
 }
 
 .molar-formula-info span {
-  flex: 1 1 170px;
+  flex:
+    1 1
+    clamp(100px, 12cqw, 170px);
 }
 
 
 /* =========================================================
    CONCLUSION
-   ========================================================= */
+========================================================= */
 
 .molar-conclusion-card {
   flex-shrink: 0;
 
-  margin-top: 14px;
-  padding: 20px 26px;
+  margin-top:
+    clamp(8px, 1.7cqh, 14px);
+
+  padding:
+    clamp(9px, 2.5cqh, 20px)
+    clamp(11px, 2.2cqw, 26px);
 
   border-color: #f0b6a7;
 
-  background: linear-gradient(
-    115deg,
-    #fff0eb,
-    #fffaf8
-  );
+  background:
+    linear-gradient(
+      115deg,
+      #fff0eb,
+      #fffaf8
+    );
 }
 
 .molar-conclusion-card h2 {
@@ -640,40 +1025,68 @@
 
 
 /* =========================================================
-   BUTTONS
-   ========================================================= */
+   BUTTON CONTAINER
+========================================================= */
 
 .molar-summary-actions {
   display: flex;
+
   justify-content: flex-end;
+
+  align-items: center;
+
+  flex-wrap: wrap;
 
   flex-shrink: 0;
 
-  gap: 14px;
+  gap:
+    clamp(6px, 1.7cqh, 14px);
 
-  margin-top: 18px;
+  margin-top:
+    clamp(8px, 2.2cqh, 18px);
+
   padding-bottom: 2px;
 }
 
-.molar-result-button{
+.molar-result-button {
   margin-right: auto;
 }
 
 
+/* =========================================================
+   BUTTONS
+========================================================= */
+
 .molar-summary-button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  min-width: 170px;
-  min-height: 52px;
-  padding: 10px 22px;
+  min-width:
+    clamp(90px, 12cqw, 170px);
+
+  min-height:
+    clamp(34px, 6.5cqh, 52px);
+
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(10px, 1.8cqw, 22px);
 
   border-radius: 999px;
 
-  font-family: "Baloo Thambi 2", sans-serif;
-  font-size: 17px;
+  font-family:
+    "Baloo Thambi 2",
+    sans-serif;
+
+  font-size:
+    clamp(12px, 2.1cqh, 17px);
+
   font-weight: 800;
+
+  line-height: 1.2;
+
+  white-space: nowrap;
 
   cursor: pointer;
 
@@ -685,25 +1098,42 @@
 .molar-summary-button:hover {
   transform: translateY(-3px);
 
-  box-shadow: 0 10px 20px rgba(65, 36, 145, 0.22);
+  box-shadow:
+    0 10px 20px
+    rgba(65, 36, 145, 0.22);
 }
 
 .molar-summary-button:active {
   transform: scale(0.98);
 }
 
+
+/* =========================================================
+   QUESTIONS BUTTON
+========================================================= */
+
 .molar-questions-button {
-  border: 3px solid #4e2a9b;
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #4e2a9b;
 
   background: #ffffff;
 
   color: #4e2a9b;
 }
 
-.molar-finish-button {
-  gap: 12px;
 
-  border: 3px solid #4e2a9b;
+/* =========================================================
+   FINISH BUTTON
+========================================================= */
+
+.molar-finish-button {
+  gap:
+    clamp(5px, 1.5cqh, 12px);
+
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #4e2a9b;
 
   background: #4e2a9b;
 
@@ -712,23 +1142,67 @@
 
 .molar-finish-button span {
   font-family: Arial, sans-serif;
-  font-size: 36px;
+
+  font-size:
+    clamp(21px, 4.5cqh, 36px);
+
   line-height: 0.5;
 }
 
 
 /* =========================================================
-   LAPTOP / SMALL DESKTOP
-   ========================================================= */
+   CONTAINER — SHORT DESKTOP
+========================================================= */
 
-@media (max-width: 1250px) {
+@container lab (max-height: 780px) {
+
+  .molar-summary-overlay {
+    --summary-padding: 12px;
+
+    --tab-height:
+      clamp(36px, 8cqh, 62px);
+  }
+
   .molar-summary-container {
-    width: 94vw;
+    height: 95cqh;
 
-    padding:
-      76px
-      28px
-      24px;
+    max-height: 100%;
+
+    padding-bottom: 12px;
+  }
+
+  .molar-summary-layout {
+    gap: 18px;
+  }
+
+  .molar-gas-area {
+    height:
+      clamp(130px, 32cqh, 260px);
+  }
+
+  .molar-learned-card,
+  .molar-observation-card,
+  .molar-conclusion-card {
+    padding: 12px 18px;
+  }
+
+  .molar-summary-actions {
+    margin-top: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — LAPTOP / SMALL DESKTOP
+========================================================= */
+
+@container lab (max-width: 1250px) {
+
+  .molar-summary-container {
+    width: 94cqw;
+
+    padding-inline: 24px;
   }
 
   .molar-result-card {
@@ -736,14 +1210,69 @@
   }
 
   .molar-gas-area {
-    flex-direction: column;
-
-    gap: 8px;
+    gap: 10px;
   }
 
   .molar-gas-image {
-    width: min(68%, 190px);
-    height: min(65%, 240px);
+    width: min(50%, 190px);
+  }
+
+  .molar-middle-grid {
+    gap: 10px;
+  }
+
+  .molar-learned-card,
+  .molar-observation-card {
+    padding: 13px 16px;
+  }
+
+  .molar-summary-button {
+    min-width:
+      clamp(90px, 11cqw, 145px);
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — TABLET
+========================================================= */
+
+@container lab (max-width: 1050px) {
+
+  .molar-summary-container {
+    width: 94cqw;
+
+    height: 95cqh;
+
+    padding-inline: 15px;
+  }
+
+  .molar-summary-layout {
+    gap: 12px;
+  }
+
+  .molar-result-card {
+    flex-basis: 37%;
+  }
+
+  .molar-gas-area {
+    flex-direction: column;
+
+    height: auto;
+
+    min-height:
+      clamp(150px, 35cqh, 280px);
+
+    gap: 7px;
+  }
+
+  .molar-gas-image {
+    width:
+      min(65%, 190px);
+
+    height:
+      clamp(100px, 23cqh, 210px);
   }
 
   .molar-gas-info {
@@ -762,135 +1291,79 @@
   .molar-observation-card {
     flex: 0 0 auto;
   }
+
+  .molar-summary-actions {
+    gap: 7px;
+  }
+
+  .molar-summary-button {
+    min-width: 90px;
+
+    padding-inline: 12px;
+  }
+
 }
 
 
 /* =========================================================
-   TABLET
-   ========================================================= */
+   CONTAINER — SHORT LANDSCAPE
+========================================================= */
 
-@media (max-width: 900px) {
+@container lab (max-height: 650px) {
+
   .molar-summary-overlay {
-    align-items: flex-start;
+    --summary-padding: 8px;
 
-    overflow-y: auto;
+    --summary-border: 6px;
+
+    --tab-height:
+      clamp(32px, 8.5cqh, 52px);
   }
 
   .molar-summary-container {
-    width: min(94vw, 700px);
-    height: auto;
-    min-height: 90vh;
+    height: 100%;
 
-    margin: 12px 0;
+    padding:
+      calc(var(--tab-height) + 4px)
+      13px
+      10px;
 
-    overflow: visible;
+    border-radius: 18px;
   }
 
   .molar-summary-layout {
-    flex-direction: column;
-
-    overflow: visible;
-  }
-
-  .molar-result-card {
-    width: min(100%, 520px);
-    min-height: 560px;
-    margin: 0 auto;
-  }
-
-  .molar-summary-content {
-    width: 100%;
-    min-height: auto;
-
-    padding-right: 0;
-
-    overflow: visible;
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-   ========================================================= */
-
-@media (max-width: 650px) {
-  .molar-summary-overlay {
-    padding: 12px;
-  }
-
-  .molar-summary-container {
-    width: 100%;
-    min-height: auto;
-
-    padding: 70px 16px 20px;
-
-    border-width: 6px;
-    border-radius: 24px;
-  }
-
-  .molar-summary-tab {
-    width: 70vw;
-    min-width: 0;
-    height: 58px;
-
-    border-radius: 0 0 28px 28px;
-
-    font-size: 25px;
-  }
-
-  .molar-summary-side-toggle {
-    right: -46px;
-
-    width: 46px;
-    height: 110px;
-
-    border-radius: 0 16px 16px 0;
-  }
-
-  .molar-summary-side-toggle img {
-    width: 24px;
-    height: 24px;
-  }
-
-  .molar-result-card {
-    min-height: 500px;
+    gap: 12px;
   }
 
   .molar-result-header {
-    min-height: 54px;
-    padding: 10px 16px;
+    padding: 6px 12px;
   }
 
-  .molar-result-header h2 {
-    font-size: 19px;
+  .molar-gas-area {
+    flex-direction: row;
+
+    min-height: 120px;
+
+    height:
+      clamp(120px, 30cqh, 210px);
+
+    padding: 8px;
+
+    gap: 8px;
   }
 
   .molar-gas-image {
-    width: min(72%, 180px);
-    height: 210px;
+    width: min(50%, 170px);
+
+    height: 100%;
   }
 
-  .molar-gas-info strong {
-    font-size: 42px;
-  }
+  .molar-gas-info {
+    flex: 1 1 0;
 
-  .molar-label {
-    width: calc(100% - 36px);
+    align-items: flex-start;
 
-    font-size: 16px;
-  }
-
-  .molar-result-text {
-    padding: 8px 22px 18px;
-
-    font-size: 15px;
-  }
-
-  .molar-equation-box {
-    margin-right: 14px;
-    margin-left: 14px;
-
-    font-size: 12px;
+    text-align: left;
   }
 
   .molar-aim-card,
@@ -898,35 +1371,733 @@
   .molar-observation-card,
   .molar-calculation-card,
   .molar-conclusion-card {
-    padding: 20px;
+    padding: 10px 13px;
+  }
+
+  .molar-summary-card p {
+    line-height: 1.4;
+  }
+
+  .molar-summary-actions {
+    margin-top: 9px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — MOBILE LANDSCAPE
+   ALSO APPLIES TO ROTATED PORTRAIT
+========================================================= */
+
+@container lab (max-height: 480px) {
+
+  .molar-summary-overlay {
+    --summary-padding: 5px;
+
+    --summary-border: 5px;
+
+    --tab-height:
+      clamp(29px, 9cqh, 40px);
+
+    --side-width:
+      clamp(32px, 9cqh, 43px);
+
+    --side-height:
+      clamp(65px, 23cqh, 95px);
+  }
+
+
+  /* MAIN CONTAINER */
+
+  .molar-summary-container {
+    width: 96cqw;
+
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    padding:
+      calc(var(--tab-height) + 3px)
+      9px
+      7px;
+
+    border-radius: 13px;
+  }
+
+
+  /* TOP TAB */
+
+  .molar-summary-tab {
+    width: min(30cqw, 260px);
+
+    min-width: min(140px, 80%);
+
+    border-radius: 0 0 16px 16px;
+
+    font-size:
+      clamp(15px, 4.3cqh, 19px);
+  }
+
+
+  /* TWO-COLUMN LAYOUT */
+
+  .molar-summary-layout {
+    flex-direction: row;
+
+    gap: 9px;
+
+    overflow: hidden;
+  }
+
+
+  /* LEFT RESULT CARD */
+
+  .molar-result-card {
+    flex: 0 1 39%;
+
+    min-width: 0;
+    min-height: 0;
+
+    border-radius: 10px;
+
+    overflow-y: auto;
+  }
+
+
+  /* LEFT HEADER */
+
+  .molar-result-header {
+    min-height: 30px;
+
+    padding: 5px 9px;
+
+    gap: 6px;
+  }
+
+  .molar-result-header h2 {
+    font-size:
+      clamp(12px, 3.7cqh, 16px);
+  }
+
+  .molar-result-icon {
+    width: 20px;
+    height: 20px;
+
+    border-width: 2px;
+
+    font-size: 12px;
+  }
+
+
+  /* GAS COLLECTION */
+
+  .molar-gas-area {
+    flex-direction: row;
+
+    flex: 1 0 auto;
+
+    min-height: 105px;
+
+    height:
+      clamp(105px, 32cqh, 145px);
+
+    gap: 6px;
+
+    padding: 6px;
+  }
+
+  .molar-gas-image {
+    width: 52%;
+
+    height: 100%;
+
+    max-height: 145px;
+  }
+
+  .molar-gas-info {
+    flex: 1 1 0;
+
+    align-items: flex-start;
+
+    text-align: left;
+
+    gap: 3px;
+  }
+
+  .molar-gas-info span {
+    font-size:
+      clamp(10px, 2.9cqh, 12px);
+  }
+
+  .molar-gas-info strong {
+    font-size:
+      clamp(23px, 7cqh, 32px);
+  }
+
+  .molar-gas-info small {
+    font-size: 0.4em;
+  }
+
+  .molar-gas-info p {
+    font-size:
+      clamp(10px, 2.9cqh, 12px);
+
+    line-height: 1.3;
+  }
+
+
+  /* GAS LABEL */
+
+  .molar-label {
+    width: calc(100% - 14px);
+
+    margin: 6px auto 4px;
+
+    padding: 5px 7px;
+
+    border-radius: 7px;
+
+    font-size:
+      clamp(11px, 3.4cqh, 14px);
+  }
+
+
+  /* RESULT TEXT */
+
+  .molar-result-text {
+    padding: 5px 9px 8px;
+
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.3;
+  }
+
+
+  /* EQUATION */
+
+  .molar-equation-box {
+    margin: 0 7px 8px;
+
+    padding: 6px;
+
+    gap: 4px;
+
+    border-radius: 8px;
+
+    font-size:
+      clamp(10px, 2.8cqh, 12px);
+  }
+
+  .molar-arrow {
+    font-size: 18px;
+  }
+
+
+  /* RIGHT CONTENT */
+
+  .molar-summary-content {
+    flex: 1 1 0;
+
+    min-width: 0;
+    min-height: 0;
+
+    padding-right: 4px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+
+  /* SUMMARY CARDS */
+
+  .molar-summary-card {
+    border-radius: 10px;
+  }
+
+  .molar-aim-card,
+  .molar-learned-card,
+  .molar-observation-card,
+  .molar-calculation-card,
+  .molar-conclusion-card {
+    padding: 9px 11px;
   }
 
   .molar-summary-card h2 {
-    font-size: 23px;
+    font-size:
+      clamp(15px, 4.2cqh, 19px);
   }
 
-  .molar-summary-card p,
+  .molar-heading-line {
+    width: 42px;
+
+    height: 3px;
+
+    margin: 4px 0 7px;
+  }
+
+  .molar-summary-card p {
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+
+    line-height: 1.4;
+  }
+
+
+  /* LEARNED AND OBSERVATION CARDS */
+
+  .molar-middle-grid {
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-top: 7px;
+  }
+
+  .molar-learned-card,
+  .molar-observation-card {
+    flex: 0 0 auto;
+  }
+
+  .molar-learned-card ul {
+    gap: 6px;
+  }
+
   .molar-learned-card li {
-    font-size: 15px;
+    gap: 6px;
+
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+
+    line-height: 1.35;
+  }
+
+  .molar-check {
+    width: 16px;
+    height: 16px;
+
+    font-size: 10px;
+  }
+
+
+  /* OBSERVATIONS */
+
+  .molar-observation-list {
+    gap: 5px;
+  }
+
+  .molar-observation-list div {
+    padding-bottom: 5px;
+  }
+
+  .molar-observation-list strong {
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+  }
+
+  .molar-observation-list span {
+    font-size:
+      clamp(11px, 3cqh, 12px);
+  }
+
+
+  /* CALCULATION */
+
+  .molar-calculation-card {
+    margin-top: 7px;
   }
 
   .molar-calculation-content {
     flex-direction: column;
-    align-items: flex-start;
+
+    align-items: stretch;
+
+    gap: 7px;
+  }
+
+  .molar-calculation-content > div:first-child {
+    flex: 0 0 auto;
   }
 
   .molar-formula {
     width: 100%;
 
+    padding: 7px 10px;
+
+    font-size:
+      clamp(18px, 5cqh, 24px);
+
     text-align: center;
   }
 
+  .molar-formula-info {
+    margin-top: 7px;
+
+    font-size: 11px;
+  }
+
+
+  /* CONCLUSION */
+
+  .molar-conclusion-card {
+    margin-top: 7px;
+  }
+
+
+  /* ACTION BUTTONS */
+
   .molar-summary-actions {
-    flex-direction: column-reverse;
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    justify-content: flex-end;
+
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 9px;
   }
 
   .molar-summary-button {
+    min-width: 75px;
+
+    min-height: 34px;
+
+    padding: 5px 10px;
+
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+  }
+
+  .molar-finish-button {
+    gap: 5px;
+  }
+
+  .molar-finish-button span {
+    font-size: 23px;
+  }
+
+
+  /* SIDE TOGGLE */
+
+  .molar-summary-side-toggle {
+    border-radius: 0 14px 14px 0;
+  }
+
+  .molar-summary-side-toggle img {
+    width: 21px;
+    height: 21px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY SHORT MOBILE LANDSCAPE
+========================================================= */
+
+@container lab (max-height: 360px) {
+
+  .molar-summary-overlay {
+    --summary-padding: 4px;
+
+    --summary-border: 4px;
+
+    --tab-height: 28px;
+
+    --side-width: 32px;
+
+    --side-height: 65px;
+  }
+
+  .molar-summary-container {
+    padding:
+      calc(var(--tab-height) + 3px)
+      7px
+      6px;
+
+    border-radius: 10px;
+  }
+
+  .molar-summary-layout {
+    gap: 7px;
+  }
+
+  .molar-summary-tab {
+    font-size: 15px;
+  }
+
+  .molar-result-header {
+    min-height: 28px;
+
+    padding: 4px 7px;
+  }
+
+  .molar-result-header h2 {
+    font-size: 12px;
+  }
+
+  .molar-gas-area {
+    min-height: 100px;
+
+    height: 110px;
+
+    padding: 5px;
+  }
+
+  .molar-gas-info strong {
+    font-size: 23px;
+  }
+
+  .molar-gas-info span,
+  .molar-gas-info p {
+    font-size: 10px;
+  }
+
+  .molar-label {
+    padding: 4px 6px;
+
+    font-size: 11px;
+  }
+
+  .molar-result-text {
+    font-size: 11px;
+
+    padding: 4px 7px 6px;
+  }
+
+  .molar-equation-box {
+    padding: 5px;
+
+    font-size: 10px;
+  }
+
+  .molar-aim-card,
+  .molar-learned-card,
+  .molar-observation-card,
+  .molar-calculation-card,
+  .molar-conclusion-card {
+    padding: 7px 9px;
+  }
+
+  .molar-summary-card h2 {
+    font-size: 15px;
+  }
+
+  .molar-summary-card p,
+  .molar-learned-card li {
+    font-size: 11px;
+  }
+
+  .molar-heading-line {
+    margin: 3px 0 5px;
+  }
+
+  .molar-middle-grid {
+    gap: 5px;
+
+    margin-top: 5px;
+  }
+
+  .molar-conclusion-card {
+    margin-top: 5px;
+  }
+
+  .molar-summary-actions {
+    margin-top: 6px;
+
+    gap: 5px;
+  }
+
+  .molar-summary-button {
+    min-width: 70px;
+
+    min-height: 32px;
+
+    padding: 5px 8px;
+
+    font-size: 11px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — NARROW WIDTH
+   SINGLE COLUMN FALLBACK
+========================================================= */
+
+@container lab (max-width: 600px) {
+
+  .molar-summary-container {
     width: 100%;
+
+    height: 100%;
+
+    max-height: 100%;
+  }
+
+  .molar-summary-layout {
+    flex-direction: column;
+
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    touch-action: pan-y;
+  }
+
+
+  /* LEFT RESULT CARD */
+
+  .molar-result-card {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    min-height: auto;
+
+    overflow: hidden;
+  }
+
+  .molar-gas-area {
+    flex-direction: row;
+
+    min-height: 140px;
+
+    height:
+      clamp(150px, 30cqh, 240px);
+  }
+
+  .molar-gas-image {
+    width: min(50%, 180px);
+
+    height: 100%;
+
+    max-height: 240px;
+  }
+
+  .molar-gas-info {
+    flex: 1 1 0;
+
+    align-items: flex-start;
+
+    text-align: left;
+  }
+
+  .molar-gas-info strong {
+    font-size:
+      clamp(26px, 5cqh, 42px);
+  }
+
+
+  /* RIGHT CONTENT */
+
+  .molar-summary-content {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    min-height: auto;
+
+    padding-right: 0;
+
+    overflow: visible;
+  }
+
+  .molar-middle-grid {
+    flex-direction: column;
+  }
+
+
+  /* BUTTONS */
+
+  .molar-summary-actions {
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .molar-summary-button {
+    flex: 1 1 100px;
+
     min-width: 0;
   }
+
+  .molar-result-button {
+    margin-right: 0;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY NARROW WIDTH
+========================================================= */
+
+@container lab (max-width: 380px) {
+
+  .molar-summary-container {
+    padding-inline: 6px;
+  }
+
+  .molar-summary-tab {
+    width: 75%;
+
+    min-width: 0;
+  }
+
+  .molar-gas-area {
+    flex-direction: column;
+
+    height: auto;
+
+    min-height: 0;
+
+    padding: 10px;
+  }
+
+  .molar-gas-image {
+    width: min(70%, 170px);
+
+    height: 150px;
+  }
+
+  .molar-gas-info {
+    flex: 0 0 auto;
+
+    align-items: center;
+
+    text-align: center;
+  }
+
+  .molar-summary-card {
+    padding: 9px;
+  }
+
+  .molar-summary-card h2 {
+    font-size: 16px;
+  }
+
+  .molar-summary-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .molar-summary-button {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    min-width: 0;
+  }
+
 }

@@ -17,13 +17,26 @@ import PourPowderFromTestube from "../PourPowderFromTestube/PourPowderFromTestub
 import {
   ModelContext,
 } from "../../../Contexts/ModelContext/ModelContext"
-import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  MainGuidelineContext,
+} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
+
 import PourFromModel from "../Pouring/PourFromModel/PourFromModel"
+
 import PourFromGraduatedCylinder from "../Pouring/PourFromGraduatedCylinder/PourFromGraduatedCylinder"
 
 const PourModeDeliveryTube = ({
   modelRef,
   otherModelRef,
+
+  // ==========================================
+  // DESKTOP PARAMETERS
+  // ==========================================
 
   modelXOffset = 0.5,
   modelYOffset = 0,
@@ -31,51 +44,134 @@ const PourModeDeliveryTube = ({
 
   modelScale = 0.6,
 
-  // Smaller value =
-  // more scrolling required
   rotationSpeed = 0.05,
 
   maxRotation = Math.PI / 5,
+
+  // ==========================================
+  // MOBILE PARAMETERS
+  // ==========================================
+
+  mobileModelXOffset = modelXOffset,
+  mobileModelYOffset = modelYOffset,
+  mobileModelZOffset = modelZOffset,
+
+  mobileModelScale = modelScale,
+
+  mobileRotationSpeed = 0.8,
+
 }) => {
+
   const {
     camera,
   } = useThree()
 
   const {
-    testube03Ref,conicalBeakerRef02,seperatingFunnelRef,graduatedBeakerRef
-  } = useContext(
-    ModelContext
-  )
+    testube03Ref,
+    conicalBeakerRef02,
+    seperatingFunnelRef,
+    graduatedBeakerRef,
+    conicalBungRef,
+  } = useContext(ModelContext)
 
-  const {selectedLesson,lessonStep,setLessonStep} = useContext(MainGuidelineContext)
-  const {conicalBungRef} = useContext(ModelContext)
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
 
-  useEffect(()=>{
-    if(selectedLesson===13 && lessonStep===26){
+  const {
+    isTouchDevice,
+    mobilePour,
+    setMobilePour,
+    setShowMobilePourButton,
+  } = useContext(InteractionContext)
+
+  // ==========================================
+  // DEVICE SPECIFIC PARAMETERS
+  // ==========================================
+
+  const activeModelXOffset = isTouchDevice
+    ? mobileModelXOffset
+    : modelXOffset
+
+  const activeModelYOffset = isTouchDevice
+    ? mobileModelYOffset
+    : modelYOffset
+
+  const activeModelZOffset = isTouchDevice
+    ? mobileModelZOffset
+    : modelZOffset
+
+  const activeModelScale = isTouchDevice
+    ? mobileModelScale
+    : modelScale
+
+  // ==========================================
+  // LESSON STEP CHANGES
+  // ==========================================
+
+  useEffect(() => {
+
+    if (
+      selectedLesson === 13 &&
+      lessonStep === 26
+    ) {
       setLessonStep(27)
     }
-  },[selectedLesson,lessonStep])
 
+  }, [
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  ])
 
-  useEffect(()=>{
-    if(selectedLesson===14.1 && lessonStep===37){
+  useEffect(() => {
+
+    if (
+      selectedLesson === 14.1 &&
+      lessonStep === 37
+    ) {
       setLessonStep(38)
     }
-    if(selectedLesson===14.1 && lessonStep===48){
+
+    if (
+      selectedLesson === 14.1 &&
+      lessonStep === 48
+    ) {
       setLessonStep(49)
     }
-    if(selectedLesson===14.1 && lessonStep===65){
+
+    if (
+      selectedLesson === 14.1 &&
+      lessonStep === 65
+    ) {
       setLessonStep(66)
     }
-    if(selectedLesson===14.2 && lessonStep===66){
+
+    if (
+      selectedLesson === 14.2 &&
+      lessonStep === 66
+    ) {
       setLessonStep(67)
     }
 
-  },[selectedLesson,lessonStep])  
+  }, [
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  ])
+
+  // ==========================================
+  // HIDE CONICAL FLASK BUNG
+  // ==========================================
 
   useEffect(() => {
+
     const model = modelRef?.current
-    const conicalBung = conicalBungRef?.current
+
+    const conicalBung =
+      conicalBungRef?.current
 
     if (!model || !conicalBung) return
 
@@ -87,9 +183,13 @@ const PourModeDeliveryTube = ({
         "main-conical-flask-02"
       )
     ) {
+
       conicalBung.visible = false
+
       conicalBung.updateMatrixWorld(true)
+
     }
+
   }, [
     modelRef,
     conicalBungRef,
@@ -97,61 +197,56 @@ const PourModeDeliveryTube = ({
     lessonStep,
   ])
 
-  // =====================================================
-  // ROTATION
-  // =====================================================
+  // ==========================================
+  // ROTATION REFS
+  // ==========================================
 
-  const rotationZRef =
-    useRef(0)
+  const rotationZRef = useRef(0)
 
-  const baseRotationRef =
-    useRef(
-      new THREE.Euler()
-    )
+  const baseRotationRef = useRef(
+    new THREE.Euler()
+  )
 
-  // =====================================================
+  const isReadyRef = useRef(false)
+
+  // ==========================================
   // ORIGINAL TRANSFORMS
-  // =====================================================
+  // ==========================================
 
-  const originalPositionRef =
-    useRef(null)
+  const originalPositionRef = useRef(null)
 
-  const originalRotationRef =
-    useRef(null)
+  const originalRotationRef = useRef(null)
 
-  const originalScaleRef =
-    useRef(null)
+  const originalScaleRef = useRef(null)
 
-  // =====================================================
+  // ==========================================
   // POURING STATE
-  // =====================================================
+  // ==========================================
 
   const [
     isPouring,
     setIsPouring,
   ] = useState(false)
 
-  // =====================================================
-  // POSITION MODEL AT OTHER MODEL "MOUTH"
-  // =====================================================
+  // ==========================================
+  // POSITION MODEL AT RECEIVING MODEL MOUTH
+  // ==========================================
 
   useEffect(() => {
+
     const model =
       modelRef?.current
 
     const otherModel =
       otherModelRef?.current
 
-    if (
-      !model ||
-      !otherModel
-    ) {
+    if (!model || !otherModel) {
       return
     }
 
-    // =====================================================
+    // ========================================
     // SAVE ORIGINAL TRANSFORMS
-    // =====================================================
+    // ========================================
 
     originalPositionRef.current =
       model.position.clone()
@@ -162,9 +257,9 @@ const PourModeDeliveryTube = ({
     originalScaleRef.current =
       model.scale.clone()
 
-    // =====================================================
+    // ========================================
     // SAVE STARTING ROTATION
-    // =====================================================
+    // ========================================
 
     baseRotationRef.current.copy(
       model.rotation
@@ -172,68 +267,62 @@ const PourModeDeliveryTube = ({
 
     rotationZRef.current = 0
 
+    isReadyRef.current = false
+
     setIsPouring(false)
 
-    // =====================================================
-    // UPDATE WORLD MATRICES FIRST
-    // =====================================================
+    setMobilePour(false)
 
-    otherModel.updateMatrixWorld(
-      true
-    )
+    setShowMobilePourButton(false)
 
-    camera.updateMatrixWorld(
-      true
-    )
+    // ========================================
+    // UPDATE WORLD MATRICES
+    // ========================================
 
-    // =====================================================
+    otherModel.updateMatrixWorld(true)
+
+    camera.updateMatrixWorld(true)
+
+    // ========================================
     // FIND MOUTH
-    // =====================================================
+    // ========================================
 
-    let mouthObject =
-      null
+    let mouthObject = null
 
-    otherModel.traverse(
-      (child) => {
-        if (
-          mouthObject
-        ) {
-          return
-        }
+    otherModel.traverse((child) => {
 
-        const childName =
-          child.name
-            ?.toLowerCase() ||
-          ""
+      if (mouthObject) return
 
-        if (
-          childName.includes(
-            "mouth"
-          )
-        ) {
-          mouthObject =
-            child
-        }
+      const childName =
+        child.name?.toLowerCase() || ""
+
+      if (
+        childName.includes("mouth")
+      ) {
+
+        mouthObject = child
+
       }
-    )
 
-    // =====================================================
+    })
+
+    // ========================================
     // MOUTH NOT FOUND
-    // =====================================================
+    // ========================================
 
-    if (
-      !mouthObject
-    ) {
+    if (!mouthObject) {
+
       console.warn(
         "PourModeDeliveryTube: Mouth child not found."
       )
 
       return
+
     }
 
-    // =====================================================
+    // ========================================
     // GET MOUTH WORLD POSITION
-    // =====================================================
+    // ========================================
 
     const mouthWorldPosition =
       new THREE.Vector3()
@@ -242,184 +331,192 @@ const PourModeDeliveryTube = ({
       mouthWorldPosition
     )
 
-    // =====================================================
-    // MODEL IS ATTACHED TO CAMERA
-    //
-    // CONVERT MOUTH WORLD POSITION
-    // INTO CAMERA LOCAL POSITION
-    // =====================================================
+    // ========================================
+    // CONVERT TO CAMERA LOCAL POSITION
+    // ========================================
 
     const localPosition =
       camera.worldToLocal(
         mouthWorldPosition.clone()
       )
 
-    // =====================================================
-    // APPLY POSITION OFFSETS
-    // =====================================================
+    // ========================================
+    // APPLY DEVICE SPECIFIC OFFSETS
+    // ========================================
 
     localPosition.x +=
-      modelXOffset
+      activeModelXOffset
 
     localPosition.y +=
-      modelYOffset
+      activeModelYOffset
 
     localPosition.z +=
-      modelZOffset
+      activeModelZOffset
 
-    // =====================================================
+    // ========================================
     // APPLY POSITION
-    // =====================================================
+    // ========================================
 
     model.position.copy(
       localPosition
     )
 
-    // =====================================================
+    // ========================================
     // APPLY SCALE
-    // =====================================================
+    // ========================================
 
     model.scale.setScalar(
-      modelScale
+      activeModelScale
     )
 
-    model.updateMatrixWorld(
-      true
-    )
+    model.updateMatrixWorld(true)
 
-    // =====================================================
+    // ========================================
+    // MODEL IS READY TO POUR
+    // ========================================
+
+    isReadyRef.current = true
+
+    if (isTouchDevice) {
+
+      setShowMobilePourButton(true)
+
+    }
+
+    // ========================================
     // CLEANUP
-    // RESTORE ORIGINAL TRANSFORMS
-    // =====================================================
+    // ========================================
 
     return () => {
-      const currentModel =
-        modelRef?.current
 
-      if (
-        !currentModel
-      ) {
-        return
-      }
+      isReadyRef.current = false
 
-      // ===================================================
-      // POSITION
-      // ===================================================
+      rotationZRef.current = 0
+
+      setIsPouring(false)
+
+      setMobilePour(false)
+
+      setShowMobilePourButton(false)
+
+      // ======================================
+      // RESTORE ORIGINAL POSITION
+      // ======================================
 
       if (
         originalPositionRef.current
       ) {
-        currentModel.position.copy(
+
+        model.position.copy(
           originalPositionRef.current
         )
+
       }
 
-      // ===================================================
-      // ROTATION
-      // ===================================================
+      // ======================================
+      // RESTORE ORIGINAL ROTATION
+      // ======================================
 
       if (
         originalRotationRef.current
       ) {
-        currentModel.rotation.copy(
+
+        model.rotation.copy(
           originalRotationRef.current
         )
+
       }
 
-      // ===================================================
-      // SCALE
-      // ===================================================
+      // ======================================
+      // RESTORE ORIGINAL SCALE
+      // ======================================
 
       if (
         originalScaleRef.current
       ) {
-        currentModel.scale.copy(
+
+        model.scale.copy(
           originalScaleRef.current
         )
+
       }
 
-      currentModel.updateMatrixWorld(
-        true
-      )
+      model.updateMatrixWorld(true)
 
-      // ===================================================
-      // RESET POUR STATE
-      // ===================================================
-
-      rotationZRef.current =
-        0
-
-      setIsPouring(
-        false
-      )
     }
+
   }, [
     modelRef,
     otherModelRef,
-
     camera,
 
-    modelXOffset,
-    modelYOffset,
-    modelZOffset,
+    activeModelXOffset,
+    activeModelYOffset,
+    activeModelZOffset,
 
-    modelScale,
+    activeModelScale,
+
+    isTouchDevice,
+    setMobilePour,
+    setShowMobilePourButton,
   ])
 
-  // =====================================================
-  // MOUSE WHEEL
-  // =====================================================
+  // ==========================================
+  // DESKTOP MOUSE WHEEL
+  // ==========================================
 
   useEffect(() => {
-    const handleWheel =
-      (event) => {
-        const model =
-          modelRef?.current
 
-        if (
-          !model
-        ) {
-          return
-        }
+    // Disable mouse wheel pouring on mobile
+    if (isTouchDevice) return
 
-        event.preventDefault()
+    const handleWheel = (event) => {
 
-        // =================================================
-        // SCROLL DOWN
-        //
-        // ROTATE TOWARD POURING ANGLE
-        // =================================================
+      const model =
+        modelRef?.current
 
-        if (
-          event.deltaY > 0
-        ) {
-          rotationZRef.current =
-            Math.min(
-              rotationZRef.current +
-                rotationSpeed,
-
-              maxRotation
-            )
-        }
-
-        // =================================================
-        // SCROLL UP
-        //
-        // ROTATE BACK TO STARTING ANGLE
-        // =================================================
-
-        if (
-          event.deltaY < 0
-        ) {
-          rotationZRef.current =
-            Math.max(
-              rotationZRef.current -
-                rotationSpeed,
-
-              0
-            )
-        }
+      if (
+        !model ||
+        !isReadyRef.current
+      ) {
+        return
       }
+
+      event.preventDefault()
+
+      // ======================================
+      // SCROLL DOWN
+      // ======================================
+
+      if (event.deltaY > 0) {
+
+        rotationZRef.current =
+          Math.min(
+            rotationZRef.current +
+              rotationSpeed,
+
+            maxRotation
+          )
+
+      }
+
+      // ======================================
+      // SCROLL UP
+      // ======================================
+
+      if (event.deltaY < 0) {
+
+        rotationZRef.current =
+          Math.max(
+            rotationZRef.current -
+              rotationSpeed,
+
+            0
+          )
+
+      }
+
+    }
 
     window.addEventListener(
       "wheel",
@@ -430,34 +527,78 @@ const PourModeDeliveryTube = ({
     )
 
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleWheel
       )
+
     }
+
   }, [
     modelRef,
     rotationSpeed,
     maxRotation,
+    isTouchDevice,
   ])
 
-  // =====================================================
-  // APPLY ROTATION
-  // =====================================================
+  // ==========================================
+  // APPLY DESKTOP / MOBILE ROTATION
+  // ==========================================
 
-  useFrame(() => {
+  useFrame((_, delta) => {
+
     const model =
       modelRef?.current
 
     if (
-      !model
+      !model ||
+      !isReadyRef.current
     ) {
       return
     }
 
-    // =====================================================
-    // ROTATE MODEL
-    // =====================================================
+    // ========================================
+    // MOBILE AUTOMATIC POURING
+    // ========================================
+
+    if (
+      isTouchDevice &&
+      mobilePour &&
+      !isPouring
+    ) {
+
+      rotationZRef.current =
+        Math.min(
+          rotationZRef.current +
+            mobileRotationSpeed * delta,
+
+          maxRotation
+        )
+
+      // ======================================
+      // MAXIMUM POURING ANGLE REACHED
+      // ======================================
+
+      if (
+        rotationZRef.current >=
+        maxRotation - 0.001
+      ) {
+
+        rotationZRef.current =
+          maxRotation
+
+        setMobilePour(false)
+
+        setShowMobilePourButton(false)
+
+      }
+
+    }
+
+    // ========================================
+    // APPLY ROTATION
+    // ========================================
 
     model.rotation.set(
       baseRotationRef.current.x,
@@ -468,22 +609,22 @@ const PourModeDeliveryTube = ({
         rotationZRef.current
     )
 
-    // =====================================================
-    // CHECK WHETHER FULL POUR ANGLE HAS BEEN REACHED
-    // =====================================================
+    model.updateMatrixWorld(true)
+
+    // ========================================
+    // CHECK POURING STATE
+    // ========================================
 
     const pouringNow =
       rotationZRef.current >=
       maxRotation - 0.001
 
-    // =====================================================
-    // ONLY UPDATE WHEN VALUE CHANGES
-    // =====================================================
+    // ========================================
+    // UPDATE ONLY WHEN STATE CHANGES
+    // ========================================
 
-    if (
-      pouringNow !==
-      isPouring
-    ) {
+    if (pouringNow !== isPouring) {
+
       setIsPouring(
         pouringNow
       )
@@ -492,56 +633,106 @@ const PourModeDeliveryTube = ({
         "Delivery tube pouring:",
         pouringNow
       )
+
     }
+
   })
 
-  // =====================================================
-  // POUR POWDER
-  // =====================================================
-      console.log("LessonStep:",lessonStep)
+  // ==========================================
+  // RENDER POURING ANIMATIONS
+  // ==========================================
 
   return (
     <>
-      {selectedLesson==13 && <PourPowderFromTestube
-        isPouring={
-          isPouring
-        }
-        model={
-          testube03Ref?.current
-        }
-      />}
 
-      {selectedLesson==14.1 && lessonStep==38 && <PourFromModel
-       modelRef={conicalBeakerRef02}
-       otherModelRef={seperatingFunnelRef}
-       isPouring={isPouring}       
+      {/* =====================================
+          LESSON 13 - CALCIUM CARBONATE
+          ===================================== */}
 
-      />}
+      {selectedLesson === 13 && (
 
-      {selectedLesson==14.1 && lessonStep==38 && <PourFromModel
-       modelRef={conicalBeakerRef02}
-       otherModelRef={seperatingFunnelRef}
-       isPouring={isPouring}
-        
+        <PourPowderFromTestube
 
-      />}
-      {
-        selectedLesson ===14.1 && lessonStep ===49 && <PourFromModel
-        modelRef={graduatedBeakerRef}
-        otherModelRef={seperatingFunnelRef}
-        isPouring={isPouring}
+          isPouring={isPouring}
+
+          model={
+            testube03Ref?.current
+          }
+
         />
-      }
 
-      {
-        selectedLesson ===14.2 && lessonStep ===67 && <PourFromModel
-        modelRef={graduatedBeakerRef}
-        otherModelRef={seperatingFunnelRef}
-        isPouring={isPouring}
-        pourScale={1}
-        />
-      }
+      )}
 
+      {/* =====================================
+          LESSON 14.1 - STEP 38
+          ===================================== */}
+
+      {selectedLesson === 14.1 &&
+        lessonStep === 38 && (
+
+          <PourFromModel
+
+            modelRef={
+              conicalBeakerRef02
+            }
+
+            otherModelRef={
+              seperatingFunnelRef
+            }
+
+            isPouring={isPouring}
+
+          />
+
+      )}
+
+      {/* =====================================
+          LESSON 14.1 - STEP 49
+          ===================================== */}
+
+      {selectedLesson === 14.1 &&
+        lessonStep === 49 && (
+
+          <PourFromModel
+
+            modelRef={
+              graduatedBeakerRef
+            }
+
+            otherModelRef={
+              seperatingFunnelRef
+            }
+
+            isPouring={isPouring}
+
+          />
+
+      )}
+
+      {/* =====================================
+          LESSON 14.2 - STEP 67
+          ===================================== */}
+
+      {selectedLesson === 14.2 &&
+        lessonStep === 67 && (
+
+          <PourFromModel
+
+            modelRef={
+              graduatedBeakerRef
+            }
+
+            otherModelRef={
+              seperatingFunnelRef
+            }
+
+            isPouring={isPouring}
+
+            pourScale={1}
+
+          />
+
+      )}
 
     </>
   )

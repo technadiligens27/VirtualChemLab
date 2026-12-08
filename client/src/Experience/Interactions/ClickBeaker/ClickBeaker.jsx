@@ -4965,9 +4965,13 @@ useEffect(()=>{
   if(selectedLesson==12.2 && lessonStep ==62){
       autoKeepBackOnTable("right",63,"main-funnel")
   }
-  // if(selectedLesson==12.2 && lessonStep ==71){
-  //     autoKeepBackOnTable("right",72,"NaOH-bottle")
-  // }
+},[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
+
+useEffect(()=>{
+  if(selectedLesson==13 && lessonStep ==3.7){
+      autoKeepBackOnTable("right",4,"main-graduated-cylinder")
+  }
+
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
 

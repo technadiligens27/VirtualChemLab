@@ -1257,7 +1257,7 @@ const EnthalpyHessLaw = () =>{
           !pouringModeHand && (
 
             <MobileDialogBox
-              button1Text="Enter Pouring Mode"
+              button1Text="Pour Mode"
               onbtnClick={() => {
                 setMobilePouringModeHand("right")
               }}
@@ -1317,7 +1317,7 @@ const EnthalpyHessLaw = () =>{
         lessonStep === 36 &&
         pouringModeHand && (
           <MobileDialogBox
-            button1Text="Exit Pouring Mode"
+            button1Text="Exit Pour Mode"
             onbtnClick={() => {
               setMobilePouringModeHand(pouringModeHand)
             }}

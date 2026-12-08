@@ -19,17 +19,31 @@ import QuestionCard from "../../QuestionCard/QuestionCard";
 import {useResetLesson} from "../../ResetLessonButton/ResetLessonButton.jsx"
 import MolarVolumeSummary from "../../Summary/MolarVolumeSummary/MolarVolumeSummary.jsx";
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 
 
 const MolarVolumeLesson = ()=>{
 
-    const {isFillBeakerBoxOpen,setShowQuestionCardNo,showQuestionCardNo} = useContext(InteractionContext)
+    const {isFillBeakerBoxOpen,setShowQuestionCardNo,showQuestionCardNo,setIsPourIntoTestube,  mobilePour,
+  setMobilePour,
+  showMobilePourButton,setIsPourModeDeliveryTube,
+      isTouchDevice} = useContext(InteractionContext)
     const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,showSummary,setShowSummary
       ,setShowApparatus,showApparatus
     } = useContext(MainGuidelineContext);
     const {graduatedBeakerRef} = useContext(ModelContext)
 
     const resetLesson = useResetLesson()
+
+    useEffect(()=>{
+      if(lessonStep===21){
+        setIsPourIntoTestube(false)
+      }
+
+      if(lessonStep==30){
+        setIsPourModeDeliveryTube(false)
+      }
+    },[lessonStep])
 
  return(
        <>
@@ -270,14 +284,46 @@ const MolarVolumeLesson = ()=>{
         </>}/>
       )}   
 
-      {lessonStep===3.4 && (<DialogBox text={<>
+      {lessonStep===3.4 && !isTouchDevice && (<DialogBox text={<>
          Press <strong>P to enter Pouring Mode </strong>
         </>}/>
       )}      
+
+      {lessonStep===3.4 && isTouchDevice && (<DialogBox text={<>
+         <strong>Enter Pour Mode </strong>
+        </>}/>
+      )}  
+
+      {isTouchDevice && lessonStep === 3.4 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+              setLessonStep(3.5)
+            }}
+          />
+      )}
+
+
+
       {lessonStep===3.5 && (<DialogBox text={<>
-        <strong>Scroll Down</strong> to Pour from <strong>Measuring Cylinder</strong>
+        <strong>Pour</strong> from <strong>Measuring Cylinder</strong>
         </>}/>
       )}    
+
+
+     {isTouchDevice && lessonStep === 3.5 &&
+        (
+          <MobileDialogBox
+            button1Text="Pour"
+            onbtnClick={() => {
+              setLessonStep(3.5)
+            }}
+          />
+      )}
+
+
+
       {lessonStep===3.6 && (<DialogBox text={<>
          Press <strong> P to exit Pouring Mode </strong>
         </>}/>
@@ -398,11 +444,21 @@ const MolarVolumeLesson = ()=>{
         </>}/>
       )}
 
-      {lessonStep===19 && (<DialogBox text={
+      {lessonStep===19 && !isTouchDevice && (<DialogBox text={
         <>
         <strong>Scroll Down</strong> to Pour <strong>Calcium Carbonate</strong> to Test Tube
         </>}/>
       )}
+
+
+      {lessonStep===19 && isTouchDevice & (<DialogBox text={
+        <>
+        <strong>Pour</strong> <strong>Calcium Carbonate</strong> to Test Tube
+        </>}/>
+      )}
+
+
+      
 
       {lessonStep===20 && (<DialogBox text={
         <>
@@ -472,11 +528,47 @@ const MolarVolumeLesson = ()=>{
         </>}/>
       )}
 
-      {lessonStep===27 && (<DialogBox text={
-        <>
-        <strong>Scroll Down</strong> to <strong>Pour Calcium Carbonate</strong> to Boiling Tube   
-        </>}/>
-      )}
+        {/* DESKTOP POUR INSTRUCTION */}
+
+        {lessonStep === 27 && !isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Scroll Down</strong> to{" "}
+                <strong>Pour Calcium Carbonate</strong>{" "}
+                to Boiling Tube
+              </>
+            }
+          />
+        )}
+
+        {/* MOBILE POUR INSTRUCTION */}
+
+        {lessonStep === 27 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Pour Calcium Carbonate</strong>{" "}
+                to Boiling Tube
+              </>
+            }
+          />
+        )}
+
+        {/* MOBILE POUR BUTTON */}
+
+        {isTouchDevice &&
+          lessonStep === 27 &&
+            (
+            <MobileDialogBox
+              button1Text="Pour"
+              onbtnClick={() => {
+                setMobilePour(true)
+              }}
+            />
+        )}
+
+
       {lessonStep===28 && (<DialogBox text={
         <>
         Observe the Reaction   
@@ -771,7 +863,7 @@ const MolarVolumeLesson = ()=>{
     />
   )
 }
-      <MolarVolumeLiveDataPanel
+      {/* <MolarVolumeLiveDataPanel
         trialNumber={1}
         totalTrials={7}
 
@@ -926,7 +1018,7 @@ const MolarVolumeLesson = ()=>{
               31,
           },
         ]}
-      />
+      /> */}
 
 
 

@@ -118,6 +118,16 @@ const DeliveryTubeGasRise = ({
   // ==========================================
 
   useEffect(() => {
+
+//     console.log(
+//   "Delivery Animation Actions:",
+//   deliveryAnimationActions
+// )
+
+// console.log(
+//   "Available Animation Names:",
+//   Object.keys(deliveryAnimationActions || {})
+// )
     const actions = [
       deliveryAnimationActions?.deliveryGas01,
       deliveryAnimationActions?.deliveryGas02,
@@ -183,7 +193,7 @@ const DeliveryTubeGasRise = ({
         selectedLesson === 13 &&
         lessonStep === 28
       ) {
-        setLessonStep(29)
+        setLessonStep(30)
       }
     }
 
