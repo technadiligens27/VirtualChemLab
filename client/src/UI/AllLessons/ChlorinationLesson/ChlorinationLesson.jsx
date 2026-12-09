@@ -29,8 +29,10 @@ const ChlorinationLesson = ()=>{
     const {isFillBeakerBoxOpen,setShowQuestionCardNo,showQuestionCardNo} = useContext(InteractionContext)
     const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setShowApparatus,showApparatus} = useContext(MainGuidelineContext);
     const {graduatedBeakerRef,conicalBeakerRef02,conicalBeakerRef,seperatingFunnelRef,volumetricRef,heatingMantleRef,
-      pipetteRef,roundBeakerRef,volumetricPipetteRef,mainBuiretteRef,digitalBalanceRef
+      pipetteRef,roundBeakerRef,volumetricPipetteRef,mainBuiretteRef,digitalBalanceRef,
     } = useContext(ModelContext)
+
+    const {setIsPourIntoTestube} = useContext(InteractionContext)
 
     const resetLesson = useResetLesson()
 
@@ -81,6 +83,16 @@ const ChlorinationLesson = ()=>{
       mainBuiretteRef,
       volumetricPipetteRef
     ])
+
+
+  // useEffect(()=>{
+
+  //   if(lessonStep==31){
+  //     setIsPourIntoTestube(false)
+  //   }
+
+  // },[lessonStep])
+
 
  return(
        <>
@@ -536,13 +548,14 @@ const ChlorinationLesson = ()=>{
       )} 
 
 
-
-
-
       {lessonStep===24 && (<DialogBox text={<>
          Now Lets Keep the <strong>Measuring Cylinder</strong> Back in the Table
         </>}/>
       )} 
+
+
+
+
      {/* {[
   14,
   14.1,

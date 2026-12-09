@@ -487,27 +487,27 @@ setChairStep(0)
 
   setIsMolarVolumeReaction(false)
 
-  setDeliveryAnimationActions({
-    deliveryGas01: null,
-    deliveryGas02: null,
-    deliveryGas03: null,
-  })
+  // setDeliveryAnimationActions({
+  //   deliveryGas01: null,
+  //   deliveryGas02: null,
+  //   deliveryGas03: null,
+  // })
 
-  setConcialGasAnimationAction({
-    conicalGas01: null,
-    conicalGas02: null,
-    conicalGas03: null,
-  })
+  // setConcialGasAnimationAction({
+  //   conicalGas01: null,
+  //   conicalGas02: null,
+  //   conicalGas03: null,
+  // })
 
   // =======================================================
   // DISTILLATION
   // =======================================================
 
-  setDistillationGasAnimationActions({
-    distillationGas01: null,
-    distillationGas02: null,
-    distillationGas03: null,
-  })
+  // setDistillationGasAnimationActions({
+  //   distillationGas01: null,
+  //   distillationGas02: null,
+  //   distillationGas03: null,
+  // })
 
   setIsPlaceInMantle(false)
 

@@ -33,7 +33,8 @@ const ChlorinationLesson02 = ()=>{
 
     const resetLesson = useResetLesson()
     
-    const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,safetyStep,setIsPotassiumTransferred
+    const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,safetyStep,setIsPotassiumTransferred,
+      setIsPourIntoTestube,setIsPourModeDeliveryTube
     } = useContext(InteractionContext)
 
 
@@ -180,6 +181,16 @@ const ChlorinationLesson02 = ()=>{
                 }
             }
         },[potassiumHydrogenCarbonateRef,selectedLesson,lessonStep])
+        
+        useEffect(()=>{
+          if(lessonStep===31){
+            setIsPourIntoTestube(false)
+          }
+          if(lessonStep==40){
+            setIsPourModeDeliveryTube(false)
+          }
+        },[lessonStep])
+
 
 
  return(
@@ -197,7 +208,7 @@ const ChlorinationLesson02 = ()=>{
       )} 
 
       {lessonStep===28 && (<DialogBox text={<>
-        Now Click <strong>Held Saptula</strong> and select <strong>Pour into Test Tube</strong> to pour
+        Now Click <strong>Held Saptula</strong> and select <strong>Pour Mode</strong> to pour
         </>}/>
       )}
 

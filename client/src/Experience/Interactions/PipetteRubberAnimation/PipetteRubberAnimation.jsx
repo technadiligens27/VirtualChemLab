@@ -28,6 +28,8 @@ const PipetteRubberAnimation = ({
   rubberMinScaleX = 0.45,
 
   mobileRubberScaleSpeed = 0.8,
+
+  autoReleaseSpeed = 0.02,
 }) => {
 
   const {
@@ -62,21 +64,31 @@ const PipetteRubberAnimation = ({
   const originalRubberScaleXRef =
     useRef(null)
 
-    console.log("UUUU")
+  console.log("UUUU")
 
+  // =========================================
+  // AUTOMATIC RELEASE LESSON STEPS
+  // ADD YOUR LESSON STEPS HERE
+  // =========================================
 
+  const shouldAutoRelease = ((
+    selectedLesson==14.4 && lessonStep==139
+  ))
 
   // =========================================
   // LOCK SCROLL DIRECTIONS AT SPECIFIC STEPS
   // =========================================
 
-  const shouldDisableScrollUp =
-    selectedLesson === 11 &&
-    lessonStep === 8
+  const shouldDisableScrollUp = (
+    (selectedLesson === 11 && lessonStep === 8) ||
+    (selectedLesson ==14.4 && [134,135,136,137].includes(lessonStep))
+  )
 
-  const shouldDisableScrollDown =
-    selectedLesson === 14.4 &&
-    lessonStep === 139
+
+  const shouldDisableScrollDown = (
+    (selectedLesson ==14.4 && [134,135,136,139].includes(lessonStep))
+
+  )
 
   // =========================================
   // FIND RUBBER CHILD
@@ -258,7 +270,7 @@ const PipetteRubberAnimation = ({
           lessonStep === 138
         ) {
 
-          setLessonStep(139)
+          setLessonStep(140)
 
         }
       }
@@ -266,6 +278,77 @@ const PipetteRubberAnimation = ({
 
     rubber.updateMatrixWorld(true)
   }
+
+  // =========================================
+  // AUTOMATIC RUBBER RELEASE
+  // =========================================
+
+  useEffect(() => {
+
+    if (!shouldAutoRelease) return
+
+    if (shouldDisableScrollUp) return
+
+    const rubber = rubberRef.current
+
+    if (!rubber) return
+
+    const originalScaleX =
+      originalRubberScaleXRef.current
+
+    if (originalScaleX === null) return
+
+    if (autoReleaseSpeed <= 0) return
+
+    if (rubber.scale.x >= originalScaleX) return
+
+    if (isTouchDevice) {
+
+      setMobileSqueezePipette(false)
+
+    }
+
+    const interval = setInterval(() => {
+
+      if (rubber.scale.x >= originalScaleX) {
+
+        clearInterval(interval)
+
+        return
+      }
+
+      controlRubberScale(
+        "up",
+        autoReleaseSpeed
+      )
+
+      if (rubber.scale.x >= originalScaleX) {
+
+        clearInterval(interval)
+
+      }
+
+    }, 16)
+
+    return () => {
+
+      clearInterval(interval)
+
+    }
+
+  }, [
+    selectedLesson,
+    lessonStep,
+    shouldAutoRelease,
+    shouldDisableScrollUp,
+    isPipetteFilled,
+    isTouchDevice,
+    autoReleaseSpeed,
+    modelRef,
+    setMobileSqueezePipette,
+    setFillPipette,
+    setLessonStep,
+  ])
 
   // =========================================
   // DESKTOP MOUSE WHEEL
@@ -276,6 +359,11 @@ const PipetteRubberAnimation = ({
     if (isTouchDevice) return
 
     const handleWheel = (event) => {
+
+      // Disable manual control during
+      // automatic release.
+
+      if (shouldAutoRelease) return
 
       // Scroll down = squeeze rubber.
 
@@ -326,6 +414,7 @@ const PipetteRubberAnimation = ({
     isPipetteFilled,
     shouldDisableScrollUp,
     shouldDisableScrollDown,
+    shouldAutoRelease,
   ])
 
   // =========================================
@@ -335,6 +424,11 @@ const PipetteRubberAnimation = ({
   useFrame((state, delta) => {
 
     if (!isTouchDevice) return
+
+    // Disable manual mobile control during
+    // automatic release.
+
+    if (shouldAutoRelease) return
 
     const rubber = rubberRef.current
 

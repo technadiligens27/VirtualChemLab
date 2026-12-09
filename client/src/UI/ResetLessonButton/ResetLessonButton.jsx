@@ -134,7 +134,7 @@ export const useResetLesson = () => {
 } = useContext(ModelContext)
 
   const {
-    resetInteractions,showConfirmAnotherLesson,setShowConfirmAnotherLesson
+    resetInteractions,showConfirmAnotherLesson,setShowConfirmAnotherLesson,distillationGasAnimationActions
   } = useContext(
     InteractionContext
   )
@@ -154,6 +154,64 @@ export const useResetLesson = () => {
   // =====================================================
   // RESET DROPPER ANIMATION
   // =====================================================
+
+  // =====================================================
+// RESET DISTILLATION GAS ANIMATIONS
+// =====================================================
+
+const resetDistillationGasAnimations = () => {
+
+  const actions = Object.values(
+    distillationGasAnimationActions || {}
+  ).filter(Boolean)
+
+  actions.forEach((action) => {
+
+    action.stop()
+
+    action.reset()
+
+    action.time = 0
+
+    action.enabled = true
+
+    action.paused = false
+
+    action.clampWhenFinished = false
+
+    action.setEffectiveWeight(1)
+
+    action.setEffectiveTimeScale(1)
+
+    action.getMixer().update(0)
+
+  })
+
+  const distillationHead =
+    distillationHeadRef?.current
+
+  if (!distillationHead) return
+
+  distillationHead.traverse((child) => {
+
+    const childName =
+      child.name?.toLowerCase() || ""
+
+    if (childName.includes("gas")) {
+
+      child.traverse((gasChild) => {
+
+        gasChild.visible = false
+
+      })
+
+    }
+
+  })
+
+}
+
+
 
   const resetDropperAnimation = () => {
     if (!dropperAnimationAction) {
@@ -315,39 +373,38 @@ export const useResetLesson = () => {
     resetLessonGuidelines()
 
     // Reset dropper animation
-    resetDropperAnimation()
+resetDropperAnimation()
 
+resetDistillationGasAnimations()
     // Wait until React state
     // resets have been applied
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
-        // Reset every 3D model
-        labModels.forEach(
-          (modelRef) => {
-            if (
-              modelRef?.current
-            ) {
-              resetModel(
-                modelRef.current
-              )
-            }
-          }
-        )
+requestAnimationFrame(() => {
+  requestAnimationFrame(() => {
 
-        // Force dropper animation
-        // back to frame 0
-        if (
-          dropperAnimationAction
-        ) {
-          dropperAnimationAction.time =
-            0
+    labModels.forEach((modelRef) => {
 
-          dropperAnimationAction
-            .getMixer()
-            .update(0)
-        }
-      })
+      if (modelRef?.current) {
+
+        resetModel(modelRef.current)
+
+      }
+
     })
+
+    if (dropperAnimationAction) {
+
+      dropperAnimationAction.time = 0
+
+      dropperAnimationAction
+        .getMixer()
+        .update(0)
+
+    }
+
+    resetDistillationGasAnimations()
+
+  })
+})
   }
 
   return resetLesson

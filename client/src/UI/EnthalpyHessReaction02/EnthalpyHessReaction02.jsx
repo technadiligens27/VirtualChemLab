@@ -948,7 +948,7 @@ const EnthalpyHessReaction02 = () => {
         <DialogBox
           text={
             <>
-           Click the <strong>Held Spatula</strong> and select <strong>Pour into Test Tube</strong>
+           Click the <strong>Held Spatula</strong> and select <strong>Pour Mode</strong>
             </>
           }
         />

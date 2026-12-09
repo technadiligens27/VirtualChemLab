@@ -869,7 +869,7 @@ else if (lowerBeakerName === "main-graduated-cylinder" ) {
       setLessonStep(150)
    }    
    if ( selectedLesson === 14.4 && lessonStep === 155 ) {
-      setLessonStep(156)
+      setLessonStep(157)
    }    
   if ( selectedLesson === 15 && lessonStep === 8 ) {
       setLessonStep(9)

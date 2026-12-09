@@ -815,7 +815,7 @@ const PourFromModel = ({
               38
           ) {
             setLessonStep(
-              39
+              40
             )
           }
 
@@ -859,7 +859,7 @@ const PourFromModel = ({
               67
           ) {
             setLessonStep(
-              68
+              69
             )
           }
 

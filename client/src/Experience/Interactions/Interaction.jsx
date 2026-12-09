@@ -464,6 +464,23 @@ useEffect(() => {
       {
         selectedLesson==14.3 && lessonStep==93 && <ControlLiquidOpacityofModel modelRef={conicalBeakerRef02} endOpacity = {0.2} endColor="#F4D35E"/>
       }
+
+      {
+        selectedLesson==14 && [8,13].includes(lessonStep) && <PouringMode02 
+        pourModelRef={graduatedBeakerRef}
+         receiveModelRef={conicalBeakerRef02}
+         pourModelXOffset = {1.7}
+         pourModelYOffset = {-0.9}
+         pourModelScale={0.7}
+         receiveModelScale={0.8}
+         hand={"right"}
+         receiveModelXOffset = {-1.0}
+        //  pourModelYRotation = {Math.PI}
+
+         
+         />
+      }
+
       {
         selectedLesson==14.3 && lessonStep==96 && <PouringMode02 
         pourModelRef={conicalBeakerRef02}
@@ -545,7 +562,7 @@ useEffect(() => {
          receiveModelScale={0.7}
          hand={"right"}
          pourModelYRotation = {Math.PI}
-         receiveModelXOffset ={-2}         
+         receiveModelXOffset ={0}         
          />
       }
 
@@ -553,13 +570,12 @@ useEffect(() => {
         selectedLesson==14.3 && lessonStep==131 && <PouringMode02 
         pourModelRef={graduatedBeakerRef}
          receiveModelRef={testube02Ref}
-         pourModelXOffset = {-1.5}
-         pourModelYOffset = {-1}
+         pourModelXOffset = {2.2}
+         pourModelYOffset = {-1.5}
          pourModelScale={1}
          receiveModelScale={0.7}
          hand={"right"}
-         pourModelYRotation = {Math.PI}
-         receiveModelXOffset ={-2}         
+         receiveModelXOffset ={-1}         
          />
       }
       

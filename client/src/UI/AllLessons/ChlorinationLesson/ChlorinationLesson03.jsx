@@ -26,7 +26,7 @@ const ChlorinationLesson03 = () => {
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep } = useContext(MainGuidelineContext)
 
   const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,
-    setIsModelCentre} = useContext(InteractionContext)
+    setIsModelCentre,setIsPourModeDeliveryTube} = useContext(InteractionContext)
 
   const {
     graduatedBeakerRef,
@@ -533,7 +533,11 @@ useEffect(() => {
             }
         },[potassiumHydrogenCarbonateRef,selectedLesson,lessonStep])
 
-
+    useEffect(()=>{
+      if(lessonStep==69){
+        setIsPourModeDeliveryTube(false)
+      }
+   },[lessonStep])
   return (
         <>
 

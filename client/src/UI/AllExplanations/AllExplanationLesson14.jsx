@@ -8,7 +8,7 @@ const AllExplanationLesson14 = ()=>{
 
     useEffect(()=>{
         if([6,12,14,16,20,28,31,35,37,42,47,,52,53.1,55,65,71,73,79,80,83,88,95,98,102,103,104,105,106,106.3,108,109,111,116,123,130,
-          134,136,143,150,156,158
+          134,136,143,150,157,158
         ].includes(lessonStep)){
             setIsExplanationOpen(true)
         }
@@ -595,7 +595,7 @@ const AllExplanationLesson14 = ()=>{
                 />
               )} 
 
-              {lessonStep === 156 && (
+              {lessonStep === 157 && (
                 <Explanations
                   text={
                     <>

@@ -554,7 +554,7 @@ const SulfamicAcidNaOHTitration = () => {
           text={
             <>
               Click the <strong>Held spoon</strong>, then select{" "}
-              <strong>Pour into Test Tube</strong>.
+              <strong>Pour Mode</strong>.
             </>
           }
         />

@@ -501,14 +501,14 @@ const PourFromGraduatedCylinder = ({
       selectedLesson === 14 &&
       lessonStep === 13
     ) {
-      setLessonStep(14)
+      setLessonStep(15)
     }
 
     if (
       selectedLesson === 14 &&
       lessonStep === 8
     ) {
-      setLessonStep(9)
+      setLessonStep(10)
     }
 
     if (

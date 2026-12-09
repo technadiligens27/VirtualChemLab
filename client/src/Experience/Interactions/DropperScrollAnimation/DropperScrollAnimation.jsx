@@ -24,12 +24,14 @@ import {
 } from "../../../Contexts/ReactionContext/ReactionContext"
 
 import PourDropletsFromModel from "../PourDropletsFromModel/PourDropletsFromModel"
+
 import FillDropperLiquid from "../FillDropperLiquid/FillDropperLiquid"
 
 
 const PROTEIN_LESSONS = [
   7,
-  14.3,14.4
+  14.3,
+  14.4
 ]
 
 const SCROLL_SPEED = 0.0008
@@ -50,9 +52,11 @@ const findLiquid = (
   object,
   onlyVisible = false
 ) => {
+
   let liquid = null
 
   object?.traverse((child) => {
+
     const isLiquid =
       child.name
         ?.toLowerCase()
@@ -74,6 +78,7 @@ const findLiquid = (
 }
 
 const hasLiquid = (liquid) => {
+
   return (
     liquid?.visible &&
     liquid.scale.y > 0
@@ -82,10 +87,25 @@ const hasLiquid = (liquid) => {
 
 const DropperScrollAnimation = ({
   hand,
-}) => {
-  const {dropperAnimationAction,mainDropperRef,testube02Ref,testube01Ref} = useContext(ModelContext)
 
-  const {isDropperFilled,setIsDropperFilled,selectedLeftHand,leftBeakerFillData} = useContext(InteractionContext)
+  autoSqueezeSpeed = 0.02,
+  autoReleaseSpeed = 0.02,
+
+}) => {
+
+  const {
+    dropperAnimationAction,
+    mainDropperRef,
+    testube02Ref,
+    testube01Ref,
+  } = useContext(ModelContext)
+
+  const {
+    isDropperFilled,
+    setIsDropperFilled,
+    selectedLeftHand,
+    leftBeakerFillData,
+  } = useContext(InteractionContext)
 
   const {
     selectedLesson,
@@ -102,14 +122,35 @@ const DropperScrollAnimation = ({
   )
 
   // =========================================
+  // AUTOMATIC SQUEEZE LESSON STEPS
+  // ADD YOUR CONDITIONS HERE
+  // =========================================
+
+  const shouldAutoSqueeze =
+    false
+
+  // =========================================
+  // AUTOMATIC RELEASE LESSON STEPS
+  // ADD YOUR CONDITIONS HERE
+  // =========================================
+
+  const shouldAutoRelease = (
+    (selectedLesson==14.4 && lessonStep==154)
+  )
+
+  // =========================================
   // POUR STATE
   // =========================================
 
-  const [isPourFromDropper,setIsPourFromDropper] = useState(false)
+  const [
+    isPourFromDropper,
+    setIsPourFromDropper,
+  ] = useState(false)
 
   // Prevents the pour from being triggered
   // repeatedly while action.time remains
   // at the maximum value.
+
   const pourTriggeredRef = useRef(false)
 
   // =========================================
@@ -122,59 +163,73 @@ const DropperScrollAnimation = ({
       lessonStep,
       selectedLeftHand,
       leftBeakerFillData,
+      shouldAutoSqueeze,
+      shouldAutoRelease,
     })
 
   useEffect(() => {
+
     latestDataRef.current = {
       selectedLesson,
       lessonStep,
       selectedLeftHand,
       leftBeakerFillData,
+      shouldAutoSqueeze,
+      shouldAutoRelease,
     }
+
   }, [
     selectedLesson,
     lessonStep,
     selectedLeftHand,
     leftBeakerFillData,
+    shouldAutoSqueeze,
+    shouldAutoRelease,
   ])
 
   // =========================================
   // RESET POUR FOR NEW SQUEEZE STEPS
   // =========================================
-useEffect(() => {
-  if (
-    selectedLesson !== 14.4 
-  ) {
-    return
-  }
 
-  const action =
-    dropperAnimationAction
-
-  if (!action) return
-
-  const mixer =
-    action.getMixer()
-
-  action.time = 0
-
-  mixer.update(0)
-
-}, [
-  selectedLesson,
-  dropperAnimationAction,
-])
   useEffect(() => {
+
+    if (
+      selectedLesson !== 14.4
+    ) {
+      return
+    }
+
+    const action =
+      dropperAnimationAction
+
+    if (!action) return
+
+    const mixer =
+      action.getMixer()
+
+    action.time = 0
+
+    mixer.update(0)
+
+  }, [
+    selectedLesson,
+    dropperAnimationAction,
+  ])
+
+  useEffect(() => {
+
     if (
       DROP_ANIMATION_STEPS.includes(
         lessonStep
       )
     ) {
+
       setIsPourFromDropper(false)
 
       pourTriggeredRef.current =
         false
     }
+
   }, [
     lessonStep,
   ])
@@ -184,6 +239,7 @@ useEffect(() => {
   // =========================================
 
   const startProteinReaction = () => {
+
     const dropper =
       mainDropperRef?.current
 
@@ -241,6 +297,7 @@ useEffect(() => {
     actionTime,
     duration
   ) => {
+
     if (
       actionTime < duration
     ) {
@@ -267,6 +324,7 @@ useEffect(() => {
     if (
       !pourTriggeredRef.current
     ) {
+
       pourTriggeredRef.current =
         true
 
@@ -283,6 +341,7 @@ useEffect(() => {
       selectedLesson === 14.3 &&
       lessonStep === 124
     ) {
+
       setLessonStep(125)
 
       return
@@ -292,6 +351,7 @@ useEffect(() => {
       selectedLesson === 14.3 &&
       lessonStep === 116
     ) {
+
       setLessonStep(117)
 
       return
@@ -305,6 +365,7 @@ useEffect(() => {
       selectedLesson === 7 &&
       lessonStep === 7
     ) {
+
       setLessonStep(8)
 
       return
@@ -314,6 +375,7 @@ useEffect(() => {
       selectedLesson === 7 &&
       lessonStep === 14
     ) {
+
       startProteinReaction()
 
       setLessonStep(15)
@@ -322,9 +384,6 @@ useEffect(() => {
     }
   }
 
-
-
-
   // =========================================
   // FULLY RELEASED
   // =========================================
@@ -332,6 +391,7 @@ useEffect(() => {
   const handleDropperReleased = (
     actionTime
   ) => {
+
     const {
       selectedLesson,
       lessonStep,
@@ -349,25 +409,28 @@ useEffect(() => {
     }
 
     if (
-        selectedLesson === 14.4 &&
-        lessonStep === 152 &&
-        isFullyReleased
-      ) {
-        setIsPourFromDropper(false)
+      selectedLesson === 14.4 &&
+      lessonStep === 152 &&
+      isFullyReleased
+    ) {
 
-        pourTriggeredRef.current = false
+      setIsPourFromDropper(false)
 
-        setLessonStep(153)
+      pourTriggeredRef.current = false
 
-        return
-      }
+      setLessonStep(153)
+
+      return
+    }
 
     if (
       selectedLesson === 14.3 &&
       lessonStep === 118 &&
       isFullyReleased
     ) {
+
       // Ready for another future squeeze.
+
       setIsPourFromDropper(false)
 
       pourTriggeredRef.current =
@@ -375,7 +438,7 @@ useEffect(() => {
 
       setIsDropperFilled(true)
 
-      setLessonStep(119)
+      // setLessonStep(119)
 
       return
     }
@@ -385,6 +448,7 @@ useEffect(() => {
       lessonStep === 9 &&
       isFullyReleased
     ) {
+
       setIsPourFromDropper(false)
 
       pourTriggeredRef.current =
@@ -401,6 +465,7 @@ useEffect(() => {
   // =========================================
 
   useEffect(() => {
+
     const action =
       dropperAnimationAction
 
@@ -432,10 +497,26 @@ useEffect(() => {
     const handleScroll = (
       event
     ) => {
+
       const {
         selectedLesson,
         lessonStep,
+        shouldAutoSqueeze,
+        shouldAutoRelease,
       } = latestDataRef.current
+
+      // =====================================
+      // DISABLE MANUAL SCROLL DURING
+      // AUTOMATIC SQUEEZE OR RELEASE
+      // =====================================
+
+      if (
+        shouldAutoSqueeze ||
+        shouldAutoRelease
+      ) {
+
+        return
+      }
 
       const canAnimate =
         PROTEIN_LESSONS.includes(
@@ -446,6 +527,7 @@ useEffect(() => {
         )
 
       if (!canAnimate) {
+
         return
       }
 
@@ -464,6 +546,7 @@ useEffect(() => {
       if (
         event.deltaY > 0
       ) {
+
         action.time +=
           scrollAmount
       }
@@ -473,6 +556,7 @@ useEffect(() => {
       // =====================================
 
       else {
+
         action.time -=
           scrollAmount
       }
@@ -497,6 +581,7 @@ useEffect(() => {
       if (
         event.deltaY < 0
       ) {
+
         handleDropperReleased(
           action.time
         )
@@ -521,13 +606,152 @@ useEffect(() => {
     )
 
     return () => {
+
       window.removeEventListener(
         "wheel",
         handleScroll
       )
     }
+
   }, [
     dropperAnimationAction,
+  ])
+
+  // =========================================
+  // AUTOMATIC DROPPER SQUEEZE
+  // =========================================
+
+  useEffect(() => {
+
+    if (!shouldAutoSqueeze) return
+
+    // Prevent both automatic animations
+    // from running simultaneously.
+
+    if (shouldAutoRelease) return
+
+    if (autoSqueezeSpeed <= 0) return
+
+    const action =
+      dropperAnimationAction
+
+    if (!action) return
+
+    const mixer =
+      action.getMixer()
+
+    const duration =
+      action.getClip().duration
+
+    if (action.time >= duration) return
+
+    const interval = setInterval(() => {
+
+      action.time =
+        THREE.MathUtils.clamp(
+          action.time + autoSqueezeSpeed,
+          0,
+          duration
+        )
+
+      mixer.update(0)
+
+      // =====================================
+      // FULLY SQUEEZED
+      // =====================================
+
+      if (
+        action.time >= duration
+      ) {
+
+        clearInterval(interval)
+
+        handleCompletedAnimation(
+          action.time,
+          duration
+        )
+      }
+
+    }, 16)
+
+    return () => {
+
+      clearInterval(interval)
+
+    }
+
+  }, [
+    selectedLesson,
+    lessonStep,
+    shouldAutoSqueeze,
+    shouldAutoRelease,
+    dropperAnimationAction,
+    autoSqueezeSpeed,
+  ])
+
+  // =========================================
+  // AUTOMATIC DROPPER RELEASE
+  // =========================================
+
+  useEffect(() => {
+
+    if (!shouldAutoRelease) return
+
+    if (autoReleaseSpeed <= 0) return
+
+    const action =
+      dropperAnimationAction
+
+    if (!action) return
+
+    const mixer =
+      action.getMixer()
+
+    const duration =
+      action.getClip().duration
+
+    if (action.time <= 0) return
+
+    const interval = setInterval(() => {
+
+      action.time =
+        THREE.MathUtils.clamp(
+          action.time - autoReleaseSpeed,
+          0,
+          duration
+        )
+
+      mixer.update(0)
+
+      // =====================================
+      // FULLY RELEASED
+      // =====================================
+
+      if (
+        action.time <= 0
+      ) {
+
+        clearInterval(interval)
+
+        handleDropperReleased(
+          action.time
+        )
+      }
+
+    }, 16)
+
+    return () => {
+
+      clearInterval(interval)
+
+    }
+
+  }, [
+    selectedLesson,
+    lessonStep,
+    shouldAutoRelease,
+    dropperAnimationAction,
+    autoReleaseSpeed,
   ])
 
   // =========================================
@@ -536,73 +760,91 @@ useEffect(() => {
 
   return (
     <>
-      {isDropperFilled && !isPourFromDropper && selectedLesson==14.3  && (
-        <FillDropperLiquid
-          color="#ffffff"
-          opacity={0.35}
-          amount={0.3}
-          speed={1}
-          otherModelRef={testube01Ref}
-          otherLiquidEndAmount={0.6}
-        />
-      )}
+      {isDropperFilled &&
+        !isPourFromDropper &&
+        selectedLesson == 14.3 && (
 
-      {selectedLesson==14.3 && lessonStep==116 &&isDropperFilled && isPourFromDropper && (
-        <PourDropletsFromModel
-          modelRef={mainDropperRef}
-          fallAxis={"y"}
-          loopTimes = {4}
-          startDelay={0}
-          reduceModelLiquid={true}
-          otherModelRef={testube02Ref}
-          otherModelIncrease={true}
-          otherModelRefEndAmount={17}
-          otherModelLiquidOpacity={0.35}
-        />
-      )}
+          <FillDropperLiquid
+            color="#ffffff"
+            opacity={0.35}
+            amount={0.3}
+            speed={1}
+            otherModelRef={testube01Ref}
+            otherLiquidEndAmount={0.6}
+          />
+        )}
 
+      {selectedLesson == 14.3 &&
+        lessonStep == 116 &&
+        isDropperFilled &&
+        isPourFromDropper && (
 
-      {selectedLesson==14.3 && lessonStep==125 &&isDropperFilled && isPourFromDropper && (
-        <PourDropletsFromModel
-          modelRef={mainDropperRef}
-          fallAxis={"y"}
-          loopTimes = {4}
-          startDelay={0}
-          reduceModelLiquid={true}
-          otherModelRef={testube02Ref}
-          otherModelIncrease={true}
-          otherModelRefEndAmount={17}
-          otherModelLiquidOpacity={0.35}
-        />
-      )}
+          <PourDropletsFromModel
+            modelRef={mainDropperRef}
+            fallAxis={"y"}
+            loopTimes={4}
+            startDelay={0}
+            reduceModelLiquid={true}
+            otherModelRef={testube02Ref}
+            otherModelIncrease={true}
+            otherModelRefEndAmount={17}
+            otherModelLiquidOpacity={0.35}
+          />
+        )}
 
-      {selectedLesson==14.4 && lessonStep==151 &&isDropperFilled && isPourFromDropper && (
-        <PourDropletsFromModel
-          modelRef={mainDropperRef}
-          fallAxis={"y"}
-          loopTimes = {4}
-          startDelay={0}
-          reduceModelLiquid={true}
-          otherModelRef={testube02Ref}
-          otherModelIncrease={true}
-          otherModelRefEndAmount={50}
-          otherModelLiquidOpacity={0.35}
-        />
-      )}
+      {selectedLesson == 14.3 &&
+        lessonStep == 125 &&
+        isDropperFilled &&
+        isPourFromDropper && (
 
-      {selectedLesson==14.4 && lessonStep==157 &&isDropperFilled && isPourFromDropper && (
-        <PourDropletsFromModel
-          modelRef={mainDropperRef}
-          fallAxis={"y"}
-          loopTimes = {4}
-          startDelay={0}
-          reduceModelLiquid={true}
-          otherModelRef={testube02Ref}
-          otherModelIncrease={true}
-          otherModelRefEndAmount={55}
-          otherModelLiquidOpacity={0.35}
-        />
-      )}
+          <PourDropletsFromModel
+            modelRef={mainDropperRef}
+            fallAxis={"y"}
+            loopTimes={4}
+            startDelay={0}
+            reduceModelLiquid={true}
+            otherModelRef={testube02Ref}
+            otherModelIncrease={true}
+            otherModelRefEndAmount={17}
+            otherModelLiquidOpacity={0.35}
+          />
+        )}
+
+      {selectedLesson == 14.4 &&
+        lessonStep == 151 &&
+        isDropperFilled &&
+        isPourFromDropper && (
+
+          <PourDropletsFromModel
+            modelRef={mainDropperRef}
+            fallAxis={"y"}
+            loopTimes={4}
+            startDelay={0}
+            reduceModelLiquid={true}
+            otherModelRef={testube02Ref}
+            otherModelIncrease={true}
+            otherModelRefEndAmount={50}
+            otherModelLiquidOpacity={0.35}
+          />
+        )}
+
+      {selectedLesson == 14.4 &&
+        lessonStep == 157 &&
+        isDropperFilled &&
+        isPourFromDropper && (
+
+          <PourDropletsFromModel
+            modelRef={mainDropperRef}
+            fallAxis={"y"}
+            loopTimes={4}
+            startDelay={0}
+            reduceModelLiquid={true}
+            otherModelRef={testube02Ref}
+            otherModelIncrease={true}
+            otherModelRefEndAmount={55}
+            otherModelLiquidOpacity={0.35}
+          />
+        )}
 
     </>
   )

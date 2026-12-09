@@ -95,7 +95,7 @@ const EnthalpyHessLaw = () =>{
       "Click the potassium carbonate container and select Take Potassium Carbonate.",
 
     step9:
-      "Click the spatula and select Pour into Test Tube.",
+      "Click the spatula and select Pour Mode.",
 
     step10:
       "Scroll down to rotate the spatula and transfer the potassium carbonate into the test tube.",
@@ -931,7 +931,7 @@ const EnthalpyHessLaw = () =>{
             <DialogBox
               text={
                 <>
-                Click the <strong>Spatula</strong> and select <strong>Pour into Test Tube</strong>
+                Click the <strong>Spatula</strong> and select <strong>Pour Mode</strong>
                 </>
               }
             />

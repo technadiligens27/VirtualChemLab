@@ -22,7 +22,7 @@ const ChlorinationLesson05 = ()=>{
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep,showSummary,setShowSummary,} = useContext(MainGuidelineContext)
 
   const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,setIsModelCentre,
-    setIsDropperFilled,setIsBeakerNearClamp,setIsDropperPlaced,showQuestionCardNo,setShowQuestionCardNo
+    setIsDropperFilled,setIsBeakerNearClamp,setIsDropperPlaced,showQuestionCardNo,setShowQuestionCardNo,setIsPipetteMode
   } = useContext(InteractionContext)
 
 
@@ -112,6 +112,9 @@ const ChlorinationLesson05 = ()=>{
     if(selectedLesson==14.4 && lessonStep==151){
       setIsDropperFilled(true)
     }
+    if(selectedLesson==14.4 && lessonStep==140){
+      setIsPipetteMode(false)
+    }
   },[selectedLesson,lessonStep])
 
   useEffect(()=>{
@@ -193,7 +196,15 @@ const ChlorinationLesson05 = ()=>{
 //   setLessonStep,
 // ])
 
+  useEffect(()=>{
+    if(lessonStep===154){
+      setIsDropperPlaced(false)
+    }
+    if(lessonStep===157){
+      setIsDropperPlaced(true)
+    }
 
+  },[lessonStep])
     return(
         <>
           {lessonStep ==134 && <DialogBox text={

@@ -24,21 +24,21 @@ import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationL
 const ChlorinationLesson04 = () => {
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep } = useContext(MainGuidelineContext)
 
-  const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,
-   setIsModelCentre,setIsPotassiumTransferred,setIsPotassiumHydrogenCarbonateInSpoon,setIsPottasiumCarobnateInTestube01} = useContext(InteractionContext)
+  const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,setIsPourIntoTestube,
+   setIsModelCentre,setIsPotassiumTransferred,setIsPotassiumHydrogenCarbonateInSpoon,setIsPottasiumCarobnateInTestube01,
+  setIsDropperPlaced} = useContext(InteractionContext)
 
   const {
     graduatedBeakerRef,conicalBeakerRef02,conicalBeakerRef,seperatingFunnelRef,pipetteRef,gogglesRef,
     gloverightRef,graduatedBeaker50OriginalStateRef,volumetricRef,roundBeakerRef,
     gloveleftRef,potassiumHydrogenCarbonateRef,separatingFunnelBungRef,heatingMantleRef,volumetricPipetteRef,mainBuiretteRef,
-    digitalBalanceRef,mainDropperRef,graduatedPipetteRef,conicalFlask02OriginalStateRef,seperatingFunnelOriginalStateRef
+    digitalBalanceRef,mainDropperRef,graduatedPipetteRef,conicalFlask02OriginalStateRef,seperatingFunnelOriginalStateRef,conicalBungRef
   } = useContext(ModelContext)
 
   useEffect(()=>{
     if(selectedLesson!==14.3)return
     setLessonStep(85)
     setSafetyStep(4)
-
     setIsClampInCenter(true)
     setIsClampTestube(true)
     setIsModelCentre(true)
@@ -264,6 +264,24 @@ useEffect(() => {
   conicalFlask02OriginalStateRef,
 ])
 
+  useEffect(()=>{
+    if(lessonStep==92){
+      setIsPourIntoTestube(false)
+    }
+    if(lessonStep==126){
+      setIsDropperPlaced(false)
+    }
+  },[lessonStep])
+
+  useEffect(()=>{
+    if(lessonStep==92){
+      conicalBungRef.current.visible=true
+    }
+    if(lessonStep==120){
+      setIsDropperPlaced(false)
+    }
+  },[lessonStep])
+
   return (
         <>
 
@@ -291,7 +309,7 @@ useEffect(() => {
         />}  
         {lessonStep ==88 && <DialogBox text={
           <>
-          Click the <strong>Held Spatula</strong> and select <strong>Pour Into Test Tube</strong> 
+          Click the <strong>Held Spatula</strong> and select <strong>Pour Mode</strong> 
           </>
           } 
         />} 
@@ -312,14 +330,13 @@ useEffect(() => {
 
         {lessonStep ==91 && <DialogBox text={
           <>
-        Select <strong>Held Conical Flask</strong> and click <strong>Place Bung</strong> 
-
+         Select <strong>Held Conical Flask</strong> and click <strong>Place Bung</strong> 
           </>
           } 
         />}         
         {lessonStep ==92 && <DialogBox text={
           <>
-        <strong>Scroll Down Continously</strong> to <strong>Swirl</strong>
+        <strong>Scroll Down Continously</strong> to <strong>Swirl</strong> the Conical Flask
 
           </>
           } 

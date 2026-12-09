@@ -1809,6 +1809,18 @@ const ClickObject = () => {
     setLessonStep(114)
   }
 
+
+  if (
+    handData.name ===
+      "main-Conical-Flask-02" &&
+    selectedLesson === 14.3 &&
+    lessonStep === 113
+  ) {
+    setLessonStep(114)
+  }
+
+
+
   if (
     handData.name ===
       "main-Conical-Flask-02" &&
@@ -3170,7 +3182,8 @@ const toggleFunnelMode = () => {
           if(selectedLesson===14.3 && lessonStep ===90 ){
             setLessonStep(91)
           }
-        if(selectedLesson===14.1 && lessonStep ===30 ){
+          
+          if(selectedLesson===14.1 && lessonStep ===30 ){
             setLessonStep(31)
           }
 
@@ -3399,7 +3412,7 @@ const handleClampBurette = () => {
 
   if (isSpoon(selectedObject.name)) {
     
-      return isPourIntoTestube ? "Disable Pour Mode" : "Pour Into Test Tube"
+      return isPourIntoTestube ? "Disable Pour Mode" : "Pour Mode"
       return isStirMode ? "Exit Stir Mode" : "Stir"
   }
 
@@ -4971,9 +4984,46 @@ useEffect(()=>{
   if(selectedLesson==13 && lessonStep ==3.7){
       autoKeepBackOnTable("right",4,"main-graduated-cylinder")
   }
-
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
+useEffect(()=>{
+  if(selectedLesson==14 && lessonStep ==24){
+      autoKeepBackOnTable("right",25,"main-graduated-cylinder")
+  }
+  if(selectedLesson==14.1 && lessonStep ==33){
+      autoKeepBackOnTable("right",34,"main-spoon")
+  }
+  if(selectedLesson==14.1 && lessonStep ==50){
+      autoKeepBackOnTable("right",51,"main-graduated-cylinder")
+  }
+  if(selectedLesson==14.2 && lessonStep ==69){
+      autoKeepBackOnTable("right",70,"main-graduated-cylinder")
+  }
+  if(selectedLesson==14.3 && lessonStep ==93){
+      autoKeepBackOnTable("right",94,"main-spoon")
+  }
+
+  
+  // if(selectedLesson==14.3 && lessonStep ==113){
+  //     autoKeepBackOnTable("left",114,"main-Conical-Flask-02")
+  // }
+  // if(selectedLesson==14.3 && lessonStep ==97){
+  //     autoKeepBackOnTable("left",98,"main-Conical-Flask-02")
+  // }
+  if(selectedLesson==14.4 && lessonStep ==140){
+      autoKeepBackOnTable("right",141,"graduated-pipette")
+  }
+  if(selectedLesson==14.4 && lessonStep ==146){
+      autoKeepBackOnTable("right",147,"main-normal-beaker")
+  }
+  if(selectedLesson==14.3 && lessonStep ==120){
+      autoKeepBackOnTable("left",121,"main-testube-01")
+  }
+  if(selectedLesson==14.3 && lessonStep ==132){
+      autoKeepBackOnTable("left",133,"main-graduated-cylinder")
+  }
+
+},[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
   const removeVolumetricPippeteMode = () => {
     const isAllowedStep =
@@ -5450,7 +5500,7 @@ useEffect(()=>{
           return(
             <>
               <button onClick={handleCleanBeaker}>
-                Clean Beaker
+                Clean And Dry
               </button>              
             </>
           )

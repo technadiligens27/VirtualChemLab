@@ -75,24 +75,40 @@ const DistillationGasAnimation = ({
       )
     }
 
-    const playGasAnimations = () => {
-      // First reveal the three gas models.
-      showGasChildren()
+   const playGasAnimations = () => {
 
-      // Then play their animations.
-      actions.forEach((action) => {
-        action.stop()
-        action.reset()
+        showGasChildren()
 
-        action.setLoop(
-          THREE.LoopOnce,
-          1
-        )
+        actions.forEach((action) => {
 
-        action.clampWhenFinished = true
-        action.play()
-      })
-    }
+          action.stop()
+
+          action.reset()
+
+          action.time = 0
+
+          action.enabled = true
+
+          action.paused = false
+
+          action.setEffectiveWeight(1)
+
+          action.setEffectiveTimeScale(1)
+
+          action.setLoop(
+            THREE.LoopOnce,
+            1
+          )
+
+          action.clampWhenFinished = true
+
+          action.play()
+
+          action.getMixer().update(0)
+
+        })
+
+      }
 
     const longestAnimationTime =
       Math.max(

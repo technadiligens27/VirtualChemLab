@@ -12,6 +12,10 @@ import {
   ModelContext,
 } from "../../../Contexts/ModelContext/ModelContext"
 
+import {
+  MainGuidelineContext,
+} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
 const FillDropperLiquid = ({
   color = "#ffffff",
   opacity = 0.3,
@@ -22,9 +26,16 @@ const FillDropperLiquid = ({
   otherModelRef,
   otherLiquidEndAmount = 0,
 }) => {
+
   const {
     mainDropperRef,
   } = useContext(ModelContext)
+
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
 
   const dropperLiquidRef =
     useRef(null)
@@ -160,6 +171,7 @@ const FillDropperLiquid = ({
 
     progressRef.current = 0
     completedRef.current = false
+
   }, [
     mainDropperRef,
     otherModelRef,
@@ -174,6 +186,7 @@ const FillDropperLiquid = ({
   // ============================================
 
   useFrame((_, delta) => {
+
     if (completedRef.current) {
       return
     }
@@ -233,10 +246,12 @@ const FillDropperLiquid = ({
     // ============================================
 
     if (progress >= 1) {
+
       dropperLiquid.scale.y =
         amount
 
       if (otherLiquid) {
+
         otherLiquid.scale.y =
           otherLiquidEndAmount
 
@@ -246,6 +261,19 @@ const FillDropperLiquid = ({
       }
 
       completedRef.current = true
+
+      // ==========================================
+      // LESSON PROGRESSION AFTER FILLING
+      // ==========================================
+
+      if (
+        selectedLesson === 14.3 &&
+        lessonStep === 118
+      ) {
+
+        setLessonStep(120)
+
+      }
     }
   })
 

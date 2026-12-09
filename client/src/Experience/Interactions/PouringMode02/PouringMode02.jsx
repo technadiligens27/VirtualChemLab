@@ -306,34 +306,33 @@ const activeReceiveModelScale = isTouchDevice
     // POSITION AND SCALE RECEIVE MODEL
     // ========================================
 
-    receiveModel.position.set(
-        originalReceiveState.position.x +
-          activeReceiveModelXOffset,
+// ========================================
+// POSITION AND SCALE RECEIVE MODEL
+// ========================================
 
-        originalReceiveState.position.y +
-          activeReceiveModelYOffset,
+receiveModel.position.set(
+  activeReceiveModelBaseX +
+    activeReceiveModelXOffset,
 
-        originalReceiveState.position.z +
-          activeReceiveModelZOffset
-      )
+  originalReceiveState.position.y +
+    activeReceiveModelYOffset,
 
-    receiveModel.scale.copy(
-      originalReceiveState.scale
-    )
+  originalReceiveState.position.z +
+    activeReceiveModelZOffset
+)
 
-    receiveModel.scale.multiplyScalar(
-      activeReceiveModelScale
-    )
+receiveModel.scale.copy(
+  originalReceiveState.scale
+)
 
-    // Keep this if you want the receiving
-    // model's X position forced to zero.
-    receiveModel.position.x =
-      activeReceiveModelBaseX
+receiveModel.scale.multiplyScalar(
+  activeReceiveModelScale
+)
 
-    receiveModel.updateMatrix()
-    receiveModel.updateMatrixWorld(true)
+receiveModel.updateMatrix()
+receiveModel.updateMatrixWorld(true)
 
-    mouth.updateMatrixWorld(true)
+mouth.updateMatrixWorld(true)
 
     // ========================================
     // COPY MOUTH POSITION
@@ -823,6 +822,33 @@ useFrame((_, delta) => {
           />
         )}  
         
+      {selectedLesson ==14 && lessonStep===8 && hand === "right" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromGraduatedCylinder
+            isPouring={isPouring}
+            otherModelRef={conicalBeakerRef02}
+            otherModelAmount={0.3}
+            speed={0.2}
+            otherModelColor={"#f8fafc"}     
+            otherModelOpacity={0.2}       
+          />
+        )}
+
+      {selectedLesson ==14 &&  lessonStep===13 && hand === "right" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromGraduatedCylinder
+            isPouring={isPouring}
+            otherModelRef={conicalBeakerRef02}
+            otherModelAmount={0.6}
+            speed={0.2}
+            otherModelColor={"#f8fafc"}     
+            otherModelOpacity={0.25}       
+          />
+        )}
+
+
 
 
       {selectedLesson==12.2 && lessonStep===57 &&selectedLeftHand?.name ===

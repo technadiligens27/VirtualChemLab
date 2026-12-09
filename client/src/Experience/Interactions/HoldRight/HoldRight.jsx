@@ -1896,6 +1896,19 @@ const HoldRight = ({
         }
 
         if (
+          selectedLesson == 14 &&
+          lessonStep == 7
+        ) {
+          setLessonStep(8)
+        }
+
+        if (
+          selectedLesson == 14 &&
+          lessonStep == 12
+        ) {
+          setLessonStep(13)
+        }
+        if (
           selectedLesson == 14.3 &&
           lessonStep == 95
         ) {
@@ -2003,7 +2016,7 @@ const HoldRight = ({
         selectedLeftHand &&
         selectedRightHand &&
         !isFunnelMode &&
-        ![
+        ![14,
           14.3,
           11,
           12,
