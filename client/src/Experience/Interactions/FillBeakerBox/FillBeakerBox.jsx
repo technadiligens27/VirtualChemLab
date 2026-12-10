@@ -172,7 +172,7 @@ const FillBeakerBox = () => {
     }
 
 
-    if([14,14.1,14.3].includes(selectedLesson)){
+    if([14,14.1,14.3,14.4].includes(selectedLesson)){
 
       if(lessonStep===5){
         if(!checkFill("2-methylpropan-2-ol",10)) return
@@ -185,9 +185,19 @@ const FillBeakerBox = () => {
       }   
      if(lessonStep==127){
         if(!checkFill("Ethanol (C2H5OH)",5)) return
-
      }    
-      
+      if(lessonStep==135){
+        if(!checkFill("Aqueous sodium hydroxide",1)) return
+     }   
+      if(lessonStep==149){
+        if(!checkFill("Nitric Acid (HNO3)",2)) return
+     }     
+      if(lessonStep==155){
+        if(!checkFill("Silver Nitrate (AgNO3)",2)) return
+     }       
+          
+     
+     
     }
 
 

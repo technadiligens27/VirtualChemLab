@@ -491,6 +491,7 @@ useEffect(() => {
          receiveModelScale={0.9}
          hand={"right"}
          pourModelYRotation = {Math.PI}
+          mobilePourModelXOffset={-1.3}
 
          
          />
@@ -562,7 +563,8 @@ useEffect(() => {
          receiveModelScale={0.7}
          hand={"right"}
          pourModelYRotation = {Math.PI}
-         receiveModelXOffset ={0}         
+         receiveModelXOffset ={0}
+         mobilePourModelXOffset = {-0.9}        
          />
       }
 
@@ -575,7 +577,10 @@ useEffect(() => {
          pourModelScale={1}
          receiveModelScale={0.7}
          hand={"right"}
-         receiveModelXOffset ={-1}         
+         receiveModelXOffset ={-1} 
+         mobilePourModelXOffset = {1.8}        
+         mobilePourModelYOffset = {-1}        
+        
          />
       }
       

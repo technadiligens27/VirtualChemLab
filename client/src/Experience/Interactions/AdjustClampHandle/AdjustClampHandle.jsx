@@ -13,15 +13,34 @@ import * as THREE from "three"
 import {
   ModelContext,
 } from "../../../Contexts/ModelContext/ModelContext"
-import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  MainGuidelineContext,
+} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
+
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
 
 const AdjustClampHandle = ({
   yOffset = 0,
   time = 1,
 }) => {
 
-  const {clampHandleRef} = useContext(ModelContext);
-  const {selectedLesson,lessonStep,setLessonStep} = useContext(MainGuidelineContext)
+  const {
+    clampHandleRef,
+  } = useContext(ModelContext)
+
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
+
+  const {
+    mobileClampHandle,
+    setMobileClampHandle,
+  } = useContext(InteractionContext)
 
   const animationRef = useRef({
     started: false,
@@ -30,6 +49,10 @@ const AdjustClampHandle = ({
     startY: 0,
     endY: 0,
   })
+
+  // =============================================
+  // DESKTOP SCROLL CONTROL
+  // =============================================
 
   useEffect(() => {
     const handleScroll = (event) => {
@@ -79,6 +102,53 @@ const AdjustClampHandle = ({
     yOffset,
   ])
 
+  // =============================================
+  // MOBILE CLAMP HANDLE CONTROL
+  // =============================================
+
+  useEffect(() => {
+    if (!mobileClampHandle) return
+
+    const clampHandle =
+      clampHandleRef?.current
+
+    const animation =
+      animationRef.current
+
+    if (
+      !clampHandle ||
+      animation.started ||
+      animation.completed
+    ) {
+      return
+    }
+
+    animationRef.current = {
+      started: true,
+      completed: false,
+      elapsedTime: 0,
+
+      startY:
+        clampHandle.position.y,
+
+      endY:
+        clampHandle.position.y +
+        yOffset,
+    }
+
+    setMobileClampHandle(false)
+
+  }, [
+    mobileClampHandle,
+    clampHandleRef,
+    yOffset,
+    setMobileClampHandle,
+  ])
+
+  // =============================================
+  // ANIMATION
+  // =============================================
+
   useFrame((_, delta) => {
     const clampHandle =
       clampHandleRef?.current
@@ -125,7 +195,10 @@ const AdjustClampHandle = ({
 
       animation.completed = true
 
-      if(selectedLesson==14.3 && lessonStep==100){
+      if (
+        selectedLesson == 14.3 &&
+        lessonStep == 100
+      ) {
         setLessonStep(101)
       }
     }

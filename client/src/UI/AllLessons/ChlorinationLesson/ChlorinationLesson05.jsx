@@ -9,6 +9,7 @@ import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationL
 import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx"
 import ChlorinationSummary from "../../Summary/ChlorinationSummary/ChlorinationSummary.jsx"
 import QuestionCard from "../../QuestionCard/QuestionCard.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 const ChlorinationLesson05 = ()=>{
 
@@ -22,7 +23,8 @@ const ChlorinationLesson05 = ()=>{
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep,showSummary,setShowSummary,} = useContext(MainGuidelineContext)
 
   const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,setIsModelCentre,
-    setIsDropperFilled,setIsBeakerNearClamp,setIsDropperPlaced,showQuestionCardNo,setShowQuestionCardNo,setIsPipetteMode
+    setIsDropperFilled,setIsBeakerNearClamp,setIsDropperPlaced,showQuestionCardNo,setShowQuestionCardNo,setIsPipetteMode,
+    isTouchDevice,setMobileSqueezePipette,setMobileDropperSqueeze
   } = useContext(InteractionContext)
 
 
@@ -204,6 +206,10 @@ const ChlorinationLesson05 = ()=>{
       setIsDropperPlaced(true)
     }
 
+    if(lessonStep==155){
+      setMobileDropperSqueeze(false)
+    }
+
   },[lessonStep])
     return(
         <>
@@ -219,19 +225,53 @@ const ChlorinationLesson05 = ()=>{
           </>
           } 
         />}  
-          {lessonStep ==136 && <DialogBox text={
+          {lessonStep ==136 && !isTouchDevice && <DialogBox text={
           <>
            Click The <strong>Pipette</strong> And Select <strong>Pipette Mode</strong>
           </>
           } 
         />}
 
-          {lessonStep ==137 && <DialogBox text={
+          {lessonStep ==136 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Enter Pipette Mode</strong>
+          </>
+          } 
+        />}
+
+        {isTouchDevice && lessonStep === 136 &&
+          (
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+               setIsPipetteMode(true)
+             }}
+           />
+        )}
+
+          {lessonStep ==137 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Pour From Pipette</strong>
           </>
           } 
-        />}        
+        />}  
+
+          {lessonStep ==137 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Squeeze Pipette Filler</strong> To Pour
+          </>
+          } 
+        />}  
+
+        {isTouchDevice && lessonStep === 137 &&
+          (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)     
+             }}
+           />
+        )}
 
           {lessonStep ==138 && <DialogBox text={
           <>
@@ -328,12 +368,33 @@ const ChlorinationLesson05 = ()=>{
           } 
         />}
 
-          {lessonStep ==151 && <DialogBox text={
+          {lessonStep ==151 && isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Pour</strong>
           </>
           } 
         />}
+
+
+          {lessonStep ==151 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Pour Nitric Acid </strong>
+          </>
+          } 
+        />}
+
+        {isTouchDevice && lessonStep === 151 &&
+          (
+            <MobileDialogBox
+              button1Text="Pour"
+              onbtnClick={() => {
+                setMobileDropperSqueeze(true)
+             }}
+           />
+        )}
+
+
+
           {lessonStep ==152 && <DialogBox text={
           <>
            <strong>Scroll Up</strong> To Release The <strong>Dropper</strong>
@@ -373,12 +434,28 @@ const ChlorinationLesson05 = ()=>{
           } 
         />}
 
-          {lessonStep ==157 && <DialogBox text={
+          {lessonStep ==157 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Pour</strong>
           </>
           } 
         />} 
+
+          {lessonStep ==157 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Pour Silver Nitrate</strong>
+          </>
+          } 
+        />} 
+        {isTouchDevice && lessonStep === 157 &&
+          (
+            <MobileDialogBox
+              button1Text="Pour"
+              onbtnClick={() => {
+                setMobileDropperSqueeze(true)
+             }}
+           />
+        )}
 
           {lessonStep ==158 && <DialogBox text={
           <>

@@ -68,26 +68,28 @@ const PipetteRubberAnimation = ({
 
   // =========================================
   // AUTOMATIC RELEASE LESSON STEPS
-  // ADD YOUR LESSON STEPS HERE
   // =========================================
 
-  const shouldAutoRelease = ((
-    selectedLesson==14.4 && lessonStep==139
-  ))
+  const shouldAutoRelease = (
+    selectedLesson === 14.4 &&
+    lessonStep === 139
+  )
 
   // =========================================
   // LOCK SCROLL DIRECTIONS AT SPECIFIC STEPS
   // =========================================
 
   const shouldDisableScrollUp = (
-    (selectedLesson === 11 && lessonStep === 8) ||
-    (selectedLesson ==14.4 && [134,135,136,137].includes(lessonStep))
+    (selectedLesson === 11 &&
+      lessonStep === 8) ||
+
+    (selectedLesson === 14.4 &&
+      [134, 135, 136, 137].includes(lessonStep))
   )
 
-
   const shouldDisableScrollDown = (
-    (selectedLesson ==14.4 && [134,135,136,139].includes(lessonStep))
-
+    selectedLesson === 14.4 &&
+    [134, 135, 136, 139].includes(lessonStep)
   )
 
   // =========================================
@@ -265,10 +267,22 @@ const PipetteRubberAnimation = ({
 
         }
 
+        // ===================================
+        // LESSON 14.4 — UPDATED
+        // ===================================
+
         if (
           selectedLesson === 14.4 &&
-          lessonStep === 138
+          [138, 139].includes(lessonStep)
         ) {
+
+          if (isTouchDevice) {
+            setMobileSqueezePipette(false)
+          }
+
+          console.log(
+            "Pipette fully released - Moving to step 140"
+          )
 
           setLessonStep(140)
 
@@ -300,13 +314,41 @@ const PipetteRubberAnimation = ({
 
     if (autoReleaseSpeed <= 0) return
 
-    if (rubber.scale.x >= originalScaleX) return
+    // =======================================
+    // RESET MOBILE SQUEEZE STATE — UPDATED
+    // =======================================
 
     if (isTouchDevice) {
 
       setMobileSqueezePipette(false)
 
     }
+
+    // =======================================
+    // ALREADY FULLY RELEASED — UPDATED
+    // =======================================
+
+    if (rubber.scale.x >= originalScaleX) {
+
+      if (
+        selectedLesson === 14.4 &&
+        lessonStep === 139
+      ) {
+
+        console.log(
+          "Pipette already released - Moving to step 140"
+        )
+
+        setLessonStep(140)
+
+      }
+
+      return
+    }
+
+    // =======================================
+    // AUTOMATIC RELEASE ANIMATION
+    // =======================================
 
     const interval = setInterval(() => {
 

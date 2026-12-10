@@ -22,6 +22,7 @@ import SulfamicAcidResult from "../../SulfamicAcidResult/SulfamicAcidResult.jsx"
 import ChlorinationLesson02 from "./ChlorinationLesson02.jsx";
 import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationLiveDataPanel.jsx";
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 
 
 const ChlorinationLesson = ()=>{
@@ -32,7 +33,7 @@ const ChlorinationLesson = ()=>{
       pipetteRef,roundBeakerRef,volumetricPipetteRef,mainBuiretteRef,digitalBalanceRef,
     } = useContext(ModelContext)
 
-    const {setIsPourIntoTestube} = useContext(InteractionContext)
+    const {setIsPourIntoTestube,isTouchDevice,setMobileSwirl} = useContext(InteractionContext)
 
     const resetLesson = useResetLesson()
 
@@ -431,7 +432,7 @@ const ChlorinationLesson = ()=>{
         }     
       />)} 
 
-      {lessonStep ==7 && (<DialogBox 
+      {lessonStep ==7 && !isTouchDevice && (<DialogBox 
         text={
             <>
              Press <strong>P to enter Pouring Mode </strong>
@@ -439,10 +440,34 @@ const ChlorinationLesson = ()=>{
         }     
       />)}    
 
-      {lessonStep===8 && (<DialogBox text={<>
+
+      {lessonStep ==7 && isTouchDevice && (<DialogBox 
+        text={
+            <>
+             <strong>Enter Pour Mode</strong>
+            </>
+        }     
+      />)}    
+
+      {isTouchDevice && lessonStep === 7 &&
+         (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+              setLessonStep(8)
+            }}
+          />
+      )}
+
+      {lessonStep===8 && !isTouchDevice && (<DialogBox text={<>
         <strong>Scroll Down</strong> to Pour from <strong>Measuring Cylinder</strong>
         </>}/>
       )}     
+
+      {lessonStep===8 && isTouchDevice &&(<DialogBox text={<>
+        <strong>Pour from </strong><strong>Measuring Cylinder</strong>
+        </>}/>
+      )}  
 
       {lessonStep===9 && (<DialogBox text={<>
          Press <strong> P to exit Pouring Mode </strong>
@@ -465,30 +490,67 @@ const ChlorinationLesson = ()=>{
       </>}/>
       )} 
 
-      {lessonStep===12 && (<DialogBox text={<>
+      {lessonStep===12 && !isTouchDevice &&(<DialogBox text={<>
              Press <strong>P to enter Pouring Mode </strong>
       </>}/>
-      )}   
+      )}
 
-      {lessonStep===13 && (<DialogBox text={<>
+      {lessonStep===12 && isTouchDevice &&(<DialogBox text={<>
+            <strong>Enter Pour Mode </strong>
+      </>}/>
+      )}        
+
+
+      {isTouchDevice && lessonStep === 12 &&
+         (
+          <MobileDialogBox
+            button1Text="Pour Mode"
+            onbtnClick={() => {
+              setLessonStep(13)
+            }}
+          />
+      )}
+
+
+      {lessonStep===13 && !isTouchDevice && (<DialogBox text={<>
         <strong>Scroll Down</strong> to Pour from <strong>Measuring Cylinder</strong>
         </>}/>
       )}
+
+      {lessonStep===13 && isTouchDevice &&(<DialogBox text={<>
+        <strong>Pour from </strong><strong>Measuring Cylinder</strong>
+        </>}/>
+      )}  
+
+
 
       {lessonStep===14 && (<DialogBox text={<>
          Press <strong> P to exit Pouring Mode </strong>
         </>}/>
       )}   
 
-      {lessonStep >=15 && lessonStep <21 && (<SulfamicGuidelines guidelineData={chlorinationGuidelineData[2]}/>)}
+      {lessonStep >=16 && lessonStep <21 && (<SulfamicGuidelines guidelineData={chlorinationGuidelineData[2]}/>)}
 
 
-      {lessonStep===15 && (<DialogBox text={<>
+      {lessonStep===15 && !isTouchDevice && (<DialogBox text={<>
          Now <strong>Scroll Down Continuously</strong> to gently <strong>Swirl</strong> the <strong>Conical Flask</strong>
         </>}/>
       )}                
 
+      {lessonStep===15 && isTouchDevice && (<DialogBox text={<>
+        <strong>Swirl</strong> the <strong>Conical Flask</strong>
+        </>}/>
+      )} 
 
+      {isTouchDevice && lessonStep === 15 &&
+         (
+          <MobileDialogBox
+            button1Text="Swirl"
+            onbtnClick={() => {
+              setMobileSwirl(true)
+            }}
+          />
+      )}
 
 
       {/* {lessonStep >=16 && lessonStep <24 && (<SulfamicGuidelines guidelineData={chlorinationGuidelineData[3]}/>)} */}
@@ -504,9 +566,24 @@ const ChlorinationLesson = ()=>{
           )}
 
 
-      {lessonStep===17 && (<DialogBox text={<>
+      {lessonStep===17 && !isTouchDevice &&  (<DialogBox text={<>
          Now <strong>Scroll Down Continuously</strong> to gently <strong>Swirl</strong> the <strong>Conical Flask</strong> again
         </>}/>
+      )}
+
+      {lessonStep===17 && isTouchDevice && (<DialogBox text={<>
+        <strong>Swirl</strong> the <strong>Conical Flask</strong> again
+        </>}/>
+      )} 
+
+      {isTouchDevice && lessonStep === 17 &&
+         (
+          <MobileDialogBox
+            button1Text="Swirl"
+            onbtnClick={() => {
+              setMobileSwirl(true)
+            }}
+          />
       )}
 
 
@@ -533,10 +610,27 @@ const ChlorinationLesson = ()=>{
 
 
 
-      {lessonStep===21 && (<DialogBox text={<>
-         Now <strong>Scroll Down Continuously</strong> to gently <strong>Swirl</strong> the <strong>Conical Flask</strong> again
+      {lessonStep===21 && !isTouchDevice &&(<DialogBox text={<>
+         Lets <strong>Scroll Down Continuously</strong> to <strong>Swirl</strong> the <strong>Conical Flask</strong> one more time
       </>}/>
       )}
+
+
+      {lessonStep===21 && isTouchDevice &&(<DialogBox text={<>
+       <strong>Swirl</strong> the <strong>Conical Flask</strong> one more time
+      </>}/>
+      )}
+
+      {isTouchDevice && lessonStep === 21 &&
+         (
+          <MobileDialogBox
+            button1Text="Swirl"
+            onbtnClick={() => {
+              setMobileSwirl(true)
+            }}
+          />
+      )}
+
 
       {lessonStep===22 && (<DialogBox text={<>
          <strong>Remove Bung</strong> from <strong>Conical Flask</strong>

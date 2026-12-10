@@ -226,6 +226,7 @@ const AllExplanationLesson14 = ()=>{
             left="50%"
             height="280px"
             width="380px"
+            compactLeft="20%"
 
             />} 
 
@@ -238,6 +239,7 @@ const AllExplanationLesson14 = ()=>{
             left="50%"
             height="280px"
             width="380px"
+            compactLeft="20%"
 
             />}  
 
@@ -266,7 +268,7 @@ const AllExplanationLesson14 = ()=>{
             left="40%"
             height="325px"
             width="450px"
-
+            compactLeft="20%"
             />}    
 
             {lessonStep === 79 && (
@@ -283,6 +285,7 @@ const AllExplanationLesson14 = ()=>{
                 left="52%"
                 height="280px"
                 width="420px"
+                compactLeft="20%"
               />
             )}
 
@@ -296,7 +299,7 @@ const AllExplanationLesson14 = ()=>{
             left="40%"
             height="200px"
             width="440px"
-
+            compactLeft="25%"
             />} 
 
            {lessonStep==83 && <Explanations
@@ -322,6 +325,7 @@ const AllExplanationLesson14 = ()=>{
             left="42%"
             height="230px"
             width="400px"
+            compactLeft={"20%"}
 
             />}
 
@@ -348,6 +352,7 @@ const AllExplanationLesson14 = ()=>{
             left="42%"
             height="230px"
             width="400px"
+            compactLeft={"20%"}
 
             />}  
 
@@ -380,6 +385,7 @@ const AllExplanationLesson14 = ()=>{
             left="22%"
             height="230px"
             width="400px"
+            compactLeft={"8%"}
 
             />}             
 
@@ -395,6 +401,8 @@ const AllExplanationLesson14 = ()=>{
                 left="22%"
                 height="310px"
                 width="400px"
+                compactLeft={"8%"}
+
               />
             )} 
 
@@ -409,6 +417,8 @@ const AllExplanationLesson14 = ()=>{
                 left="22%"
                 height="265px"
                 width="360px"
+                compactLeft={"8%"}
+
               />
             )}
 
@@ -423,6 +433,8 @@ const AllExplanationLesson14 = ()=>{
                 left="35%"
                 height="270px"
                 width="380px"
+                compactLeft={"8%"}
+                
               />
             )}
 
@@ -437,6 +449,8 @@ const AllExplanationLesson14 = ()=>{
               left="35%"
               height="265px"
               width="360px"
+                compactLeft={"8%"}
+
             />
           )}
           {lessonStep == 106.3 && (
@@ -464,6 +478,7 @@ const AllExplanationLesson14 = ()=>{
                 left="8%"
                 height="230px"
                 width="360px"
+                compactLeft="50%"
               />
             )}
 
@@ -509,6 +524,7 @@ const AllExplanationLesson14 = ()=>{
                   left="52%"
                   height="250px"
                   width="360px"
+                  compactLeft={"20%"}
                 />
               )}
 
@@ -550,6 +566,7 @@ const AllExplanationLesson14 = ()=>{
                   left="52%"
                   height="225px"
                   width="360px"
+                  compactLeft="20%"
                 />
               )} 
 
@@ -564,6 +581,8 @@ const AllExplanationLesson14 = ()=>{
                   left="52%"
                   height="225px"
                   width="360px"
+                  compactLeft="20%"
+
                 />
               )} 
 
@@ -578,6 +597,7 @@ const AllExplanationLesson14 = ()=>{
                   left="52%"
                   height="225px"
                   width="340px"
+                  compactLeft={"20%"}
                 />
               )}
 
@@ -592,6 +612,7 @@ const AllExplanationLesson14 = ()=>{
                   left="52%"
                   height="225px"
                   width="340px"
+                  compactLeft={"20%"}
                 />
               )} 
 
@@ -612,12 +633,13 @@ const AllExplanationLesson14 = ()=>{
                 <Explanations
                   text={
                     <>
-<strong>Silver nitrate</strong> reacts with <strong>chloride ions</strong> to form a white <strong>silver chloride</strong> precipitate, confirming chlorine is present.                                     </>
+                  <strong>Silver nitrate</strong> reacts with <strong>chloride ions</strong> to form a white <strong>silver chloride</strong> precipitate, confirming chlorine is present.                                     </>
                   }
                   top="40%"
                   left="52%"
                   height="270px"
                   width="340px"
+                  compactLeft={"57%"}
                 />
               )}
 

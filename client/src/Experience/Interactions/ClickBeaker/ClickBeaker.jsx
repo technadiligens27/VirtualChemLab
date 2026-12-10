@@ -2072,6 +2072,7 @@ useEffect(() => {
       setSelectedObject(null)
       return
     }
+    
     if([14,14.1,14.2,14.3].includes(selectedLesson) && ["mainMassBalance","volumetricPipetteRef","main-buirette"].includes(objectName)){
       setSelectedObject(null)
       return
@@ -2421,7 +2422,7 @@ const clickableObjects = selectableObjects
         setShowErrorMsgNo(1)
         return false         
       }
-      if([26].includes(lessonStep) && selectedObject.name !=="main-spoon"){
+      if([26,85].includes(lessonStep) && selectedObject.name !=="main-spoon"){
         setShowErrorMsgNo(1)
         return false         
       }       
@@ -4988,7 +4989,7 @@ useEffect(()=>{
 
 useEffect(()=>{
   if(selectedLesson==14 && lessonStep ==24){
-      autoKeepBackOnTable("right",25,"main-graduated-cylinder")
+      autoKeepBackOnTable("right",25,"main-graduated-cylinder",14.1)
   }
   if(selectedLesson==14.1 && lessonStep ==33){
       autoKeepBackOnTable("right",34,"main-spoon")
@@ -5010,9 +5011,25 @@ useEffect(()=>{
   // if(selectedLesson==14.3 && lessonStep ==97){
   //     autoKeepBackOnTable("left",98,"main-Conical-Flask-02")
   // }
-  if(selectedLesson==14.4 && lessonStep ==140){
-      autoKeepBackOnTable("right",141,"graduated-pipette")
+if (
+  selectedLesson === 14.4 &&
+  lessonStep === 140
+) {
+
+  if (isPipetteMode) {
+
+    setIsPipetteMode(false)
+
+  } else {
+
+    autoKeepBackOnTable(
+      "right",
+      141,
+      "graduated-pipette"
+    )
+
   }
+}
   if(selectedLesson==14.4 && lessonStep ==146){
       autoKeepBackOnTable("right",147,"main-normal-beaker")
   }
@@ -5023,7 +5040,7 @@ useEffect(()=>{
       autoKeepBackOnTable("left",133,"main-graduated-cylinder")
   }
 
-},[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
+},[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand,isPipetteMode])
 
   const removeVolumetricPippeteMode = () => {
     const isAllowedStep =

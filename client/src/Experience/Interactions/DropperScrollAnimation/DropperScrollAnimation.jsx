@@ -31,7 +31,7 @@ import FillDropperLiquid from "../FillDropperLiquid/FillDropperLiquid"
 const PROTEIN_LESSONS = [
   7,
   14.3,
-  14.4
+  14.4,
 ]
 
 const SCROLL_SPEED = 0.0008
@@ -45,7 +45,7 @@ const DROP_ANIMATION_STEPS = [
   124,
   151,
   152,
-  157
+  157,
 ]
 
 const findLiquid = (
@@ -105,6 +105,11 @@ const DropperScrollAnimation = ({
     setIsDropperFilled,
     selectedLeftHand,
     leftBeakerFillData,
+
+    isTouchDevice,
+    mobileDropperSqueeze,
+    setMobileDropperSqueeze,
+
   } = useContext(InteractionContext)
 
   const {
@@ -122,21 +127,42 @@ const DropperScrollAnimation = ({
   )
 
   // =========================================
+  // MOBILE DROPPER CONTROL
+  // =========================================
+
+  const canMobileAnimate =
+    isTouchDevice &&
+    PROTEIN_LESSONS.includes(
+      selectedLesson
+    ) &&
+    DROP_ANIMATION_STEPS.includes(
+      lessonStep
+    )
+
+  // =========================================
   // AUTOMATIC SQUEEZE LESSON STEPS
-  // ADD YOUR CONDITIONS HERE
   // =========================================
 
   const shouldAutoSqueeze =
-    false
+    false ||
+    (
+      canMobileAnimate &&
+      mobileDropperSqueeze === true
+    )
 
   // =========================================
   // AUTOMATIC RELEASE LESSON STEPS
-  // ADD YOUR CONDITIONS HERE
   // =========================================
 
-  const shouldAutoRelease = (
-    (selectedLesson==14.4 && lessonStep==154)
-  )
+  const shouldAutoRelease =
+    (
+      selectedLesson == 14.4 &&
+      lessonStep == 154
+    ) ||
+    (
+      canMobileAnimate &&
+      mobileDropperSqueeze === false
+    )
 
   // =========================================
   // POUR STATE
@@ -146,10 +172,6 @@ const DropperScrollAnimation = ({
     isPourFromDropper,
     setIsPourFromDropper,
   ] = useState(false)
-
-  // Prevents the pour from being triggered
-  // repeatedly while action.time remains
-  // at the maximum value.
 
   const pourTriggeredRef = useRef(false)
 

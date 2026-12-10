@@ -20,13 +20,14 @@ import ChlorinationLesson05 from "./ChlorinationLesson05"
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines"
 import {chlorinationGuidelineData} from "../../Data/chlorinationLessonData/chlorinationLessonData.jsx"
 import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationLiveDataPanel.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 const ChlorinationLesson04 = () => {
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep } = useContext(MainGuidelineContext)
 
   const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,setIsPourIntoTestube,
-   setIsModelCentre,setIsPotassiumTransferred,setIsPotassiumHydrogenCarbonateInSpoon,setIsPottasiumCarobnateInTestube01,
-  setIsDropperPlaced} = useContext(InteractionContext)
+   setIsModelCentre,setIsPotassiumTransferred,setIsPotassiumHydrogenCarbonateInSpoon,setIsPottasiumCarobnateInTestube01,isTouchDevice,
+   setMobileSwirl,setIsPouring,setIsDropperPlaced,setMobileClampHandle,setMobileFillCondensor,setIsFillCondensor,setMobileDropperSqueeze} = useContext(InteractionContext)
 
   const {
     graduatedBeakerRef,conicalBeakerRef02,conicalBeakerRef,seperatingFunnelRef,pipetteRef,gogglesRef,
@@ -307,19 +308,44 @@ useEffect(() => {
           </>
           } 
         />}  
-        {lessonStep ==88 && <DialogBox text={
+        {lessonStep ==88 && !isTouchDevice && <DialogBox text={
           <>
           Click the <strong>Held Spatula</strong> and select <strong>Pour Mode</strong> 
           </>
           } 
         />} 
 
+       {lessonStep ==88 && isTouchDevice && <DialogBox text={
+          <>
+          Enter <strong>Pour Mode</strong> 
+          </>
+          } 
+        />} 
+
+            {isTouchDevice && lessonStep === 88 &&
+              (
+                <MobileDialogBox
+                  button1Text="Pour Mode"
+                  onbtnClick={() => {
+                    setIsPourIntoTestube(true)
+                  }}
+                />
+            )}
+
         {lessonStep ==89 && <DialogBox text={
           <>
           <strong>Scroll Down</strong> to <strong>Pour</strong>
           </>
           } 
-        />}          
+        />}
+
+        {lessonStep ==89 && <DialogBox text={
+          <>
+          <strong>Pour Anhydrous Sodium Sulfate</strong>
+          </>
+          } 
+        />}         
+
         {lessonStep ==90 && <DialogBox text={
           <>
           Click the <strong>Held Spatula</strong> and select <strong>Disable Pour Mode</strong> 
@@ -334,13 +360,30 @@ useEffect(() => {
           </>
           } 
         />}         
-        {lessonStep ==92 && <DialogBox text={
+        {lessonStep ==92 && !isTouchDevice &&<DialogBox text={
           <>
         <strong>Scroll Down Continously</strong> to <strong>Swirl</strong> the Conical Flask
 
           </>
           } 
         />}
+        {lessonStep ==92 && isTouchDevice && <DialogBox text={
+          <>
+         <strong>Swirl</strong> the Conical Flask
+
+          </>
+          } 
+        />}
+            {isTouchDevice && lessonStep === 92 &&
+              (
+                <MobileDialogBox
+                  button1Text="Swirl"
+                  onbtnClick={() => {
+                    setMobileSwirl(true)
+                  }}
+                />
+            )}
+
 
         {lessonStep ==93 && <DialogBox text={
           <>
@@ -362,16 +405,41 @@ useEffect(() => {
 
 
 
-        {lessonStep ==95 && <DialogBox text={
+        {lessonStep ==95 && !isTouchDevice&& <DialogBox text={
           <>
             Press <strong>P</strong> to Enter <strong>Pour Mode</strong>
 
           </>
           } 
-        />}        
-        {lessonStep ==96 && <DialogBox text={
+        />}  
+
+        {lessonStep ==95 && isTouchDevice &&<DialogBox text={
+          <>
+            Enter <strong>Pour Mode</strong>
+
+          </>
+          } 
+        />}          
+            {isTouchDevice && lessonStep === 95 &&
+              (
+                <MobileDialogBox
+                  button1Text="Pour Mode"
+                  onbtnClick={() => {
+                    setLessonStep(96)
+                  }}
+                />
+            )}
+        {lessonStep ==96 && !isTouchDevice && <DialogBox text={
           <>
             <strong>Scroll Down</strong> to  <strong>Pour</strong>
+
+          </>
+          } 
+        />}
+
+        {lessonStep ==96 && isTouchDevice && <DialogBox text={
+          <>
+          <strong>Pour From Conical Flask</strong>
 
           </>
           } 
@@ -405,13 +473,31 @@ useEffect(() => {
           </>
           } 
         />} 
-        {lessonStep ==100 && <DialogBox text={
+        {lessonStep ==100 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down </strong>to <strong>Adjust Clamp Handle</strong> to fit the Beaker
 
           </>
           } 
         />}
+
+        {lessonStep ==100 && isTouchDevice && <DialogBox text={
+          <>
+            <strong>Adjust Clamp Handle</strong> to fit the Beaker
+
+          </>
+          } 
+        />}
+
+        {isTouchDevice && lessonStep === 100 &&
+          (
+            <MobileDialogBox
+              button1Text="Adjust"
+              onbtnClick={() => {
+                setMobileClampHandle(true)
+             }}
+           />
+        )}
 
         {lessonStep ==101 && <DialogBox text={
           <>
@@ -476,12 +562,30 @@ useEffect(() => {
         {lessonStep >=106.3 && lessonStep <110 && (<SulfamicGuidelines  guidelineData={chlorinationGuidelineData[19]}/>)}
 
 
-        {lessonStep ==107 && <DialogBox text={
+        {lessonStep ==107 && !isTouchDevice &&  <DialogBox text={
           <>
            Press <strong>P</strong> to turn the <strong>Water Tap On</strong>
           </>
           } 
         />}         
+
+        {lessonStep ==107 && isTouchDevice && <DialogBox text={
+          <>
+            <strong>Open The Tap </strong> to allow water to flow
+          </>
+          } 
+        />} 
+
+        {isTouchDevice && lessonStep === 107 &&
+          (
+            <MobileDialogBox
+              button1Text="Open"
+              onbtnClick={() => {
+                setIsFillCondensor(true)
+             }}
+           />
+        )}
+        
         {lessonStep ==108 && <DialogBox text={
           <>
             Click the <strong>Heating Mantle</strong> and Select <strong>Turn On</strong>
@@ -512,19 +616,45 @@ useEffect(() => {
           } 
         />}   
 
-        {lessonStep ==111 && <DialogBox text={
+        {lessonStep ==111 && !isTouchDevice && <DialogBox text={
           <>
             Press <strong>P</strong> to <strong>Enter Pour Mode</strong>
           </>
           } 
         />}           
 
-        {lessonStep ==112 && <DialogBox text={
+        {lessonStep ==111 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Enter Pour Mode</strong>
+          </>
+          } 
+        />}           
+
+        {isTouchDevice && lessonStep === 111 &&
+          (
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setLessonStep(112)
+             }}
+           />
+        )}
+        
+
+        {lessonStep ==112 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Pour</strong>
           </>
           } 
         />}
+
+        {lessonStep ==112 && isTouchDevice && <DialogBox text={
+          <>
+          <strong>Pour Into Test Tube</strong>
+          </>
+          } 
+        />}
+
 
         {lessonStep ==113 && <DialogBox text={
           <>
@@ -552,12 +682,31 @@ useEffect(() => {
           } 
         />}
 
-        {lessonStep ==116 && <DialogBox text={
+        {lessonStep ==116 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Squeeze</strong> The <strong>Dropper</strong>
           </>
           } 
-        />}         
+        />} 
+
+        {lessonStep ==116 && isTouchDevice && <DialogBox text={
+          <>
+           <strong>Squeeze</strong> The <strong>Dropper</strong>
+          </>
+          } 
+        />} 
+
+        {isTouchDevice && lessonStep === 116 &&
+          (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+               setMobileDropperSqueeze(true)
+             }}
+           />
+        )}
+
+
         {lessonStep ==117 && <DialogBox text={
           <>
            Click <strong>Held Dropper</strong> and Select <strong>Place Dropper</strong>
@@ -565,12 +714,31 @@ useEffect(() => {
           } 
         />}
 
-          {lessonStep ==118 && <DialogBox text={
+          {lessonStep ==118 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Up</strong> To <strong>Release</strong> The <strong>Dropper</strong>
           </>
           } 
         />}
+
+          {lessonStep ==118 && isTouchDevice && <DialogBox text={
+          <>
+            <strong>Release</strong> The <strong>Dropper</strong>
+          </>
+          } 
+        />}
+
+
+        {isTouchDevice && lessonStep === 118 &&
+          (
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+               setMobileDropperSqueeze(false)
+             }}
+           />
+        )}
+
 
           {lessonStep ==119 && <DialogBox text={
           <>
@@ -606,12 +774,32 @@ useEffect(() => {
           } 
         />}
 
-          {lessonStep ==124 && <DialogBox text={
+          {lessonStep ==124 && !isTouchDevice &&  <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Squeeze</strong> The <strong>Dropper</strong>
           </>
           } 
         />}
+
+          {lessonStep ==124 && isTouchDevice && <DialogBox text={
+          <>
+          <strong>Squeeze</strong> The <strong>Dropper</strong>
+          </>
+          } 
+        />}
+
+        {isTouchDevice && lessonStep === 124 &&
+          (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+               setMobileDropperSqueeze(true)
+             }}
+           />
+        )}
+
+
+
           {lessonStep ==125 && <DialogBox text={
           <>
            Click <strong>Dropper</strong> And Select <strong>Remove Dropper</strong>
@@ -652,18 +840,47 @@ useEffect(() => {
           } 
         />}
 
-          {lessonStep ==130 && <DialogBox text={
+          {lessonStep ==130 && !isTouchDevice && <DialogBox text={
           <>
            Press <strong>P</strong> To <strong>Enter Pour Mode</strong>
           </>
           } 
         />}
-          {lessonStep ==131 && <DialogBox text={
+
+          {lessonStep ==130 && isTouchDevice && <DialogBox text={
+          <>
+            <strong>Enter Pour Mode</strong>
+          </>
+          } 
+        />}
+
+        {isTouchDevice && lessonStep === 130 &&
+          (
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+               setLessonStep(131)
+             }}
+           />
+        )}
+
+
+
+          {lessonStep ==131 && !isTouchDevice && <DialogBox text={
           <>
            <strong>Scroll Down</strong> To <strong>Pour</strong>
           </>
           } 
         />}
+
+
+          {lessonStep ==131 && isTouchDevice &&<DialogBox text={
+          <>
+            <strong>Pour From Measuring Cylinder</strong>
+          </>
+          } 
+        />}
+
           {lessonStep ==132 && <DialogBox text={
           <>
            Keep <strong>Measuring Cylinder</strong> Back On <strong>Table</strong>

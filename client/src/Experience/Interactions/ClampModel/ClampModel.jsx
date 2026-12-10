@@ -49,14 +49,16 @@ const ClampModel = ({
   const {
     setSelectedRightHand,
     setSelectedLeftHand,
+    isPouring,
+  setIsPouring,
   } = useContext(
     InteractionContext
   )
 
-  const [
-    isPouring,
-    setIsPouring,
-  ] = useState(false)
+  // const [
+  //   isPouring,
+  //   setIsPouring,
+  // ] = useState(false)
 
   const originalModelTransformRef =
     useRef(null)

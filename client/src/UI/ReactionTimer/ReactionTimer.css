@@ -1,19 +1,32 @@
+/* =========================================================
+   REACTION TIMER
+========================================================= */
+
 .reaction-timer {
   position: absolute;
 
-  top: 120px;
-  right: 35px;
+  top: clamp(45px, 15cqh, 120px);
+  right: clamp(10px, 2.5cqw, 35px);
   bottom: auto;
   left: auto;
 
-  width: 320px;
+  width: clamp(180px, 23cqw, 320px);
+
+  max-width: calc(100cqw - 20px);
 
   z-index: 1000;
 
+  box-sizing: border-box;
 
   filter: drop-shadow(
     0 14px 30px rgba(50, 30, 100, 0.22)
   );
+}
+
+.reaction-timer *,
+.reaction-timer *::before,
+.reaction-timer *::after {
+  box-sizing: border-box;
 }
 
 
@@ -22,14 +35,18 @@
 ========================================================= */
 
 .reaction-timer-header {
-  height: 85px;
+  min-height:
+    clamp(45px, 10.6cqh, 85px);
 
   display: flex;
   align-items: center;
 
-  gap: 18px;
+  gap:
+    clamp(8px, 2.2cqh, 18px);
 
-  padding: 0 28px;
+  padding:
+    clamp(6px, 1cqh, 10px)
+    clamp(12px, 2cqw, 28px);
 
   background: linear-gradient(
     135deg,
@@ -40,7 +57,11 @@
   border: 2px solid #a87cff;
   border-bottom: none;
 
-  border-radius: 24px 24px 0 0;
+  border-radius:
+    clamp(12px, 3cqh, 24px)
+    clamp(12px, 3cqh, 24px)
+    0
+    0;
 
   color: white;
 }
@@ -48,8 +69,12 @@
 .reaction-timer-header p {
   margin: 0;
 
-  font-size: 23px;
+  font-size:
+    clamp(14px, 2.9cqh, 23px);
+
   font-weight: 800;
+
+  line-height: 1.2;
 }
 
 
@@ -60,12 +85,18 @@
 .reaction-timer-icon {
   position: relative;
 
-  width: 48px;
-  height: 48px;
+  width:
+    clamp(26px, 6cqh, 48px);
 
-  min-width: 48px;
+  height:
+    clamp(26px, 6cqh, 48px);
 
-  border: 3px solid white;
+  flex-shrink: 0;
+
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid white;
+
   border-radius: 50%;
 }
 
@@ -75,8 +106,11 @@
   top: 50%;
   left: 50%;
 
-  width: 3px;
-  height: 13px;
+  width:
+    clamp(2px, 0.4cqh, 3px);
+
+  height:
+    clamp(7px, 1.6cqh, 13px);
 
   background: white;
 
@@ -97,8 +131,11 @@
   bottom: 0;
   left: 0;
 
-  width: 13px;
-  height: 3px;
+  width:
+    clamp(7px, 1.6cqh, 13px);
+
+  height:
+    clamp(2px, 0.4cqh, 3px);
 
   background: white;
 
@@ -115,38 +152,75 @@
 ========================================================= */
 
 .reaction-timer-body {
-  padding: 30px 30px 26px;
+  padding:
+    clamp(12px, 3.7cqh, 30px)
+    clamp(12px, 2.2cqw, 30px)
+    clamp(12px, 3.2cqh, 26px);
 
-  background: rgba(255, 255, 255, 0.96);
+  background:
+    rgba(255, 255, 255, 0.96);
 
   border: 2px solid #a87cff;
   border-top: none;
 
-  border-radius: 0 0 24px 24px;
+  border-radius:
+    0
+    0
+    clamp(12px, 3cqh, 24px)
+    clamp(12px, 3cqh, 24px);
 
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
 
+
+/* =========================================================
+   REACTION STATUS
+========================================================= */
+
 .reaction-timer-status {
-  margin: 0 0 12px;
+  margin:
+    0
+    0
+    clamp(5px, 1.5cqh, 12px);
 
   color: #606884;
 
-  font-size: 17px;
+  font-size:
+    clamp(11px, 2.1cqh, 17px);
+
   font-weight: 500;
+
   text-align: center;
+
+  line-height: 1.3;
 }
+
+
+/* =========================================================
+   TIMER DISPLAY
+========================================================= */
 
 .reaction-timer-body h2 {
   margin: 0;
 
   color: #4f26b5;
 
-  font-size: 52px;
+  font-size:
+    clamp(28px, 6.5cqh, 52px);
+
   font-weight: 700;
-  letter-spacing: 3px;
+
+  letter-spacing:
+    clamp(1px, 0.4cqh, 3px);
+
   text-align: center;
+
+  line-height: 1.15;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
 }
 
 
@@ -157,12 +231,16 @@
 .reaction-timer-divider {
   position: relative;
 
-  height: 20px;
+  height:
+    clamp(10px, 2.5cqh, 20px);
 
   display: flex;
   align-items: center;
 
-  margin: 10px 0 18px;
+  margin:
+    clamp(4px, 1.2cqh, 10px)
+    0
+    clamp(7px, 2.2cqh, 18px);
 }
 
 .reaction-timer-divider::before {
@@ -176,10 +254,14 @@
 
 .reaction-timer-divider span {
   position: absolute;
+
   left: 50%;
 
-  width: 12px;
-  height: 12px;
+  width:
+    clamp(6px, 1.5cqh, 12px);
+
+  height:
+    clamp(6px, 1.5cqh, 12px);
 
   background: #7040ce;
 
@@ -195,21 +277,33 @@
 
 .reaction-timer-skip-button {
   width: 100%;
-  min-height: 48px;
 
-  padding: 10px 22px;
+  min-height:
+    clamp(32px, 6cqh, 48px);
+
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(10px, 1.8cqw, 22px);
 
   background: #ffffff;
 
   border: 2px solid #6735c3;
-  border-radius: 13px;
+
+  border-radius:
+    clamp(7px, 1.6cqh, 13px);
 
   color: #5424ae;
 
-  font-size: 17px;
+  font-family: inherit;
+
+  font-size:
+    clamp(12px, 2.1cqh, 17px);
+
   font-weight: 800;
 
   cursor: pointer;
+
+  touch-action: manipulation;
 
   transition:
     background-color 0.2s ease,
@@ -239,20 +333,35 @@
 ========================================================= */
 
 .reaction-timer-small-status {
-  width: 230px;
+  width:
+    min(
+      100%,
+      clamp(145px, 17cqw, 230px)
+    );
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  gap: 10px;
+  gap:
+    clamp(5px, 1.2cqh, 10px);
 
-  margin: 20px auto 0;
-  padding: 12px 18px;
+  margin:
+    clamp(7px, 2.5cqh, 20px)
+    auto
+    0;
 
-  background: rgba(255, 255, 255, 0.9);
+  padding:
+    clamp(6px, 1.5cqh, 12px)
+    clamp(8px, 1.5cqw, 18px);
 
-  border: 1px solid rgba(255, 255, 255, 0.9);
+  background:
+    rgba(255, 255, 255, 0.9);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.9);
+
   border-radius: 100px;
 
   box-shadow:
@@ -263,8 +372,13 @@
 }
 
 .reaction-timer-small-status span {
-  width: 10px;
-  height: 10px;
+  width:
+    clamp(6px, 1.2cqh, 10px);
+
+  height:
+    clamp(6px, 1.2cqh, 10px);
+
+  flex-shrink: 0;
 
   background: #7040ce;
 
@@ -279,8 +393,14 @@
 
   color: #402195;
 
-  font-size: 14px;
+  font-size:
+    clamp(10px, 1.8cqh, 14px);
+
   font-weight: 700;
+
+  line-height: 1.2;
+
+  text-align: center;
 }
 
 
@@ -291,58 +411,472 @@
 @keyframes reactionTimerPulse {
   0% {
     opacity: 0.35;
-
     transform: scale(0.8);
   }
 
   50% {
     opacity: 1;
-
     transform: scale(1.15);
   }
 
   100% {
     opacity: 0.35;
-
     transform: scale(0.8);
   }
 }
 
 
 /* =========================================================
-   MOBILE
+   CONTAINER — SHORT DESKTOP
 ========================================================= */
 
-@media (max-width: 600px) {
+@container lab (max-height: 780px) {
+
   .reaction-timer {
-    width: min(
-      320px,
-      calc(100vw - 30px)
-    );
+    top: clamp(50px, 13cqh, 100px);
+
+    right: clamp(12px, 2cqw, 28px);
+
+    width: clamp(200px, 23cqw, 290px);
   }
 
   .reaction-timer-header {
-    height: 72px;
-
-    padding: 0 22px;
-  }
-
-  .reaction-timer-header p {
-    font-size: 20px;
-  }
-
-  .reaction-timer-icon {
-    width: 42px;
-    height: 42px;
-
-    min-width: 42px;
+    min-height:
+      clamp(45px, 9.5cqh, 72px);
   }
 
   .reaction-timer-body {
-    padding: 24px 22px 22px;
+    padding:
+      22px 22px 20px;
   }
 
   .reaction-timer-body h2 {
-    font-size: 45px;
+    font-size:
+      clamp(30px, 6cqh, 46px);
   }
+
+  .reaction-timer-small-status {
+    margin-top: 12px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — TABLET
+========================================================= */
+
+@container lab (max-width: 1050px) {
+
+  .reaction-timer {
+    width:
+      clamp(190px, 25cqw, 260px);
+
+    right:
+      clamp(10px, 2cqw, 22px);
+  }
+
+  .reaction-timer-header {
+    padding-inline: 16px;
+  }
+
+  .reaction-timer-header p {
+    font-size:
+      clamp(15px, 2.7cqh, 20px);
+  }
+
+  .reaction-timer-body {
+    padding-inline: 18px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — SHORT LANDSCAPE
+========================================================= */
+
+@container lab (max-height: 650px) {
+
+  .reaction-timer {
+    top: clamp(35px, 12cqh, 70px);
+
+    right: 15px;
+
+    width:
+      clamp(170px, 23cqw, 240px);
+  }
+
+  .reaction-timer-header {
+    min-height:
+      clamp(38px, 10cqh, 58px);
+
+    gap: 10px;
+
+    padding: 6px 14px;
+  }
+
+  .reaction-timer-header p {
+    font-size: 17px;
+  }
+
+  .reaction-timer-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .reaction-timer-body {
+    padding: 14px 16px 13px;
+  }
+
+  .reaction-timer-status {
+    font-size: 13px;
+
+    margin-bottom: 7px;
+  }
+
+  .reaction-timer-body h2 {
+    font-size:
+      clamp(28px, 7cqh, 40px);
+  }
+
+  .reaction-timer-divider {
+    height: 12px;
+
+    margin: 6px 0 10px;
+  }
+
+  .reaction-timer-skip-button {
+    min-height: 36px;
+
+    font-size: 14px;
+  }
+
+  .reaction-timer-small-status {
+    margin-top: 9px;
+
+    padding: 7px 10px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — MOBILE LANDSCAPE
+   ALSO APPLIES TO ROTATED PORTRAIT
+========================================================= */
+
+@container lab (max-height: 480px) {
+
+  /* ==========================================
+     TIMER POSITION AND WIDTH
+  ========================================== */
+
+  .reaction-timer {
+    top: clamp(30px, 12cqh, 55px);
+
+    right: 10px;
+
+    width:
+      clamp(145px, 22cqw, 190px);
+
+    max-width:
+      calc(100cqw - 20px);
+
+    filter: drop-shadow(
+      0 7px 15px rgba(50, 30, 100, 0.2)
+    );
+  }
+
+
+  /* ==========================================
+     HEADER
+  ========================================== */
+
+  .reaction-timer-header {
+    min-height:
+      clamp(32px, 10cqh, 42px);
+
+    gap: 7px;
+
+    padding: 5px 10px;
+
+    border-radius:
+      12px 12px 0 0;
+  }
+
+  .reaction-timer-header p {
+    font-size:
+      clamp(12px, 3.6cqh, 15px);
+  }
+
+
+  /* ==========================================
+     CLOCK ICON
+  ========================================== */
+
+  .reaction-timer-icon {
+    width:
+      clamp(21px, 6.5cqh, 28px);
+
+    height:
+      clamp(21px, 6.5cqh, 28px);
+
+    border-width: 2px;
+  }
+
+  .reaction-timer-clock-hand {
+    width: 2px;
+    height: 7px;
+  }
+
+  .reaction-timer-clock-hand::after {
+    width: 7px;
+    height: 2px;
+  }
+
+
+  /* ==========================================
+     BODY
+  ========================================== */
+
+  .reaction-timer-body {
+    padding: 9px 10px 10px;
+
+    border-radius:
+      0 0 12px 12px;
+  }
+
+  .reaction-timer-status {
+    margin-bottom: 5px;
+
+    font-size:
+      clamp(10px, 2.8cqh, 12px);
+
+    line-height: 1.2;
+  }
+
+
+  /* ==========================================
+     TIMER DISPLAY
+  ========================================== */
+
+  .reaction-timer-body h2 {
+    font-size:
+      clamp(24px, 7.5cqh, 32px);
+
+    letter-spacing: 1px;
+  }
+
+
+  /* ==========================================
+     DIVIDER
+  ========================================== */
+
+  .reaction-timer-divider {
+    height: 8px;
+
+    margin: 5px 0 7px;
+  }
+
+  .reaction-timer-divider::before {
+    height: 1px;
+  }
+
+  .reaction-timer-divider span {
+    width: 7px;
+    height: 7px;
+  }
+
+
+  /* ==========================================
+     SKIP BUTTON
+  ========================================== */
+
+  .reaction-timer-skip-button {
+    min-height: 32px;
+
+    padding: 5px 10px;
+
+    border-radius: 8px;
+
+    font-size:
+      clamp(11px, 3.3cqh, 14px);
+  }
+
+
+  /* ==========================================
+     RUNNING STATUS
+  ========================================== */
+
+  .reaction-timer-small-status {
+    width: 100%;
+
+    gap: 5px;
+
+    margin-top: 6px;
+
+    padding: 5px 8px;
+
+    box-shadow:
+      0 4px 10px
+      rgba(30, 20, 60, 0.12);
+  }
+
+  .reaction-timer-small-status span {
+    width: 6px;
+    height: 6px;
+  }
+
+  .reaction-timer-small-status p {
+    font-size: 10px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY SHORT MOBILE LANDSCAPE
+========================================================= */
+
+@container lab (max-height: 360px) {
+
+  .reaction-timer {
+    top: clamp(25px, 10cqh, 36px);
+
+    right: 7px;
+
+    width:
+      clamp(135px, 22cqw, 165px);
+  }
+
+  .reaction-timer-header {
+    min-height: 30px;
+
+    padding: 4px 8px;
+
+    gap: 6px;
+
+    border-radius:
+      10px 10px 0 0;
+  }
+
+  .reaction-timer-header p {
+    font-size: 12px;
+  }
+
+  .reaction-timer-icon {
+    width: 21px;
+    height: 21px;
+  }
+
+  .reaction-timer-body {
+    padding: 7px 9px 8px;
+
+    border-radius:
+      0 0 10px 10px;
+  }
+
+  .reaction-timer-status {
+    font-size: 10px;
+
+    margin-bottom: 4px;
+  }
+
+  .reaction-timer-body h2 {
+    font-size: 25px;
+  }
+
+  .reaction-timer-divider {
+    height: 7px;
+
+    margin: 4px 0 6px;
+  }
+
+  .reaction-timer-skip-button {
+    min-height: 30px;
+
+    padding: 4px 8px;
+
+    font-size: 11px;
+  }
+
+  .reaction-timer-small-status {
+    margin-top: 5px;
+
+    padding: 4px 6px;
+  }
+
+  .reaction-timer-small-status p {
+    font-size: 9px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — NARROW WIDTH
+========================================================= */
+
+@container lab (max-width: 600px) {
+
+  .reaction-timer {
+    width:
+      clamp(135px, 36cqw, 190px);
+
+    right: 8px;
+
+    max-width:
+      calc(100cqw - 16px);
+  }
+
+  .reaction-timer-header {
+    padding-inline: 10px;
+  }
+
+  .reaction-timer-body {
+    padding-inline: 10px;
+  }
+
+  .reaction-timer-body h2 {
+    font-size:
+      clamp(24px, 5.5cqw, 34px);
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY NARROW WIDTH
+========================================================= */
+
+@container lab (max-width: 380px) {
+
+  .reaction-timer {
+    width:
+      min(155px, calc(100cqw - 16px));
+
+    right: 6px;
+  }
+
+  .reaction-timer-header {
+    gap: 6px;
+
+    padding-inline: 8px;
+  }
+
+  .reaction-timer-header p {
+    font-size: 12px;
+  }
+
+  .reaction-timer-body {
+    padding-inline: 8px;
+  }
+
+  .reaction-timer-body h2 {
+    font-size: 25px;
+
+    letter-spacing: 0.5px;
+  }
+
 }

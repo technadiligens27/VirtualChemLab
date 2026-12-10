@@ -21,12 +21,13 @@ import ChlorinationLesson04 from "./ChlorinationLesson04"
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines"
 import {chlorinationGuidelineData} from "../../Data/chlorinationLessonData/chlorinationLessonData.jsx"
 import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationLiveDataPanel.jsx"
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx"
 
 const ChlorinationLesson03 = () => {
   const { selectedLesson,setLessonStep,setSafetyStep,lessonStep } = useContext(MainGuidelineContext)
 
   const {setSelectedRightHand,setSelectedLeftHand,selectedLeftHand,selectedRightHand,setIsClampTestube,setIsClampInCenter,
-    setIsModelCentre,setIsPourModeDeliveryTube} = useContext(InteractionContext)
+    setIsModelCentre,setIsPourModeDeliveryTube,isTouchDevice,setMobileSwirl,setIsPouring} = useContext(InteractionContext)
 
   const {
     graduatedBeakerRef,
@@ -555,12 +556,30 @@ useEffect(() => {
                 </>
             }   />}
 
-            {lessonStep ==67 && <DialogBox text={
+            {lessonStep ==67 && !isTouchDevice && <DialogBox text={
                 <>
                    <strong>Scroll Down</strong> to <strong>Pour Sodium Hydrogencarbonate</strong>
                 </>
             }   />}
         
+
+            {lessonStep ==67 && isTouchDevice && <DialogBox text={
+                <>
+                 <strong>Pour Sodium Hydrogencarbonate</strong>
+                </>
+            }   />}
+
+          {isTouchDevice && lessonStep === 43 &&
+            (
+              <MobileDialogBox
+                button1Text="Pour"
+                onbtnClick={() => {
+                  setIsPouring(true)
+                }}
+              />
+          )}
+
+
             {lessonStep ==68 && <DialogBox text={
                 <>
                  Click the <strong>Measuring Cylinder </strong>and Select <strong>Exit Pour Mode</strong>
@@ -587,11 +606,31 @@ useEffect(() => {
                 </>
             }   />}
 
-            {lessonStep ==72 && <DialogBox text={
+            {lessonStep ==72 && !isTouchDevice && <DialogBox text={
                 <>
            <strong>Scroll Down</strong> to <strong>Swirl</strong> the <strong>Separating Funnel</strong>
                 </>
             }   />}
+
+
+            {lessonStep ==72 && isTouchDevice && <DialogBox text={
+                <>
+           <strong>Swirl</strong> the <strong>Separating Funnel</strong>
+                </>
+            }   />}
+
+          {isTouchDevice && lessonStep === 72 &&
+            (
+              <MobileDialogBox
+                button1Text="Swirl"
+                onbtnClick={() => {
+                  setMobileSwirl(true)
+                }}
+              />
+          )}
+
+
+
 
             {lessonStep ==73 && <DialogBox text={
                 <>
@@ -611,11 +650,29 @@ useEffect(() => {
                 </>
             }   />}
 
-            {lessonStep ==76 && <DialogBox text={
+            {lessonStep ==76 && !isTouchDevice && <DialogBox text={
                 <>
            <strong>Scroll Down Continously</strong> to <strong>Swirl</strong> the <strong>Separating Funnel</strong> again
                 </>
             }   />}
+
+            {lessonStep ==76 && isTouchDevice && <DialogBox text={
+                <>
+           <strong>Swirl</strong> the <strong>Separating Funnel</strong> Once more
+                </>
+            }   />}
+
+
+          {isTouchDevice && lessonStep === 76 &&
+            (
+              <MobileDialogBox
+                button1Text="Swirl"
+                onbtnClick={() => {
+                  setMobileSwirl(true)
+                }}
+              />
+          )}
+
 
             {lessonStep ==77 && <DialogBox text={
                 <>
@@ -644,11 +701,31 @@ useEffect(() => {
             {lessonStep >=80 && lessonStep <83 && (<SulfamicGuidelines  guidelineData={chlorinationGuidelineData[14]}/>)}
 
 
-            {lessonStep ==81 && <DialogBox text={
+            {lessonStep ==81 && !isTouchDevice &&<DialogBox text={
                 <>
              <strong>Scroll Down</strong> to <strong>Pour</strong> and Discard aqueous Layer
                 </>
             }   />}
+
+
+            {lessonStep ==81 && isTouchDevice && <DialogBox text={
+                <>
+             <strong>Pour</strong> and Discard aqueous Layer
+                </>
+            }   />}
+
+            {isTouchDevice && lessonStep === 81 &&
+              (
+                <MobileDialogBox
+                  button1Text="Pour"
+                  onbtnClick={() => {
+                    setIsPouring(true)
+                  }}
+                />
+            )}
+
+
+
             {lessonStep ==82 && <DialogBox text={
                 <>
              Click the <strong>Beaker</strong> under the Clamp and select <strong>Remove Beaker</strong>
@@ -657,18 +734,36 @@ useEffect(() => {
 
             {lessonStep ==83 && <DialogBox text={
                 <>
-             Click the <strong>Conical Flask</strong> and Select <strong>Place Beaker Near Clamp</strong> 
+             Click the <strong>Held Conical Flask</strong> and Select <strong>Place Beaker Near Clamp</strong> 
                 </>
             }   />}  
 
             {lessonStep >=83 && lessonStep <85 && (<SulfamicGuidelines  guidelineData={chlorinationGuidelineData[15]}/>)}
 
 
-            {lessonStep ==84 && <DialogBox text={
+            {lessonStep ==84 && !isTouchDevice &&<DialogBox text={
                 <>
              <strong>Scroll Down</strong> to <strong>Pour</strong> from  <strong>Separating Funnel</strong>
                 </>
             }   />}
+
+
+            {lessonStep ==84 && isTouchDevice &&<DialogBox text={
+                <>
+             <strong>Pour</strong> from  <strong>Separating Funnel</strong>
+                </>
+            }   />}
+
+            {isTouchDevice && lessonStep === 84 &&
+              (
+                <MobileDialogBox
+                  button1Text="Pour"
+                  onbtnClick={() => {
+                    setIsPouring(true)
+                  }}
+                />
+            )}
+
 
             {lessonStep >84 && (<ChlorinationLesson04/>)}              
 
