@@ -22,13 +22,33 @@ import {
 const PlaceModelCentre = ({
   modelRef,
 
+  // =============================================
+  // DESKTOP POSITION
+  // =============================================
+
   modelXOffset = 2,
   modelYOffset = 2.5,
   modelZOffset = 2,
 
+  // =============================================
+  // MOBILE POSITION — NEW
+  // =============================================
+
+  mobileModelXOffset = modelXOffset,
+  mobileModelYOffset = modelYOffset,
+  mobileModelZOffset = modelZOffset,
+
+  // =============================================
+  // SCALE
+  // =============================================
+
   modelXScale = 1.3,
   modelYScale = 1,
   modelZScale = 1.3,
+
+  // =============================================
+  // ROTATION
+  // =============================================
 
   modelXRotation = 0,
   modelYRotation = 0,
@@ -43,6 +63,7 @@ const PlaceModelCentre = ({
   const {
     setSelectedRightHand,
     setSelectedLeftHand,
+    isTouchDevice,
   } = useContext(InteractionContext)
 
   const {
@@ -51,7 +72,31 @@ const PlaceModelCentre = ({
     setLessonStep,
   } = useContext(MainGuidelineContext)
 
-  const originalTransformRef = useRef(null)
+  // =============================================
+  // ACTIVE POSITION — NEW
+  // =============================================
+
+  const activeModelXOffset =
+    isTouchDevice
+      ? mobileModelXOffset
+      : modelXOffset
+
+  const activeModelYOffset =
+    isTouchDevice
+      ? mobileModelYOffset
+      : modelYOffset
+
+  const activeModelZOffset =
+    isTouchDevice
+      ? mobileModelZOffset
+      : modelZOffset
+
+  // =============================================
+  // REFS
+  // =============================================
+
+  const originalTransformRef =
+    useRef(null)
 
   const latestLessonRef =
     useRef(selectedLesson)
@@ -148,7 +193,8 @@ const PlaceModelCentre = ({
   // =============================================
 
   useLayoutEffect(() => {
-    const model = modelRef?.current
+    const model =
+      modelRef?.current
 
     const balancePosition =
       balancePositionRef?.current
@@ -164,17 +210,27 @@ const PlaceModelCentre = ({
         model.name === "separating-funnel"
       )
 
-    // Save current model state before moving it.
+    // ===========================================
+    // SAVE ORIGINAL MODEL TRANSFORM
+    // ===========================================
+
     if (!shouldSkipOriginalSave) {
       originalTransformRef.current = {
         parent: model.parent,
+
         position: model.position.clone(),
+
         quaternion: model.quaternion.clone(),
+
         scale: model.scale.clone(),
       }
     } else {
       originalTransformRef.current = null
     }
+
+    // ===========================================
+    // GET TARGET WORLD POSITION
+    // ===========================================
 
     const targetWorldPosition =
       balancePosition.getWorldPosition(
@@ -185,6 +241,7 @@ const PlaceModelCentre = ({
       balancePosition.parent
 
     // Move model under the centre marker's parent.
+
     if (targetParent) {
       targetParent.attach(model)
     }
@@ -199,21 +256,36 @@ const PlaceModelCentre = ({
         )
     }
 
-    // Position
+    // ===========================================
+    // POSITION
+    // Uses desktop or mobile offsets
+    // ===========================================
+
     model.position.set(
-      targetLocalPosition.x + modelXOffset,
-      targetLocalPosition.y + modelYOffset,
-      targetLocalPosition.z + modelZOffset
+      targetLocalPosition.x +
+        activeModelXOffset,
+
+      targetLocalPosition.y +
+        activeModelYOffset,
+
+      targetLocalPosition.z +
+        activeModelZOffset
     )
 
-    // Rotation
+    // ===========================================
+    // ROTATION — EXISTING LOGIC
+    // ===========================================
+
     model.rotation.set(
       modelXRotation,
       modelYRotation,
       modelZRotation
     )
 
-    // Scale
+    // ===========================================
+    // SCALE — EXISTING LOGIC
+    // ===========================================
+
     model.scale.set(
       modelXScale,
       modelYScale,
@@ -222,8 +294,13 @@ const PlaceModelCentre = ({
 
     model.updateMatrixWorld(true)
 
+    // ===========================================
+    // CLEANUP — EXISTING LOGIC
+    // ===========================================
+
     return () => {
       // Keep the current transform for this special case.
+
       if (
         latestLessonRef.current === 14.3 &&
         latestLessonStepRef.current === 98
@@ -238,19 +315,33 @@ const PlaceModelCentre = ({
         return
       }
 
-      // Restore original parent.
+      // =========================================
+      // RESTORE ORIGINAL PARENT
+      // =========================================
+
       if (original.parent) {
         original.parent.add(model)
       }
 
-      // Restore original transform.
+      // =========================================
+      // RESTORE ORIGINAL POSITION
+      // =========================================
+
       model.position.copy(
         original.position
       )
 
+      // =========================================
+      // RESTORE ORIGINAL ROTATION
+      // =========================================
+
       model.quaternion.copy(
         original.quaternion
       )
+
+      // =========================================
+      // RESTORE ORIGINAL SCALE
+      // =========================================
 
       model.scale.copy(
         original.scale
@@ -264,9 +355,9 @@ const PlaceModelCentre = ({
     modelRef,
     balancePositionRef,
 
-    modelXOffset,
-    modelYOffset,
-    modelZOffset,
+    activeModelXOffset,
+    activeModelYOffset,
+    activeModelZOffset,
 
     modelXScale,
     modelYScale,

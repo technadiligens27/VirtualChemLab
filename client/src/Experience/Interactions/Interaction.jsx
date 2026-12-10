@@ -214,7 +214,8 @@ useEffect(() => {
         clampXScale = {0.8}
         clampYScale = {0.8}
         clampZScale = {0.8}
-        clampScale={0.8}  />} 
+        clampScale={0.8}
+         mobileClampXOffset ={-8.5}  />} 
 
 
       {/* {selectedLesson ==14.3 && lessonStep>=100 && isClampInCenter && <PlaceClampInCenter 
@@ -354,11 +355,18 @@ useEffect(() => {
       {selectedLesson==13 && isModelCentre && (<PlaceModelCentre modelRef={normalBeakerRef}/>)}
       {selectedLesson==14.1 && isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.2} modelRef={normalBeakerRef}/>)}
       {selectedLesson==14.2 && lessonStep<83 && isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={0.6} modelRef={normalBeakerRef}/>)}
-      {[14.2,14.3].includes(selectedLesson) && lessonStep>=83 && lessonStep<98 && isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)}
+      {[14.2,14.3].includes(selectedLesson) && lessonStep>=83 && lessonStep<98 && isModelCentre &&
+       (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)}
+
       {/* {selectedLesson==14.3 && lessonStep>=85 && lessonStep<98 &&  isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)} */}
-      {selectedLesson==14.3 && lessonStep>=98 && lessonStep<106.1 &&isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-0.1} modelZOffset={2.5}  modelRef={heatingMantleRef}/>)}
-      {[14.3,14.4].includes(selectedLesson) && lessonStep>=106.1 && isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-5} modelZOffset={2.5}  modelRef={heatingMantleRef}/>)}
-      {selectedLesson==14.3 && lessonStep>=107 && lessonStep<110 &&isModelCentre && (<PlaceModelCentre modelZScale={1}  modelYScale={1} modelXScale={1} modelXOffset={6} modelZOffset={2.5}  modelRef={conicalBeakerRef02}/>)}
+      {selectedLesson==14.3 && lessonStep>=98 && lessonStep<106.1 &&isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-0.1} modelZOffset={2.5} 
+       modelRef={heatingMantleRef}/>)}
+
+      {[14.3,14.4].includes(selectedLesson) && lessonStep>=106.1 && isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-5} modelZOffset={2.5}
+        modelRef={heatingMantleRef}  mobileModelXOffset={-7}/>)}
+
+      {selectedLesson==14.3 && lessonStep>=107 && lessonStep<110 &&isModelCentre &&  
+      (<PlaceModelCentre modelZScale={1}  modelYScale={1} modelXScale={1} modelXOffset={6} modelZOffset={2.5} mobileModelXOffset={5.5}  modelRef={conicalBeakerRef02}/>)}
 
       {[15,15.2].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1} modelZScale={1} modelYScale={1} modelYOffset={0} modelXOffset={-1} modelRef={heatingMatRef}/>)}
 
@@ -521,12 +529,12 @@ useEffect(() => {
        selectedLesson==14.3 && lessonStep<106.1 && isInsertThermometer && <InsertThermometer modelRef={roundBeakerRef}/>
       }
       {
-       selectedLesson==14.3 && lessonStep>=106.1 && lessonStep<115 &&  isInsertThermometer && <InsertThermometer modelRef={roundBeakerRef}/>
+       selectedLesson==14.3 && lessonStep>=106.1 && lessonStep<115 &&  isInsertThermometer && <InsertThermometer mobileThermometerXOffset={-0.2} modelRef={roundBeakerRef}/>
       }
 
 
       {
-        isInsertCondensor && lessonStep<106.1 && lessonStep<115 && <InsertCondensor modelRef={roundBeakerRef}/>
+        isInsertCondensor && lessonStep<106.1 && lessonStep<115 && <InsertCondensor modelRef={roundBeakerRef} mobileModelXOffset={.4}/>
       }
 
       {

@@ -19,14 +19,34 @@ import {
   MainGuidelineContext,
 } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
+
 const InsertCondensor = ({
   modelRef,
 
   condensorScale = 0.6,
 
+  // =============================================
+  // DESKTOP POSITION
+  // =============================================
+
   condensorXOffset = 3.4,
   condensorYOffset = -0.49,
   condensorZOffset = 0,
+
+  // =============================================
+  // MOBILE POSITION — NEW
+  // =============================================
+
+  mobileCondensorXOffset = condensorXOffset,
+  mobileCondensorYOffset = condensorYOffset,
+  mobileCondensorZOffset = condensorZOffset,
+
+  // =============================================
+  // ROTATION
+  // =============================================
 
   condensorXRotation = 0,
   condensorYRotation = 0,
@@ -35,6 +55,10 @@ const InsertCondensor = ({
   const {
     condensorRef,
   } = useContext(ModelContext)
+
+  const {
+    isTouchDevice,
+  } = useContext(InteractionContext)
 
   const {
     scene,
@@ -46,7 +70,35 @@ const InsertCondensor = ({
     setLessonStep,
   } = useContext(MainGuidelineContext)
 
-  const originalStateRef = useRef(null)
+  // =============================================
+  // ACTIVE POSITION — NEW
+  // =============================================
+
+  const activeCondensorXOffset =
+    isTouchDevice
+      ? mobileCondensorXOffset
+      : condensorXOffset
+
+  const activeCondensorYOffset =
+    isTouchDevice
+      ? mobileCondensorYOffset
+      : condensorYOffset
+
+  const activeCondensorZOffset =
+    isTouchDevice
+      ? mobileCondensorZOffset
+      : condensorZOffset
+
+  // =============================================
+  // ORIGINAL STATE REF
+  // =============================================
+
+  const originalStateRef =
+    useRef(null)
+
+  // =============================================
+  // LESSON PROGRESSION
+  // =============================================
 
   useEffect(() => {
     if (
@@ -60,6 +112,10 @@ const InsertCondensor = ({
     lessonStep,
     setLessonStep,
   ])
+
+  // =============================================
+  // INSERT CONDENSOR
+  // =============================================
 
   useLayoutEffect(() => {
     const model =
@@ -141,21 +197,22 @@ const InsertCondensor = ({
 
     // =============================================
     // POSITION
+    // Uses desktop or mobile offsets
     // =============================================
 
     condensor.position.set(
       condensorPosition.x +
-        condensorXOffset,
+        activeCondensorXOffset,
 
       condensorPosition.y +
-        condensorYOffset,
+        activeCondensorYOffset,
 
       condensorPosition.z +
-        condensorZOffset
+        activeCondensorZOffset
     )
 
     // =============================================
-    // SCALE
+    // SCALE — EXISTING LOGIC
     // =============================================
 
     condensor.scale.setScalar(
@@ -163,7 +220,7 @@ const InsertCondensor = ({
     )
 
     // =============================================
-    // ROTATION
+    // ROTATION — EXISTING LOGIC
     // =============================================
 
     condensor.rotation.set(
@@ -192,6 +249,7 @@ const InsertCondensor = ({
       }
 
       // Restore original parent
+
       if (original.parent) {
         original.parent.attach(
           condensor
@@ -199,16 +257,19 @@ const InsertCondensor = ({
       }
 
       // Restore original position
+
       condensor.position.copy(
         original.position
       )
 
       // Restore original rotation
+
       condensor.rotation.copy(
         original.rotation
       )
 
       // Restore original scale
+
       condensor.scale.copy(
         original.scale
       )
@@ -225,9 +286,9 @@ const InsertCondensor = ({
 
     condensorScale,
 
-    condensorXOffset,
-    condensorYOffset,
-    condensorZOffset,
+    activeCondensorXOffset,
+    activeCondensorYOffset,
+    activeCondensorZOffset,
 
     condensorXRotation,
     condensorYRotation,

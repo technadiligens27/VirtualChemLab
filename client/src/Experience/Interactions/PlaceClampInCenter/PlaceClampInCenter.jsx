@@ -14,14 +14,36 @@ import {
   MainGuidelineContext,
 } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
+
 const PlaceClampInCenter = ({
+
+  // =============================================
+  // DESKTOP POSITION
+  // =============================================
+
   clampXOffset = -2.5,
   clampYOffset = 7,
   clampZOffset = 2,
 
+  // =============================================
+  // MOBILE POSITION — NEW
+  // =============================================
+
+  mobileClampXOffset = clampXOffset,
+  mobileClampYOffset = clampYOffset,
+  mobileClampZOffset = clampZOffset,
+
+  // =============================================
+  // SCALE
+  // =============================================
+
   clampXScale = 1,
   clampYScale = 1,
   clampZScale = 1,
+
 }) => {
   const {
     buretteClampRef,
@@ -29,12 +51,37 @@ const PlaceClampInCenter = ({
   } = useContext(ModelContext)
 
   const {
+    isTouchDevice,
+  } = useContext(InteractionContext)
+
+  const {
     lessonStep,
     selectedLesson,
     setLessonStep,
-  } = useContext(
-    MainGuidelineContext
-  )
+  } = useContext(MainGuidelineContext)
+
+  // =============================================
+  // ACTIVE POSITION — NEW
+  // =============================================
+
+  const activeClampXOffset =
+    isTouchDevice
+      ? mobileClampXOffset
+      : clampXOffset
+
+  const activeClampYOffset =
+    isTouchDevice
+      ? mobileClampYOffset
+      : clampYOffset
+
+  const activeClampZOffset =
+    isTouchDevice
+      ? mobileClampZOffset
+      : clampZOffset
+
+  // =============================================
+  // ORIGINAL TRANSFORM REF
+  // =============================================
 
   const originalTransformRef =
     useRef(null)
@@ -43,8 +90,11 @@ const PlaceClampInCenter = ({
   // EXISTING LESSON STEP LOGIC
   // =============================================
 
-  useEffect(()=>{
-    if(selectedLesson===13 && lessonStep==13){
+  useEffect(() => {
+    if (
+      selectedLesson === 13 &&
+      lessonStep == 13
+    ) {
       setLessonStep(14)
     }
   })
@@ -60,7 +110,6 @@ const PlaceClampInCenter = ({
     lessonStep,
     selectedLesson,
   ])
-
 
   useEffect(() => {
     if (
@@ -187,6 +236,7 @@ const PlaceClampInCenter = ({
 
     // ===========================================
     // POSITION CLAMP
+    // Uses desktop or mobile offsets
     // ===========================================
 
     clamp.position.copy(
@@ -194,13 +244,13 @@ const PlaceClampInCenter = ({
     )
 
     clamp.position.x +=
-      clampXOffset
+      activeClampXOffset
 
     clamp.position.y +=
-      clampYOffset
+      activeClampYOffset
 
     clamp.position.z +=
-      clampZOffset
+      activeClampZOffset
 
     // ===========================================
     // SCALE CLAMP X / Y / Z
@@ -267,9 +317,9 @@ const PlaceClampInCenter = ({
     buretteClampRef,
     balancePositionRef,
 
-    clampXOffset,
-    clampYOffset,
-    clampZOffset,
+    activeClampXOffset,
+    activeClampYOffset,
+    activeClampZOffset,
 
     clampXScale,
     clampYScale,

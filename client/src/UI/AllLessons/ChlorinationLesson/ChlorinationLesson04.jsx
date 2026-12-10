@@ -31,7 +31,7 @@ const ChlorinationLesson04 = () => {
 
   const {
     graduatedBeakerRef,conicalBeakerRef02,conicalBeakerRef,seperatingFunnelRef,pipetteRef,gogglesRef,
-    gloverightRef,graduatedBeaker50OriginalStateRef,volumetricRef,roundBeakerRef,
+    gloverightRef,graduatedBeaker50OriginalStateRef,volumetricRef,roundBeakerRef,normalBeakerRef,
     gloveleftRef,potassiumHydrogenCarbonateRef,separatingFunnelBungRef,heatingMantleRef,volumetricPipetteRef,mainBuiretteRef,
     digitalBalanceRef,mainDropperRef,graduatedPipetteRef,conicalFlask02OriginalStateRef,seperatingFunnelOriginalStateRef,conicalBungRef
   } = useContext(ModelContext)
@@ -110,6 +110,26 @@ const ChlorinationLesson04 = () => {
       graduatedPipetteRef.current.visible = true
      }
   },[])
+
+  useEffect(() => {
+  const model = normalBeakerRef?.current
+
+  if (!model) return
+
+  model.traverse((child) => {
+    const childName =
+      child.name?.toLowerCase() || ""
+
+    if (
+      child.isMesh &&
+      childName.includes("liquid")
+    ) {
+      child.scale.y = 0
+
+      child.updateMatrixWorld(true)
+    }
+  })
+}, [])
 
   useEffect(()=>{
     if(selectedLesson==14.3 && lessonStep==85){

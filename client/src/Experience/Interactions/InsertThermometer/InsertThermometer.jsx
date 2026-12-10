@@ -19,14 +19,34 @@ import {
   MainGuidelineContext,
 } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
+import {
+  InteractionContext,
+} from "../../../Contexts/InteractionContext/InteractionContext"
+
 const InsertThermometer = ({
   modelRef,
 
   thermometerScale = 0.7,
 
+  // =============================================
+  // DESKTOP POSITION
+  // =============================================
+
   thermometerXOffset = -0.2,
   thermometerYOffset = 1,
   thermometerZOffset = 0,
+
+  // =============================================
+  // MOBILE POSITION — NEW
+  // =============================================
+
+  mobileThermometerXOffset = thermometerXOffset,
+  mobileThermometerYOffset = thermometerYOffset,
+  mobileThermometerZOffset = thermometerZOffset,
+
+  // =============================================
+  // ROTATION
+  // =============================================
 
   thermometerXRotation = 0,
   thermometerYRotation = 0,
@@ -35,6 +55,10 @@ const InsertThermometer = ({
   const {
     mainThermometerRef,
   } = useContext(ModelContext)
+
+  const {
+    isTouchDevice,
+  } = useContext(InteractionContext)
 
   const {
     selectedLesson,
@@ -46,7 +70,31 @@ const InsertThermometer = ({
     scene,
   } = useThree()
 
-  const originalStateRef = useRef(null)
+  // =============================================
+  // ACTIVE POSITION — NEW
+  // =============================================
+
+  const activeThermometerXOffset =
+    isTouchDevice
+      ? mobileThermometerXOffset
+      : thermometerXOffset
+
+  const activeThermometerYOffset =
+    isTouchDevice
+      ? mobileThermometerYOffset
+      : thermometerYOffset
+
+  const activeThermometerZOffset =
+    isTouchDevice
+      ? mobileThermometerZOffset
+      : thermometerZOffset
+
+  const originalStateRef =
+    useRef(null)
+
+  // =============================================
+  // EXISTING LESSON PROGRESSION
+  // =============================================
 
   useEffect(() => {
     if (
@@ -61,8 +109,14 @@ const InsertThermometer = ({
     setLessonStep,
   ])
 
+  // =============================================
+  // INSERT THERMOMETER
+  // =============================================
+
   useLayoutEffect(() => {
-    const model = modelRef?.current
+    const model =
+      modelRef?.current
+
     const thermometer =
       mainThermometerRef?.current
 
@@ -131,21 +185,22 @@ const InsertThermometer = ({
 
     // =============================================
     // POSITION
+    // Uses desktop or mobile offsets
     // =============================================
 
     thermometer.position.set(
       thermometerPosition.x +
-        thermometerXOffset,
+        activeThermometerXOffset,
 
       thermometerPosition.y +
-        thermometerYOffset,
+        activeThermometerYOffset,
 
       thermometerPosition.z +
-        thermometerZOffset
+        activeThermometerZOffset
     )
 
     // =============================================
-    // SCALE
+    // SCALE — EXISTING LOGIC
     // =============================================
 
     thermometer.scale.setScalar(
@@ -153,7 +208,7 @@ const InsertThermometer = ({
     )
 
     // =============================================
-    // ROTATION
+    // ROTATION — EXISTING LOGIC
     // =============================================
 
     thermometer.rotation.set(
@@ -182,6 +237,7 @@ const InsertThermometer = ({
       }
 
       // Restore original parent
+
       if (original.parent) {
         original.parent.attach(
           thermometer
@@ -189,16 +245,19 @@ const InsertThermometer = ({
       }
 
       // Restore original position
+
       thermometer.position.copy(
         original.position
       )
 
       // Restore original rotation
+
       thermometer.rotation.copy(
         original.rotation
       )
 
       // Restore original scale
+
       thermometer.scale.copy(
         original.scale
       )
@@ -215,9 +274,9 @@ const InsertThermometer = ({
 
     thermometerScale,
 
-    thermometerXOffset,
-    thermometerYOffset,
-    thermometerZOffset,
+    activeThermometerXOffset,
+    activeThermometerYOffset,
+    activeThermometerZOffset,
 
     thermometerXRotation,
     thermometerYRotation,
