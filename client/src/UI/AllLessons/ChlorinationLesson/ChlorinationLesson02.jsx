@@ -23,6 +23,7 @@ import ChlorinationLesson03 from "./ChlorinationLesson03.jsx";
 import ModelFocusMode from "../../../Experience/Interactions/AllModeFocusModes/ModelFocusMode/ModelFocusMode.jsx";
 import ChlorinationLiveDataPanel from "./ChlorinationLiveDataPanel/ChlorinationLiveDataPanel.jsx";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
 
 
 const ChlorinationLesson02 = ()=>{
@@ -623,6 +624,225 @@ const ChlorinationLesson02 = ()=>{
      {
       lessonStep >64 && <ChlorinationLesson03/>
      } 
+
+     <ExperimentTaskSidebar
+  title="Chlorination of 2-methylpropan-2-ol"
+  tasks={[
+    // =============================================
+    // LESSON 14 — PREPARE REACTION MIXTURE
+    // =============================================
+
+    {
+      id: 1,
+      text: "Measure and transfer 2-methylpropan-2-ol",
+      selectedLesson: 14,
+      startStep: 3,
+      completedStep: 10,
+      completedInLessons: [14.1, 14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 2,
+      text: "Measure and add hydrochloric acid",
+      selectedLesson: 14,
+      startStep: 10,
+      completedStep: 15,
+      completedInLessons: [14.1, 14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 3,
+      text: "Swirl the reaction mixture and release pressure",
+      selectedLesson: 14,
+      startStep: 15,
+      completedStep: 26,
+      completedInLessons: [14.1, 14.2, 14.3, 14.4],
+    },
+
+    // =============================================
+    // LESSON 14.1 — SEPARATION AND FIRST WASH
+    // =============================================
+
+    {
+      id: 4,
+      text: "Add calcium chloride and swirl",
+      selectedLesson: 14.1,
+      startStep: 26,
+      completedStep: 34,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 5,
+      text: "Transfer mixture into the separating funnel",
+      selectedLesson: 14.1,
+      startStep: 34,
+      completedStep: 41,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 6,
+      text: "Separate and discard the aqueous layer",
+      selectedLesson: 14.1,
+      startStep: 41,
+      completedStep: 44,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 7,
+      text: "Add sodium hydrogencarbonate for the first wash",
+      selectedLesson: 14.1,
+      startStep: 44,
+      completedStep: 51,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 8,
+      text: "Swirl, release pressure and discard the aqueous layer",
+      selectedLesson: 14.1,
+      startStep: 51,
+      completedStep: 62,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    {
+      id: 9,
+      text: "Prepare sodium hydrogencarbonate for the second wash",
+      selectedLesson: 14.1,
+      startStep: 62,
+      completedStep: 65,
+      completedInLessons: [14.2, 14.3, 14.4],
+    },
+
+    // =============================================
+    // LESSON 14.2 — SECOND WASH
+    // =============================================
+
+    {
+      id: 10,
+      text: "Add sodium hydrogencarbonate for the second wash",
+      selectedLesson: 14.2,
+      startStep: 65,
+      completedStep: 70,
+      completedInLessons: [14.3, 14.4],
+    },
+
+    {
+      id: 11,
+      text: "Swirl the separating funnel and release pressure",
+      selectedLesson: 14.2,
+      startStep: 70,
+      completedStep: 80,
+      completedInLessons: [14.3, 14.4],
+    },
+
+    {
+      id: 12,
+      text: "Discard aqueous layer and collect organic product",
+      selectedLesson: 14.2,
+      startStep: 80,
+      completedStep: 85,
+      completedInLessons: [14.3, 14.4],
+    },
+
+    // =============================================
+    // LESSON 14.3 — DRYING AND DISTILLATION
+    // =============================================
+
+    {
+      id: 13,
+      text: "Dry the organic product using anhydrous sodium sulfate",
+      selectedLesson: 14.3,
+      startStep: 85,
+      completedStep: 94,
+      completedInLessons: [14.4],
+    },
+
+    {
+      id: 14,
+      text: "Transfer product into the round-bottomed flask",
+      selectedLesson: 14.3,
+      startStep: 94,
+      completedStep: 98,
+      completedInLessons: [14.4],
+    },
+
+    {
+      id: 15,
+      text: "Assemble the distillation apparatus",
+      selectedLesson: 14.3,
+      startStep: 98,
+      completedStep: 107,
+      completedInLessons: [14.4],
+    },
+
+    {
+      id: 16,
+      text: "Distil and collect the purified product",
+      selectedLesson: 14.3,
+      startStep: 107,
+      completedStep: 110,
+      completedInLessons: [14.4],
+    },
+
+    {
+      id: 17,
+      text: "Transfer purified product into test tubes",
+      selectedLesson: 14.3,
+      startStep: 110,
+      completedStep: 127,
+      completedInLessons: [14.4],
+    },
+
+    {
+      id: 18,
+      text: "Measure and add ethanol to the sample",
+      selectedLesson: 14.3,
+      startStep: 127,
+      completedStep: 134,
+      completedInLessons: [14.4],
+    },
+
+    // =============================================
+    // LESSON 14.4 — PRODUCT IDENTIFICATION
+    // =============================================
+
+    {
+      id: 19,
+      text: "Add aqueous sodium hydroxide",
+      selectedLesson: 14.4,
+      startStep: 134,
+      completedStep: 141,
+    },
+
+    {
+      id: 20,
+      text: "Heat the sample in a warm water bath",
+      selectedLesson: 14.4,
+      startStep: 141,
+      completedStep: 147,
+    },
+
+    {
+      id: 21,
+      text: "Acidify the sample using nitric acid",
+      selectedLesson: 14.4,
+      startStep: 147,
+      completedStep: 154,
+    },
+
+    {
+      id: 22,
+      text: "Add silver nitrate and confirm chloride ions",
+      selectedLesson: 14.4,
+      startStep: 154,
+      completedStep: 158,
+    },
+  ]}
+/>
 
     {/* {[14,14.1,14.2,14.3,14.4].includes(selectedLesson) && (
       <ChlorinationLiveDataPanel

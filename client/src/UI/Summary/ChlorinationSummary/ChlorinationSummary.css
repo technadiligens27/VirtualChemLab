@@ -1,17 +1,37 @@
 /* =========================================================
-   CHLORINATION SUMMARY
+   CHLORINATION SUMMARY — OVERLAY
 ========================================================= */
 
 .chlorination-summary-overlay {
+  --summary-border: clamp(4px, 1.1cqh, 9px);
+  --summary-padding: clamp(5px, 2cqh, 20px);
+
+  --tab-height: clamp(30px, 8.5cqh, 68px);
+
+  --side-width: clamp(32px, 7.5cqh, 60px);
+  --side-height: clamp(65px, 18cqh, 142px);
+
   position: fixed;
   inset: 0;
+
   z-index: 9999;
+
+  width: 100%;
+  height: 100%;
 
   display: flex;
   align-items: center;
   justify-content: center;
 
-  padding: 20px;
+  padding:
+    var(--summary-padding)
+    calc(var(--side-width) + var(--summary-padding))
+    var(--summary-padding)
+    var(--summary-padding);
+
+  box-sizing: border-box;
+
+  overflow: hidden;
 
   pointer-events: none;
 
@@ -27,6 +47,8 @@
 
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
+
+  pointer-events: auto;
 }
 
 .chlorination-summary-overlay-closed {
@@ -34,6 +56,8 @@
 
   backdrop-filter: blur(0);
   -webkit-backdrop-filter: blur(0);
+
+  pointer-events: none;
 }
 
 .chlorination-summary-overlay *,
@@ -50,45 +74,95 @@
 .chlorination-summary-container {
   position: relative;
 
-  width: min(78vw, 1280px);
-  height: min(88vh, 900px);
+  display: flex;
+  flex-direction: column;
 
-  padding: 78px 30px 26px;
+  width: min(78cqw, 1280px);
 
-  overflow: hidden;
+  height: min(88cqh, 900px);
+
+  max-width: 100%;
+  max-height: 100%;
+
+  min-width: 0;
+  min-height: 0;
+
+  padding:
+    calc(var(--tab-height) + 10px)
+    clamp(10px, 2.2cqw, 30px)
+    clamp(8px, 3.2cqh, 26px);
+
+  overflow: visible;
 
   pointer-events: auto;
 
-  border: 9px solid #ffcb4d;
-  border-radius: 30px;
+  border:
+    var(--summary-border)
+    solid #ffcb4d;
+
+  border-radius:
+    clamp(12px, 3.8cqh, 30px);
 
   background: #ffffff;
 
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+  box-shadow:
+    0 24px 80px
+    rgba(0, 0, 0, 0.3);
 }
+
+.chlorination-summary-overlay-closed
+.chlorination-summary-container {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   SUMMARY TAB
+========================================================= */
 
 .chlorination-summary-tab {
   position: absolute;
-  top: -9px;
+
+  top:
+    calc(-1 * var(--summary-border));
+
   left: 50%;
+
   z-index: 2;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  width: min(31vw, 390px);
-  min-width: 270px;
-  height: 68px;
+  width:
+    min(31cqw, 390px);
 
-  border-radius: 0 0 38px 38px;
+  min-width:
+    min(180px, 80%);
+
+  max-width: 80%;
+
+  height: var(--tab-height);
+
+  padding-inline: 8px;
+
+  border-radius:
+    0
+    0
+    clamp(15px, 4.8cqh, 38px)
+    clamp(15px, 4.8cqh, 38px);
 
   background: #ffcb4d;
 
   color: #351c7c;
 
-  font-size: 27px;
+  font-size:
+    clamp(16px, 3.4cqh, 27px);
+
   font-weight: 800;
+
+  text-align: center;
 
   transform: translateX(-50%);
 }
@@ -100,25 +174,37 @@
 
 .chlorination-summary-side-toggle {
   position: absolute;
+
   top: 50%;
-  right: -60px;
+
+  right:
+    calc(-1 * var(--side-width) - var(--summary-border));
+
   z-index: 4;
 
   display: flex;
+
   align-items: center;
   justify-content: center;
 
-  width: 60px;
-  height: 142px;
+  width: var(--side-width);
+  height: var(--side-height);
 
   padding: 0;
 
   border: none;
-  border-radius: 0 20px 20px 0;
+
+  border-radius:
+    0
+    clamp(12px, 2.5cqh, 20px)
+    clamp(12px, 2.5cqh, 20px)
+    0;
 
   background: #ffcb4d;
 
   cursor: pointer;
+
+  touch-action: manipulation;
 
   transform: translateY(-50%);
 }
@@ -128,12 +214,22 @@
 }
 
 .chlorination-summary-side-toggle img {
-  width: 27px;
-  height: 27px;
+  display: block;
+
+  width:
+    clamp(18px, 3.4cqh, 27px);
+
+  height:
+    clamp(18px, 3.4cqh, 27px);
 
   object-fit: contain;
 
   pointer-events: none;
+}
+
+.chlorination-summary-overlay-closed
+.chlorination-summary-side-toggle {
+  pointer-events: auto;
 }
 
 
@@ -143,11 +239,25 @@
 
 .chlorination-summary-layout {
   display: grid;
-  grid-template-columns: minmax(290px, 0.76fr) minmax(0, 1.45fr);
-  gap: 26px;
 
-  height: 100%;
+  grid-template-columns:
+    minmax(0, 0.76fr)
+    minmax(0, 1.45fr);
+
+  grid-template-rows:
+    minmax(0, 1fr);
+
+  flex: 1 1 auto;
+
+  width: 100%;
+
+  min-width: 0;
   min-height: 0;
+
+  gap:
+    clamp(8px, 2cqw, 26px);
+
+  overflow: hidden;
 }
 
 
@@ -159,63 +269,135 @@
   display: flex;
   flex-direction: column;
 
+  min-width: 0;
   min-height: 0;
-  overflow: hidden;
+
+  width: 100%;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #a78aff
+    #f0ecfa;
 
   border: 2px solid #a78aff;
-  border-radius: 19px;
+
+  border-radius:
+    clamp(10px, 2.4cqh, 19px);
 
   background: #fbf9ff;
 }
 
+.chlorination-result-card > * {
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PRODUCT HEADER
+========================================================= */
+
 .chlorination-result-header {
   display: flex;
+
   align-items: center;
-  gap: 13px;
 
   flex-shrink: 0;
 
-  min-height: 60px;
-  padding: 11px 19px;
+  gap:
+    clamp(6px, 1.6cqh, 13px);
+
+  min-height:
+    clamp(30px, 7.5cqh, 60px);
+
+  padding:
+    clamp(5px, 1.4cqh, 11px)
+    clamp(8px, 1.6cqw, 19px);
 
   background: #6242b3;
+
   color: #ffffff;
-}
-
-.chlorination-result-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-
-  flex: 0 0 auto;
-
-  width: 32px;
-  height: 32px;
-
-  border: 3px solid #ffffff;
-  border-radius: 50%;
-
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-  font-weight: 900;
 }
 
 .chlorination-result-header h2 {
   margin: 0;
 
-  font-size: 21px;
+  font-size:
+    clamp(13px, 2.6cqh, 21px);
+
   font-weight: 800;
+
+  line-height: 1.2;
 }
 
-.chlorination-image-wrapper {
-  display: flex;
+
+/* =========================================================
+   PRODUCT ICON
+========================================================= */
+
+.chlorination-result-icon {
+  display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
-  flex: 1;
-  min-height: 170px;
+  flex: 0 0 auto;
 
-  padding: 15px;
+  width:
+    clamp(20px, 4cqh, 32px);
+
+  height:
+    clamp(20px, 4cqh, 32px);
+
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #ffffff;
+
+  border-radius: 50%;
+
+  font-family: Arial, sans-serif;
+
+  font-size:
+    clamp(11px, 2.2cqh, 18px);
+
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   PRODUCT IMAGE — FIXED
+========================================================= */
+
+.chlorination-image-wrapper {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: 100%;
+
+  min-width: 0;
+
+  height:
+    clamp(160px, 38cqh, 350px);
+
+  min-height: 160px;
+
+  padding:
+    clamp(6px, 1.5cqh, 12px);
+
+  overflow: hidden;
 
   background:
     radial-gradient(
@@ -229,48 +411,99 @@
 .chlorination-image-wrapper img {
   display: block;
 
+  flex: 0 0 auto;
+
   width: 100%;
   height: 100%;
 
+  min-width: 0;
+  min-height: 0;
+
+  max-width: 100%;
+  max-height: 100%;
+
   object-fit: contain;
+
+  object-position: center;
+
+  visibility: visible;
+
+  opacity: 1;
 }
+
+
+/* =========================================================
+   PRODUCT NAME
+========================================================= */
 
 .chlorination-product-name {
   flex-shrink: 0;
 
-  margin: 13px 20px 8px;
-  padding: 10px 12px;
+  margin:
+    clamp(5px, 1.6cqh, 13px)
+    clamp(7px, 1.6cqw, 20px)
+    clamp(4px, 1cqh, 8px);
 
-  border-radius: 13px;
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(6px, 1.5cqh, 12px);
+
+  border-radius:
+    clamp(7px, 1.6cqh, 13px);
 
   background: #6242b3;
 
   color: #ffffff;
 
-  font-size: 17px;
+  font-size:
+    clamp(12px, 2.1cqh, 17px);
+
   font-weight: 800;
+
   text-align: center;
+
+  line-height: 1.3;
+
+  overflow-wrap: anywhere;
 }
+
+
+/* =========================================================
+   PRODUCT FACTS
+========================================================= */
 
 .chlorination-product-facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
+  gap:
+    clamp(5px, 1cqh, 8px);
 
   flex-shrink: 0;
 
-  padding: 0 20px 10px;
+  padding:
+    0
+    clamp(7px, 1.6cqw, 20px)
+    clamp(5px, 1.2cqh, 10px);
 }
 
 .chlorination-product-facts div {
   display: flex;
   flex-direction: column;
+
+  min-width: 0;
+
   gap: 3px;
 
-  padding: 9px;
+  padding:
+    clamp(5px, 1.1cqh, 9px);
 
   border: 1px solid #d7cafa;
-  border-radius: 10px;
+
+  border-radius:
+    clamp(6px, 1.2cqh, 10px);
 
   background: #ffffff;
 }
@@ -278,26 +511,45 @@
 .chlorination-product-facts span {
   color: #706584;
 
-  font-size: 12px;
+  font-size:
+    clamp(10px, 1.5cqh, 12px);
+
   font-weight: 700;
+
+  line-height: 1.25;
 }
 
 .chlorination-product-facts strong {
   color: #44218f;
 
-  font-size: 14px;
-  line-height: 1.2;
+  font-size:
+    clamp(11px, 1.8cqh, 14px);
+
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
 }
+
+
+/* =========================================================
+   PRODUCT DESCRIPTION
+========================================================= */
 
 .chlorination-result-text {
   flex-shrink: 0;
 
   margin: 0;
-  padding: 5px 24px 19px;
+
+  padding:
+    clamp(4px, 0.7cqh, 5px)
+    clamp(8px, 2cqw, 24px)
+    clamp(6px, 2.4cqh, 19px);
 
   color: #33265c;
 
-  font-size: 15px;
+  font-size:
+    clamp(12px, 1.9cqh, 15px);
+
   line-height: 1.4;
 }
 
@@ -308,36 +560,84 @@
 
 .chlorination-summary-content {
   display: flex;
+
   flex-direction: column;
-  gap: 18px;
+
+  gap:
+    clamp(7px, 2.2cqh, 18px);
 
   min-width: 0;
   min-height: 0;
 
-  padding-right: 8px;
+  padding-right:
+    clamp(3px, 0.8cqw, 8px);
+
+  padding-bottom: 4px;
 
   overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  touch-action: pan-y;
+
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    #a78aff
+    #f0ecfa;
 }
 
-.chlorination-summary-content::-webkit-scrollbar {
-  width: 8px;
+.chlorination-summary-content > * {
+  flex-shrink: 0;
 }
 
-.chlorination-summary-content::-webkit-scrollbar-track {
+
+/* =========================================================
+   SCROLLBARS
+========================================================= */
+
+.chlorination-summary-content::-webkit-scrollbar,
+.chlorination-result-card::-webkit-scrollbar,
+.chlorination-summary-layout::-webkit-scrollbar {
+  width:
+    clamp(4px, 0.8cqh, 8px);
+}
+
+.chlorination-summary-content::-webkit-scrollbar-track,
+.chlorination-result-card::-webkit-scrollbar-track,
+.chlorination-summary-layout::-webkit-scrollbar-track {
   border-radius: 999px;
+
   background: #f0ecfa;
 }
 
-.chlorination-summary-content::-webkit-scrollbar-thumb {
+.chlorination-summary-content::-webkit-scrollbar-thumb,
+.chlorination-result-card::-webkit-scrollbar-thumb,
+.chlorination-summary-layout::-webkit-scrollbar-thumb {
   border-radius: 999px;
+
   background: #a78aff;
 }
 
+
+/* =========================================================
+   SUMMARY CARDS
+========================================================= */
+
 .chlorination-summary-card {
-  padding: 21px 27px;
+  min-width: 0;
+
+  flex-shrink: 0;
+
+  padding:
+    clamp(9px, 2.6cqh, 21px)
+    clamp(11px, 2.1cqw, 27px);
 
   border: 2px solid #b9dfbb;
-  border-radius: 18px;
+
+  border-radius:
+    clamp(10px, 2.2cqh, 18px);
 
   background:
     linear-gradient(
@@ -349,44 +649,81 @@
   color: #21165e;
 }
 
+
+/* =========================================================
+   CARD HEADINGS
+========================================================= */
+
 .chlorination-summary-card h2 {
   margin: 0;
 
   color: #21165e;
 
-  font-size: 25px;
+  font-size:
+    clamp(15px, 3.1cqh, 25px);
+
   font-weight: 800;
+
+  line-height: 1.25;
 }
 
-.chlorination-heading-line {
-  width: 74px;
-  height: 5px;
 
-  margin: 8px 0 15px;
+/* =========================================================
+   HEADING LINE
+========================================================= */
+
+.chlorination-heading-line {
+  width:
+    clamp(35px, 9.2cqh, 74px);
+
+  height:
+    clamp(3px, 0.6cqh, 5px);
+
+  margin:
+    clamp(4px, 1cqh, 8px)
+    0
+    clamp(6px, 1.9cqh, 15px);
 
   border-radius: 999px;
 
   background: #a88cff;
 }
 
+
+/* =========================================================
+   CARD TEXT
+========================================================= */
+
 .chlorination-summary-card p {
   margin: 0;
 
   color: #28354a;
 
-  font-size: 16px;
-  line-height: 1.45;
-}
+  font-size:
+    clamp(12px, 2cqh, 16px);
 
-.chlorination-aim-card p {
-  display: flex;
-  align-items: center;
-  gap: 13px;
+  line-height: 1.45;
+
+  overflow-wrap: break-word;
 }
 
 
 /* =========================================================
-   REACTION
+   AIM CARD
+========================================================= */
+
+.chlorination-aim-card p {
+  display: flex;
+
+  align-items: center;
+
+  gap:
+    clamp(6px, 1.6cqh, 13px);
+}
+
+
+/* =========================================================
+   REACTION CARD
 ========================================================= */
 
 .chlorination-reaction-card {
@@ -400,31 +737,56 @@
     );
 }
 
+
+/* =========================================================
+   CHEMICAL EQUATION
+========================================================= */
+
 .chlorination-equation {
   display: flex;
+
   align-items: center;
   justify-content: center;
+
   flex-wrap: wrap;
-  gap: 9px;
 
-  margin: 10px 0 13px;
-  padding: 13px;
+  gap:
+    clamp(4px, 1.1cqh, 9px);
 
-  border-radius: 12px;
+  margin:
+    clamp(5px, 1.2cqh, 10px)
+    0
+    clamp(6px, 1.6cqh, 13px);
+
+  padding:
+    clamp(6px, 1.6cqh, 13px);
+
+  border-radius:
+    clamp(7px, 1.5cqh, 12px);
 
   background: #ffffff;
 
   color: #44218f;
 
-  font-size: 18px;
+  font-size:
+    clamp(12px, 2.2cqh, 18px);
+
   font-weight: 800;
+
   text-align: center;
+
+  line-height: 1.3;
+}
+
+.chlorination-equation > span {
+  white-space: nowrap;
 }
 
 .chlorination-arrow {
   color: #d27d18;
 
-  font-size: 25px;
+  font-size:
+    clamp(17px, 3.1cqh, 25px);
 }
 
 
@@ -434,8 +796,11 @@
 
 .chlorination-summary-card ul {
   display: flex;
+
   flex-direction: column;
-  gap: 12px;
+
+  gap:
+    clamp(6px, 1.5cqh, 12px);
 
   margin: 0;
   padding: 0;
@@ -445,40 +810,60 @@
 
 .chlorination-summary-card li {
   display: flex;
+
   align-items: flex-start;
-  gap: 12px;
+
+  gap:
+    clamp(6px, 1.5cqh, 12px);
 
   color: #28354a;
 
-  font-size: 16px;
+  font-size:
+    clamp(12px, 2cqh, 16px);
+
   line-height: 1.4;
+
+  overflow-wrap: anywhere;
 }
+
+
+/* =========================================================
+   CHECK ICON
+========================================================= */
 
 .chlorination-check {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
 
   flex: 0 0 auto;
 
-  width: 24px;
-  height: 24px;
+  width:
+    clamp(15px, 3cqh, 24px);
+
+  height:
+    clamp(15px, 3cqh, 24px);
 
   margin-top: 1px;
 
   border-radius: 50%;
 
   background: #16ad52;
+
   color: #ffffff;
 
   font-family: Arial, sans-serif;
-  font-size: 16px;
+
+  font-size:
+    clamp(10px, 2cqh, 16px);
+
   font-weight: 900;
 }
 
 
 /* =========================================================
-   OBSERVATIONS
+   OBSERVATION CARD
 ========================================================= */
 
 .chlorination-observation-card {
@@ -492,29 +877,53 @@
     );
 }
 
+
+/* =========================================================
+   OBSERVATION LIST
+========================================================= */
+
 .chlorination-observations {
   display: flex;
+
   flex-direction: column;
-  gap: 11px;
+
+  gap:
+    clamp(6px, 1.4cqh, 11px);
 }
 
 .chlorination-observation-row {
   display: flex;
+
   align-items: center;
-  gap: 11px;
+
+  gap:
+    clamp(6px, 1.4cqh, 11px);
 }
 
 .chlorination-observation-row p {
-  font-size: 15px;
+  min-width: 0;
+
+  font-size:
+    clamp(12px, 1.9cqh, 15px);
 }
+
+
+/* =========================================================
+   OBSERVATION DOTS
+========================================================= */
 
 .chlorination-observation-dot {
   flex: 0 0 auto;
 
-  width: 16px;
-  height: 16px;
+  width:
+    clamp(10px, 2cqh, 16px);
 
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  height:
+    clamp(10px, 2cqh, 16px);
+
+  border:
+    1px solid rgba(0, 0, 0, 0.15);
+
   border-radius: 50%;
 }
 
@@ -552,35 +961,65 @@
 
 
 /* =========================================================
-   BUTTONS
+   BUTTON CONTAINER
 ========================================================= */
 
 .chlorination-summary-actions {
   display: flex;
+
+  align-items: center;
   justify-content: flex-end;
-  gap: 13px;
+
+  flex-wrap: wrap;
+
+  flex-shrink: 0;
+
+  gap:
+    clamp(6px, 1.6cqh, 13px);
 
   padding: 2px 0 4px;
 }
 
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
 .chlorination-summary-button {
   display: inline-flex;
+
   align-items: center;
   justify-content: center;
-  gap: 10px;
 
-  min-width: 175px;
-  min-height: 53px;
+  gap:
+    clamp(5px, 1.2cqh, 10px);
 
-  padding: 10px 23px;
+  min-width:
+    clamp(90px, 13cqw, 175px);
+
+  min-height:
+    clamp(36px, 6.6cqh, 53px);
+
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(10px, 1.8cqw, 23px);
 
   border-radius: 999px;
 
   font-family: "Baloo Thambi 2", sans-serif;
-  font-size: 18px;
+
+  font-size:
+    clamp(12px, 2.2cqh, 18px);
+
   font-weight: 800;
 
+  line-height: 1.2;
+
+  white-space: nowrap;
+
   cursor: pointer;
+
+  touch-action: manipulation;
 
   transition:
     transform 0.18s ease,
@@ -589,172 +1028,1051 @@
 }
 
 .chlorination-summary-button:hover {
-  box-shadow: 0 9px 18px rgba(65, 36, 145, 0.2);
+  box-shadow:
+    0 9px 18px
+    rgba(65, 36, 145, 0.2);
 
   transform: translateY(-2px);
 }
 
 .chlorination-summary-button:active {
-  transform: translateY(0) scale(0.98);
+  transform:
+    translateY(0)
+    scale(0.98);
 }
 
+
+/* =========================================================
+   QUESTIONS BUTTON
+========================================================= */
+
 .chlorination-questions-button {
-  border: 3px solid #4e2a9b;
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #4e2a9b;
 
   background: #ffffff;
+
   color: #4e2a9b;
 }
 
+
+/* =========================================================
+   FINISH BUTTON
+========================================================= */
+
 .chlorination-finish-button {
-  border: 3px solid #4e2a9b;
+  border:
+    clamp(2px, 0.4cqh, 3px)
+    solid #4e2a9b;
 
   background: #4e2a9b;
+
   color: #ffffff;
 }
 
 .chlorination-finish-button span {
   font-family: Arial, sans-serif;
-  font-size: 35px;
+
+  font-size:
+    clamp(21px, 4.4cqh, 35px);
+
   font-weight: 400;
+
   line-height: 0.5;
 }
 
 
 /* =========================================================
-   TABLET
+   CONTAINER — SHORT DESKTOP
 ========================================================= */
 
-@media (max-width: 1050px) {
-  .chlorination-summary-overlay {
-    align-items: flex-start;
+@container lab (max-height: 780px) {
 
-    overflow-y: auto;
+  .chlorination-summary-overlay {
+    --summary-padding: 12px;
+
+    --tab-height:
+      clamp(36px, 8cqh, 62px);
   }
 
   .chlorination-summary-container {
-    width: min(92vw, 760px);
-    height: auto;
-    min-height: 88vh;
+    height: 95cqh;
 
-    margin: 20px 0;
+    max-height: 100%;
 
-    overflow: visible;
-  }
-
-  .chlorination-summary-layout {
-    grid-template-columns: 1fr;
-
-    height: auto;
-  }
-
-  .chlorination-result-card {
-    min-height: 500px;
-    max-width: 560px;
-
-    margin: 0 auto;
-  }
-
-  .chlorination-summary-content {
-    overflow: visible;
-  }
-}
-
-
-/* =========================================================
-   MOBILE
-========================================================= */
-
-@media (max-width: 650px) {
-  .chlorination-summary-overlay {
-    padding: 10px;
-  }
-
-  .chlorination-summary-container {
-    width: 100%;
-    min-height: auto;
-
-    margin: 0;
-    padding: 70px 15px 18px;
-
-    border-width: 6px;
-    border-radius: 23px;
-  }
-
-  .chlorination-summary-tab {
-    width: 70vw;
-    min-width: 0;
-    height: 57px;
-
-    border-radius: 0 0 28px 28px;
-
-    font-size: 24px;
-  }
-
-  .chlorination-summary-side-toggle {
-    right: -47px;
-
-    width: 47px;
-    height: 105px;
-
-    border-radius: 0 16px 16px 0;
-  }
-
-  .chlorination-summary-side-toggle img {
-    width: 22px;
-    height: 22px;
+    padding-bottom: 14px;
   }
 
   .chlorination-summary-layout {
     gap: 18px;
   }
 
-  .chlorination-result-card {
-    min-height: 420px;
-  }
-
-  .chlorination-result-header {
-    min-height: 53px;
-  }
-
-  .chlorination-result-header h2 {
-    font-size: 19px;
-  }
-
   .chlorination-image-wrapper {
-    min-height: 200px;
+    flex: 0 0 auto;
+
+    height:
+      clamp(160px, 35cqh, 290px);
+
+    min-height: 160px;
   }
 
-  .chlorination-product-name {
-    font-size: 16px;
-  }
-
-  .chlorination-product-facts {
-    grid-template-columns: 1fr;
+  .chlorination-summary-content {
+    gap: 12px;
   }
 
   .chlorination-summary-card {
-    padding: 18px;
+    padding: 14px 20px;
   }
 
   .chlorination-summary-card h2 {
+    font-size:
+      clamp(17px, 3cqh, 23px);
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — LAPTOP
+========================================================= */
+
+@container lab (max-width: 1250px) {
+
+  .chlorination-summary-container {
+    width: 90cqw;
+
+    padding-inline: 22px;
+  }
+
+  .chlorination-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.45fr);
+
+    gap: 16px;
+  }
+
+  .chlorination-summary-card {
+    padding: 15px 19px;
+  }
+
+  .chlorination-product-name {
+    margin-inline: 12px;
+  }
+
+  .chlorination-product-facts {
+    padding-inline: 12px;
+  }
+
+  .chlorination-summary-button {
+    min-width:
+      clamp(100px, 12cqw, 155px);
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — TABLET
+========================================================= */
+
+@container lab (max-width: 1050px) {
+
+  .chlorination-summary-container {
+    width: 94cqw;
+
+    height: 95cqh;
+
+    padding-inline: 15px;
+  }
+
+  .chlorination-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.95fr)
+      minmax(0, 1.45fr);
+
+    gap: 12px;
+  }
+
+  .chlorination-result-header {
+    padding-inline: 12px;
+  }
+
+  .chlorination-image-wrapper {
+    flex: 0 0 auto;
+
+    height:
+      clamp(150px, 35cqh, 280px);
+
+    min-height: 150px;
+  }
+
+  .chlorination-product-name {
+    font-size:
+      clamp(12px, 2cqh, 16px);
+  }
+
+  .chlorination-product-facts {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .chlorination-summary-card {
+    padding: 12px 16px;
+  }
+
+  .chlorination-summary-actions {
+    gap: 8px;
+  }
+
+  .chlorination-summary-button {
+    min-width: 100px;
+
+    padding-inline: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — SHORT LANDSCAPE
+========================================================= */
+
+@container lab (max-height: 650px) {
+
+  .chlorination-summary-overlay {
+    --summary-padding: 8px;
+
+    --summary-border: 6px;
+
+    --tab-height:
+      clamp(32px, 8.5cqh, 52px);
+  }
+
+  .chlorination-summary-container {
+    height: 100%;
+
+    padding:
+      calc(var(--tab-height) + 4px)
+      13px
+      10px;
+
+    border-radius: 18px;
+  }
+
+  .chlorination-summary-layout {
+    gap: 12px;
+  }
+
+  .chlorination-result-header {
+    min-height: 36px;
+
+    padding: 6px 12px;
+  }
+
+  .chlorination-image-wrapper {
+    flex: 0 0 auto;
+
+    min-height: 140px;
+
+    height:
+      clamp(140px, 38cqh, 240px);
+
+    padding: 8px;
+  }
+
+  .chlorination-product-name {
+    margin: 7px 10px 5px;
+
+    padding: 6px 8px;
+  }
+
+  .chlorination-product-facts {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+
+    padding: 0 10px 7px;
+  }
+
+  .chlorination-product-facts div {
+    padding: 6px;
+  }
+
+  .chlorination-summary-content {
+    gap: 9px;
+  }
+
+  .chlorination-summary-card {
+    padding: 10px 13px;
+  }
+
+  .chlorination-summary-card p {
+    line-height: 1.4;
+  }
+
+  .chlorination-summary-button {
+    min-height: 38px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — MOBILE LANDSCAPE
+   ALSO APPLIES TO ROTATED PORTRAIT
+========================================================= */
+
+@container lab (max-height: 480px) {
+
+  .chlorination-summary-overlay {
+    --summary-padding: 5px;
+
+    --summary-border: 5px;
+
+    --tab-height:
+      clamp(29px, 9cqh, 40px);
+
+    --side-width:
+      clamp(32px, 9cqh, 43px);
+
+    --side-height:
+      clamp(65px, 23cqh, 95px);
+  }
+
+
+  /* ==========================================
+     MAIN PANEL
+  ========================================== */
+
+  .chlorination-summary-container {
+    width: 96cqw;
+
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    padding:
+      calc(var(--tab-height) + 3px)
+      9px
+      7px;
+
+    border-radius: 13px;
+  }
+
+
+  /* ==========================================
+     SUMMARY TAB
+  ========================================== */
+
+  .chlorination-summary-tab {
+    width: min(30cqw, 260px);
+
+    min-width: min(140px, 80%);
+
+    border-radius:
+      0 0 16px 16px;
+
+    font-size:
+      clamp(15px, 4.3cqh, 19px);
+  }
+
+
+  /* ==========================================
+     TWO-COLUMN LAYOUT
+  ========================================== */
+
+  .chlorination-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.95fr)
+      minmax(0, 1.45fr);
+
+    grid-template-rows:
+      minmax(0, 1fr);
+
+    gap: 9px;
+
+    overflow: hidden;
+  }
+
+
+  /* ==========================================
+     LEFT PRODUCT CARD
+  ========================================== */
+
+  .chlorination-result-card {
+    min-width: 0;
+    min-height: 0;
+
+    border-radius: 10px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+
+  /* ==========================================
+     PRODUCT HEADER
+  ========================================== */
+
+  .chlorination-result-header {
+    min-height: 30px;
+
+    padding: 5px 9px;
+
+    gap: 6px;
+  }
+
+  .chlorination-result-header h2 {
+    font-size:
+      clamp(12px, 3.7cqh, 16px);
+  }
+
+  .chlorination-result-icon {
+    width: 20px;
+    height: 20px;
+
+    border-width: 2px;
+
+    font-size: 12px;
+  }
+
+
+  /* ==========================================
+     PRODUCT IMAGE — FIXED MOBILE
+  ========================================== */
+
+  .chlorination-image-wrapper {
+    position: relative;
+
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    height:
+      clamp(120px, 40cqh, 190px);
+
+    min-height: 120px;
+
+    padding: 6px;
+
+    overflow: hidden;
+  }
+
+  .chlorination-image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    object-position: center;
+
+    flex-shrink: 0;
+
+    visibility: visible;
+
+    opacity: 1;
+  }
+
+
+  /* ==========================================
+     PRODUCT NAME
+  ========================================== */
+
+  .chlorination-product-name {
+    margin: 6px 7px 5px;
+
+    padding: 5px 7px;
+
+    border-radius: 7px;
+
+    font-size:
+      clamp(11px, 3.4cqh, 14px);
+
+    line-height: 1.2;
+  }
+
+
+  /* ==========================================
+     PRODUCT FACTS
+  ========================================== */
+
+  .chlorination-product-facts {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    gap: 5px;
+
+    padding: 0 7px 6px;
+  }
+
+  .chlorination-product-facts div {
+    padding: 5px;
+
+    gap: 2px;
+
+    border-radius: 6px;
+  }
+
+  .chlorination-product-facts span {
+    font-size:
+      clamp(10px, 2.6cqh, 11px);
+  }
+
+  .chlorination-product-facts strong {
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.25;
+  }
+
+
+  /* ==========================================
+     PRODUCT DESCRIPTION
+  ========================================== */
+
+  .chlorination-result-text {
+    padding: 4px 9px 8px;
+
+    font-size:
+      clamp(11px, 3cqh, 13px);
+
+    line-height: 1.35;
+  }
+
+
+  /* ==========================================
+     RIGHT CONTENT
+  ========================================== */
+
+  .chlorination-summary-content {
+    min-width: 0;
+    min-height: 0;
+
+    gap: 7px;
+
+    padding-right: 4px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+
+  /* ==========================================
+     SUMMARY CARDS
+  ========================================== */
+
+  .chlorination-summary-card {
+    padding: 9px 11px;
+
+    border-radius: 10px;
+  }
+
+  .chlorination-summary-card h2 {
+    font-size:
+      clamp(15px, 4.2cqh, 19px);
+  }
+
+  .chlorination-heading-line {
+    width: 42px;
+
+    height: 3px;
+
+    margin: 4px 0 7px;
+  }
+
+  .chlorination-summary-card p {
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+
+    line-height: 1.4;
+  }
+
+  .chlorination-aim-card p {
+    gap: 6px;
+  }
+
+
+  /* ==========================================
+     EQUATION
+  ========================================== */
+
+  .chlorination-equation {
+    gap: 5px;
+
+    margin: 5px 0 7px;
+
+    padding: 6px;
+
+    border-radius: 8px;
+
+    font-size:
+      clamp(11px, 3.3cqh, 14px);
+  }
+
+  .chlorination-arrow {
+    font-size: 18px;
+  }
+
+
+  /* ==========================================
+     LEARNED LIST
+  ========================================== */
+
+  .chlorination-summary-card ul {
+    gap: 6px;
+  }
+
+  .chlorination-summary-card li {
+    gap: 6px;
+
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+
+    line-height: 1.35;
+  }
+
+  .chlorination-check {
+    width: 16px;
+    height: 16px;
+
+    font-size: 10px;
+  }
+
+
+  /* ==========================================
+     OBSERVATIONS
+  ========================================== */
+
+  .chlorination-observations {
+    gap: 6px;
+  }
+
+  .chlorination-observation-row {
+    gap: 7px;
+  }
+
+  .chlorination-observation-row p {
+    font-size:
+      clamp(11px, 3cqh, 13px);
+  }
+
+  .chlorination-observation-dot {
+    width: 11px;
+    height: 11px;
+  }
+
+
+  /* ==========================================
+     ACTION BUTTONS
+  ========================================== */
+
+  .chlorination-summary-actions {
+    flex-direction: row;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+    justify-content: flex-end;
+
+    gap: 6px;
+
+    padding-bottom: 3px;
+  }
+
+  .chlorination-summary-button {
+    min-width: 85px;
+
+    min-height: 36px;
+
+    padding: 5px 11px;
+
+    font-size:
+      clamp(11px, 3.2cqh, 13px);
+  }
+
+  .chlorination-finish-button span {
     font-size: 23px;
+  }
+
+
+  /* ==========================================
+     SIDE TOGGLE
+  ========================================== */
+
+  .chlorination-summary-side-toggle {
+    border-radius:
+      0 14px 14px 0;
+  }
+
+  .chlorination-summary-side-toggle img {
+    width: 21px;
+    height: 21px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY SHORT MOBILE LANDSCAPE
+========================================================= */
+
+@container lab (max-height: 360px) {
+
+  .chlorination-summary-overlay {
+    --summary-padding: 4px;
+
+    --summary-border: 4px;
+
+    --tab-height: 28px;
+
+    --side-width: 32px;
+
+    --side-height: 65px;
+  }
+
+  .chlorination-summary-container {
+    padding:
+      calc(var(--tab-height) + 3px)
+      7px
+      6px;
+
+    border-radius: 10px;
+  }
+
+  .chlorination-summary-tab {
+    font-size: 15px;
+  }
+
+  .chlorination-summary-layout {
+    gap: 7px;
+  }
+
+  .chlorination-result-header {
+    min-height: 28px;
+
+    padding: 4px 7px;
+  }
+
+  .chlorination-result-header h2 {
+    font-size: 12px;
+  }
+
+
+  /* PRODUCT IMAGE — FIXED */
+
+  .chlorination-image-wrapper {
+    flex: 0 0 auto;
+
+    height: 130px;
+
+    min-height: 130px;
+
+    padding: 5px;
+  }
+
+  .chlorination-image-wrapper img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+  }
+
+
+  /* PRODUCT NAME */
+
+  .chlorination-product-name {
+    margin: 5px 6px 4px;
+
+    padding: 4px 6px;
+
+    font-size: 11px;
+  }
+
+  .chlorination-product-facts {
+    padding: 0 6px 5px;
+
+    gap: 4px;
+  }
+
+  .chlorination-product-facts div {
+    padding: 4px;
+  }
+
+  .chlorination-product-facts span {
+    font-size: 10px;
+  }
+
+  .chlorination-product-facts strong {
+    font-size: 11px;
+  }
+
+  .chlorination-result-text {
+    padding: 4px 7px 6px;
+
+    font-size: 11px;
+  }
+
+  .chlorination-summary-content {
+    gap: 5px;
+  }
+
+  .chlorination-summary-card {
+    padding: 7px 9px;
+  }
+
+  .chlorination-summary-card h2 {
+    font-size: 15px;
+  }
+
+  .chlorination-heading-line {
+    margin: 3px 0 5px;
   }
 
   .chlorination-summary-card p,
   .chlorination-summary-card li {
-    font-size: 15px;
+    font-size: 11px;
   }
 
   .chlorination-equation {
-    font-size: 16px;
+    padding: 5px;
+
+    margin: 4px 0 5px;
+
+    font-size: 11px;
+  }
+
+  .chlorination-summary-card ul {
+    gap: 5px;
+  }
+
+  .chlorination-observations {
+    gap: 5px;
   }
 
   .chlorination-summary-actions {
-    flex-direction: column-reverse;
+    gap: 5px;
   }
 
   .chlorination-summary-button {
+    min-width: 80px;
+
+    min-height: 34px;
+
+    padding: 5px 9px;
+
+    font-size: 11px;
+  }
+
+}
+
+
+/* =========================================================
+   CONTAINER — NARROW WIDTH
+   SINGLE-COLUMN FALLBACK
+========================================================= */
+
+@container lab (max-width: 600px) {
+
+  .chlorination-summary-container {
     width: 100%;
+
+    height: 100%;
+
+    max-height: 100%;
+
+    padding-inline: 10px;
+  }
+
+
+  /* ==========================================
+     SINGLE-COLUMN LAYOUT
+  ========================================== */
+
+  .chlorination-summary-layout {
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: stretch;
+
+    gap: 12px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    touch-action: pan-y;
+
+    scrollbar-width: thin;
+
+    scrollbar-color:
+      #a78aff
+      #f0ecfa;
+  }
+
+  .chlorination-summary-layout > * {
+    flex: 0 0 auto;
+  }
+
+
+  /* ==========================================
+     LEFT PRODUCT CARD
+  ========================================== */
+
+  .chlorination-result-card {
+    width: 100%;
+
+    min-height: auto;
+
+    overflow: hidden;
+  }
+
+
+  /* ==========================================
+     PRODUCT IMAGE — FIXED
+  ========================================== */
+
+  .chlorination-image-wrapper {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    height:
+      clamp(150px, 35cqh, 280px);
+
+    min-height: 150px;
+
+    padding: 8px;
+  }
+
+  .chlorination-image-wrapper img {
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+  }
+
+  .chlorination-product-facts {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* ==========================================
+     RIGHT CONTENT
+  ========================================== */
+
+  .chlorination-summary-content {
+    width: 100%;
+
+    min-height: auto;
+
+    padding-right: 0;
+
+    overflow: visible;
+
+    gap: 9px;
+  }
+
+
+  /* ==========================================
+     ACTION BUTTONS
+  ========================================== */
+
+  .chlorination-summary-actions {
+    flex-wrap: wrap;
+
+    gap: 8px;
+  }
+
+  .chlorination-summary-button {
+    flex: 1 1 110px;
+
     min-width: 0;
   }
+
+}
+
+
+/* =========================================================
+   CONTAINER — VERY NARROW WIDTH
+========================================================= */
+
+@container lab (max-width: 380px) {
+
+  .chlorination-summary-container {
+    padding-inline: 6px;
+  }
+
+  .chlorination-summary-tab {
+    width: 75%;
+
+    min-width: 0;
+
+    font-size: 15px;
+  }
+
+  .chlorination-image-wrapper {
+    flex: 0 0 auto;
+
+    height: 180px;
+
+    min-height: 180px;
+
+    padding: 6px;
+  }
+
+  .chlorination-product-name {
+    font-size: 12px;
+  }
+
+  .chlorination-product-facts {
+    grid-template-columns:
+      minmax(0, 1fr);
+  }
+
+  .chlorination-summary-card {
+    padding: 9px;
+  }
+
+  .chlorination-summary-card h2 {
+    font-size: 16px;
+  }
+
+  .chlorination-equation {
+    font-size: 12px;
+
+    gap: 4px;
+  }
+
+  .chlorination-summary-actions {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .chlorination-summary-button {
+    flex: 0 0 auto;
+
+    width: 100%;
+
+    min-width: 0;
+  }
+
 }

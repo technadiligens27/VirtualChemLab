@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useLayoutEffect,
   useRef,
   useState,
@@ -33,6 +34,35 @@ const ChlorinationSummary = ({
     setIsSummaryOpen,
   ] = useState(true)
 
+  // =========================================================
+// PROTECT SUMMARY SCROLLING
+// =========================================================
+
+// =========================================================
+// PROTECT SUMMARY SCROLLING
+// =========================================================
+
+  useEffect(() => {
+    const summary = summaryRef.current
+
+    if (!summary || !isSummaryOpen) return
+
+    const handleWheel = (event) => {
+      event.stopPropagation()
+    }
+
+    summary.addEventListener("wheel", handleWheel, {
+      passive: true,
+    })
+
+    return () => {
+      summary.removeEventListener(
+        "wheel",
+        handleWheel
+      )
+    }
+  }, [isSummaryOpen])
+
   const learnedItems = [
     "2-methylpropan-2-ol reacts with concentrated hydrochloric acid to produce 2-chloro-2-methylpropane.",
     "The reaction mixture is swirled and vented regularly to release pressure safely.",
@@ -45,18 +75,15 @@ const ChlorinationSummary = ({
   ]
 
   const getClosedPosition = () => {
-    const summary =
-      summaryRef.current
+  const summary = summaryRef.current
 
-    if (!summary) {
-      return 0
-    }
+  if (!summary) return 0
 
-    return -(
-      window.innerWidth / 2 +
-      summary.offsetWidth / 2
-    )
-  }
+  return -(
+    summary.offsetLeft +
+    summary.offsetWidth
+  )
+}
 
   useLayoutEffect(() => {
     const summary =
