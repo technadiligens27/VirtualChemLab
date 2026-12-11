@@ -14,7 +14,7 @@ const AllArrows=()=>{
         ,arrowNaohBottleRef,arrowSulfamicRef,arrowMethylBottleRef,arrowPotassiumHydrogenCarbonateRef,
         arrowBoilingTube01Ref,arrowMeasuringCylnder,arrowMeasuringCylnder50,arrowTestube03Ref,arrowBromobutanRef,
         arrowSeparatingFunnelRef,arrowHeatingMantleRef,arrowCondensorRef,arrowGraduatedPipette,arrowTestube02Ref,arrowBunsenBurner,
-        arrowNichromeWireRef,arrowKettleRef,arrowHeatingMatRef,arrowIodobutaneRef,arrowPipetteRef
+        arrowNichromeWireRef,arrowKettleRef,arrowHeatingMatRef,arrowIodobutaneRef,arrowPipetteRef,arrowChlorobutaneRef
     } = useContext(ModelContext);
 
     const {showArrrowChair,showNormalBeakerArrow,showGogglesArrow,showLeftGloveArrow,

@@ -90,6 +90,11 @@ export const ModelProvider = ({ children }) => {
   const labelBromobutaneRef = useRef(null);
   const labelChlorobutaneRef = useRef(null)
 
+  const iodobutanebottleCapRef = useRef(null);
+  const bromobutanebottleCapRef = useRef(null)
+  const chlorobutanebottleCapRef = useRef(null)
+
+
   const saltRef = useRef(null);
 
   const normalPrecipitateRef = useRef(null)
@@ -135,7 +140,8 @@ export const ModelProvider = ({ children }) => {
   const arrowBunsenBurner = useRef(null);
   const arrowNichromeWireRef = useRef(null);
   const arrowIodobutaneRef = useRef(null);
-  const arrowPipetteRef = useRef(null)
+  const arrowPipetteRef = useRef(null);
+  const arrowChlorobutaneRef = useRef(null);
 
 
   const tableConicalPos = useRef(null)
@@ -227,7 +233,9 @@ export const ModelProvider = ({ children }) => {
         arrowNichromeWireRef,powderContainer,metalSaltRef,nichromeWirePowderRef,
         airHoleRef,frontWallRef,bottomWallRef,leftWallRef,rightWallRef,backWallRef,topWallRef,
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,
-        meniscusMeasuringCylinder50Ref,meniscusMeasuringCylinder100Ref,meniscusBuretteRef
+        meniscusMeasuringCylinder50Ref,meniscusMeasuringCylinder100Ref,meniscusBuretteRef,
+        iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
+        arrowChlorobutaneRef
       }}
     >
       {children}

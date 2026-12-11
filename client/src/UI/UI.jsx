@@ -67,6 +67,7 @@ import useIsMobile from "../useIsMobile/useIsMobile"
 import MobileDialogBox from "./MobileDialogBox/MobileDialogBox"
 import Loader02 from "./Loader02/Loader02"
 import ExperimentTaskSidebar from "./ExperimentTaskSidebar/ExperimentTaskSidebar"
+import HydrolysisLesson02 from "./AllLessons/HydrolysisLesson/HydrolysisLesson02"
 
 const mainContent = [
   {
@@ -166,7 +167,7 @@ const UI = () => {
     setShowTestube02Arrow,setShowGraduatedPippeteArrow,isExplanationOpen,setIsExplanationOpen,
     setShowHeatingMatArow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,
         setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
-        setShowIodobutaneArrow,setShowPipetteArrow
+        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow
     
   } = useContext(MainGuidelineContext)
 
@@ -204,14 +205,14 @@ const UI = () => {
 
   useEffect(()=>{
     setShowPipetteArrow(
-      (selectedLesson==10 && lessonStep==42)
+      (selectedLesson==10.2 && lessonStep==42)
     )
   },[selectedLesson,lessonStep])
 
 
   useEffect(()=>{
     setShowIodobutaneArrow(
-      (selectedLesson==10 && lessonStep==41)
+      (selectedLesson==10.2 && lessonStep==41)
     )
   },[selectedLesson,lessonStep])
 
@@ -248,7 +249,8 @@ const UI = () => {
   useEffect(()=>{
     setShowTestube02Arrow(
       (selectedLesson==14.3 && lessonStep ==121) ||
-      (selectedLesson ==10 && lessonStep==26)
+      (selectedLesson ==10 && lessonStep==26) ||
+      (selectedLesson==10.2 && lessonStep==58)
     )
   },[selectedLesson,lessonStep])
 
@@ -400,12 +402,12 @@ const UI = () => {
     )
   },[selectedLesson,lessonStep])
 
-  // useEffect(()=>{
-  //   setshowBromobutaneArrow(
-  //     (selectedLesson ===13 && lessonStep==17)
-  //   )
-  // },[selectedLesson,lessonStep])
-  //-------------------------------------------------
+  useEffect(()=>{
+    setshowBromobutaneArrow(
+      (selectedLesson ===10.2 && lessonStep==53)
+    )
+  },[selectedLesson,lessonStep])
+  
 
 
 
@@ -572,7 +574,9 @@ useEffect(() => {
     (selectedLesson ===9 && lessonStep===6) ||
     (selectedLesson === 9 && lessonStep === 30) ||
     (selectedLesson == 14.3 && lessonStep === 110) ||
-    (selectedLesson==10 && lessonStep == 21) 
+    (selectedLesson==10 && lessonStep == 21) ||
+    (selectedLesson==10.2 && lessonStep == 48) 
+
   )
 }, [selectedLesson, lessonStep])
 
@@ -877,7 +881,13 @@ useEffect(() => {
         isLessonStart &&
         selectedLesson === 10 && (
           <HydrolysisLesson />
-        )}          
+        )}       
+
+      {
+        selectedLesson == 10.2 && (<HydrolysisLesson02/>)
+       }
+
+
 
      {safetyStep === 4 &&
         isLessonStart &&

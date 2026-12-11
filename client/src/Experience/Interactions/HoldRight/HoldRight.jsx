@@ -95,6 +95,7 @@ const HoldRight = ({
     spoonRef,
     volumetricRef,
     seperatingFunnelRef,
+    pipetteRef
   } = useContext(
     ModelContext
   )
@@ -1590,7 +1591,7 @@ const HoldRight = ({
   useEffect(() => {
     if (
       lessonStep === 42 &&
-      selectedLesson === 10
+      selectedLesson === 10.2
     ) {
       setLessonStep(43)
     }
@@ -1602,7 +1603,7 @@ const HoldRight = ({
   useEffect(() => {
     if (
       lessonStep === 76 &&
-      selectedLesson === 10
+      selectedLesson === 10.2
     ) {
       setLessonStep(77)
     }
@@ -2165,7 +2166,7 @@ const HoldRight = ({
 
       {selectedRightHand.name ===
         "pipette" && (
-        <PipetteRubberAnimation />
+        <PipetteRubberAnimation modelRef={pipetteRef} />
       )}
 
       {selectedRightHand.name ===

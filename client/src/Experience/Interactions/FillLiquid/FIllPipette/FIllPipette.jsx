@@ -2,52 +2,132 @@ import { useContext, useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
 
 import { ModelContext } from "../../../../Contexts/ModelContext/ModelContext"
+
 import { InteractionContext } from "../../../../Contexts/InteractionContext/InteractionContext"
+
+import { MainGuidelineContext } from "../../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
 const FillPipette = ({
   amount = 19,
   fillSpeed = 9.9,
 }) => {
+
   const { pipetteRef } = useContext(ModelContext)
-  const { setIsPipetteFilled } = useContext(InteractionContext)
+
+  const {
+    setIsPipetteFilled,
+  } = useContext(InteractionContext)
+
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
 
   const liquidRef = useRef(null)
+
   const isFinishedRef = useRef(false)
 
+  // ==========================================
+  // FIND LIQUID CHILD
+  // ==========================================
+
   useEffect(() => {
+
     if (!pipetteRef?.current) return
 
     pipetteRef.current.traverse((child) => {
-      if (child.name?.toLowerCase().includes("liquid")) {
+
+      if (
+        child.name?.toLowerCase().includes("liquid")
+      ) {
         liquidRef.current = child
       }
+
     })
+
   }, [pipetteRef])
 
+  // ==========================================
+  // HANDLE FILLING COMPLETION
+  // ==========================================
 
+  const handleFillingComplete = () => {
+
+    if (isFinishedRef.current) return
+
+    isFinishedRef.current = true
+
+    setIsPipetteFilled(true)
+
+    // LESSON 10.2
+    if (
+      selectedLesson === 10.2 &&
+      lessonStep === 45
+    ) {
+      setLessonStep(47)
+    }
+    if (
+      selectedLesson === 10.2 &&
+      lessonStep === 55
+    ) {
+      setLessonStep(57)
+    }
+  }
+
+  // ==========================================
+  // LIQUID FILLING ANIMATION
+  // ==========================================
 
   useFrame((_, delta) => {
-    if (!liquidRef.current || isFinishedRef.current) return
 
-    const currentScaleY = liquidRef.current.scale.y
-    const targetScaleY = amount
-
-    if (targetScaleY <= currentScaleY) {
-      isFinishedRef.current = true
-      setIsPipetteFilled(true)
+    if (
+      !liquidRef.current ||
+      isFinishedRef.current
+    ) {
       return
     }
 
+    const currentScaleY =
+      liquidRef.current.scale.y
+
+    const targetScaleY = amount
+
+    // ========================================
+    // ALREADY FILLED
+    // ========================================
+
+    if (targetScaleY <= currentScaleY) {
+
+      handleFillingComplete()
+
+      return
+
+    }
+
+    // ========================================
+    // INCREASE LIQUID LEVEL
+    // ========================================
+
     liquidRef.current.visible = true
 
-    liquidRef.current.scale.y += fillSpeed * delta
+    liquidRef.current.scale.y +=
+      fillSpeed * delta
 
-    if (liquidRef.current.scale.y >= targetScaleY) {
+    // ========================================
+    // FILLING COMPLETED
+    // ========================================
+
+    if (
+      liquidRef.current.scale.y >= targetScaleY
+    ) {
+
       liquidRef.current.scale.y = targetScaleY
 
-      isFinishedRef.current = true
-      setIsPipetteFilled(true)
+      handleFillingComplete()
+
     }
+
   })
 
   return null

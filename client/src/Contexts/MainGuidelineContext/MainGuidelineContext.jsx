@@ -86,7 +86,9 @@ export const MainGuidelineProvider = ({ children }) => {
   const [showKettleArrow,setShowKettleArow] = useState(false);
 
   const [showIodobutaneArrow,setShowIodobutaneArrow] = useState(false);
-  const [showPipetteArrow,setShowPipetteArrow] = useState(false)
+  const [showPipetteArrow,setShowPipetteArrow] = useState(false);
+
+  const [showChlorobutaneArrow,setShowChlorobutaneRef] = useState(false)
 
 
 
@@ -299,10 +301,10 @@ export const MainGuidelineProvider = ({ children }) => {
         setShowIodobutaneArrow,
 
         showPipetteArrow,
-        setShowPipetteArrow
+        setShowPipetteArrow,
 
-
-
+        showChlorobutaneArrow,
+        setShowChlorobutaneRef
 
       }}
     >

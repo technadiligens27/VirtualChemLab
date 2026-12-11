@@ -33,7 +33,8 @@ const ChemEnvironment = () => {
          bunsenBurnerRef,arrowBunsenBurner,gasTubeRef,arrowNichromeWireRef,nichromeWireRef,powderContainer,metalSaltRef,nichromeWirePowderRef,
          airHoleRef,frontWallRef,bottomWallRef,leftWallRef,rightWallRef,backWallRef,topWallRef,
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
-         meniscusMeasuringCylinder100Ref,meniscusBuretteRef
+         meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
+         arrowChlorobutaneRef
          
   } = useContext(ModelContext);
 
@@ -291,7 +292,7 @@ const hideVerticalObjects=(root)=>{
     condensorRef.current = scene.getObjectByName("condensor");
     graduatedPipetteRef.current = scene.getObjectByName("graduated-pipette")
     graduatedPipetteRef.current.visible = false
-
+    
     airHoleRef.current = scene.getObjectByName('bunsen-air-hole');
     airHoleRef.current.visible = false
     
@@ -330,6 +331,10 @@ const hideVerticalObjects=(root)=>{
     labelIodobutaneRef.current = scene.getObjectByName("label-iodobutane");
     labelBromobutaneRef.current = scene.getObjectByName("label-bromobutane");
     labelChlorobutaneRef.current = scene.getObjectByName("label-chlorobutane");    
+
+    iodobutanebottleCapRef.current = scene.getObjectByName("iodobutane-bottle-cap")
+    bromobutanebottleCapRef.current = scene.getObjectByName("bromobutane-bottle-cap")
+    chlorobutanebottleCapRef.current = scene.getObjectByName("chlorobutane-bottle-cap")
 
     nichromeWirePowderRef.current = scene.getObjectByName("nichrome-wire-powder")
     nichromeWirePowderRef.current.visible = false

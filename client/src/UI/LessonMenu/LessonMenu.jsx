@@ -316,14 +316,14 @@ const LessonMenu = () => {
     //   divider: "purple",
     // },
 
-    {
-      id: 14.4,
-      name: "Chlorination of 2-methylpropan-2-ol",
-      imgPath: "./AlkaliTest.webp",
-      text: "Determine the molar volume of carbon dioxide by reacting calcium carbonate with ethanoic acid and measuring the volume of gas produced.",
-      number: 14.4,
-      divider: "purple",
-    },
+    // {
+    //   id: 14.4,
+    //   name: "Chlorination of 2-methylpropan-2-ol",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Determine the molar volume of carbon dioxide by reacting calcium carbonate with ethanoic acid and measuring the volume of gas produced.",
+    //   number: 14.4,
+    //   divider: "purple",
+    // },
 
 
     // {
@@ -344,6 +344,16 @@ const LessonMenu = () => {
       number: 8,
       divider: "purple",
     },
+
+    {
+      id: 10.2,
+      name: "Rates of Hydrolysis of Halogenoalkanes",
+      imgPath: "./AlkaliTest.webp",
+      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+      number: 10.2,
+      divider: "purple",
+    },
+
   ]
 
   const lessonsPerPage = 3
@@ -446,7 +456,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,11,12,13,14,14.4].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,10,10.2,11,12,13,14,14.4].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (

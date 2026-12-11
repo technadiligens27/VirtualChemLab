@@ -5,6 +5,7 @@ import {
 } from "react"
 
 import { useThree } from "@react-three/fiber"
+
 import * as THREE from "three"
 
 import {
@@ -15,13 +16,31 @@ const PipetteMode = ({
   modelRef,
   pipetteModeRef,
 
+  // =========================================
+  // SCALE PARAMETERS
+  // =========================================
+
   modelRefScale = 1,
   pipetteModeRefScale = 1,
+
+  // =========================================
+  // MODEL ROTATION PARAMETERS
+  // =========================================
+
+  modelRefXRotation = 0,
+  modelRefYRotation = 0,
+  modelRefZRotation = 0,
+
+  // =========================================
+  // PIPETTE POSITION OFFSETS
+  // =========================================
 
   xOffset = 0,
   yOffset = 3,
   zOffset = 0,
+
 }) => {
+
   const {
     selectedLesson,
     lessonStep,
@@ -38,35 +57,35 @@ const PipetteMode = ({
   const originalModelTransformRef =
     useRef(null)
 
-
   // =========================================
   // LESSON STEP CONTROL
   // =========================================
 
   useEffect(() => {
+
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 44
     ) {
       setLessonStep(45)
     }
 
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 49
     ) {
       setLessonStep(50)
     }
 
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 54
     ) {
       setLessonStep(55)
     }
 
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 59
     ) {
       setLessonStep(60)
@@ -99,12 +118,12 @@ const PipetteMode = ({
     setLessonStep,
   ])
 
-
   // =========================================
   // PIPETTE MODE
   // =========================================
 
   useEffect(() => {
+
     if (
       !modelRef?.current ||
       !pipetteModeRef?.current
@@ -120,7 +139,6 @@ const PipetteMode = ({
 
     let bottomPoint = null
 
-
     // =========================================
     // SAVE ORIGINAL MODEL TRANSFORM
     // =========================================
@@ -128,7 +146,9 @@ const PipetteMode = ({
     if (
       !originalModelTransformRef.current
     ) {
+
       originalModelTransformRef.current = {
+
         position:
           model.position.clone(),
 
@@ -137,9 +157,10 @@ const PipetteMode = ({
 
         scale:
           model.scale.clone(),
-      }
-    }
 
+      }
+
+    }
 
     // =========================================
     // POSITION MODEL
@@ -147,7 +168,6 @@ const PipetteMode = ({
 
     model.position.x = 0
     model.position.y = -1.5
-
 
     // =========================================
     // APPLY MODEL SCALE
@@ -159,6 +179,27 @@ const PipetteMode = ({
       modelRefScale
     )
 
+    // =========================================
+    // APPLY MODEL XYZ ROTATION
+    // =========================================
+
+    const originalModelRotation =
+      originalModelTransformRef.current.rotation
+
+    model.rotation.set(
+
+      originalModelRotation.x +
+        modelRefXRotation,
+
+      originalModelRotation.y +
+        modelRefYRotation,
+
+      originalModelRotation.z +
+        modelRefZRotation,
+
+      originalModelRotation.order
+
+    )
 
     // =========================================
     // TEST TUBE SPECIAL SETTINGS
@@ -168,39 +209,63 @@ const PipetteMode = ({
       model.name ===
       "main-testube-01"
     ) {
+
       model.rotation.y +=
         Math.PI / 7
+
     }
 
     model.updateMatrixWorld(true)
-
 
     // =========================================
     // FIND BOTTOM POINT
     // =========================================
 
     model.traverse((child) => {
+
       const childName =
-        child.name?.toLowerCase() ||
-        ""
+        child.name?.toLowerCase() || ""
 
       if (
-        childName.includes(
-          "bottom"
-        )
+        childName.includes("bottom")
       ) {
+
         bottomPoint = child
+
       }
+
     })
 
     if (!bottomPoint) {
+
       console.log(
         "Bottom point not found"
       )
 
-      return
-    }
+      // Restore the model if bottom is missing
+      const originalModel =
+        originalModelTransformRef.current
 
+      model.position.copy(
+        originalModel.position
+      )
+
+      model.rotation.copy(
+        originalModel.rotation
+      )
+
+      model.scale.copy(
+        originalModel.scale
+      )
+
+      model.updateMatrixWorld(true)
+
+      originalModelTransformRef.current =
+        null
+
+      return
+
+    }
 
     // =========================================
     // SAVE ORIGINAL PIPETTE TRANSFORM
@@ -209,22 +274,24 @@ const PipetteMode = ({
     if (
       !originalPipetteTransformRef.current
     ) {
-      originalPipetteTransformRef.current =
-        {
-          parent:
-            pipette.parent,
 
-          position:
-            pipette.position.clone(),
+      originalPipetteTransformRef.current = {
 
-          rotation:
-            pipette.rotation.clone(),
+        parent:
+          pipette.parent,
 
-          scale:
-            pipette.scale.clone(),
-        }
+        position:
+          pipette.position.clone(),
+
+        rotation:
+          pipette.rotation.clone(),
+
+        scale:
+          pipette.scale.clone(),
+
+      }
+
     }
-
 
     // =========================================
     // GET BOTTOM WORLD POSITION
@@ -236,7 +303,6 @@ const PipetteMode = ({
     bottomPoint.getWorldPosition(
       bottomWorldPosition
     )
-
 
     // =========================================
     // CONVERT TO CAMERA LOCAL POSITION
@@ -256,13 +322,11 @@ const PipetteMode = ({
     pipetteLocalPosition.z +=
       zOffset
 
-
     // =========================================
     // ATTACH PIPETTE TO CAMERA
     // =========================================
 
     camera.add(pipette)
-
 
     // =========================================
     // APPLY PIPETTE SCALE
@@ -274,7 +338,6 @@ const PipetteMode = ({
       pipetteModeRefScale
     )
 
-
     // =========================================
     // SET PIPETTE POSITION
     // =========================================
@@ -283,37 +346,37 @@ const PipetteMode = ({
       pipetteLocalPosition
     )
 
-    pipette.updateMatrixWorld(
-      true
-    )
-
+    pipette.updateMatrixWorld(true)
 
     // =========================================
     // CLEANUP
     // =========================================
 
     return () => {
+
       const originalPipette =
         originalPipetteTransformRef.current
 
       const originalModel =
         originalModelTransformRef.current
 
-
       // =========================================
       // RESTORE PIPETTE
       // =========================================
 
-      if (
-        originalPipette &&
-        pipetteModeRef?.current
-      ) {
-        const pipette =
-          pipetteModeRef.current
+      if (originalPipette) {
 
-        originalPipette.parent.add(
-          pipette
-        )
+        if (originalPipette.parent) {
+
+          originalPipette.parent.add(
+            pipette
+          )
+
+        } else {
+
+          pipette.removeFromParent()
+
+        }
 
         pipette.position.copy(
           originalPipette.position
@@ -327,22 +390,15 @@ const PipetteMode = ({
           originalPipette.scale
         )
 
-        pipette.updateMatrixWorld(
-          true
-        )
-      }
+        pipette.updateMatrixWorld(true)
 
+      }
 
       // =========================================
       // RESTORE MODEL
       // =========================================
 
-      if (
-        originalModel &&
-        modelRef?.current
-      ) {
-        const model =
-          modelRef.current
+      if (originalModel) {
 
         model.position.copy(
           originalModel.position
@@ -356,11 +412,9 @@ const PipetteMode = ({
           originalModel.scale
         )
 
-        model.updateMatrixWorld(
-          true
-        )
-      }
+        model.updateMatrixWorld(true)
 
+      }
 
       // =========================================
       // RESET SAVED VALUES
@@ -371,7 +425,9 @@ const PipetteMode = ({
 
       originalModelTransformRef.current =
         null
+
     }
+
   }, [
     modelRef,
     pipetteModeRef,
@@ -379,13 +435,16 @@ const PipetteMode = ({
     modelRefScale,
     pipetteModeRefScale,
 
+    modelRefXRotation,
+    modelRefYRotation,
+    modelRefZRotation,
+
     camera,
 
     xOffset,
     yOffset,
     zOffset,
   ])
-
 
   return null
 }
