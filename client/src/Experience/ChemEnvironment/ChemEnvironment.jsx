@@ -648,6 +648,9 @@ if (graduatedPipetteRef.current && !graduatedPipetteOriginalStateRef.current) {
 
       arrowPipetteRef.current = scene.getObjectByName('arrow-pipette')
       arrowPipetteRef.current.visible = false
+
+      arrowChlorobutaneRef.current = scene.getObjectByName("chlorobutane-arrow")
+      arrowChlorobutaneRef.current.visible = false
   }, [scene])
 
 

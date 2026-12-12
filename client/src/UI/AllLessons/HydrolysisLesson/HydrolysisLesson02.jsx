@@ -24,6 +24,13 @@ setPipetteDroplet,
     iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef} = useContext(ModelContext)
 
 
+    useEffect(() => {
+
+    if (!chlorobutanebottleCapRef.current) return
+
+    chlorobutanebottleCapRef.current.visible = lessonStep !== 65
+
+    }, [lessonStep])
 
         
 useEffect(() => {
@@ -144,8 +151,11 @@ console.log("Rendered")
        if([52,57,62].includes(lessonStep)){
             setIsPipetteMode(false);
             bromobutanebottleCapRef.current.visible=false
-
         }
+        if(lessonStep==67 || lessonStep==72){
+            setIsPipetteMode(false)
+        }
+
 
     },[lessonStep])
 

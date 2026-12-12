@@ -167,7 +167,7 @@ const UI = () => {
     setShowTestube02Arrow,setShowGraduatedPippeteArrow,isExplanationOpen,setIsExplanationOpen,
     setShowHeatingMatArow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,
         setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
-        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow
+        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef
     
   } = useContext(MainGuidelineContext)
 
@@ -202,6 +202,12 @@ const UI = () => {
   mobilePour,
 ])
 
+
+  useEffect(()=>{
+    setShowChlorobutaneRef(
+      (selectedLesson==10.2 && lessonStep==63)
+    )
+  },[lessonStep,selectedLesson])
 
   useEffect(()=>{
     setShowPipetteArrow(
@@ -398,7 +404,8 @@ const UI = () => {
   useEffect(()=>{
     setShowTestube03Arrow(
       (selectedLesson==13 && lessonStep==15) ||
-      (selectedLesson == 10 && lessonStep==33)
+      (selectedLesson == 10 && lessonStep==33) ||
+      (selectedLesson == 10.2 && lessonStep==68)
     )
   },[selectedLesson,lessonStep])
 

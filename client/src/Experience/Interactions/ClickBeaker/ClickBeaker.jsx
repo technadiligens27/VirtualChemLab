@@ -4901,6 +4901,16 @@ useEffect(()=>{
   if(selectedLesson==10.2 && lessonStep ==62){
       autoKeepBackOnTable("left",63,"main-testube-02")
   }
+  if(selectedLesson==10.2 && lessonStep ==67){
+      autoKeepBackOnTable("left",68,"chlorobutane-bottle")
+  }
+  if(selectedLesson==10.2 && lessonStep ==72){
+      autoKeepBackOnTable("left",73,"main-testube-03")
+  }
+  if(selectedLesson==10.2 && lessonStep ==73){
+      autoKeepBackOnTable("right",74,"pipette")
+  }
+
 
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
@@ -6561,7 +6571,7 @@ const renderPolystereneHeldButtons=()=>{
   }
 
 const handlePipetteMode = ()=>{
-  if(selectedLesson==10.2 && ![44,49,54,59].includes(lessonStep)) return
+  if(selectedLesson==10.2 && ![44,49,54,59,64,69].includes(lessonStep)) return
   if(selectedLesson===14.4 && lessonStep!==136) return  
 
   setIsPipetteMode(true)

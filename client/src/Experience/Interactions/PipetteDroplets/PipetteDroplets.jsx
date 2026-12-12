@@ -87,9 +87,9 @@ const PipetteDroplets = ({
       }
 
 
-      if (selectedLesson === 10.2 && lessonStep === 70) {
-          setLessonStep(71)
-        }
+      // if (selectedLesson === 10.2 && lessonStep === 70) {
+      //     setLessonStep(72)
+      //   }
       setFillPipette(false);
       setIsPipetteFilled(false)
     }

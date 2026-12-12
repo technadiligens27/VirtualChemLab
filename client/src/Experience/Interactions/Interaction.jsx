@@ -270,13 +270,14 @@ useEffect(()=>{
         pipetteModeRefScale={1.2} modelRefYRotation={0.7}    />}
 
          {(selectedLeftHand?.name === "main-testube-03" && selectedRightHand?.name === "pipette") &&
-        isPipetteMode &&<PipetteMode pipetteModeRef={pipetteRef} modelRef={testube03Ref} yOffset={3} xOffset={-0.2} pipetteModeRefScale={1.2}/>}
+        isPipetteMode &&<PipetteMode modelRefYRotation={0.7} pipetteModeRef={pipetteRef} modelRef={testube03Ref} yOffset={3} xOffset={-0.2} pipetteModeRefScale={1.2}/>}
 
        {(selectedLeftHand?.name === "bromobutane-bottle" && selectedRightHand?.name === "pipette") && isPipetteMode && 
        <PipetteMode  modelRef={bromobutaneBottleRef} pipetteModeRef={pipetteRef} modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
 
 
-        {(selectedLeftHand?.name === "chlorobutane-bottle" && selectedRightHand?.name === "pipette") && isPipetteMode &&<PipetteMode pipetteModeRef={pipetteRef} modelRef={chlorobutaneBottleRef}/>}
+        {(selectedLeftHand?.name === "chlorobutane-bottle" && selectedRightHand?.name === "pipette") && isPipetteMode &&
+        <PipetteMode pipetteModeRef={pipetteRef} modelRef={chlorobutaneBottleRef}  modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
           
 
        {selectedLesson!==10.2 && fillPippette && isPipetteMode && (<FillPipette/>)} 

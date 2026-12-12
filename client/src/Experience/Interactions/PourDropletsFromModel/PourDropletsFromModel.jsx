@@ -781,7 +781,9 @@ const PourDropletsFromModel = ({
       setLessonStep(62)
     }
 
-
+    if (hasFinished && !hasAdvancedRef.current &&lessonStep === 70 && selectedLesson === 10.2) {
+      setLessonStep(72)
+    }
 
       if (
       hasFinished &&

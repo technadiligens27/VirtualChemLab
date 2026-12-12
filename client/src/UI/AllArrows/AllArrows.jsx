@@ -31,7 +31,7 @@ const AllArrows=()=>{
         setShowMeasuringCylinderArrow,showBromobutaneArrow,setshowBromobutaneArrow,showSeparatingFunnelArrow,setShowSeparatingFunnel
         ,showCondensorArrow,showTestube02Arrow,setShowTestube02Arrow,showGraduatedPippeteArrow,setShowGraduatedPippeteArrow,
         showHeatingMatArrow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,showIodobutaneArrow,
-        showPipetteArrow
+        showPipetteArrow,showChlorobutaneArrow,setShowChlorobutaneRef
     } = useContext(MainGuidelineContext)
 
     if(!isTutorialMode){
@@ -85,7 +85,7 @@ const AllArrows=()=>{
         {showKettleArrow && <ArrowGuides arrowRef={arrowKettleRef} speed={2.5} height={0.5} showStatus={showKettleArrow}/>}
         {showIodobutaneArrow && <ArrowGuides arrowRef={arrowIodobutaneRef} speed={2.5} height={0.5} showStatus={showIodobutaneArrow}/>}
         {showPipetteArrow && <ArrowGuides arrowRef={arrowPipetteRef} speed={2.5} height={0.5} showStatus={showPipetteArrow}/>}
-
+        {showChlorobutaneArrow && <ArrowGuides arrowRef={arrowChlorobutaneRef} speed={2.5} height={0.5} showStatus={showChlorobutaneArrow}/>}
         </>
     )
 }

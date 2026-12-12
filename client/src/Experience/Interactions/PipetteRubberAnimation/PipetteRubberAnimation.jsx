@@ -81,7 +81,7 @@ pipetteDroplet,
 
   const shouldDisableScrollUp = (
     (selectedLesson === 11 && lessonStep === 8) ||
-    (selectedLesson === 10 && ![].includes(lessonStep)) ||
+    (selectedLesson === 10.2 && [43,50,60,70].includes(lessonStep)) ||
 
     (selectedLesson === 14.4 &&
       [134, 135, 136, 137].includes(lessonStep))
@@ -89,7 +89,7 @@ pipetteDroplet,
 
   const shouldDisableScrollDown = (
    ( selectedLesson === 14.4 && [134, 135, 136, 139].includes(lessonStep)) ||
-   (selectedLesson==10.2 && ![43,50,60].includes(lessonStep))
+   (selectedLesson==10.2 && ![43,50,60,65,70].includes(lessonStep))
   )
 
   // =========================================

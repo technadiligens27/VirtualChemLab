@@ -92,14 +92,14 @@ const PipetteMode = ({
     }
 
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 64
     ) {
       setLessonStep(65)
     }
 
     if (
-      selectedLesson === 10 &&
+      selectedLesson === 10.2 &&
       lessonStep === 69
     ) {
       setLessonStep(70)
