@@ -155,7 +155,38 @@ useEffect(() => {
         gloveleftRef.current.visible = false 
     },[])
 
+useEffect(() => {
 
+  const testubeRefs = [
+    testube01Ref,
+    testube02Ref,
+    testube03Ref,
+  ]
+
+  testubeRefs.forEach((ref) => {
+
+    const model = ref?.current
+
+    if (!model) return
+
+    model.traverse((child) => {
+
+      const childName =
+        child.name?.toLowerCase() || ""
+
+      if (childName.includes("bung")) {
+
+        child.visible = true
+
+        child.updateMatrixWorld(true)
+
+      }
+
+    })
+
+  })
+
+}, [])
 
     return(
         <>
@@ -235,7 +266,7 @@ useEffect(() => {
         />
         )}
 
-        {lessonStep === 84 && (
+        {/* {lessonStep === 84 && (
         <DialogBox
             text={
             <>
@@ -244,14 +275,14 @@ useEffect(() => {
             </>
             }
         />
-        )}
+        )} */}
 
         {lessonStep === 85 && (
         <DialogBox
             text={
             <>
-                Click the <strong>Held Iodobutane Test Tube</strong> and
-                select <strong>Place in Beaker</strong>.
+            <strong>Pick Up</strong> Another <strong>Test Tube</strong> 
+
             </>
             }
         />
@@ -261,8 +292,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Pick up the <strong>Chlorobutane Test Tube</strong> with
-                your <strong>Right Hand</strong>.
+                Click the <strong>Held Measuring Cylinder</strong> and
+                Add <strong>5cm3 of Silver Nitrate</strong>.
             </>
             }
         />
@@ -272,8 +303,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Click the <strong>Held Chlorobutane Test Tube</strong> and
-                select <strong>Place in Beaker</strong>.
+                <strong>Press P</strong> to Enter 
+                <strong> Pour Mode</strong> 
             </>
             }
         />
@@ -283,30 +314,139 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Place the <strong>Beaker containing all three test tubes</strong>
-                {" "}back on the table.
+                <strong>Scroll Down</strong> to Pour
+                <strong> Silver Nitrate </strong> into the <strong>Test Tube</strong>
             </>
             }
         />
         )}
+
+
         {lessonStep >=89 && lessonStep<100 && <SulfamicGuidelines guidelineData={guidelineData[6]}/>}
 
-        {lessonStep === 89 && <DialogBox text={'Now Take Testube To left hand'}/>}
-        {lessonStep === 90 && <DialogBox text={'Click Add Lqiuid '}/>}
-        {lessonStep === 91 && <DialogBox text={'Silver Nitrate Add 5cm3 '}/>}
-        {lessonStep === 92 && <DialogBox text={'Now Take Second TEstube to RIght Hand'}/>}
-        {lessonStep === 93 && <DialogBox text={'Click Add Lqiuid '}/>}
-        {lessonStep === 94 && <DialogBox text={'Silver Nitrate Add 5cm3 '}/>}
-        {lessonStep === 95 && <DialogBox text={'Keep RIght HAnd Testube Back '}/>}
-        {lessonStep === 96 && <DialogBox text={'Clck Third Testube and Get it to Right Hand'}/>}
-        {lessonStep === 97 && <DialogBox text={'Click Add Lqiuid'}/>}
-        {lessonStep === 98 && <DialogBox text={'Silver Nitrate Add 5cm3'}/>}
-        {lessonStep === 99 && <DialogBox text={'Keep LEft Hand TEstube IN Table'}/>}
+        {/* {lessonStep === 89 && (
+        <DialogBox
+            text={
+            <>
+                Pick up the <strong>Last Test Tube</strong>
+            </>
+            }
+        />
+        )} */}
 
-        {lessonStep >=100 && lessonStep<110 && <SulfamicGuidelines guidelineData={guidelineData[7]}/>}
+        {lessonStep === 90 && (
+        <DialogBox
+            text={
+            <>
+                Pick up the <strong>Last Test Tube</strong>
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 91 && (
+        <DialogBox
+            text={
+            <>
+                Click the <strong>Held Measuring Cylinder</strong> and
+                Add <strong>5cm3 of Silver Nitrate</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 92 && (
+        <DialogBox
+           text={
+            <>
+                <strong>Press P</strong> to Enter 
+                <strong> Pour Mode</strong> 
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 93 && (
+        <DialogBox
+           text={
+            <>
+                <strong>Scroll Down</strong> to Pour
+                <strong> Silver Nitrate </strong> into the <strong>Test Tube</strong>
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 94 && (
+        <DialogBox
+            text={
+            <>
+                Add <strong>5 cm³ of Silver Nitrate</strong> to the test tube.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 95 && (
+        <DialogBox
+            text={
+            <>
+                Place the <strong>Held Measuring Cylinder</strong> back on the
+                <strong> Table</strong> 
+            </>
+            }
+        />
+        )}
 
 
-        {lessonStep === 100 && <DialogBox text={'Now Take BEaker to LEft Hand AGin1'}/>}
+{/* 
+        {lessonStep === 96 && (
+        <DialogBox
+            text={
+            <>
+                Pick up the <strong>Third Test Tube</strong> with your
+                <strong> Right Hand</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 97 && (
+        <DialogBox
+            text={
+            <>
+                Click the <strong>Held Test Tube</strong> and select
+                <strong> Add Liquid</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 98 && (
+        <DialogBox
+            text={
+            <>
+                Add <strong>5 cm³ of Silver Nitrate</strong> to the test tube.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 99 && (
+        <DialogBox
+            text={
+            <>
+                Place the <strong>Test Tube</strong> held in your
+                <strong> Left Hand</strong> back on the table.
+            </>
+            }
+        />
+        )} */}
+
+        {/* {lessonStep >=100 && lessonStep<110 && <SulfamicGuidelines guidelineData={guidelineData[7]}/>} */}
+
+
+        {/* {lessonStep === 100 && <DialogBox text={'Now Take BEaker to LEft Hand AGin1'}/>}
         {lessonStep === 101 && <DialogBox text={'Select The HEld Testube and select Place In BEaker'}/>}
         {lessonStep === 102 && <DialogBox text={'Select Next testube 01'}/>}
         {lessonStep === 103 && <DialogBox text={'Place In Beaker'}/>}
@@ -331,7 +471,7 @@ useEffect(() => {
         {lessonStep === 122 && <DialogBox text={'Keep Right Testtube back In Table'}/>}
         {lessonStep === 123 && <DialogBox text={'123'}/>}
 
-
+ */}
 
         {/* {lessonStep >=114 && <HessGuidelines guidelineData={guidelineData[8]}/>} */}
 

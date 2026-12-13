@@ -1973,6 +1973,25 @@ const HoldRight = ({
         ) {
           setLessonStep(83)
         }
+        if (
+          selectedLesson === 10.4 &&
+          lessonStep === 87
+        ) {
+          setLessonStep(88)
+        }
+        if (
+          selectedLesson === 10.4 &&
+          lessonStep === 92
+        ) {
+          setLessonStep(93)
+        }
+        if (
+          selectedLesson === 10.5 &&
+          lessonStep === 101
+        ) {
+          setLessonStep(102)
+        }
+
       }
     }
 
@@ -2019,7 +2038,7 @@ const HoldRight = ({
           14.4,
           15,
           10,
-          13,10.4
+          13,10.4,10.5
         ].includes(selectedLesson) && (
           <PouringMode hand="right" />
         )}

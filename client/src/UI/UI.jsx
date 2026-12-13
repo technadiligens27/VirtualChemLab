@@ -70,6 +70,7 @@ import ExperimentTaskSidebar from "./ExperimentTaskSidebar/ExperimentTaskSidebar
 import HydrolysisLesson02 from "./AllLessons/HydrolysisLesson/HydrolysisLesson02"
 import HydrolysisLesson03 from "./AllLessons/HydrolysisLesson/HydrolysisLesson03"
 import HydrolysisLesson04 from "./AllLessons/HydrolysisLesson/HydrolysisLesson04"
+import HydrolysisLesson05 from "./AllLessons/HydrolysisLesson/HydrolysisLesson05"
 
 const mainContent = [
   {
@@ -168,8 +169,8 @@ const UI = () => {
     setShowCondensorArrow,showTestube02Arrow,
     setShowTestube02Arrow,setShowGraduatedPippeteArrow,isExplanationOpen,setIsExplanationOpen,
     setShowHeatingMatArow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,
-        setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
-        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef,
+    setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
+    setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef,
     setShowTestube04Arrow,setShowTestube05Arrow,setShowTestube06Arrow    
     
   } = useContext(MainGuidelineContext)
@@ -214,11 +215,13 @@ useEffect(()=>{
 
 useEffect(()=>{
   setShowTestube05Arrow(
+    (selectedLesson==10.4 && lessonStep===85)
   )
 },[lessonStep,selectedLesson])
 
 useEffect(()=>{
   setShowTestube06Arrow(
+    (selectedLesson==10.4 && lessonStep===90)
   )
 },[lessonStep,selectedLesson])
 
@@ -333,7 +336,8 @@ useEffect(()=>{
       (selectedLesson==14.4 && lessonStep===141) ||
       (selectedLesson==15 && lessonStep==6) ||
       (selectedLesson==10 && lessonStep==3) ||
-      (selectedLesson==10.3 && lessonStep==77) 
+      (selectedLesson==10.3 && lessonStep==77) ||
+      (selectedLesson==10.5 && lessonStep==96)
 
     )
   }, [selectedLesson, lessonStep])
@@ -379,7 +383,7 @@ useEffect(()=>{
   useEffect(()=>{
     setShowPottasiumCarbonateArrow(
       (selectedLesson===8 && lessonStep === 10) ||
-      (selectedLesson ==14.3 && lessonStep===87)
+      (selectedLesson ==14.3 && lessonStep===87) 
     )
   },[selectedLesson,lessonStep])
 
@@ -412,8 +416,7 @@ useEffect(()=>{
     setShowNaOHBBottleArrowRef(
       ([12.2].includes(selectedLesson) && [63,89].includes(lessonStep)) ||
       ([11].includes(selectedLesson) && [17].includes(lessonStep)) ||
-      ([15].includes(selectedLesson) && [9].includes(lessonStep))
-      
+      ([15].includes(selectedLesson) && [9].includes(lessonStep))      
     )
   },[selectedLesson,lessonStep])
 
@@ -927,6 +930,11 @@ useEffect(() => {
       {
         selectedLesson == 10.4 && (<HydrolysisLesson04/>)
        }
+
+      {
+        selectedLesson == 10.5 && (<HydrolysisLesson05/>)
+       }
+
      {safetyStep === 4 &&
         isLessonStart &&
         selectedLesson === 11 && (
@@ -1009,6 +1017,7 @@ useEffect(() => {
         <AllExplanations/>
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
+      {selectedLesson==10.5 && [98].includes(lessonStep) && <ReactionTimer right={'40%'} isRunning={true} onSkip={()=>{setLessonStep(99)}}/>}
 
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
 

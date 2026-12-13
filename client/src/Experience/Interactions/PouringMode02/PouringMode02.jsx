@@ -94,7 +94,7 @@ pourModelRef,
   } = useContext(InteractionContext)
 
   const {conicalBeakerRef02,graduatedBeakerRef,roundBeakerRef,testube01Ref,testube02Ref,testube04Ref,waterBottleRef,
-    volumetricRef,normalBeakerRef,mainBuiretteRef,kettleRef,testube03Ref,boilingTube01Ref} = useContext(
+    volumetricRef,testube05Ref,testube06Ref,normalBeakerRef,mainBuiretteRef,kettleRef,testube03Ref,boilingTube01Ref} = useContext(
     ModelContext
   )
 
@@ -672,6 +672,28 @@ useFrame((_, delta) => {
 
   return (
     <>
+
+      {selectedLesson==10.5 && lessonStep===102 &&selectedLeftHand?.name ===
+        "main-testube-01" &&
+        selectedRightHand?.name ===
+          "main-testube-04" && (
+          <PourFromModel
+            isPouring={isPouring}
+            modelRef={
+              testube04Ref
+            }
+            otherModelRef={
+              testube01Ref
+            }
+            modelLiquidEndScale={0}
+            otherLiquidEndScale={25}
+            otherLiquidColor = {"#ffffff"}
+            speed={35}
+             pourScale = {10}
+          />
+        )}
+
+
       {selectedLeftHand?.name ===
         "main-Conical-Flask-02" &&
         selectedRightHand?.name ===
@@ -972,7 +994,7 @@ useFrame((_, delta) => {
               testube04Ref
             }
             modelLiquidEndScale={0}
-            otherLiquidEndScale={68.5576}
+            otherLiquidEndScale={35.7747}
             otherLiquidColor = {"#f3f4f6"}
             speed={10}
             pourScale = {1}
@@ -980,6 +1002,52 @@ useFrame((_, delta) => {
             
           />
         )} 
+
+
+      {selectedLesson==10.4 && lessonStep===88 && selectedLeftHand?.name ===
+        "main-testube-05" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromModel
+            isPouring={isPouring}
+            modelRef={
+               graduatedBeakerRef
+            }
+            otherModelRef={
+              testube05Ref
+            }
+            modelLiquidEndScale={0}
+            otherLiquidEndScale={35.7747}
+            otherLiquidColor = {"#f3f4f6"}
+            speed={10}
+            pourScale = {1}
+            liquidSpeed={0.25}
+            
+          />
+        )} 
+
+      {selectedLesson==10.4 && lessonStep===93 && selectedLeftHand?.name ===
+        "main-testube-06" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromModel
+            isPouring={isPouring}
+            modelRef={
+               graduatedBeakerRef
+            }
+            otherModelRef={
+              testube06Ref
+            }
+            modelLiquidEndScale={0}
+            otherLiquidEndScale={35.7747}
+            otherLiquidColor = {"#f3f4f6"}
+            speed={10}
+            pourScale = {1}
+            liquidSpeed={0.25}
+            
+          />
+        )} 
+
       {selectedLesson ==13 && hand === "right" &&
         selectedRightHand?.name ===
           "main-graduated-cylinder" && (

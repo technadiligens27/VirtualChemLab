@@ -34,7 +34,8 @@ const ChemEnvironment = () => {
          airHoleRef,frontWallRef,bottomWallRef,leftWallRef,rightWallRef,backWallRef,topWallRef,
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
-         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref
+         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
+         testube04RefOriginalStateRef
          
   } = useContext(ModelContext);
 
@@ -459,6 +460,25 @@ if (conicalBeakerRef02.current && ! conicalFlask02OriginalStateRef.current) {
     quaternion: conicalBeakerRef02.current.quaternion.clone(),
     scale: conicalBeakerRef02.current.scale.clone(),
     parent: conicalBeakerRef02.current.parent,
+  }
+}
+
+if (testube01Ref.current && !testube01RefOriginalStateRef.current) {
+    testube01RefOriginalStateRef.current = {
+    position: testube01Ref.current.position.clone(),
+    rotation:testube01Ref.current.rotation.clone(),
+    quaternion: testube01Ref.current.quaternion.clone(),
+    scale: testube01Ref.current.scale.clone(),
+    parent: testube01Ref.current.parent,
+  }
+}
+if (testube04Ref.current && !testube04RefOriginalStateRef.current) {
+    testube04RefOriginalStateRef.current = {
+    position: testube04Ref.current.position.clone(),
+    rotation:testube04Ref.current.rotation.clone(),
+    quaternion: testube04Ref.current.quaternion.clone(),
+    scale: testube04Ref.current.scale.clone(),
+    parent: testube04Ref.current.parent,
   }
 }
 if (testube02Ref.current && ! testube02OriginalStateRef.current) {

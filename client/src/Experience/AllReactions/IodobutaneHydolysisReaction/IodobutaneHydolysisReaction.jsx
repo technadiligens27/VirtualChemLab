@@ -1,512 +1,662 @@
-import {
-  useContext,
-  useEffect,
-  useRef,
-} from "react"
-
+import { useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
 
-import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
-import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
-
 const IodobutaneHydolysisReaction = ({
-  liquidRef,
   modelRef,
 
-  reactionDuration = 15,
-  cloudinessVisibleTime = 5,
+  // MODEL ROTATION CONTROLS
+  modelXRotation,
+  modelYRotation = -1,
+  modelZRotation,
 
-  targetOpacity = 0.85,
-  liquidTargetColor = "#e5b61c",
+  // LIQUID CONTROLS
+  finalLiquidColor = "#f5e580",
+  totalTime = 5,
+  finalLiquidOpacity = 0.4,
 
-  powderTargetOpacity = 1,
-  powderColor = "#E6B82E",
+  // POWDER CONTROLS
+  powderPercentage = 100,
+  powderScale = 1,
 
-  powderXRadius = 0.3,
-  powderYRadius = 0.7,
-  powderZRadius = 0.1,
+  powderfallDistance = 0.5,
+  powderFallSpeed = 0.4,
 
-  powderScaleMultiplier = 0.6,
-  powderScaleRandomness = 0,
+  powderXrange = 0.04,
+  powderYrange = 0.6,
+  powderZrange = 0.2,
+
+  // FLOATING CONTROLS
+  powderFloatEnabled = true,
+  powderFloatSpeed = 1,
+
+  powderFloatX = 0.055,
+  powderFloatY = 0.055,
+  powderFloatZ = 0.055,
+
 }) => {
-  const {
-    setIsReactionTimerRunning,
-  } = useContext(InteractionContext)
 
-  const {
-    selectedLesson,
-    lessonStep,
-    setLessonStep,
-  } = useContext(MainGuidelineContext)
+  const liquidRef = useRef(null)
 
-  const liquidMaterialsRef = useRef([])
-  const liquidStartColorsRef = useRef([])
-  const liquidStartOpacitiesRef = useRef([])
+  const initialColorRef = useRef(null)
+  const initialOpacityRef = useRef(0)
+  const targetColorRef = useRef(null)
 
-  const powderObjectsRef = useRef([])
-  const powderMaterialsRef = useRef([])
+  const elapsedTimeRef = useRef(0)
+  const isFinishedRef = useRef(false)
 
-  const powderOriginalScalesRef = useRef(
-    new Map()
+  const powderParticlesRef = useRef([])
+
+  const originalPowderPositionsRef = useRef(
+    new WeakMap()
   )
 
-  const visiblePowderCountRef = useRef(0)
 
-  const reactionTimeRef = useRef(0)
-  const reactionProgressRef = useRef(0)
+  // =========================================
+  // APPLY MODEL ROTATION
+  // =========================================
 
-  const cloudinessTriggeredRef = useRef(false)
-  const reactionFinishedRef = useRef(false)
+  const applyModelRotation = () => {
 
-  const targetColorRef = useRef(
-    new THREE.Color(
-      liquidTargetColor
-    )
-  )
+    const model = modelRef?.current
 
-  useEffect(() => {
-    targetColorRef.current.set(
-      liquidTargetColor
-    )
-  }, [liquidTargetColor])
+    if (!model) return
 
-  /*
-   * Prepare liquid material
-   */
-  useEffect(() => {
-    if (!liquidRef?.current) return
-
-    liquidMaterialsRef.current = []
-    liquidStartColorsRef.current = []
-    liquidStartOpacitiesRef.current = []
-
-    const liquid = liquidRef.current
-
-    const prepareMaterial = (material) => {
-      if (!material) return null
-
-      const clonedMaterial = material.clone()
-
-      clonedMaterial.transparent = true
-      clonedMaterial.depthWrite = false
-
-      if ("roughness" in clonedMaterial) clonedMaterial.roughness = 0.35
-      if ("metalness" in clonedMaterial) clonedMaterial.metalness = 0
-      if ("transmission" in clonedMaterial) clonedMaterial.transmission = 0.15
-      if ("thickness" in clonedMaterial) clonedMaterial.thickness = 0.3
-
-      liquidStartColorsRef.current.push(
-        clonedMaterial.color.clone()
-      )
-
-      liquidStartOpacitiesRef.current.push(
-        clonedMaterial.opacity
-      )
-
-      clonedMaterial.needsUpdate = true
-
-      liquidMaterialsRef.current.push(
-        clonedMaterial
-      )
-
-      return clonedMaterial
+    if (modelXRotation !== undefined) {
+      model.rotation.x = modelXRotation
     }
 
-    if (Array.isArray(liquid.material)) {
-      liquid.material = liquid.material.map(
-        prepareMaterial
-      )
-    } else if (liquid.material) {
-      liquid.material = prepareMaterial(
-        liquid.material
-      )
+    if (modelYRotation !== undefined) {
+      model.rotation.y = modelYRotation
     }
 
-    return () => {
-      liquidMaterialsRef.current = []
-      liquidStartColorsRef.current = []
-      liquidStartOpacitiesRef.current = []
+    if (modelZRotation !== undefined) {
+      model.rotation.z = modelZRotation
     }
-  }, [liquidRef])
 
-  /*
-   * Prepare powder particles
-   */
+  }
+
+
+  // =========================================
+  // INITIALIZE LIQUID AND POWDER
+  // =========================================
+
   useEffect(() => {
-    if (!modelRef?.current || !liquidRef?.current) return
 
-    const powders = []
+    const model = modelRef?.current
 
-    powderObjectsRef.current = []
-    powderMaterialsRef.current = []
+    if (!model) return
 
-    visiblePowderCountRef.current = 0
+    elapsedTimeRef.current = 0
+    isFinishedRef.current = false
 
-    reactionTimeRef.current = 0
-    reactionProgressRef.current = 0
+    liquidRef.current = null
+    powderParticlesRef.current = []
 
-    cloudinessTriggeredRef.current = false
-    reactionFinishedRef.current = false
 
-    modelRef.current.traverse((child) => {
+    // =========================================
+    // FIND MAIN LIQUID
+    // =========================================
+
+    model.traverse((child) => {
+
       const childName =
         child.name?.toLowerCase() || ""
 
-      if (!childName.includes("powder")) return
-      if (!child.isMesh) return
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble") &&
+        !liquidRef.current
+      ) {
 
-      powders.push(child)
+        liquidRef.current = child
 
-      if (!powderOriginalScalesRef.current.has(child.uuid)) {
-        powderOriginalScalesRef.current.set(
-          child.uuid,
-          child.scale.clone()
+        console.log(
+          "Main liquid found:",
+          child.name
         )
+
       }
 
-      child.visible = false
     })
 
-    if (powders.length === 0) {
-      console.log("No powder objects found")
-      return
+
+    // =========================================
+    // INITIALIZE MAIN LIQUID MATERIAL
+    // =========================================
+
+    const liquid = liquidRef.current
+
+    if (liquid) {
+
+      liquid.visible = true
+
+      liquid.material = liquid.material.clone()
+
+      liquid.material.transparent = true
+      liquid.material.needsUpdate = true
+
+      initialColorRef.current =
+        liquid.material.color.clone()
+
+      initialOpacityRef.current =
+        liquid.material.opacity
+
+      targetColorRef.current =
+        new THREE.Color(finalLiquidColor)
+
+    } else {
+
+      console.warn("Main liquid mesh not found")
+
     }
 
-    const liquidBox =
-      new THREE.Box3().setFromObject(
-        liquidRef.current
-      )
 
-    const liquidCenter =
-      new THREE.Vector3()
+    // =========================================
+    // FIND ALL BUBBLE-IODOBUTANE POWDER MESHES
+    // =========================================
 
-    liquidBox.getCenter(
-      liquidCenter
-    )
+    const allPowderParticles = []
 
-    const shuffledPowders = [
-      ...powders,
-    ].sort(
-      () => Math.random() - 0.5
-    )
+    model.traverse((child) => {
 
-    powderObjectsRef.current =
-      shuffledPowders
+      const childName =
+        child.name?.toLowerCase() || ""
 
-    shuffledPowders.forEach((powder) => {
-      const randomX =
-        THREE.MathUtils.randFloat(
-          -powderXRadius,
-          powderXRadius
+      if (
+        child.isMesh &&
+        childName.includes("bubble-iodobutane")
+      ) {
+
+        // Initially hidden
+        child.visible = false
+
+
+        // Save original powder position
+        if (
+          !originalPowderPositionsRef.current.has(child)
+        ) {
+
+          originalPowderPositionsRef.current.set(
+            child,
+            child.position.clone()
+          )
+
+        }
+
+
+        // Restore original position
+        child.position.copy(
+          originalPowderPositionsRef.current.get(child)
         )
 
-      const randomY =
-        THREE.MathUtils.randFloat(
-          -powderYRadius,
-          powderYRadius
-        )
 
-      const randomZ =
-        THREE.MathUtils.randFloat(
-          -powderZRadius,
-          powderZRadius
-        )
+        // Apply uniform powder scale
+        child.scale.setScalar(powderScale)
 
-      const targetPosition =
-        liquidCenter.clone()
+        child.updateMatrixWorld(true)
 
-      targetPosition.x += randomX
-      targetPosition.y += randomY
-      targetPosition.z += randomZ
+        allPowderParticles.push(child)
 
-      if (powder.parent) {
-        powder.parent.worldToLocal(
-          targetPosition
-        )
       }
 
-      powder.position.copy(
-        targetPosition
+    })
+
+    console.log(
+      "Iodobutane powder count:",
+      allPowderParticles.length
+    )
+
+
+    // =========================================
+    // CALCULATE POWDER COUNT
+    // =========================================
+
+    const percentage = THREE.MathUtils.clamp(
+      powderPercentage,
+      0,
+      100
+    )
+
+    const powderCount = Math.round(
+      allPowderParticles.length *
+      (percentage / 100)
+    )
+
+
+    // =========================================
+    // RANDOMLY SHUFFLE POWDER PARTICLES
+    // =========================================
+
+    const shuffledParticles = [
+      ...allPowderParticles
+    ]
+
+    for (
+      let i = shuffledParticles.length - 1;
+      i > 0;
+      i--
+    ) {
+
+      const j = Math.floor(
+        Math.random() * (i + 1)
       )
 
-      powder.rotation.set(
-        Math.random() * Math.PI,
-        Math.random() * Math.PI,
-        Math.random() * Math.PI
+      ;[
+        shuffledParticles[i],
+        shuffledParticles[j],
+      ] = [
+        shuffledParticles[j],
+        shuffledParticles[i],
+      ]
+
+    }
+
+
+    // =========================================
+    // SELECT POWDER PERCENTAGE
+    // =========================================
+
+    const selectedParticles =
+      shuffledParticles.slice(0, powderCount)
+
+
+    // =========================================
+    // INITIALIZE INDIVIDUAL POWDER PARTICLES
+    // =========================================
+
+    selectedParticles.forEach((particle) => {
+
+      const originalPosition =
+        originalPowderPositionsRef.current
+          .get(particle)
+          .clone()
+
+
+      // =========================================
+      // RANDOM POSITION OFFSETS
+      // =========================================
+
+      const randomX = THREE.MathUtils.randFloat(
+        -powderXrange,
+        powderXrange
       )
 
-      const originalScale =
-        powderOriginalScalesRef.current.get(
-          powder.uuid
-        ) ||
-        new THREE.Vector3(
-          1,
-          1,
+      const randomY = THREE.MathUtils.randFloat(
+        -powderYrange,
+        powderYrange
+      )
+
+      const randomZ = THREE.MathUtils.randFloat(
+        -powderZrange,
+        powderZrange
+      )
+
+
+      const startPosition = new THREE.Vector3(
+
+        originalPosition.x + randomX,
+
+        originalPosition.y + randomY,
+
+        originalPosition.z + randomZ
+
+      )
+
+
+      // =========================================
+      // RANDOM FALLING DISTANCE
+      // =========================================
+
+      const fallDistance =
+        THREE.MathUtils.randFloat(
+          powderfallDistance * 0.5,
+          powderfallDistance
+        )
+
+
+      // =========================================
+      // RANDOM FALLING SPEED
+      // =========================================
+
+      const fallSpeed =
+        THREE.MathUtils.randFloat(
+          powderFallSpeed * 0.5,
+          powderFallSpeed * 1.5
+        )
+
+
+      // =========================================
+      // RANDOM APPEARANCE TIME
+      // =========================================
+
+      const startTime = THREE.MathUtils.randFloat(
+        0,
+        Math.max(0, totalTime * 0.8)
+      )
+
+
+      // =========================================
+      // RANDOM FLOATING PHASES
+      // =========================================
+
+      const floatPhaseX =
+        Math.random() * Math.PI * 2
+
+      const floatPhaseY =
+        Math.random() * Math.PI * 2
+
+      const floatPhaseZ =
+        Math.random() * Math.PI * 2
+
+
+      // =========================================
+      // INDIVIDUAL FLOATING SPEED
+      // =========================================
+
+      const floatSpeedMultiplier =
+        THREE.MathUtils.randFloat(
+          0.6,
+          1.4
+        )
+
+
+      // =========================================
+      // INDIVIDUAL FLOATING INTENSITY
+      // =========================================
+
+      const floatIntensity =
+        THREE.MathUtils.randFloat(
+          0.5,
           1
         )
 
-      const randomScaleOffset =
-        THREE.MathUtils.randFloat(
-          -powderScaleRandomness,
-          powderScaleRandomness
-        )
 
-      const finalScaleMultiplier =
-        Math.max(
-          0.001,
-          powderScaleMultiplier +
-            randomScaleOffset
-        )
+      // =========================================
+      // INITIAL POWDER TRANSFORM
+      // =========================================
 
-      powder.scale.set(
-        originalScale.x *
-          finalScaleMultiplier,
+      particle.position.copy(startPosition)
 
-        originalScale.y *
-          finalScaleMultiplier,
+      particle.scale.setScalar(powderScale)
 
-        originalScale.z *
-          finalScaleMultiplier
-      )
+      particle.visible = false
 
-      const preparePowderMaterial = (material) => {
-        if (!material) return material
+      particle.updateMatrixWorld(true)
 
-        const clonedMaterial =
-          material.clone()
 
-        clonedMaterial.transparent = true
-        clonedMaterial.opacity = 0
-        clonedMaterial.depthWrite = false
+      // =========================================
+      // SAVE PARTICLE ANIMATION DATA
+      // =========================================
 
-        clonedMaterial.color?.set(
-          powderColor
-        )
+      powderParticlesRef.current.push({
 
-        if ("roughness" in clonedMaterial) clonedMaterial.roughness = 0.5
-        if ("metalness" in clonedMaterial) clonedMaterial.metalness = 0
+        particle,
 
-        clonedMaterial.needsUpdate = true
+        startPosition,
+        startTime,
 
-        powderMaterialsRef.current.push(
-          clonedMaterial
-        )
+        fallDistance,
+        fallSpeed,
 
-        return clonedMaterial
-      }
+        floatPhaseX,
+        floatPhaseY,
+        floatPhaseZ,
 
-      if (Array.isArray(powder.material)) {
-        powder.material =
-          powder.material.map(
-            preparePowderMaterial
-          )
-      } else if (powder.material) {
-        powder.material =
-          preparePowderMaterial(
-            powder.material
-          )
-      }
+        floatSpeedMultiplier,
+        floatIntensity,
 
-      powder.visible = false
-    })
-
-    return () => {
-      powders.forEach((powder) => {
-        powder.visible = false
-
-        const originalScale =
-          powderOriginalScalesRef.current.get(
-            powder.uuid
-          )
-
-        if (originalScale) {
-          powder.scale.copy(
-            originalScale
-          )
-        }
       })
 
-      powderObjectsRef.current = []
-      powderMaterialsRef.current = []
+    })
 
-      visiblePowderCountRef.current = 0
-
-      reactionTimeRef.current = 0
-      reactionProgressRef.current = 0
-
-      cloudinessTriggeredRef.current = false
-      reactionFinishedRef.current = false
-    }
   }, [
     modelRef,
-    liquidRef,
-    powderColor,
-    powderXRadius,
-    powderYRadius,
-    powderZRadius,
-    powderScaleMultiplier,
-    powderScaleRandomness,
+
+    finalLiquidColor,
+    finalLiquidOpacity,
+    totalTime,
+
+    powderPercentage,
+    powderScale,
+
+    powderfallDistance,
+    powderFallSpeed,
+
+    powderXrange,
+    powderYrange,
+    powderZrange,
   ])
 
+
+  // =========================================
+  // REACTION ANIMATION
+  // =========================================
+
   useFrame((_, delta) => {
-    /*
-     * Increase reaction time
-     */
-    reactionTimeRef.current =
-      Math.min(
-        reactionTimeRef.current + delta,
-        reactionDuration
-      )
 
-    /*
-     * Cloudiness first becomes visible
-     */
-    if (reactionTimeRef.current >= cloudinessVisibleTime && !cloudinessTriggeredRef.current) {
-      cloudinessTriggeredRef.current = true
+    // =========================================
+    // MAINTAIN MODEL ROTATION
+    // =========================================
 
-      setIsReactionTimerRunning(false)
+    applyModelRotation()
 
-      if (modelRef?.current) {
-        modelRef.current.traverse((child) => {
-          const childName =
-            child.name?.toLowerCase() || ""
 
-          if (childName.includes("bung")) {
-            child.visible = true
+    // =========================================
+    // UPDATE REACTION TIME
+    // =========================================
 
-            console.log(
-              "Bung visible:",
-              child.name
-            )
-          }
-        })
-      }
+    elapsedTimeRef.current += delta
 
-      if (selectedLesson === 10 && lessonStep === 110) {
-        setLessonStep(111)
-      }
+    const elapsedTime =
+      elapsedTimeRef.current
 
-      if (selectedLesson === 10 && lessonStep === 118) {
-        setLessonStep(119)
-      }
+    const liquid = liquidRef.current
 
-      console.log(
-        "Cloudiness visible - timer stopped"
-      )
-    }
 
-    /*
-     * Convert reaction time to 0 → 1
-     */
-    reactionProgressRef.current =
-      reactionDuration > 0
-        ? reactionTimeRef.current /
-          reactionDuration
-        : 1
+    // =========================================
+    // MAIN LIQUID COLOUR AND OPACITY
+    // =========================================
 
-    const reactionProgress =
-      reactionProgressRef.current
+    if (liquid && !isFinishedRef.current) {
 
-    /*
-     * FULL REACTION FINISHED
-     */
-    if (reactionProgress >= 1 && !reactionFinishedRef.current) {
-      reactionFinishedRef.current = true
-
-      if(selectedLesson===10 && lessonStep===111){
-        setLessonStep(112)
-      }
-
-      if (selectedLesson === 10 && lessonStep === 119){
-        setLessonStep(120)
-      }
-    }
-
-    /*
-     * Liquid color + opacity
-     */
-    liquidMaterialsRef.current.forEach(
-      (material, index) => {
-        if (!material) return
-
-        const startColor =
-          liquidStartColorsRef.current[
-            index
-          ]
-
-        const startOpacity =
-          liquidStartOpacitiesRef.current[
-            index
-          ]
-
-        if (startColor) {
-          material.color.copy(
-            startColor
+      const progress = totalTime <= 0
+        ? 1
+        : Math.min(
+            elapsedTime / totalTime,
+            1
           )
 
-          material.color.lerp(
-            targetColorRef.current,
-            reactionProgress
-          )
-        }
 
-        if (startOpacity !== undefined) {
-          material.opacity =
-            THREE.MathUtils.lerp(
-              startOpacity,
-              targetOpacity,
-              reactionProgress
-            )
-        }
-      }
-    )
+      // Ensure liquid is visible
+      liquid.visible = true
 
-    if (powderObjectsRef.current.length === 0) return
 
-    /*
-     * Gradually reveal powder
-     */
-    const currentVisiblePowderCount =
-      Math.floor(
-        powderObjectsRef.current.length *
-          reactionProgress
+      // Gradually change main liquid colour
+      liquid.material.color.lerpColors(
+
+        initialColorRef.current,
+
+        targetColorRef.current,
+
+        progress
+
       )
 
-    while (visiblePowderCountRef.current < currentVisiblePowderCount) {
-      const powder =
-        powderObjectsRef.current[
-          visiblePowderCountRef.current
-        ]
 
-      if (powder) {
-        powder.visible = true
+      // Gradually change main liquid opacity
+      liquid.material.opacity =
+        THREE.MathUtils.lerp(
+
+          initialOpacityRef.current,
+
+          finalLiquidOpacity,
+
+          progress
+
+        )
+
+
+      // =========================================
+      // FINAL LIQUID VALUES
+      // =========================================
+
+      if (progress >= 1) {
+
+        liquid.material.color.set(
+          finalLiquidColor
+        )
+
+        liquid.material.opacity =
+          finalLiquidOpacity
+
+        isFinishedRef.current = true
+
+        console.log(
+          "Final liquid colour applied:",
+          finalLiquidColor
+        )
+
       }
 
-      visiblePowderCountRef.current += 1
     }
 
-    /*
-     * Powder opacity
-     */
-    const powderOpacity =
-      THREE.MathUtils.lerp(
-        0,
-        powderTargetOpacity,
-        reactionProgress
+
+    // =========================================
+    // POWDER PARTICLE ANIMATION
+    // =========================================
+
+    powderParticlesRef.current.forEach((data) => {
+
+      const {
+        particle,
+
+        startPosition,
+        startTime,
+
+        fallDistance,
+        fallSpeed,
+
+        floatPhaseX,
+        floatPhaseY,
+        floatPhaseZ,
+
+        floatSpeedMultiplier,
+        floatIntensity,
+
+      } = data
+
+
+      // Maintain uniform powder scale
+      particle.scale.setScalar(powderScale)
+
+
+      // =========================================
+      // WAIT UNTIL PARTICLE APPEARANCE TIME
+      // =========================================
+
+      if (elapsedTime < startTime) {
+
+        particle.visible = false
+
+        return
+
+      }
+
+
+      // =========================================
+      // FORCE POWDER PARTICLE VISIBILITY
+      // =========================================
+
+      particle.visible = true
+
+
+      const particleElapsedTime =
+        elapsedTime - startTime
+
+
+      // =========================================
+      // DOWNWARD FALLING MOVEMENT
+      // =========================================
+
+      const currentFallDistance = Math.min(
+
+        particleElapsedTime * fallSpeed,
+
+        fallDistance
+
       )
 
-    powderMaterialsRef.current.forEach(
-      (material) => {
-        if (!material) return
 
-        material.opacity =
-          powderOpacity
+      // =========================================
+      // SUBTLE FLOATING MOVEMENT
+      // =========================================
+
+      let floatX = 0
+      let floatY = 0
+      let floatZ = 0
+
+
+      if (powderFloatEnabled) {
+
+        const floatTime =
+          particleElapsedTime *
+          powderFloatSpeed *
+          floatSpeedMultiplier
+
+
+        // Horizontal floating
+        floatX =
+          Math.sin(
+            floatTime + floatPhaseX
+          ) *
+          powderFloatX *
+          floatIntensity
+
+
+        // Vertical floating
+        floatY =
+          Math.sin(
+            floatTime + floatPhaseY
+          ) *
+          powderFloatY *
+          floatIntensity
+
+
+        // Depth floating
+        floatZ =
+          Math.sin(
+            floatTime + floatPhaseZ
+          ) *
+          powderFloatZ *
+          floatIntensity
+
       }
-    )
+
+
+      // =========================================
+      // COMBINE FALLING AND FLOATING MOVEMENT
+      // =========================================
+
+      particle.position.set(
+
+        startPosition.x + floatX,
+
+        startPosition.y -
+        currentFallDistance +
+        floatY,
+
+        startPosition.z + floatZ
+
+      )
+
+    })
+
   })
 
-  return <></>
+
+  return null
 }
 
 export default IodobutaneHydolysisReaction

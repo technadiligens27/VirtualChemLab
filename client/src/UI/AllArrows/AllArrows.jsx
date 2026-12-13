@@ -89,7 +89,7 @@ const AllArrows=()=>{
         {showChlorobutaneArrow && <ArrowGuides arrowRef={arrowChlorobutaneRef} speed={2.5} height={0.5} showStatus={showChlorobutaneArrow}/>}
         {showTestube04Arrow && <ArrowGuides arrowRef={arrowTestube04Ref} speed={2.5} height={0.5} showStatus={showTestube04Arrow}/>}
         {showTestube05Arrow && <ArrowGuides arrowRef={arrowTestube05Ref} speed={2.5} height={0.5} showStatus={showTestube05Arrow}/>}
-        {showTestube05Arrow && <ArrowGuides arrowRef={arrowTestube06Ref} speed={2.5} height={0.5} showStatus={showTestube06Arrow}/>}
+        {showTestube06Arrow && <ArrowGuides arrowRef={arrowTestube06Ref} speed={2.5} height={0.5} showStatus={showTestube06Arrow}/>}
 
         </>
     )

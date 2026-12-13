@@ -161,6 +161,12 @@ export const ModelProvider = ({ children }) => {
   const testube02OriginalStateRef = useRef(null);
   const graduatedPipetteOriginalStateRef = useRef(null)
   const seperatingFunnelOriginalStateRef = useRef(null);
+  const testube01RefOriginalStateRef = useRef(null)
+  const testube02RefOriginalStateRef = useRef(null)
+  const testube03RefOriginalStateRef = useRef(null)
+  const testube04RefOriginalStateRef = useRef(null)
+  const testube05RefOriginalStateRef = useRef(null)
+  const testube06RefOriginalStateRef = useRef(null)
 
   const frontWallRef = useRef(null)
   const leftWallRef = useRef(null)
@@ -238,7 +244,9 @@ export const ModelProvider = ({ children }) => {
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,
         meniscusMeasuringCylinder50Ref,meniscusMeasuringCylinder100Ref,meniscusBuretteRef,
         iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
-        arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref
+        arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,
+        testube02RefOriginalStateRef,testube03RefOriginalStateRef,testube04RefOriginalStateRef,testube05RefOriginalStateRef,
+        testube06RefOriginalStateRef
       }}
     >
       {children}

@@ -1000,6 +1000,16 @@ const PourFromModel = ({
           if (selectedLesson ===10.4 && lessonStep ===83) {
             setLessonStep(84)
           }
+          if (selectedLesson ===10.4 && lessonStep ===88) {
+            setLessonStep(89)
+          }
+          if (selectedLesson ===10.4 && lessonStep ===93) {
+            setLessonStep(94)
+          }
+          if (selectedLesson ===10.5 && lessonStep ===102) {
+            setLessonStep(103)
+          }
+
         }
       }
 

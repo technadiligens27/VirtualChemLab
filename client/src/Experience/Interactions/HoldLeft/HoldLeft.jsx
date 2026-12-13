@@ -1246,10 +1246,10 @@ const HoldLeft = ({
 
   useEffect(() => {
     if (
-      selectedLesson === 10 &&
-      lessonStep === 89
+      selectedLesson === 10.5 &&
+      lessonStep === 96
     ) {
-      setLessonStep(90)
+      setLessonStep(97)
     }
   }, [
     selectedLesson,
@@ -1258,10 +1258,10 @@ const HoldLeft = ({
 
   useEffect(() => {
     if (
-      selectedLesson === 10 &&
-      lessonStep === 82
+      selectedLesson === 10.4 &&
+      lessonStep === 85
     ) {
-      setLessonStep(83)
+      setLessonStep(86)
     }
   }, [
     selectedLesson,
@@ -1270,10 +1270,10 @@ const HoldLeft = ({
 
   useEffect(() => {
     if (
-      selectedLesson === 10 &&
-      lessonStep === 100
+      selectedLesson === 10.4 &&
+      lessonStep === 90
     ) {
-      setLessonStep(101)
+      setLessonStep(91)
     }
   }, [
     selectedLesson,

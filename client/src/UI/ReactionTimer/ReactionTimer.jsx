@@ -152,6 +152,12 @@ const ReactionTimer = ({
               setLessonStep(145)
             }
 
+            if (
+              selectedLesson === 10.5 &&
+              lessonStep === 98
+            ) {
+              setLessonStep(99)
+            }
             console.log(
               "⏹️ Countdown finished"
             )

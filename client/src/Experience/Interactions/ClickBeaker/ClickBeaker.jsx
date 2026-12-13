@@ -51,8 +51,7 @@ const ClickObject = () => {
     isThermometerRisen,setIsThermometerRisen,setIsPolystereneCovered,isPolystereneCovered,
     fillBeakerModel,setFillBeakerModel,isPipetteMode,setIsPipetteMode,setTestubesInBeaker,isVolumetricPipetteMode,
     setIsVolumetricPipetteMode,isPhenopthalinePourMode,setIsPhenopthalinePourMode,isCleanBeaker,setIsCleanBeaker,
-    isSulfamicInSpoon,setIsSulfamicInSpoon,isFillToMark,setIsFillToMark,
-    isPottasiumCarobnateInSpoon,isPotassiumHydrogenCarbonateInSpoon,
+    isSulfamicInSpoon,setIsSulfamicInSpoon,isFillToMark,setIsFillToMark,isPottasiumCarobnateInSpoon,isPotassiumHydrogenCarbonateInSpoon,
     isClampTestube,setIsClampTestube,setIsModelCentre,isDeliveryTubeConnected,setIsDeliveryTubeConnected,
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,setIsAddFunnelToMode,isAddFunnelToMode,
     setIsPlaceInMantle,setIsAddDistillationHead,isAddWarmWater,setIsAddWarmWater,isPlaceModelInBeaker,setIsPlaceModelInBeaker,
@@ -96,7 +95,8 @@ const ClickObject = () => {
     sulfamicBottleRef,methylBottleRef,naohBottleRef,waterBottleRef,conicalFlask02OriginalStateRef,
     boilingTube01Ref,graduatedCylinder100Ref,graduatedBeakerRef,conicalBungRef,graduatedPipetteRef,
     conicalBeakerRef02,seperatingFunnelRef,separatingFunnelBungRef,heatingMantleRef,condensorRef,waterOutTubeRef,waterInTubeRef,
-    heatingMatRef,bunsenBurnerRef,gasTubeRef,nichromeWireRef,powderContainer
+    heatingMatRef,bunsenBurnerRef,gasTubeRef,nichromeWireRef,powderContainer,testube01RefOriginalStateRef,
+    testube04RefOriginalStateRef
   } = useContext(ModelContext)
 
   const { lessonStep,setSelectedLesson,setShowErrorMsgNo, isMainGuideline,selectedLesson,isTutorialMode,setLessonStep,safetyStep} =
@@ -934,7 +934,7 @@ const ClickObject = () => {
   // =====================================================
 
   if ([10,10.2,10.3,10.4,10.5].includes(selectedLesson)) {
-    if (![8,9,14,17,18,25,32,39,40,47,52,79].includes(lessonStep)) {
+    if (![8,9,14,17,18,25,32,39,40,47,52,79,95].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
@@ -998,6 +998,9 @@ const ClickObject = () => {
 
    10.3: {
       79: "main-normal-beaker",
+    },
+   10.4: {
+      95: "main-graduated-cylinder",
     },
 
     // =========================
@@ -1303,11 +1306,12 @@ const ClickObject = () => {
   }
 
   if (
-    selectedLesson === 10 &&
-    lessonStep === 106 &&
-    handData.name === "main-normal-beaker"
+    selectedLesson === 10.4 &&
+    lessonStep === 95 &&
+    handData.name === "main-graduated-cylinder"
   ) {
-    setLessonStep(107)
+    setLessonStep(96)
+    setSelectedLesson(10.5)
   }
 
   if (
@@ -2390,7 +2394,7 @@ const clickableObjects = selectableObjects
 
     //--------------------Selected Lesson 10--------
 
-    if([10,10.2,10.3,10.4].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
       if(![4,12,19,42,76,80].includes(lessonStep)){
         setShowErrorMsgNo(1)
         return false
@@ -2627,16 +2631,16 @@ const clickableObjects = selectableObjects
 
     //---------------Selected Lesson 10-------------//
 
-    if([10,10.2,10.3,10.4].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
 
-      if(![3,10,15,21,26,33,41,48,53,58,63,68,77,81].includes(lessonStep)){
+      if(![3,10,15,21,26,33,41,48,53,58,63,68,77,81,85,90,96].includes(lessonStep)){
         setShowErrorMsgNo(1)
         return false
       }
 
 
 
-      if([3,77].includes(lessonStep)){
+      if([3,77,96].includes(lessonStep)){
         if(objectName !== "main-normal-beaker"){
           setShowErrorMsgNo(1)
           return false
@@ -2703,6 +2707,11 @@ const clickableObjects = selectableObjects
         return false 
       }
 
+      if(lessonStep==90 && objectName!=="main-testube-06"){
+        setShowErrorMsgNo(1)
+        return false 
+      }
+
       if(lessonStep==82 && objectName!=="main-normal-beaker"){
         setShowErrorMsgNo(1)
         return false 
@@ -2713,6 +2722,10 @@ const clickableObjects = selectableObjects
         return false 
       }
 
+      if(lessonStep==85 && objectName!=="main-testube-05"){
+        setShowErrorMsgNo(1)
+        return false 
+      }
       if(lessonStep==100 && objectName!=="main-normal-beaker"){
         setShowErrorMsgNo(1)
         return false 
@@ -3366,7 +3379,7 @@ const canShowMainHoldingButton = () => {
 
 
 const renderHandSelectionButtons = () => {
-if (isTutorialMode && ![8, 9, 10,10.2,10.3,10.4,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2].includes(selectedLesson)) {
+if (isTutorialMode && ![8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2].includes(selectedLesson)) {
     return <p>Can't pick now</p>
   }
 
@@ -4032,7 +4045,7 @@ const disposeCup = () => {
 
   const addPottasiumCarbinateToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4075,7 +4088,7 @@ const disposeCup = () => {
   }
 
   const addPotassiumHydrogencarbonateToSpoon = ()=>{
-    if([10,10.2,10.3,10.4].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4415,7 +4428,7 @@ const disposeCup = () => {
 
   const addSulfamicAcidToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4783,7 +4796,15 @@ useEffect(()=>{
   if(selectedLesson==10.2 && lessonStep ==73){
       autoKeepBackOnTable("right",74,"pipette")
   }
-
+  if(selectedLesson==10.4 && lessonStep ==84){
+      autoKeepBackOnTable("left",85,"main-testube-04")
+  }
+  if(selectedLesson==10.4 && lessonStep ==89){
+      autoKeepBackOnTable("left",90,"main-testube-05")
+  }
+  if(selectedLesson==10.4 && lessonStep ==94){
+      autoKeepBackOnTable("left",95,"main-testube-06")
+  }
 
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
@@ -5306,7 +5327,56 @@ useEffect(()=>{
   
     }
 
+
+const handleTakeSilverNitrateTestube = (testubeRef) => {
+
+  const model = testubeRef?.current
+
+  if (!model) return
+
+  const original = testube01RefOriginalStateRef.current
+
+  if (!original && !model.parent) return
+
+  // Take Iodobutane test tube into left hand
+  setSelectedRightHand({
+    hand: "right",
+    name: "main-testube-04",
+    ref: testube04Ref,
+    originalParent: original?.parent || model.parent,
+    originalPosition: original?.position.clone() || model.position.clone(),
+    originalRotation: original?.rotation.clone() || model.rotation.clone(),
+  })
+
+  // // Remove test tube from beaker placement state
+  // setTestubesInBeaker((prev) => ({
+  //   ...prev,
+  //   tube1: false,
+  // }))
+
+  model.visible = true
+  setSelectedObject(null)
+
+  if (selectedLesson === 10.5 && lessonStep === 100) {
+    setLessonStep(101)
+  }
+
+}
+
+
   const renderNormalBeakerTableButtons = ()=>{
+
+    if(selectedObject?.name === "main-normal-beaker" && selectedLesson===10.5 && [100].includes(lessonStep)){
+      return(
+            <>
+              <button onClick={()=>handleTakeSilverNitrateTestube(testube04Ref)}>
+                Take a Silver Nitrate Test Tube
+              </button> 
+        
+            </>
+          )  
+    }
+    
 
     if(selectedObject?.name === "main-normal-beaker" && selectedLesson===14.2 && [82].includes(lessonStep)){
       return (
@@ -5315,7 +5385,7 @@ useEffect(()=>{
         </button>
       )
     }
-
+           
     if(selectedObject?.name === "main-normal-beaker" && selectedLesson===14.1 && [42,60].includes(lessonStep)){
       return (
         <button onClick={handleModelPlaceCentre}>
@@ -5485,12 +5555,16 @@ useEffect(()=>{
     if(selectedLesson===10 && lessonStep==30){
       setIsAddLiquid(false)
     }
+    if(selectedLesson===10.4 && lessonStep==90){
+      setIsAddLiquid(false)
+    }
+
   },[selectedLesson,lessonStep])
 
 
   const handleAddLiquidToModel = ()=>{
 
-    const isAllowed = (selectedLesson==10 && [27,34].includes(lessonStep))
+    const isAllowed = ([10,10.4].includes(selectedLesson) && [27,34,86,91].includes(lessonStep))
     if(!isAllowed){
       return
     }
@@ -5500,6 +5574,12 @@ useEffect(()=>{
     }
     if(selectedLesson==10 && lessonStep==34){
       setLessonStep(35)
+    }
+    if(selectedLesson==10.4 && lessonStep==86){
+      setLessonStep(87)
+    }
+    if(selectedLesson==10.4 && lessonStep==91){
+      setLessonStep(92)
     }
     setIsAddLiquid(true)
   }
@@ -5517,7 +5597,14 @@ useEffect(()=>{
       )
    
     }  
-
+    if(selectedLesson==10.4 && [86,91].includes(lessonStep)){
+      return(
+      <button onClick={handleAddLiquidToModel} >
+        Add Sliver Nitrate 5cm³
+      </button>   
+      )
+   
+    }  
     if([14.2].includes(selectedLesson) && [68].includes(lessonStep)){
             return(
               <>
@@ -5689,13 +5776,80 @@ useEffect(()=>{
   }
 
   const handleTubesInBeaker = ()=>{
+
+    if (selectedLesson === 10.5 && lessonStep === 97) {
+      setLessonStep(98)
+    }
+
    setIsPlaceModelInBeaker(true)
     setSelectedObject(null)
   }
 
+
+const handleTakeIodobutaneTestube = () => {
+
+  const model = testube01Ref?.current
+
+  if (!model) return
+
+  const original = testube01RefOriginalStateRef.current
+
+  if (!original && !model.parent) return
+
+  // Take Iodobutane test tube into left hand
+  setSelectedLeftHand({
+    hand: "left",
+    name: "main-testube-01",
+    ref: testube01Ref,
+    originalParent: original?.parent || model.parent,
+    originalPosition: original?.position.clone() || model.position.clone(),
+    originalRotation: original?.rotation.clone() || model.rotation.clone(),
+  })
+
+  // Remove test tube from beaker placement state
+  setTestubesInBeaker((prev) => ({
+    ...prev,
+    tube1: false,
+  }))
+
+  model.visible = true
+  setSelectedObject(null)
+
+  if (selectedLesson === 10.5 && lessonStep === 99) {
+    setLessonStep(100)
+  }
+
+}
+
+
+
   const renderNormalBeakerHeldButtons=()=>{
 
-        if(selectedLesson==10.3 && lessonStep==78 && selectedObject.name === "main-normal-beaker"){
+      if([10.5].includes(selectedLesson) && [99].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
+          return(
+            <>
+              <button onClick={handleTakeIodobutaneTestube}>
+                Take Iodobutane Test Tube
+              </button> 
+        
+            </>
+          )        
+        }
+        
+      if([10.5].includes(selectedLesson) && [100].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
+          return(
+            <>
+              <button onClick={handleTakeIodobutaneTestube}>
+                Take a Silver Nitrate Test Tube
+              </button> 
+        
+            </>
+          )        
+        }          
+
+
+
+        if([10.3,10.5].includes(selectedLesson) && [78,97].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
         return(
           <>
             <button onClick={handleTubesInBeaker}>
