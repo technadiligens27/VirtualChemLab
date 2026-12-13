@@ -96,7 +96,7 @@ const Interaction = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,isMolarVolumeReaction,isAddFunnelToMode,isPotassiumTransferred,isPlaceInMantle,
     isAddDistillationHead,isInsertThermometer,isInsertCondensor,isFillCondensor,setIsFillCondensor,isMantleTurnedOn,isDropperPlaced,
     isAddWarmWater,isPlaceModelInBeaker,isChlorideIonReaction,isExplanationOpen,setIsExplanationOpen,isModelInHeatingMat,isDipMode,
-    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid,
+    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid,isInsertTubesInBeaker
   } = useContext(InteractionContext);
 
   const {testube01Ref,testube02Ref,digitalBalanceRef,normalBeakerRef,mainPolystereneRef,iodobutaneBottleRef,
@@ -291,6 +291,9 @@ useEffect(()=>{
       {testubesInBeaker.tube4 && <PlaceTestubeInBeaker testubeRef={testube04Ref} hand="right" xPos={-2}  zPos={-1.5} scale={0.8} />}
       {testubesInBeaker.tube5 && <PlaceTestubeInBeaker testubeRef={testube05Ref} hand="right" xPos={0}  zPos={-1.5} scale={0.8} />}
       {testubesInBeaker.tube6 && <PlaceTestubeInBeaker testubeRef={testube06Ref} hand="right" xPos={-1}   zPos={-1.5}scale={0.8} />}
+
+      {isInsertTubesInBeaker && selectedLesson==10.3 && <PlaceTestubeInBeaker testubeRef={testube01Ref} hand="right" xPos={-1} scale={0.8} /> }
+
 
       {isVolumetricPipetteMode && selectedLeftHand?.name === 'volumetric-pipette' && selectedRightHand?.name === 'main-normal-beaker' &&
         <VolumetricPipetteMode modelRef={normalBeakerRef} modelScale ={ 0.5} pipetteScale = {0.4}  modelYOffset={-1.5}/>
@@ -649,7 +652,12 @@ useEffect(()=>{
           <FillConicalBeaker modelRef={normalBeakerRef} amount={0.5} color={"#0073a0"} opacity={0.35}/>
         )
       }
-      {isPlaceModelInBeaker && <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}/>}
+      {isPlaceModelInBeaker &&  selectedLesson!==10.3 &&   <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}/>}
+      
+      {isPlaceModelInBeaker && [10.3,10.4].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube01Ref} yOffset={0.7}  xOffset={1}/>}
+      {isPlaceModelInBeaker && [10.3,10.4].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}  xOffset={0}/>}
+      {isPlaceModelInBeaker && [10.3,10.4].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube03Ref} yOffset={0.7}  xOffset={-1}/>}
+
       
       {selectedLeftHand?.name==="main-testube-02" && isChlorideIonReaction && <ChlorideIonReaction modelRef={testube02Ref}/>}
       
@@ -742,21 +750,35 @@ useEffect(()=>{
           receiveModelBaseX={-0.8}
         />
       }  
+
       {
-        selectedLesson===10 && [23,30,36].includes(lessonStep) && <PouringMode02
-          pourModelRef = {graduatedBeakerRef}
-          receiveModelRef = {lessonStep==23 ? testube01Ref : lessonStep ==30 ? testube02Ref : testube03Ref}
-          hand={"right"} 
-          pourModelXOffset = {2.2}
-          pourModelYOffset = {-1}
-          pourModelZOffset = {0}        
-          receiveModelXOffset ={0}
-          pourModelScale={0.8}
-          receiveModelScale={0.8}
-          receiveModelYOffset={-0.5}
-          receiveModelBaseX={-0.8}
-        />
-      }  
+        [10,10.4].includes(selectedLesson) &&
+        [23, 30, 36, 83].includes(lessonStep) && (
+          <PouringMode02
+            pourModelRef={graduatedBeakerRef}
+
+            receiveModelRef={
+              lessonStep === 83
+                ? testube04Ref
+                : lessonStep === 23
+                  ? testube01Ref
+                  : lessonStep === 30
+                    ? testube02Ref
+                    : testube03Ref
+            }
+
+            hand={"right"}
+            pourModelXOffset={2.2}
+            pourModelYOffset={-1}
+            pourModelZOffset={0}
+            receiveModelXOffset={0}
+            pourModelScale={0.8}
+            receiveModelScale={0.8}
+            receiveModelYOffset={-0.5}
+            receiveModelBaseX={-0.8}
+          />
+        )
+      }
 
       {
         selectedLesson===13 && [3.5].includes(lessonStep) && <PouringMode02

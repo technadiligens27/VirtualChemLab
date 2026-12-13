@@ -38,17 +38,17 @@ const FillBeakerBox = () => {
 // ]
 
   const getAcids = ()=>{
-    if(selectedLesson ===10){
+    if([10,10.4].includes(selectedLesson)){
       return [
         { name: "Water (H2O)", color: "#0073a0", imgPath: "./water.webp" },
         { name: "Ethanol (C2H5OH)", color: "#f3f4f6", imgPath: "./Ethanol.webp" },
         { name: "Hydrochloric Acid (HCl)", color: "#f8fafc", imgPath: "./Hcl.webp" },
         { name: "Sodium Hydroxide (NaOH)", color: "#e0f2fe", imgPath: "./Protein.webp" },
         { name: "Starch solution", color: "#e5e7eb", imgPath: "./Hcl.webp" },
-        { name: "Iodine solution", color: "#92400e", imgPath: "./Iodine.webp" },
+        { name: "Silver Nitrate (AgNO3)", color: "#f8fafc", imgPath: "./Hcl.webp" },
         { name: "Copper Sulfate (CuSO4)", color: "#2563eb", imgPath: "./water.webp" },
         // { name: "Protein Sample", color: "#F5F1D8", imgPath: "./Protein.webp" },
-        { name: "Silver Nitrate (AgNO3)", color: "#f8fafc", imgPath: "./Hcl.webp" },
+        // { name: "Silver Nitrate (AgNO3)", color: "#f8fafc", imgPath: "./Hcl.webp" },
       ]
     }
     if([14,14.1,14.2,14.3,14.4].includes(selectedLesson)){
@@ -135,6 +135,9 @@ const FillBeakerBox = () => {
 
       return true
     }
+
+
+
     if([12,12.1].includes(selectedLesson)){
       if([17].includes(lessonStep)){
         if(!checkFill("Water (H2O)",100)) return
@@ -163,11 +166,13 @@ const FillBeakerBox = () => {
       }
     }
 
-    if(selectedLesson===10){
-      if(lessonStep===20.5,28){
+    if([10,10.4].includes(selectedLesson)){
+      if([20.5,28].includes(lessonStep)){
         if(!checkFill("Ethanol (C2H5OH)",5)) return
       }
-        
+    if(lessonStep==80.2){
+        if(!checkFill("Silver Nitrate (AgNO3)",5)) return
+      }         
       
     }
 
@@ -241,6 +246,8 @@ const FillBeakerBox = () => {
     setIsFillUpBeaker(true)
   }
 
+
+
   useEffect(()=>{
    if(lessonStep===7 && selectedLesson ===15){
       setLessonStep(8)
@@ -271,6 +278,11 @@ const FillBeakerBox = () => {
   },[lessonStep,selectedLesson])
 
   
+  useEffect(()=>{
+    if(lessonStep===80.1 && selectedLesson ===10.4){
+      setLessonStep(80.2)
+    }
+  },[lessonStep,selectedLesson]) 
 
 
   useEffect(()=>{

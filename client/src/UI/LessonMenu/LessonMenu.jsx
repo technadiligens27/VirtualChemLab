@@ -267,27 +267,27 @@ const LessonMenu = () => {
       difficultyClass: "hard",
     },
 
-    {
-      id: 14,
+    // {
+    //   id: 14,
 
-      name:
-        "Chlorination of 2-methylpropan-2-ol",
+    //   name:
+    //     "Chlorination of 2-methylpropan-2-ol",
 
-      imgPath: "./chlorinationIcon.webp",
+    //   imgPath: "./chlorinationIcon.webp",
 
-      text:
-        "Prepare and purify 2-chloro-2-methylpropane using a separating funnel and distillation.",
+    //   text:
+    //     "Prepare and purify 2-chloro-2-methylpropane using a separating funnel and distillation.",
 
-      number: 7,
+    //   number: 7,
 
-      divider: "coral-orange",
+    //   divider: "coral-orange",
 
-      difficulty: "Hard",
+    //   difficulty: "Hard",
 
-      difficultyLevel: 4,
+    //   difficultyLevel: 4,
 
-      difficultyClass: "hard",
-    },
+    //   difficultyClass: "hard",
+    // },
 
     // {
     //   id: 14.1,
@@ -351,6 +351,23 @@ const LessonMenu = () => {
       imgPath: "./AlkaliTest.webp",
       text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
       number: 10.2,
+      divider: "purple",
+    },
+    {
+      id: 10.3,
+      name: "Rates of Hydrolysis of Halogenoalkanes",
+      imgPath: "./AlkaliTest.webp",
+      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+      number: 10.3,
+      divider: "purple",
+    },
+
+    {
+      id: 10.4,
+      name: "Rates of Hydrolysis of Halogenoalkanes",
+      imgPath: "./AlkaliTest.webp",
+      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+      number: 10.4,
       divider: "purple",
     },
 
@@ -456,7 +473,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,10,10.2,11,12,13,14,14.4].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,10,10.2,10.3,10.4,11,12,13,14,14.3,14.4].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (

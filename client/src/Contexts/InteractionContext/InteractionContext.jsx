@@ -203,6 +203,8 @@ export const InteractionProvider = ({ children }) => {
   const [showPowderInContainer,setShowPowderInContainer] = useState(false);
   const [isAirHoleOpen,setIsAirHoleOpen] = useState(false);
 
+  const [isInsertTubesInBeaker,setIsInsertTubesInBeaker] = useState(false)
+
   const [molarVolumeResultsState,setMolarVolumeResultsState] = useState({
     resultSetIndex: 0,
     visibleResultCount: 1,
@@ -573,6 +575,7 @@ setMobileStartTitration(false);
 setMobileClampHandle(false);
 setMobileFillCondensor(false);
 setMobileDropperSqueeze(false);
+setIsInsertTubesInBeaker(false)
 }
   return (
     <InteractionContext.Provider
@@ -691,7 +694,8 @@ setMobileDropperSqueeze(false);
         mobileInvertModel,setMobileInvertModel,mobileUprightModel,setMobileUprightModel,
         showSwirlModel,setShowSwirlModel,mobileStartTitration, setMobileStartTitration,
         mobileClampHandle,setMobileClampHandle,mobileFillCondensor,setMobileFillCondensor,
-        setMobileDropperSqueeze,mobileDropperSqueeze
+        setMobileDropperSqueeze,mobileDropperSqueeze,
+        isInsertTubesInBeaker,setIsInsertTubesInBeaker
 
       }}
     >

@@ -1210,10 +1210,10 @@ const HoldLeft = ({
 
   useEffect(() => {
     if (
-      selectedLesson === 10 &&
-      lessonStep === 74
+      selectedLesson === 10.3 &&
+      lessonStep === 77
     ) {
-      setLessonStep(75)
+      setLessonStep(78)
     }
   }, [
     selectedLesson,
@@ -1234,10 +1234,10 @@ const HoldLeft = ({
 
   useEffect(() => {
     if (
-      selectedLesson === 10 &&
-      lessonStep === 79
+      selectedLesson === 10.4 &&
+      lessonStep === 81
     ) {
-      setLessonStep(80)
+      setLessonStep(82)
     }
   }, [
     selectedLesson,

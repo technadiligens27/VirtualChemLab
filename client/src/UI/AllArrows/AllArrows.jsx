@@ -14,7 +14,8 @@ const AllArrows=()=>{
         ,arrowNaohBottleRef,arrowSulfamicRef,arrowMethylBottleRef,arrowPotassiumHydrogenCarbonateRef,
         arrowBoilingTube01Ref,arrowMeasuringCylnder,arrowMeasuringCylnder50,arrowTestube03Ref,arrowBromobutanRef,
         arrowSeparatingFunnelRef,arrowHeatingMantleRef,arrowCondensorRef,arrowGraduatedPipette,arrowTestube02Ref,arrowBunsenBurner,
-        arrowNichromeWireRef,arrowKettleRef,arrowHeatingMatRef,arrowIodobutaneRef,arrowPipetteRef,arrowChlorobutaneRef
+        arrowNichromeWireRef,arrowKettleRef,arrowHeatingMatRef,arrowIodobutaneRef,arrowPipetteRef,arrowChlorobutaneRef,
+        arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref
     } = useContext(ModelContext);
 
     const {showArrrowChair,showNormalBeakerArrow,showGogglesArrow,showLeftGloveArrow,
@@ -31,7 +32,7 @@ const AllArrows=()=>{
         setShowMeasuringCylinderArrow,showBromobutaneArrow,setshowBromobutaneArrow,showSeparatingFunnelArrow,setShowSeparatingFunnel
         ,showCondensorArrow,showTestube02Arrow,setShowTestube02Arrow,showGraduatedPippeteArrow,setShowGraduatedPippeteArrow,
         showHeatingMatArrow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,showIodobutaneArrow,
-        showPipetteArrow,showChlorobutaneArrow,setShowChlorobutaneRef
+        showPipetteArrow,showChlorobutaneArrow,setShowChlorobutaneRef,showTestube04Arrow,showTestube05Arrow,showTestube06Arrow
     } = useContext(MainGuidelineContext)
 
     if(!isTutorialMode){
@@ -86,6 +87,10 @@ const AllArrows=()=>{
         {showIodobutaneArrow && <ArrowGuides arrowRef={arrowIodobutaneRef} speed={2.5} height={0.5} showStatus={showIodobutaneArrow}/>}
         {showPipetteArrow && <ArrowGuides arrowRef={arrowPipetteRef} speed={2.5} height={0.5} showStatus={showPipetteArrow}/>}
         {showChlorobutaneArrow && <ArrowGuides arrowRef={arrowChlorobutaneRef} speed={2.5} height={0.5} showStatus={showChlorobutaneArrow}/>}
+        {showTestube04Arrow && <ArrowGuides arrowRef={arrowTestube04Ref} speed={2.5} height={0.5} showStatus={showTestube04Arrow}/>}
+        {showTestube05Arrow && <ArrowGuides arrowRef={arrowTestube05Ref} speed={2.5} height={0.5} showStatus={showTestube05Arrow}/>}
+        {showTestube05Arrow && <ArrowGuides arrowRef={arrowTestube06Ref} speed={2.5} height={0.5} showStatus={showTestube06Arrow}/>}
+
         </>
     )
 }

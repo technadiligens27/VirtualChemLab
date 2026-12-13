@@ -68,6 +68,8 @@ import MobileDialogBox from "./MobileDialogBox/MobileDialogBox"
 import Loader02 from "./Loader02/Loader02"
 import ExperimentTaskSidebar from "./ExperimentTaskSidebar/ExperimentTaskSidebar"
 import HydrolysisLesson02 from "./AllLessons/HydrolysisLesson/HydrolysisLesson02"
+import HydrolysisLesson03 from "./AllLessons/HydrolysisLesson/HydrolysisLesson03"
+import HydrolysisLesson04 from "./AllLessons/HydrolysisLesson/HydrolysisLesson04"
 
 const mainContent = [
   {
@@ -167,7 +169,8 @@ const UI = () => {
     setShowTestube02Arrow,setShowGraduatedPippeteArrow,isExplanationOpen,setIsExplanationOpen,
     setShowHeatingMatArow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,
         setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
-        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef
+        setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef,
+    setShowTestube04Arrow,setShowTestube05Arrow,setShowTestube06Arrow    
     
   } = useContext(MainGuidelineContext)
 
@@ -202,6 +205,22 @@ const UI = () => {
   mobilePour,
 ])
 
+
+useEffect(()=>{
+  setShowTestube04Arrow(
+    (selectedLesson==10.4 && lessonStep==81)
+  )
+},[lessonStep,selectedLesson])
+
+useEffect(()=>{
+  setShowTestube05Arrow(
+  )
+},[lessonStep,selectedLesson])
+
+useEffect(()=>{
+  setShowTestube06Arrow(
+  )
+},[lessonStep,selectedLesson])
 
   useEffect(()=>{
     setShowChlorobutaneRef(
@@ -256,7 +275,8 @@ const UI = () => {
     setShowTestube02Arrow(
       (selectedLesson==14.3 && lessonStep ==121) ||
       (selectedLesson ==10 && lessonStep==26) ||
-      (selectedLesson==10.2 && lessonStep==58)
+      (selectedLesson==10.2 && lessonStep==58) ||
+      (selectedLesson==10.3 && lessonStep==75) 
     )
   },[selectedLesson,lessonStep])
 
@@ -285,7 +305,8 @@ const UI = () => {
       (selectedLesson===14 && lessonStep==3) ||
       (selectedLesson===14.1 && [44,62].includes(lessonStep)) ||
       (selectedLesson == 14.3 && lessonStep==127) ||
-      (selectedLesson==10 && lessonStep ===19)
+      (selectedLesson==10 && lessonStep ===19) ||
+      (selectedLesson==10.4 && lessonStep==80)
     )
   },[selectedLesson,lessonStep])
 
@@ -311,7 +332,9 @@ const UI = () => {
       (selectedLesson==14.1 && [42,60].includes(lessonStep)) ||
       (selectedLesson==14.4 && lessonStep===141) ||
       (selectedLesson==15 && lessonStep==6) ||
-      (selectedLesson==10 && lessonStep==3) 
+      (selectedLesson==10 && lessonStep==3) ||
+      (selectedLesson==10.3 && lessonStep==77) 
+
     )
   }, [selectedLesson, lessonStep])
 
@@ -405,7 +428,9 @@ const UI = () => {
     setShowTestube03Arrow(
       (selectedLesson==13 && lessonStep==15) ||
       (selectedLesson == 10 && lessonStep==33) ||
-      (selectedLesson == 10.2 && lessonStep==68)
+      (selectedLesson == 10.2 && lessonStep==68) ||
+      (selectedLesson==10.3 && lessonStep==76) 
+
     )
   },[selectedLesson,lessonStep])
 
@@ -582,7 +607,9 @@ useEffect(() => {
     (selectedLesson === 9 && lessonStep === 30) ||
     (selectedLesson == 14.3 && lessonStep === 110) ||
     (selectedLesson==10 && lessonStep == 21) ||
-    (selectedLesson==10.2 && lessonStep == 48) 
+    (selectedLesson==10.2 && lessonStep == 48) ||
+     (selectedLesson==10.3 && lessonStep==74)
+
 
   )
 }, [selectedLesson, lessonStep])
@@ -894,8 +921,12 @@ useEffect(() => {
         selectedLesson == 10.2 && (<HydrolysisLesson02/>)
        }
 
-
-
+      {
+        selectedLesson == 10.3 && (<HydrolysisLesson03/>)
+       }
+      {
+        selectedLesson == 10.4 && (<HydrolysisLesson04/>)
+       }
      {safetyStep === 4 &&
         isLessonStart &&
         selectedLesson === 11 && (

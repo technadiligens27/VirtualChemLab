@@ -23,27 +23,24 @@ const PlaceModelInBeaker = ({
   zOffset = 0,
 
   modelScale = 1,
+
+  modelXRotation = 0,
+  modelYRotation = 0,
+  modelZRotation = 0,
 }) => {
+
   const {
     normalBeakerRef,
-  } = useContext(
-    ModelContext
-  )
+  } = useContext(ModelContext)
 
   const {
     selectedLesson,
     lessonStep,
     setLessonStep,
-  } = useContext(
-    MainGuidelineContext
-  )
+  } = useContext(MainGuidelineContext)
 
 
-  const originalModelTransformRef =
-    useRef(null)
-
-  const originalBeakerTransformRef =
-    useRef(null)
+  const originalModelTransformRef = useRef(null)
 
 
   // =========================================
@@ -51,43 +48,48 @@ const PlaceModelInBeaker = ({
   // =========================================
 
   useEffect(() => {
+
     if (
       selectedLesson === 14.4 &&
       lessonStep === 143
     ) {
       setLessonStep(144)
     }
+
+  }, [
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  ])
+  useEffect(() => {
+
+    if (
+      selectedLesson === 10.3 &&
+      lessonStep === 78
+    ) {
+      setLessonStep(79)
+    }
+
   }, [
     selectedLesson,
     lessonStep,
     setLessonStep,
   ])
 
-
   // =========================================
   // PLACE MODEL IN BEAKER
   // =========================================
 
   useEffect(() => {
-    const model =
-      modelRef?.current
 
+    const model = modelRef?.current
 
     const targetBeakerRef =
-      beakerRef ||
-      normalBeakerRef
+      beakerRef || normalBeakerRef
 
+    const beaker = targetBeakerRef?.current
 
-    const beaker =
-      targetBeakerRef?.current
-
-
-    if (
-      !model ||
-      !beaker
-    ) {
-      return
-    }
+    if (!model || !beaker) return
 
 
     // =========================================
@@ -95,69 +97,52 @@ const PlaceModelInBeaker = ({
     // =========================================
 
     originalModelTransformRef.current = {
-      parent:
-        model.parent,
-
-      position:
-        model.position.clone(),
-
-      rotation:
-        model.rotation.clone(),
-
-      scale:
-        model.scale.clone(),
+      parent: model.parent,
+      position: model.position.clone(),
+      rotation: model.rotation.clone(),
+      scale: model.scale.clone(),
+      visible: model.visible,
     }
 
 
     // =========================================
-    // SAVE ORIGINAL BEAKER TRANSFORM
+    // MAKE MODEL A CHILD OF THE BEAKER
     // =========================================
 
-    originalBeakerTransformRef.current = {
-      parent:
-        beaker.parent,
-
-      position:
-        beaker.position.clone(),
-
-      rotation:
-        beaker.rotation.clone(),
-
-      scale:
-        beaker.scale.clone(),
-    }
+    beaker.add(model)
 
 
     // =========================================
-    // PLACE MODEL AT BEAKER POSITION
+    // SET LOCAL POSITION INSIDE BEAKER
     // =========================================
 
     model.position.set(
-      beaker.position.x +
-        xOffset,
-
-      beaker.position.y +
-        yOffset,
-
-      beaker.position.z +
-        zOffset
+      xOffset,
+      yOffset,
+      zOffset
     )
 
 
     // =========================================
-    // MODEL SCALE
+    // SET ROTATION
     // =========================================
 
-    model.scale.set(
-      modelScale,
-      modelScale,
-      modelScale
+    model.rotation.set(
+      modelXRotation,
+      modelYRotation,
+      modelZRotation
     )
 
 
-    model.updateMatrixWorld(
-      true
-    )
+    // =========================================
+    // SET SCALE AND VISIBILITY
+    // =========================================
+
+    model.scale.setScalar(modelScale)
+
+    model.visible = true
+
+    beaker.updateMatrixWorld(true)
 
 
     // =========================================
@@ -165,103 +150,32 @@ const PlaceModelInBeaker = ({
     // =========================================
 
     return () => {
-      const originalModel =
+
+      const original =
         originalModelTransformRef.current
 
-      const originalBeaker =
-        originalBeakerTransformRef.current
+      if (!original) return
 
-
-      // =========================================
-      // RESTORE MODEL
-      // =========================================
-
-      if (
-        originalModel &&
-        modelRef?.current
-      ) {
-        const model =
-          modelRef.current
-
-
-        if (
-          originalModel.parent
-        ) {
-          originalModel.parent.add(
-            model
-          )
-        }
-
-
-        model.position.copy(
-          originalModel.position
-        )
-
-        model.rotation.copy(
-          originalModel.rotation
-        )
-
-        model.scale.copy(
-          originalModel.scale
-        )
-
-
-        model.updateMatrixWorld(
-          true
-        )
+      if (original.parent) {
+        original.parent.add(model)
+      } else {
+        model.removeFromParent()
       }
 
+      model.position.copy(original.position)
 
-      // =========================================
-      // RESTORE BEAKER
-      // =========================================
+      model.rotation.copy(original.rotation)
 
-      if (
-        originalBeaker &&
-        targetBeakerRef?.current
-      ) {
-        const beaker =
-          targetBeakerRef.current
+      model.scale.copy(original.scale)
 
+      model.visible = original.visible
 
-        if (
-          originalBeaker.parent
-        ) {
-          originalBeaker.parent.add(
-            beaker
-          )
-        }
+      model.updateMatrixWorld(true)
 
+      originalModelTransformRef.current = null
 
-        beaker.position.copy(
-          originalBeaker.position
-        )
-
-        beaker.rotation.copy(
-          originalBeaker.rotation
-        )
-
-        beaker.scale.copy(
-          originalBeaker.scale
-        )
-
-
-        beaker.updateMatrixWorld(
-          true
-        )
-      }
-
-
-      // =========================================
-      // RESET
-      // =========================================
-
-      originalModelTransformRef.current =
-        null
-
-      originalBeakerTransformRef.current =
-        null
     }
+
   }, [
     modelRef,
     beakerRef,
@@ -272,6 +186,10 @@ const PlaceModelInBeaker = ({
     zOffset,
 
     modelScale,
+
+    modelXRotation,
+    modelYRotation,
+    modelZRotation,
   ])
 
 

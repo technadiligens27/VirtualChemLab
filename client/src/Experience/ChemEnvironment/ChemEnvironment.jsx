@@ -34,7 +34,7 @@ const ChemEnvironment = () => {
          airHoleRef,frontWallRef,bottomWallRef,leftWallRef,rightWallRef,backWallRef,topWallRef,
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
-         arrowChlorobutaneRef
+         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref
          
   } = useContext(ModelContext);
 
@@ -651,6 +651,15 @@ if (graduatedPipetteRef.current && !graduatedPipetteOriginalStateRef.current) {
 
       arrowChlorobutaneRef.current = scene.getObjectByName("chlorobutane-arrow")
       arrowChlorobutaneRef.current.visible = false
+
+      arrowTestube04Ref.current = scene.getObjectByName('testube-04-arrow')
+      arrowTestube04Ref.current.visible = false
+      arrowTestube05Ref.current = scene.getObjectByName('testube-05-arrow')
+      arrowTestube05Ref.current.visible = false
+      arrowTestube06Ref.current = scene.getObjectByName('testube-06-arrow')
+      arrowTestube06Ref.current.visible = false
+
+
   }, [scene])
 
 

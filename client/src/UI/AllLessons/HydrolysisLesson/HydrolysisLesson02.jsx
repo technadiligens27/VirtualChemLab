@@ -32,6 +32,45 @@ setPipetteDroplet,
 
     }, [lessonStep])
 
+
+useEffect(() => {
+
+  const model = normalBeakerRef?.current
+
+  if (!model) return
+
+  model.traverse((child) => {
+
+    const childName =
+      child.name?.toLowerCase() || ""
+
+    if (
+      child.isMesh &&
+      childName.includes("liquid")
+    ) {
+
+      child.visible = true
+
+      // Set liquid level
+      child.scale.y = 0.6
+
+      // Clone material to avoid affecting other models
+      child.material = child.material.clone()
+
+      // Set liquid colour
+      child.material.color.set("#0073a0")
+
+      child.material.needsUpdate = true
+
+      child.updateMatrixWorld(true)
+
+    }
+
+  })
+
+}, [])
+
+
         
 useEffect(() => {
   const makeModelAndChildrenVisible = (modelRef) => {

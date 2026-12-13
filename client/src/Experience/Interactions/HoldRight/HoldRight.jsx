@@ -1639,22 +1639,10 @@ const HoldRight = ({
 
   useEffect(() => {
     if (
-      lessonStep === 92 &&
-      selectedLesson === 10
+      lessonStep === 80 &&
+      selectedLesson === 10.4
     ) {
-      setLessonStep(93)
-    }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
-
-  useEffect(() => {
-    if (
-      lessonStep === 96 &&
-      selectedLesson === 10
-    ) {
-      setLessonStep(97)
+      setLessonStep(80.1)
     }
   }, [
     lessonStep,
@@ -1979,7 +1967,12 @@ const HoldRight = ({
         ) {
           setLessonStep(3.5)
         }
-
+        if (
+          selectedLesson === 10.4 &&
+          lessonStep === 82
+        ) {
+          setLessonStep(83)
+        }
       }
     }
 
@@ -2026,7 +2019,7 @@ const HoldRight = ({
           14.4,
           15,
           10,
-          13
+          13,10.4
         ].includes(selectedLesson) && (
           <PouringMode hand="right" />
         )}

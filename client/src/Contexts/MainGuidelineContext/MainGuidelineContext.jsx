@@ -88,7 +88,11 @@ export const MainGuidelineProvider = ({ children }) => {
   const [showIodobutaneArrow,setShowIodobutaneArrow] = useState(false);
   const [showPipetteArrow,setShowPipetteArrow] = useState(false);
 
-  const [showChlorobutaneArrow,setShowChlorobutaneRef] = useState(false)
+  const [showChlorobutaneArrow,setShowChlorobutaneRef] = useState(false);
+
+  const [showTestube04Arrow,setShowTestube04Arrow] = useState(false)
+  const [showTestube05Arrow,setShowTestube05Arrow] = useState(false)
+  const [showTestube06Arrow,setShowTestube06Arrow] = useState(false)
 
 
 
@@ -130,7 +134,13 @@ export const MainGuidelineProvider = ({ children }) => {
     setShowApparatus(false);
     setShowKettleArow(false);
     setShowIodobutaneArrow(false);
-    setShowPipetteArrow(false)
+    setShowPipetteArrow(false);
+
+    setShowTestube04Arrow(false)
+    setShowTestube05Arrow(false)
+    setShowTestube06Arrow(false)
+
+
     // Restart interaction components
     
   }
@@ -305,6 +315,15 @@ export const MainGuidelineProvider = ({ children }) => {
 
         showChlorobutaneArrow,
         setShowChlorobutaneRef,
+
+        showTestube04Arrow,
+        setShowTestube04Arrow,
+
+        showTestube05Arrow,
+        setShowTestube05Arrow,
+
+        showTestube06Arrow,
+        setShowTestube06Arrow
         
 
       }}

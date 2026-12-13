@@ -1,0 +1,344 @@
+import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext.jsx";
+import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext.jsx";
+import EnthalpyLessonOverview from "../../EnthalpyLessonOverview.jsx/EnthalpyLessonOverview.jsx";
+import {hydrolysisReactionData,guidelineData} from '../../Data/HydrolysisofHalogenoalkanes/HydrolysisofHalogenoalkanes.jsx'
+import { useContext, useEffect } from "react";
+import DialogBox from "../../AllDialogBox/DialogBox/DialogBox.jsx";
+import {safetyInstructionData} from '../../Data/SafetyInstruction/SafetyInstruction.jsx'
+import SafetyScreen from "../../SafetyScreen/SafetyScreen.jsx";
+import { ModelContext } from "../../../Contexts/ModelContext/ModelContext.jsx";
+import HessGuidelines from "../../HessGuidelines/HessGuidelines.jsx";
+import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
+
+const HydrolysisLesson04 = ()=>{
+
+  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,
+setFillPipette,
+setPipetteDroplet,setIsPlaceModelInBeaker,
+    showEnthalyResultOne,setShowEnthalyResultOne} = useContext(InteractionContext)
+    
+  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep
+} = useContext(MainGuidelineContext);
+  const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,
+        labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
+    iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef} = useContext(ModelContext)
+
+    useEffect(() => {
+
+    const model = normalBeakerRef?.current
+
+    if (!model) return
+
+    model.traverse((child) => {
+
+        const childName =
+        child.name?.toLowerCase() || ""
+
+        if (
+        child.isMesh &&
+        childName.includes("liquid")
+        ) {
+
+        child.visible = true
+
+        // Set liquid level
+        child.scale.y = 0.6
+
+        // Clone material to avoid affecting other models
+        child.material = child.material.clone()
+
+        // Set liquid colour
+        child.material.color.set("#0073a0")
+
+        child.material.needsUpdate = true
+
+        child.updateMatrixWorld(true)
+
+        }
+
+    })
+
+    }, [])
+        
+useEffect(() => {
+  const makeModelAndChildrenVisible = (modelRef) => {
+    if (!modelRef?.current) {
+      return
+    }
+
+    modelRef.current.traverse((child) => {
+        child.visible = true
+      }
+    )
+  }
+
+  if (digitalBalanceRef.current) {
+    digitalBalanceRef.current.visible = false
+  }
+
+  if (kettleRef.current) {
+    kettleRef.current.visible = true
+  }
+
+  if (mainDropperRef.current) {
+    mainDropperRef.current.visible = false
+  }
+
+  makeModelAndChildrenVisible(labelIodobutaneRef)
+  makeModelAndChildrenVisible(labelBromobutaneRef)
+  makeModelAndChildrenVisible(labelChlorobutaneRef)
+}, [
+  digitalBalanceRef,
+  kettleRef,
+  mainDropperRef,
+  labelIodobutaneRef,
+  labelBromobutaneRef,
+  chlorobutaneBottleRef,
+])
+
+    useEffect(()=>{
+        setIsPlaceModelInBeaker(true)
+
+        if(selectedLesson!==10.4){
+            return
+        }
+
+        setLessonStep(80)
+    },[])
+
+
+        useEffect(() => {
+        const testubeConfigs = [
+            {
+            ref: testube01Ref,
+            scaleY: 15,
+            },
+            {
+            ref: testube02Ref,
+            scaleY: 39,
+            },
+            {
+            ref: testube03Ref,
+            scaleY: 68.5576,
+            },
+        ]
+
+        testubeConfigs.forEach(({ ref, scaleY }) => {
+            const model = ref?.current
+
+            if (!model) return
+
+            model.traverse((child) => {
+            const childName =
+                child.name?.toLowerCase() || ""
+
+            if (
+                child.isMesh &&
+                childName.includes("liquid")
+            ) {
+                child.visible = true
+
+                child.scale.y = scaleY
+
+                child.updateMatrixWorld(true)
+            }
+            })
+        })
+        }, [])
+
+    useEffect(()=>{
+        setSafetyStep(4)
+        // setShowBunsenFlame(false)
+
+        gogglesRef.current.visible = false 
+        gloverightRef.current.visible = false 
+        gloveleftRef.current.visible = false 
+    },[])
+
+
+
+    return(
+        <>
+        {lessonStep >=80 && lessonStep<89 && <SulfamicGuidelines guidelineData={guidelineData[6]}/>}
+
+ 
+        {lessonStep === 80 && (
+        <DialogBox
+            text={
+            <>
+                Pick Up the<strong>  Measuring Cylinder  </strong> to the <strong>Right Hand</strong>.
+            </>
+            }
+        />
+        )}
+ 
+        {lessonStep === 80.1 && (
+        <DialogBox
+            text={
+            <>
+               Click<strong> Held Measuring Cylinder  </strong>And Select <strong>Add Liquid</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 80.1 && (
+        <DialogBox
+            text={
+            <>
+               Click<strong> Held Measuring Cylinder  </strong>And Select <strong>Add Liquid</strong>.
+            </>
+            }
+        />
+        )}
+        {lessonStep === 80.2 && (
+        <DialogBox
+            text={
+            <>
+            <strong>Add Silver Nitrate  5cm3</strong> 
+
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 81 && (
+        <DialogBox
+            text={
+            <>
+            <strong>Pick Up</strong> Another <strong>Test Tube</strong> 
+
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 82 && (
+        <DialogBox
+            text={
+            <>
+                <strong>Press P</strong> to Enter 
+                <strong> Pour Mode</strong> 
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 83 && (
+        <DialogBox
+            text={
+            <>
+                <strong>Scroll Down</strong> to Pour
+                <strong> Silver Nitrate </strong> into the <strong>Test Tube</strong>
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 84 && (
+        <DialogBox
+            text={
+            <>
+                Pick up the <strong>Iodobutane Test Tube</strong> with
+                your <strong>Right Hand</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 85 && (
+        <DialogBox
+            text={
+            <>
+                Click the <strong>Held Iodobutane Test Tube</strong> and
+                select <strong>Place in Beaker</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 86 && (
+        <DialogBox
+            text={
+            <>
+                Pick up the <strong>Chlorobutane Test Tube</strong> with
+                your <strong>Right Hand</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 87 && (
+        <DialogBox
+            text={
+            <>
+                Click the <strong>Held Chlorobutane Test Tube</strong> and
+                select <strong>Place in Beaker</strong>.
+            </>
+            }
+        />
+        )}
+
+        {lessonStep === 88 && (
+        <DialogBox
+            text={
+            <>
+                Place the <strong>Beaker containing all three test tubes</strong>
+                {" "}back on the table.
+            </>
+            }
+        />
+        )}
+        {lessonStep >=89 && lessonStep<100 && <SulfamicGuidelines guidelineData={guidelineData[6]}/>}
+
+        {lessonStep === 89 && <DialogBox text={'Now Take Testube To left hand'}/>}
+        {lessonStep === 90 && <DialogBox text={'Click Add Lqiuid '}/>}
+        {lessonStep === 91 && <DialogBox text={'Silver Nitrate Add 5cm3 '}/>}
+        {lessonStep === 92 && <DialogBox text={'Now Take Second TEstube to RIght Hand'}/>}
+        {lessonStep === 93 && <DialogBox text={'Click Add Lqiuid '}/>}
+        {lessonStep === 94 && <DialogBox text={'Silver Nitrate Add 5cm3 '}/>}
+        {lessonStep === 95 && <DialogBox text={'Keep RIght HAnd Testube Back '}/>}
+        {lessonStep === 96 && <DialogBox text={'Clck Third Testube and Get it to Right Hand'}/>}
+        {lessonStep === 97 && <DialogBox text={'Click Add Lqiuid'}/>}
+        {lessonStep === 98 && <DialogBox text={'Silver Nitrate Add 5cm3'}/>}
+        {lessonStep === 99 && <DialogBox text={'Keep LEft Hand TEstube IN Table'}/>}
+
+        {lessonStep >=100 && lessonStep<110 && <SulfamicGuidelines guidelineData={guidelineData[7]}/>}
+
+
+        {lessonStep === 100 && <DialogBox text={'Now Take BEaker to LEft Hand AGin1'}/>}
+        {lessonStep === 101 && <DialogBox text={'Select The HEld Testube and select Place In BEaker'}/>}
+        {lessonStep === 102 && <DialogBox text={'Select Next testube 01'}/>}
+        {lessonStep === 103 && <DialogBox text={'Place In Beaker'}/>}
+        {lessonStep === 104 && <DialogBox text={'Now Take Last remaining testube'}/>}
+        {lessonStep === 105 && <DialogBox text={'Place In Beaker'}/>}
+        {lessonStep === 106 && <DialogBox text={'Keep BEaker Back In Table'}/>}
+        {lessonStep === 107 && <DialogBox text={'Now Click The Bekaer And TAake Iodubutane and SilverNotrate TEstube (Remove Tubes from Water Bath) '}/>}
+        {lessonStep === 108 && <DialogBox text={'Now Click Tetsube with Iodobutane adn remvoe bung'}/>}
+        {lessonStep === 109 && <DialogBox text={'Click P for Pouring Mode'}/>}
+        {lessonStep === 110 && <DialogBox text={'Scroll Down To Pour'}/>}
+        {lessonStep === 111 && <DialogBox text={'you can see cliudinnes with precipaitate occuring and Keep Observing'}/>}
+        {lessonStep === 112 && <DialogBox text={'Press P to exit Pouring Mode'}/>}
+        {lessonStep === 113 && <DialogBox text={'Keep Left Testtube back In Table'}/>}
+        {lessonStep === 114 && <DialogBox text={'Keep Right Testtube back In Table'}/>}
+        {lessonStep === 115 && <DialogBox text={'Now Click The Beaker And TAake Bromobutane and SilverNitrate Testube (Remove Tubes from Water Bath)'}/>}
+        {lessonStep === 116 && <DialogBox text={'Select Held Testtube and Remove Bung'}/>}
+        {lessonStep === 117 && <DialogBox text={'Press P for Pouring Mode'}/>}
+        {lessonStep === 118 && <DialogBox text={'Scroll Down To Pour'}/>}
+        {lessonStep === 119 && <DialogBox text={'you can see cliudinnes with precipaitate occuring and Keep Observing'}/>}
+        {lessonStep === 120 && <DialogBox text={'Press P to exit Pouring Mode'}/>}
+        {lessonStep === 121 && <DialogBox text={'Keep Left Testtube back In Table'}/>}
+        {lessonStep === 122 && <DialogBox text={'Keep Right Testtube back In Table'}/>}
+        {lessonStep === 123 && <DialogBox text={'123'}/>}
+
+
+
+        {/* {lessonStep >=114 && <HessGuidelines guidelineData={guidelineData[8]}/>} */}
+
+
+
+        </>
+    )
+}
+
+export default HydrolysisLesson04

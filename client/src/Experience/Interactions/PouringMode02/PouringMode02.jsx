@@ -93,7 +93,7 @@ pourModelRef,
       isTouchDevice,mobilePour,setMobilePour,setShowMobilePourButton
   } = useContext(InteractionContext)
 
-  const {conicalBeakerRef02,graduatedBeakerRef,roundBeakerRef,testube01Ref,testube02Ref,waterBottleRef,
+  const {conicalBeakerRef02,graduatedBeakerRef,roundBeakerRef,testube01Ref,testube02Ref,testube04Ref,waterBottleRef,
     volumetricRef,normalBeakerRef,mainBuiretteRef,kettleRef,testube03Ref,boilingTube01Ref} = useContext(
     ModelContext
   )
@@ -959,7 +959,27 @@ useFrame((_, delta) => {
             
           />
         )} 
-
+      {selectedLesson==10.4 && lessonStep===83 && selectedLeftHand?.name ===
+        "main-testube-04" &&
+        selectedRightHand?.name ===
+          "main-graduated-cylinder" && (
+          <PourFromModel
+            isPouring={isPouring}
+            modelRef={
+               graduatedBeakerRef
+            }
+            otherModelRef={
+              testube04Ref
+            }
+            modelLiquidEndScale={0}
+            otherLiquidEndScale={68.5576}
+            otherLiquidColor = {"#f3f4f6"}
+            speed={10}
+            pourScale = {1}
+            liquidSpeed={0.25}
+            
+          />
+        )} 
       {selectedLesson ==13 && hand === "right" &&
         selectedRightHand?.name ===
           "main-graduated-cylinder" && (

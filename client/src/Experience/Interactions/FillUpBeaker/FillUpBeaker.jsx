@@ -535,7 +535,7 @@ else if (lowerBeakerName === "main-graduated-cylinder" ) {
     amountRef.current = 0.427967
     speedRef.current = 0.25
   }
-  else if([14.3,10].includes(selectedLesson) && selectedAmount===5){
+  else if([14.3,10,10.4].includes(selectedLesson) && selectedAmount===5){
     meniscusMeasuringCylinder50Ref.current.scale.y = 3.80104
     amountRef.current = 0.136529
     speedRef.current = 0.106699
@@ -874,6 +874,11 @@ else if (lowerBeakerName === "main-graduated-cylinder" ) {
   if ( selectedLesson === 15 && lessonStep === 8 ) {
       setLessonStep(9)
    }
+    if(selectedLesson==10.4 && lessonStep ===80.2 ){
+      setLessonStep(81)
+    }
+
+   
   }
 )
 

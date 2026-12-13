@@ -113,6 +113,9 @@ export const ModelProvider = ({ children }) => {
   const arrowTestube01Ref = useRef(null)
   const arrowTestube02Ref = useRef(null)
   const arrowTestube03Ref = useRef(null)
+  const arrowTestube04Ref = useRef(null)
+  const arrowTestube05Ref = useRef(null)
+  const arrowTestube06Ref = useRef(null)
   const arrowPolystereneRef = useRef(null)
   const arrowPottasiumCarbonateRef = useRef(null);
   const arrowBalanceRef = useRef(null);
@@ -235,7 +238,7 @@ export const ModelProvider = ({ children }) => {
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,
         meniscusMeasuringCylinder50Ref,meniscusMeasuringCylinder100Ref,meniscusBuretteRef,
         iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
-        arrowChlorobutaneRef
+        arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref
       }}
     >
       {children}
