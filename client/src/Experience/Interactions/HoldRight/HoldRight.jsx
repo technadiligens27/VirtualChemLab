@@ -1997,6 +1997,13 @@ const HoldRight = ({
         ) {
           setLessonStep(109)
         }
+        if (
+          selectedLesson === 10.5 &&
+          lessonStep === 115
+        ) {
+          setLessonStep(116)
+        }
+
       }
     }
 

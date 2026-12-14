@@ -56,7 +56,7 @@ const ClickObject = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,setIsAddFunnelToMode,isAddFunnelToMode,
     setIsPlaceInMantle,setIsAddDistillationHead,isAddWarmWater,setIsAddWarmWater,isPlaceModelInBeaker,setIsPlaceModelInBeaker,
     isModelInHeatingMat,setIsModelInHeatingMat,setIsDipMode,setShowBunsenFlame,setIsAirHoleOpen,selectedObjectName,setSelectedObjectName,
-    setIsInsertTubesInBeaker,testube05RefOriginalStateRef
+    setIsInsertTubesInBeaker
   } = useContext(InteractionContext)
 
   const {
@@ -96,7 +96,7 @@ const ClickObject = () => {
     boilingTube01Ref,graduatedCylinder100Ref,graduatedBeakerRef,conicalBungRef,graduatedPipetteRef,
     conicalBeakerRef02,seperatingFunnelRef,separatingFunnelBungRef,heatingMantleRef,condensorRef,waterOutTubeRef,waterInTubeRef,
     heatingMatRef,bunsenBurnerRef,gasTubeRef,nichromeWireRef,powderContainer,testube01RefOriginalStateRef,
-    testube04RefOriginalStateRef,testube02OriginalStateRef
+    testube04RefOriginalStateRef,testube02OriginalStateRef,testube05RefOriginalStateRef,testube03RefOriginalStateRef,testube06RefOriginalStateRef
   } = useContext(ModelContext)
 
   const { lessonStep,setSelectedLesson,setShowErrorMsgNo, isMainGuideline,selectedLesson,isTutorialMode,setLessonStep,safetyStep} =
@@ -934,7 +934,7 @@ const ClickObject = () => {
   // =====================================================
 
   if ([10,10.2,10.3,10.4,10.5].includes(selectedLesson)) {
-    if (![8,9,14,17,18,25,32,39,40,47,52,79,95,104].includes(lessonStep)) {
+    if (![8,9,14,17,18,25,32,39,40,47,52,79,95,104,111,118].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
@@ -1004,6 +1004,8 @@ const ClickObject = () => {
     },
    10.5: {
       104: "main-testube-01",
+      111: "main-testube-02",
+      118:"main-testube-03"
     },
     // =========================
     // LESSON 11
@@ -1481,18 +1483,18 @@ const ClickObject = () => {
   }
   if (
     handData.name === "main-testube-03" &&
-    selectedLesson === 10 &&
-    lessonStep === 72
+    selectedLesson === 10.5 &&
+    lessonStep === 118
   ) {
-    setLessonStep(73)
+    setLessonStep(119)
   }
 
   if (
-    handData.name === "main-testube-04" &&
-    selectedLesson === 10 &&
-    lessonStep === 99
+    handData.name === "main-testube-02" &&
+    selectedLesson === 10.5 &&
+    lessonStep ===111
   ) {
-    setLessonStep(100)
+    setLessonStep(112)
   }
 
   if (
@@ -4816,6 +4818,12 @@ useEffect(()=>{
   if(selectedLesson==10.5 && lessonStep ==105){
       autoKeepBackOnTable("right",106,"main-testube-04")
   }
+  if(selectedLesson==10.5 && lessonStep ==112){
+      autoKeepBackOnTable("right",113,"main-testube-05")
+  }
+  if(selectedLesson==10.5 && lessonStep ==119){
+      autoKeepBackOnTable("right",120,"main-testube-06")
+  }
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
 useEffect(()=>{
@@ -5392,6 +5400,36 @@ const handleTakeSilverNitrateTestube = (
         </>
       )
     } 
+
+    if ( selectedObject?.name === "main-normal-beaker" && selectedLesson === 10.5 && [107].includes(lessonStep)) {
+      return (
+        <>
+          <button onClick={() => handleTakeSilverNitrateTestube(testube05Ref,testube05RefOriginalStateRef,5,107,108)}>
+            Take a Silver Nitrate Test Tube
+          </button>
+        </>
+      )
+    }
+    if ( selectedObject?.name === "main-normal-beaker" && selectedLesson === 10.5 && [114].includes(lessonStep)) {
+      return (
+        <>
+          <button onClick={() => handleTakeSilverNitrateTestube(testube06Ref,testube06RefOriginalStateRef,6,114,115)}>
+            Take a Silver Nitrate Test Tube
+          </button>
+        </>
+      )
+    }     
+          if([10.5].includes(selectedLesson) && [99].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
+          return(
+            <>
+              <button onClick={()=>handleTakeHydrolysisTestube(testube01Ref,testube01RefOriginalStateRef,1,99,100)}>
+                Take Iodobutane Test Tube
+              </button> 
+        
+            </>
+          )        
+        }
+
     if(selectedObject?.name === "main-normal-beaker" && selectedLesson===10.5 && [106].includes(lessonStep)){
       return(
             <>
@@ -5402,6 +5440,18 @@ const handleTakeSilverNitrateTestube = (
             </>
           )  
     }
+
+    if(selectedObject?.name === "main-normal-beaker" && selectedLesson===10.5 && [113].includes(lessonStep)){
+      return(
+            <>
+              <button onClick={()=>handleTakeHydrolysisTestube(testube03Ref,testube03RefOriginalStateRef,3,113,114)}>
+                Take Chlorobutane Test Tube
+              </button> 
+        
+            </>
+          )  
+    }
+
     if(selectedObject?.name === "main-normal-beaker" && selectedLesson===14.2 && [82].includes(lessonStep)){
       return (
         <button onClick={removeBeakerFromCenter}>
@@ -5868,16 +5918,7 @@ const handleTakeHydrolysisTestube = (
 }
   const renderNormalBeakerHeldButtons=()=>{
 
-      if([10.5].includes(selectedLesson) && [99].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
-          return(
-            <>
-              <button onClick={()=>handleTakeHydrolysisTestube(testube01Ref,testube01RefOriginalStateRef,1,99,100)}>
-                Take Iodobutane Test Tube
-              </button> 
-        
-            </>
-          )        
-        }
+
      
       // if([10.5].includes(selectedLesson) && [100].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
       //     return(

@@ -35,7 +35,7 @@ const ChemEnvironment = () => {
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
-         testube04RefOriginalStateRef,testube05RefOriginalStateRef
+         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef
          
   } = useContext(ModelContext);
 
@@ -471,6 +471,26 @@ if (testube05Ref.current && !testube05RefOriginalStateRef.current) {
     parent: testube05Ref.current.parent,
   }
 }
+
+if (testube03Ref.current && !testube03RefOriginalStateRef.current) {
+    testube03RefOriginalStateRef.current = {
+    position: testube03Ref.current.position.clone(),
+    rotation:testube03Ref.current.rotation.clone(),
+    quaternion: testube03Ref.current.quaternion.clone(),
+    scale: testube03Ref.current.scale.clone(),
+    parent: testube03Ref.current.parent,
+  }
+}
+if (testube06Ref.current && !testube06RefOriginalStateRef.current) {
+    testube06RefOriginalStateRef.current = {
+    position: testube06Ref.current.position.clone(),
+    rotation:testube06Ref.current.rotation.clone(),
+    quaternion: testube06Ref.current.quaternion.clone(),
+    scale: testube06Ref.current.scale.clone(),
+    parent: testube06Ref.current.parent,
+  }
+}
+
 if (testube01Ref.current && !testube01RefOriginalStateRef.current) {
     testube01RefOriginalStateRef.current = {
     position: testube01Ref.current.position.clone(),

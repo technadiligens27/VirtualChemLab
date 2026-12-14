@@ -9,14 +9,20 @@ import SafetyScreen from "../../SafetyScreen/SafetyScreen.jsx";
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext.jsx";
 import HessGuidelines from "../../HessGuidelines/HessGuidelines.jsx";
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
+import HydrolysisResult from "./HydrolysisResult.jsx";
+import HydrolysisSummary from "./HydrolysisSummary/HydrolysisSummary.jsx";
+import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
+import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
 
 const HydrolysisLesson05 = ()=>{
 
-  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,setIsModelCentre,
-    setFillPipette,setIsReactionTimerRunning,setPipetteDroplet,setIsPlaceModelInBeaker,showEnthalyResultOne,setShowEnthalyResultOne} =
+  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,setIsModelCentre,showQuestionCardNo,
+    setFillPipette,setIsReactionTimerRunning,setPipetteDroplet,setIsPlaceModelInBeaker,showEnthalyResultOne,setSelectedLeftHand,
+    setShowEnthalyResultOne,setShowQuestionCardNo} =
      useContext(InteractionContext)
     
-  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep
+  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showSummary,
+        setShowSummary,showResult,setShowResult
 } = useContext(MainGuidelineContext);
 
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,
@@ -30,6 +36,7 @@ testube04Ref,testube05Ref,testube06Ref} = useContext(ModelContext)
       }
       if(lessonStep==99){
         setIsModelCentre(true)
+        setSelectedLeftHand(null)
       }
     },[lessonStep])
 
@@ -60,6 +67,12 @@ testube04Ref,testube05Ref,testube06Ref} = useContext(ModelContext)
     })
 
     }, [])
+
+    useEffect(()=>{
+        if(lessonStep===120){
+            setShowResult(true)
+        }
+    },[lessonStep])
         
 useEffect(() => {
   const makeModelAndChildrenVisible = (modelRef) => {
@@ -105,36 +118,38 @@ useEffect(() => {
         setLessonStep(96)
     },[])
 
-    useEffect(() => {
+useEffect(() => {
 
-    const model = testube01Ref?.current
+  const testubes = [
+    { ref: testube01Ref, hideStep: 102 },
+    { ref: testube02Ref, hideStep: 109 },
+    { ref: testube03Ref, hideStep: 116 },
+  ]
+
+  testubes.forEach(({ ref, hideStep }) => {
+
+    const model = ref?.current
+
     if (!model) return
+
     model.traverse((child) => {
 
-    const childName =child.name?.toLowerCase() || ""
+      const childName = child.name?.toLowerCase() || ""
 
-    if (childName.includes("bung")) {
-        child.visible = lessonStep !== 102
+      if (childName.includes("bung")) {
+
+        child.visible = lessonStep !== hideStep
+
         child.updateMatrixWorld(true)
-        }
+
+      }
+
     })
 
-    }, [lessonStep])
-    useEffect(() => {
+  })
 
-    const model = testube02Ref?.current
-    if (!model) return
-    model.traverse((child) => {
+}, [lessonStep])
 
-    const childName =child.name?.toLowerCase() || ""
-
-    if (childName.includes("bung")) {
-        child.visible = lessonStep !== 109
-        child.updateMatrixWorld(true)
-        }
-    })
-
-    }, [lessonStep])
 
     useEffect(() => {
         const testubeConfigs = [
@@ -255,10 +270,14 @@ useEffect(() => {
   })
 
 }, [])
+
+    const resetLesson = useResetLesson()
+
+
     return(
         <>
 
-        {lessonStep >=96 && <SulfamicGuidelines guidelineData={guidelineData[8]}/>}
+        {lessonStep >=96 && lessonStep<117 &&<SulfamicGuidelines guidelineData={guidelineData[8]}/>}
 
         {lessonStep === 96 && (
         <DialogBox
@@ -417,8 +436,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Observe the solution becoming <strong>Cloudy</strong>
-                as a <strong>Precipitate</strong> forms.
+                Keep The <strong>Bromobutane Test Tube</strong> back
+                on the <strong>Table</strong>.
             </>
             }
         />
@@ -439,8 +458,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Place the <strong>Test Tube</strong> held in your
-                <strong> Left Hand</strong> back on the table.
+             Click The<strong> Glass Beaker </strong>and Now Take The<strong> Chlorobutane Test Tube</strong>
+
             </>
             }
         />
@@ -450,8 +469,7 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Place the <strong>Test Tube</strong> held in your
-                <strong> Right Hand</strong> back on the table.
+              Click Again The<strong> Glass Beaker </strong>and Now Take The<strong> Third Silver Nitrate Test Tube</strong>
             </>
             }
         />
@@ -461,10 +479,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Click the <strong>Beaker</strong> and remove the
-                <strong> Bromobutane</strong> and
-                <strong> Silver Nitrate Test Tubes</strong> from the
-                water bath.
+                Press <strong>P</strong> to Enter
+                <strong> Pouring Mode</strong>.
             </>
             }
         />
@@ -474,8 +490,9 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Click the <strong>Bromobutane Test Tube</strong> and
-                select <strong>Remove Bung</strong>.
+                <strong>Scroll Down</strong> to pour the
+                <strong> Silver Nitrate</strong> into the
+                <strong> Chlorobutane Solution</strong>.
             </>
             }
         />
@@ -485,8 +502,7 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Press <strong>P</strong> to enter
-                <strong> Pouring Mode</strong>.
+                <strong>Observe</strong>
             </>
             }
         />
@@ -496,71 +512,178 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                <strong>Scroll Down</strong> to pour the
-                <strong> Bromobutane Solution</strong> into the
-                <strong> Silver Nitrate Solution</strong>.
+                Keep The <strong>Chlorobutane Test Tube</strong> back
+                on the <strong>Table</strong>.
             </>
             }
         />
         )}
 
-        {lessonStep === 119 && (
+        {lessonStep >118 && showResult && <HydrolysisResult/>}
+
+        {lessonStep >= 120 && (
         <DialogBox
             text={
             <>
-                Observe the solution becoming <strong>Cloudy</strong>
-                as a <strong>Precipitate</strong> forms.
+                <strong>Lesson Finished!!</strong>
             </>
             }
+            button1Text={!showSummary ? "Summary" : "Result"}
+            button2Text="End Lesson"
+
+            onbtnClick={() => {
+            if (!showSummary) {
+                setShowSummary(true)
+                setShowResult(false)
+            } else {
+                setShowSummary(false)
+                setShowResult(true)
+            }
+            }}
+
+            onbtn2Click={() => {
+            resetLesson()
+            }}
         />
         )}
 
-        {lessonStep === 120 && (
-        <DialogBox
-            text={
-            <>
-                Press <strong>P</strong> to exit
-                <strong> Pouring Mode</strong>.
-            </>
-            }
-        />
-        )}
+        {showSummary && <HydrolysisSummary onResult={()=>{setShowResult(true);setShowSummary(false)}} onQuestions={()=>{setShowQuestionCardNo(10.1);setShowSummary(false)}} onEndLesson={()=>{resetLesson()}}/>}
 
-        {lessonStep === 121 && (
-        <DialogBox
-            text={
-            <>
-                Place the <strong>Test Tube</strong> held in your
-                <strong> Left Hand</strong> back on the table.
-            </>
-            }
-        />
-        )}
+{showQuestionCardNo === 10.1 && (
+  <QuestionCard
+    questionSetTitle="Question Set — Hydrolysis of Halogenoalkanes"
+    questionNumber={1}
+    question="Which halogenoalkane produced a precipitate in the shortest time?"
+    answers={[
+      {
+        id: "A",
+        text: "1-Chlorobutane",
+      },
+      {
+        id: "B",
+        text: "1-Bromobutane",
+      },
+      {
+        id: "C",
+        text: "1-Iodobutane",
+      },
+      {
+        id: "D",
+        text: "All reacted at the same rate",
+      },
+    ]}
+    correctAnswer="C"
+    hintText="Think about which test tube became cloudy first."
+    correctMessage="Correct! 1-Iodobutane hydrolysed the fastest."
+    incorrectMessage="Incorrect. 1-Iodobutane produced a precipitate in the shortest time."
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+    onContinue={() => {setShowQuestionCardNo(10.2)}}
+    onExit={() => {setShowQuestionCardNo(null);setLessonStep(121)}}
+  />
+)}
 
-        {lessonStep === 122 && (
-        <DialogBox
-            text={
-            <>
-                Place the <strong>Test Tube</strong> held in your
-                <strong> Right Hand</strong> back on the table.
-            </>
-            }
-        />
-        )}
+{showQuestionCardNo === 10.2 && (
+  <QuestionCard
+    questionSetTitle="Question Set — Hydrolysis of Halogenoalkanes"
+    questionNumber={2}
+    question="What colour precipitate was formed during the hydrolysis of bromobutane?"
+    answers={[
+      {
+        id: "A",
+        text: "White",
+      },
+      {
+        id: "B",
+        text: "Cream",
+      },
+      {
+        id: "C",
+        text: "Yellow",
+      },
+      {
+        id: "D",
+        text: "Blue",
+      },
+    ]}
+    correctAnswer="B"
+    hintText="Think about the colour of silver bromide."
+    correctMessage="Correct! Silver bromide (AgBr) forms a cream-coloured precipitate."
+    incorrectMessage="Incorrect. Bromobutane releases bromide ions, which react with silver ions to form a cream precipitate."
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+    onContinue={() => {setShowQuestionCardNo(10.3)}}
+    onExit={() => {setShowQuestionCardNo(null);setLessonStep(121)}}
+  />
+)}
 
-        {lessonStep === 123 && (
-        <DialogBox
-            text={
-            <>
-                Click the <strong>Beaker</strong> and remove the
-                <strong> Chlorobutane</strong> and
-                <strong> Silver Nitrate Test Tubes</strong> from the
-                water bath.
-            </>
-            }
-        />
-        )}
+{showQuestionCardNo === 10.3 && (
+  <QuestionCard
+    questionSetTitle="Question Set — Hydrolysis of Halogenoalkanes"
+    questionNumber={3}
+    question="Why does 1-iodobutane hydrolyse faster than 1-chlorobutane?"
+    answers={[
+      {
+        id: "A",
+        text: "The carbon–iodine bond is weaker than the carbon–chlorine bond",
+      },
+      {
+        id: "B",
+        text: "The carbon–iodine bond is stronger than the carbon–chlorine bond",
+      },
+      {
+        id: "C",
+        text: "Iodobutane contains more carbon atoms",
+      },
+      {
+        id: "D",
+        text: "Chlorobutane does not undergo hydrolysis",
+      },
+    ]}
+    correctAnswer="A"
+    hintText="Consider the energy required to break the carbon–halogen bond."
+    correctMessage="Correct! The weaker carbon–iodine bond requires less energy to break."
+    incorrectMessage="Incorrect. The carbon–iodine bond has a lower bond enthalpy than the carbon–chlorine bond."
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+    onContinue={() => {setShowQuestionCardNo(10.4)}}
+    onExit={() => {setShowQuestionCardNo(null);setLessonStep(121)}}
+  />
+)}
 
+{showQuestionCardNo === 10.4 && (
+  <QuestionCard
+    questionSetTitle="Question Set — Hydrolysis of Halogenoalkanes"
+    questionNumber={4}
+    question="Why were all the reactant solutions heated to the same temperature before mixing?"
+    answers={[
+      {
+        id: "A",
+        text: "To change the colour of silver nitrate",
+      },
+      {
+        id: "B",
+        text: "To evaporate all the ethanol",
+      },
+      {
+        id: "C",
+        text: "To prevent the formation of precipitates",
+      },
+      {
+        id: "D",
+        text: "To ensure a fair comparison of the reaction rates",
+      },
+    ]}
+    correctAnswer="D"
+    hintText="Temperature affects the rate of a chemical reaction."
+    correctMessage="Correct! Keeping the temperature constant ensures that temperature differences do not affect the comparison."
+    incorrectMessage="Incorrect. Temperature must be controlled because it affects the rate of hydrolysis."
+    submitButtonText="Submit Answer"
+    continueButtonText="Finish Questions"
+    onContinue={() => {setShowQuestionCardNo(null);setLessonStep(120)}}
+    onExit={() => {setShowQuestionCardNo(null)}}
+  />
+)}            
 
         </>
     )

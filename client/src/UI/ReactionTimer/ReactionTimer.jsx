@@ -150,7 +150,7 @@ const ReactionTimer = ({
     // ========================================
 
     const newSpeed =
-      timerSpeedRef.current >= 8
+      timerSpeedRef.current >= 32
         ? 1
         : timerSpeedRef.current * 2
 

@@ -804,10 +804,10 @@ useEffect(()=>{
       }
 
       {selectedLesson === 10.5 &&
-        [102, 109].includes(lessonStep) && (
+        [102, 109,116].includes(lessonStep) && (
           <PouringMode02
-            pourModelRef={lessonStep === 102 ? testube04Ref : testube05Ref}
-            receiveModelRef={lessonStep === 102 ? testube01Ref : testube02Ref}
+            pourModelRef={lessonStep === 102 ? testube04Ref : lessonStep===116 ? testube06Ref : testube05Ref}
+            receiveModelRef={lessonStep === 102 ?  testube01Ref : lessonStep===116 ? testube03Ref : testube02Ref}
             hand="right"
             pourModelXOffset={2.2}
             pourModelYOffset={-0.8}
@@ -846,7 +846,7 @@ useEffect(()=>{
           powderGrowthDuration={0.8}
 
           powderAppearanceStartPercentage={100}
-          powderAppearanceDuration={5}
+          powderAppearanceDuration={0}
 
           powderfallDistance={0.15}
           powderFallSpeed={0.025}
@@ -863,7 +863,46 @@ useEffect(()=>{
         />
     )}
 
+{selectedLesson === 10.5 &&
+  lessonStep >= 117 && (
+    <IodobutaneHydolysisReaction
+      modelRef={testube03Ref}
+      modelYRotation={-1}
 
+      totalTime={594}
+      finalLiquidColor="#FFFFFF"
+      finalLiquidOpacity={0.4}
+
+      liquidColorStartPercentage={90}
+      liquidColorTransitionTime={5}
+
+      powderMeshName="bubble-chlorobutane"
+      powderPercentage={100}
+      powderScale={1}
+
+      powderMinScale={0.5}
+      powderMaxScale={1.2}
+
+      powderGrowthEnabled={true}
+      powderGrowthDuration={0.8}
+
+      powderAppearanceStartPercentage={100}
+      powderAppearanceDuration={0}
+
+      powderfallDistance={0.15}
+      powderFallSpeed={0.025}
+
+      powderXrange={0.05}
+      powderYrange={0.4}
+      powderZrange={0.1}
+
+      powderFloatEnabled={true}
+      powderFloatSpeed={1}
+      powderFloatX={0.015}
+      powderFloatY={0.055}
+      powderFloatZ={0.055}
+    />
+)}
 
       {[15,15.2].includes(selectedLesson) && isModelInHeatingMat && <PlaceModelInHeatingMat modelRef={bunsenBurnerRef}/>}
 

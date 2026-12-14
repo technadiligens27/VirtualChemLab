@@ -674,15 +674,15 @@ useFrame((_, delta) => {
     <>
 
       {selectedLesson === 10.5 &&
-        [102, 109].includes(lessonStep) &&
-        selectedLeftHand?.name === (lessonStep === 102 ? "main-testube-01" : "main-testube-02") &&
-        selectedRightHand?.name === (lessonStep === 102 ? "main-testube-04" : "main-testube-05") && (
+        [102, 109,116].includes(lessonStep) &&
+        selectedLeftHand?.name === (lessonStep === 102 ? "main-testube-01" : lessonStep === 116 ? "main-testube-03" :"main-testube-02") &&
+        selectedRightHand?.name === (lessonStep === 102 ? "main-testube-04" :lessonStep === 116 ? "main-testube-06"  : "main-testube-05") && (
           <PourFromModel
             isPouring={isPouring}
-            modelRef={lessonStep === 102 ? testube04Ref : testube05Ref}
-            otherModelRef={lessonStep === 102 ? testube01Ref : testube02Ref}
+            modelRef={lessonStep === 102 ?  testube04Ref :lessonStep === 116? testube06Ref  : testube05Ref}
+            otherModelRef={lessonStep === 102 ? testube01Ref :lessonStep === 116? testube03Ref :  testube02Ref}
             modelLiquidEndScale={0}
-            otherLiquidEndScale={lessonStep === 102 ? 25 : 103}
+            otherLiquidEndScale={lessonStep === 102 ? 25 : lessonStep === 116 ? 103 : 103}
             otherLiquidColor="#ffffff"
             speed={35}
             pourScale={10}

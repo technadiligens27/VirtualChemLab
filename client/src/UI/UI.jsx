@@ -71,6 +71,8 @@ import HydrolysisLesson02 from "./AllLessons/HydrolysisLesson/HydrolysisLesson02
 import HydrolysisLesson03 from "./AllLessons/HydrolysisLesson/HydrolysisLesson03"
 import HydrolysisLesson04 from "./AllLessons/HydrolysisLesson/HydrolysisLesson04"
 import HydrolysisLesson05 from "./AllLessons/HydrolysisLesson/HydrolysisLesson05"
+import HydrolysisResult from "./AllLessons/HydrolysisLesson/HydrolysisResult"
+import HydrolysisSummary from "./AllLessons/HydrolysisLesson/HydrolysisSummary/HydrolysisSummary"
 
 const mainContent = [
   {
@@ -1024,6 +1026,10 @@ useEffect(() => {
       {selectedLesson==10.5 && [110].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={81} 
       onClose={()=>{setLessonStep(111)}} speedUpBoolean={true}/>}
 
+      {selectedLesson==10.5 && [117].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={594} 
+      onClose={()=>{setLessonStep(118)}} speedUpBoolean={true}/>}
+
+
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
 
       {isTouchDevice && showMobilePourButton && !mobilePour && (
@@ -1138,6 +1144,7 @@ useEffect(() => {
       {/* {<FeedbackForm/>}  */}
       {/* <Loader01/> */}
       {showError && <ErrorBox />}
+        {/* <HydrolysisSummary/>  */}
 
     </>
   )

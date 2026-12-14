@@ -1,0 +1,1217 @@
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.hydrolysis-result-overlay {
+  --hydrolysis-border: clamp(5px, 1.1cqh, 9px);
+  --hydrolysis-label-height: clamp(36px, 8.5cqh, 68px);
+  --hydrolysis-side-width: clamp(35px, 7.5cqh, 62px);
+  --hydrolysis-side-height: clamp(75px, 18cqh, 140px);
+  --hydrolysis-padding: clamp(8px, 2cqh, 20px);
+
+  position: fixed;
+  inset: 0;
+
+  z-index: 99999;
+
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    var(--hydrolysis-padding)
+    calc(var(--hydrolysis-side-width) + var(--hydrolysis-padding))
+    var(--hydrolysis-padding)
+    var(--hydrolysis-padding);
+
+  box-sizing: border-box;
+
+  font-family: "Nunito", sans-serif;
+
+  transition:
+    background-color 0.4s ease,
+    backdrop-filter 0.4s ease;
+}
+
+
+.hydrolysis-result-overlay-open {
+  background-color: rgba(31, 20, 50, 0.25);
+
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+
+.hydrolysis-result-overlay-closed {
+  background-color: transparent;
+
+  backdrop-filter: blur(0);
+  -webkit-backdrop-filter: blur(0);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   WRAPPER
+   ========================================================= */
+
+.hydrolysis-result-wrapper {
+  position: relative;
+
+  width: min(48cqw, 760px);
+
+  height: auto;
+
+  max-height: 100%;
+  max-width: 100%;
+
+  min-height: 0;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding: clamp(4px, 1cqh, 8px);
+
+  border: var(--hydrolysis-border) solid #ffc94d;
+
+  border-radius: clamp(12px, 2.7cqh, 22px);
+
+  background-color: #fffaf3;
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   INNER CONTENT
+   ========================================================= */
+
+.hydrolysis-result-inner {
+  width: 100%;
+
+  flex: 1 1 auto;
+
+  min-height: 0;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  padding:
+    clamp(8px, 2cqh, 18px)
+    clamp(12px, 2.5cqw, 35px)
+    clamp(10px, 3.5cqh, 30px);
+
+  margin-top:
+    calc(
+      var(--hydrolysis-label-height) -
+      var(--hydrolysis-border)
+    );
+
+  border-radius: clamp(8px, 1.8cqh, 15px);
+
+  background-color: #ffffff;
+
+  box-sizing: border-box;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+
+  scrollbar-width: thin;
+  scrollbar-color: #c9b7f5 transparent;
+
+  touch-action: pan-y;
+}
+
+
+/* =========================================================
+   TOP LABEL
+   ========================================================= */
+
+.hydrolysis-result-label {
+  position: absolute;
+
+  top: calc(-1 * var(--hydrolysis-border));
+  left: 50%;
+
+  z-index: 2;
+
+  width: min(340px, 75%);
+
+  height: var(--hydrolysis-label-height);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius:
+    0
+    0
+    clamp(15px, 4cqh, 32px)
+    clamp(15px, 4cqh, 32px);
+
+  background: linear-gradient(
+    135deg,
+    #ffd35f,
+    #ffc447
+  );
+
+  transform: translateX(-50%);
+}
+
+
+.hydrolysis-result-label h1 {
+  margin: 0;
+
+  padding-inline: 8px;
+
+  color: #2f2386;
+
+  font-size: clamp(15px, 3.5cqh, 28px);
+
+  font-weight: 900;
+
+  text-align: center;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   HEADING
+   ========================================================= */
+
+.hydrolysis-result-heading {
+  flex-shrink: 0;
+
+  margin-bottom: clamp(7px, 1.8cqh, 15px);
+}
+
+
+.hydrolysis-result-heading h1 {
+  margin: 0;
+
+  color: #31247f;
+
+  font-size: clamp(16px, 3.3cqh, 27px);
+
+  font-weight: 900;
+
+  line-height: 1.25;
+
+  overflow-wrap: anywhere;
+}
+
+
+.hydrolysis-result-heading p {
+  margin: 4px 0 0;
+
+  color: #7a718d;
+
+  font-size: clamp(11px, 1.8cqh, 15px);
+
+  font-weight: 700;
+
+  line-height: 1.4;
+}
+
+
+/* =========================================================
+   REACTION RESULT CARD
+   ========================================================= */
+
+.hydrolysis-result-card {
+  width: 100%;
+
+  flex-shrink: 0;
+
+  padding:
+    clamp(8px, 2.2cqh, 18px)
+    clamp(10px, 1.8cqw, 24px);
+
+  border: 2px solid #d4c2ff;
+
+  border-radius: clamp(10px, 2.7cqh, 22px);
+
+  background: linear-gradient(
+    135deg,
+    #f1ecff,
+    #fbf9ff
+  );
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CARD TITLE
+   ========================================================= */
+
+.hydrolysis-result-card-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(6px, 1.6cqh, 13px);
+
+  margin-bottom: clamp(6px, 1.7cqh, 14px);
+}
+
+
+.hydrolysis-result-card-title h2 {
+  margin: 0;
+
+  color: #33237e;
+
+  font-size: clamp(14px, 2.6cqh, 21px);
+
+  font-weight: 900;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   CARD ICON
+   ========================================================= */
+
+.hydrolysis-result-icon,
+.hydrolysis-result-info-icon {
+  width: clamp(24px, 5.2cqh, 42px);
+
+  height: clamp(24px, 5.2cqh, 42px);
+
+  flex-shrink: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: linear-gradient(
+    135deg,
+    #9167ff,
+    #6f4ce8
+  );
+
+  color: #ffffff;
+
+  font-size: clamp(12px, 2.5cqh, 20px);
+
+  font-weight: 900;
+}
+
+
+.hydrolysis-result-info-icon {
+  font-family: serif;
+}
+
+
+/* =========================================================
+   REACTION ROW
+   ========================================================= */
+
+.hydrolysis-result-reaction-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(7px, 1.8cqh, 15px);
+
+  min-height: clamp(38px, 8.5cqh, 70px);
+
+  padding:
+    clamp(5px, 1.2cqh, 10px)
+    clamp(4px, 1cqw, 10px);
+
+  box-sizing: border-box;
+}
+
+
+.hydrolysis-result-reaction-row +
+.hydrolysis-result-reaction-row {
+  border-top: 1px solid #ddd1fa;
+}
+
+
+/* =========================================================
+   PRECIPITATE COLOUR
+   ========================================================= */
+
+.hydrolysis-result-color {
+  width: clamp(24px, 5.5cqh, 44px);
+
+  height: clamp(24px, 5.5cqh, 44px);
+
+  flex-shrink: 0;
+
+  border: 2px solid rgba(58, 45, 100, 0.15);
+
+  border-radius: 50%;
+
+  box-sizing: border-box;
+
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.6);
+}
+
+
+/* =========================================================
+   CHEMICAL INFORMATION
+   ========================================================= */
+
+.hydrolysis-result-chemical {
+  flex: 1;
+
+  min-width: 0;
+}
+
+
+.hydrolysis-result-chemical h3 {
+  margin: 0;
+
+  color: #38248e;
+
+  font-size: clamp(13px, 2.4cqh, 19px);
+
+  font-weight: 900;
+
+  overflow-wrap: anywhere;
+}
+
+
+.hydrolysis-result-chemical p {
+  margin: 3px 0 0;
+
+  color: #7a718d;
+
+  font-size: clamp(10px, 1.7cqh, 14px);
+
+  font-weight: 700;
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   REACTION TIME
+   ========================================================= */
+
+.hydrolysis-result-time {
+  flex-shrink: 0;
+
+  min-width: 0;
+
+  text-align: right;
+}
+
+
+.hydrolysis-result-time strong {
+  color: #38248e;
+
+  font-size: clamp(15px, 3.2cqh, 26px);
+
+  font-weight: 900;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   RELATIVE RATE CARD
+   ========================================================= */
+
+.hydrolysis-result-rate-card {
+  width: 100%;
+
+  flex-shrink: 0;
+
+  margin-top: clamp(7px, 1.8cqh, 15px);
+
+  padding:
+    clamp(8px, 2.1cqh, 17px)
+    clamp(10px, 1.7cqw, 22px);
+
+  border: 2px solid #ddd1fa;
+
+  border-radius: clamp(10px, 2.5cqh, 20px);
+
+  background: linear-gradient(
+    135deg,
+    #fbfaff,
+    #f4f0ff
+  );
+
+  box-sizing: border-box;
+}
+
+
+.hydrolysis-result-formula {
+  margin: 0 0 8px;
+
+  color: #7a718d;
+
+  font-size: clamp(10px, 1.7cqh, 14px);
+
+  font-weight: 700;
+}
+
+
+.hydrolysis-result-rate-row {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  min-height: clamp(24px, 4.7cqh, 38px);
+
+  padding: 4px 2px;
+
+  box-sizing: border-box;
+}
+
+
+.hydrolysis-result-rate-row +
+.hydrolysis-result-rate-row {
+  border-top: 1px solid #e4dbf7;
+}
+
+
+.hydrolysis-result-rate-row span {
+  color: #637084;
+
+  font-size: clamp(12px, 2cqh, 16px);
+
+  font-weight: 700;
+}
+
+
+.hydrolysis-result-rate-row strong {
+  color: #38248e;
+
+  font-size: clamp(13px, 2.2cqh, 18px);
+
+  font-weight: 900;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   REACTIVITY ORDER
+   ========================================================= */
+
+.hydrolysis-result-order-card {
+  width: 100%;
+
+  flex-shrink: 0;
+
+  margin-top: clamp(7px, 1.8cqh, 15px);
+
+  padding:
+    clamp(8px, 2cqh, 16px)
+    clamp(10px, 2cqw, 20px);
+
+  border: 2px solid #d4c2ff;
+
+  border-radius: clamp(10px, 2.5cqh, 20px);
+
+  background-color: #f2edff;
+
+  text-align: center;
+
+  box-sizing: border-box;
+}
+
+
+.hydrolysis-result-order-card p {
+  margin: 0 0 5px;
+
+  color: #62538a;
+
+  font-size: clamp(11px, 1.8cqh, 15px);
+
+  font-weight: 800;
+}
+
+
+.hydrolysis-result-order-card h3 {
+  margin: 0;
+
+  color: #38248e;
+
+  font-size: clamp(13px, 2.4cqh, 20px);
+
+  font-weight: 900;
+
+  line-height: 1.5;
+
+  overflow-wrap: anywhere;
+}
+
+
+.hydrolysis-result-order-card span {
+  display: block;
+
+  margin-top: 4px;
+
+  color: #7a718d;
+
+  font-size: clamp(10px, 1.6cqh, 13px);
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   EXPERIMENTAL DATA CARD
+   ========================================================= */
+
+.hydrolysis-result-data-card {
+  width: 100%;
+
+  flex-shrink: 0;
+
+  margin-top: clamp(7px, 1.8cqh, 15px);
+
+  padding:
+    clamp(8px, 2.1cqh, 17px)
+    clamp(10px, 1.7cqw, 22px);
+
+  border: 2px solid #ddd1fa;
+
+  border-radius: clamp(10px, 2.5cqh, 20px);
+
+  background: linear-gradient(
+    135deg,
+    #fbfaff,
+    #f4f0ff
+  );
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   EXPERIMENTAL DATA GRID
+   ========================================================= */
+
+.hydrolysis-result-data-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: clamp(5px, 1.2cqh, 10px);
+}
+
+
+.hydrolysis-result-data-item {
+  min-width: 0;
+
+  padding:
+    clamp(5px, 1.5cqh, 12px)
+    clamp(7px, 1.8cqh, 15px);
+
+  border-radius: clamp(7px, 1.6cqh, 13px);
+
+  background-color: rgba(255, 255, 255, 0.75);
+
+  box-sizing: border-box;
+}
+
+
+.hydrolysis-result-data-item p {
+  margin: 0 0 3px;
+
+  color: #788398;
+
+  font-size: clamp(10px, 1.6cqh, 13px);
+
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+}
+
+
+.hydrolysis-result-data-item strong {
+  color: #37228f;
+
+  font-size: clamp(12px, 2.1cqh, 17px);
+
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   CONTINUE BUTTON
+   ========================================================= */
+
+.hydrolysis-result-button {
+  flex-shrink: 0;
+
+  width: min(
+    clamp(110px, 18cqw, 210px),
+    100%
+  );
+
+  min-height: clamp(34px, 6.5cqh, 52px);
+
+  margin-top: clamp(8px, 2.2cqh, 18px);
+
+  padding: 5px 12px;
+
+  border: none;
+
+  border-radius: clamp(10px, 2.5cqh, 20px);
+
+  background: linear-gradient(
+    135deg,
+    #432098,
+    #33207e
+  );
+
+  color: #ffffff;
+
+  font-family: inherit;
+
+  font-size: clamp(13px, 2.2cqh, 18px);
+
+  font-weight: 900;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+
+.hydrolysis-result-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 20px rgba(57, 32, 137, 0.24);
+}
+
+
+.hydrolysis-result-button:active {
+  transform: translateY(0);
+}
+
+
+.hydrolysis-result-button:disabled,
+.hydrolysis-result-side-container:disabled {
+  cursor: default;
+
+  opacity: 0.7;
+}
+
+
+/* =========================================================
+   SIDE TOGGLE BUTTON
+   ========================================================= */
+
+.hydrolysis-result-side-container {
+  position: absolute;
+
+  top: 50%;
+
+  right: calc(-1 * var(--hydrolysis-side-width));
+
+  z-index: 5;
+
+  width: var(--hydrolysis-side-width);
+
+  height: var(--hydrolysis-side-height);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 0;
+
+  border: none;
+
+  border-radius:
+    0
+    clamp(12px, 3cqh, 24px)
+    clamp(12px, 3cqh, 24px)
+    0;
+
+  background: linear-gradient(
+    135deg,
+    #ffd35f,
+    #ffc447
+  );
+
+  cursor: pointer;
+
+  transform: translateY(-50%);
+}
+
+
+.hydrolysis-result-side-container img {
+  width: clamp(19px, 4.2cqh, 34px);
+
+  height: clamp(19px, 4.2cqh, 34px);
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+
+.hydrolysis-result-overlay-closed
+.hydrolysis-result-side-container {
+  pointer-events: auto;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+.hydrolysis-result-inner::-webkit-scrollbar {
+  width: 5px;
+}
+
+
+.hydrolysis-result-inner::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+.hydrolysis-result-inner::-webkit-scrollbar-thumb {
+  background-color: #c9b7f5;
+
+  border-radius: 10px;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
+
+@container lab (max-width: 1050px) {
+
+  .hydrolysis-result-wrapper {
+    width: min(78cqw, 720px);
+  }
+
+  .hydrolysis-result-inner {
+    padding-inline: clamp(12px, 2.2cqw, 22px);
+  }
+
+}
+
+
+/* =========================================================
+   SMALL TABLET
+   ========================================================= */
+
+@container lab (max-width: 850px) {
+
+  .hydrolysis-result-wrapper {
+    width: min(84cqw, 680px);
+  }
+
+  .hydrolysis-result-inner {
+    padding-inline: clamp(10px, 2.3cqw, 20px);
+  }
+
+}
+
+
+/* =========================================================
+   SHORT LANDSCAPE
+   ========================================================= */
+
+@container lab (max-height: 650px) {
+
+  .hydrolysis-result-overlay {
+    --hydrolysis-padding: 10px;
+
+    --hydrolysis-label-height:
+      clamp(34px, 9cqh, 52px);
+  }
+
+  .hydrolysis-result-wrapper {
+    width: min(65cqw, 650px);
+
+    max-height: 100%;
+  }
+
+  .hydrolysis-result-inner {
+    padding:
+      8px
+      clamp(12px, 2cqw, 22px)
+      12px;
+  }
+
+  .hydrolysis-result-heading {
+    margin-bottom: 8px;
+  }
+
+  .hydrolysis-result-card,
+  .hydrolysis-result-rate-card,
+  .hydrolysis-result-data-card {
+    padding: 8px 12px;
+  }
+
+  .hydrolysis-result-card-title {
+    margin-bottom: 6px;
+  }
+
+  .hydrolysis-result-reaction-row {
+    min-height: 38px;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE
+   ROTATED PORTRAIT LAB
+   ========================================================= */
+
+@container lab (max-height: 480px) {
+
+  .hydrolysis-result-overlay {
+    --hydrolysis-border: 5px;
+
+    --hydrolysis-padding: 6px;
+
+    --hydrolysis-label-height:
+      clamp(30px, 9cqh, 40px);
+
+    --hydrolysis-side-width:
+      clamp(32px, 9cqh, 43px);
+
+    --hydrolysis-side-height:
+      clamp(65px, 23cqh, 95px);
+  }
+
+
+  .hydrolysis-result-wrapper {
+    width: min(75cqw, 620px);
+
+    height: auto;
+
+    max-height: 100%;
+
+    padding: 4px;
+
+    border-radius: 12px;
+  }
+
+
+  .hydrolysis-result-inner {
+    min-height: 0;
+
+    padding: 7px 12px 9px;
+
+    border-radius: 8px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+  }
+
+
+  .hydrolysis-result-label {
+    width: min(240px, 75%);
+
+    border-radius: 0 0 16px 16px;
+  }
+
+
+  .hydrolysis-result-label h1 {
+    font-size: clamp(14px, 4.2cqh, 19px);
+  }
+
+
+  .hydrolysis-result-heading {
+    margin-bottom: 6px;
+  }
+
+
+  .hydrolysis-result-heading h1 {
+    font-size: clamp(15px, 4.1cqh, 20px);
+  }
+
+
+  .hydrolysis-result-heading p {
+    font-size: clamp(11px, 2.8cqh, 13px);
+  }
+
+
+  .hydrolysis-result-card,
+  .hydrolysis-result-rate-card,
+  .hydrolysis-result-data-card {
+    padding: 7px 12px;
+
+    border-radius: 12px;
+  }
+
+
+  .hydrolysis-result-card-title {
+    gap: 7px;
+
+    margin-bottom: 4px;
+  }
+
+
+  .hydrolysis-result-card-title h2 {
+    font-size: clamp(13px, 3.6cqh, 17px);
+  }
+
+
+  .hydrolysis-result-icon,
+  .hydrolysis-result-info-icon {
+    width: 25px;
+
+    height: 25px;
+
+    font-size: 13px;
+  }
+
+
+  .hydrolysis-result-reaction-row {
+    min-height: 38px;
+
+    padding: 5px 3px;
+
+    gap: 8px;
+  }
+
+
+  .hydrolysis-result-color {
+    width: 26px;
+
+    height: 26px;
+  }
+
+
+  .hydrolysis-result-chemical h3 {
+    font-size: clamp(12px, 3.5cqh, 15px);
+  }
+
+
+  .hydrolysis-result-chemical p {
+    font-size: clamp(10px, 2.8cqh, 12px);
+  }
+
+
+  .hydrolysis-result-time strong {
+    font-size: clamp(15px, 4.3cqh, 20px);
+  }
+
+
+  .hydrolysis-result-rate-card,
+  .hydrolysis-result-order-card,
+  .hydrolysis-result-data-card {
+    margin-top: 7px;
+  }
+
+
+  .hydrolysis-result-rate-row {
+    min-height: 24px;
+
+    padding: 3px 2px;
+  }
+
+
+  .hydrolysis-result-rate-row span {
+    font-size: 12px;
+  }
+
+
+  .hydrolysis-result-rate-row strong {
+    font-size: 13px;
+  }
+
+
+  .hydrolysis-result-order-card {
+    padding: 7px 10px;
+  }
+
+
+  .hydrolysis-result-order-card h3 {
+    font-size: 14px;
+  }
+
+
+  .hydrolysis-result-data-grid {
+    gap: 5px;
+  }
+
+
+  .hydrolysis-result-data-item {
+    padding: 5px 8px;
+  }
+
+
+  .hydrolysis-result-data-item p {
+    font-size: 11px;
+  }
+
+
+  .hydrolysis-result-data-item strong {
+    font-size: 13px;
+  }
+
+
+  .hydrolysis-result-button {
+    width: min(150px, 100%);
+
+    min-height: 34px;
+
+    margin-top: 8px;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+  }
+
+
+  .hydrolysis-result-side-container {
+    border-radius: 0 14px 14px 0;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SHORT MOBILE LANDSCAPE
+   ========================================================= */
+
+@container lab (max-height: 360px) {
+
+  .hydrolysis-result-overlay {
+    --hydrolysis-padding: 4px;
+
+    --hydrolysis-border: 4px;
+
+    --hydrolysis-label-height: 29px;
+
+    --hydrolysis-side-width: 32px;
+
+    --hydrolysis-side-height: 65px;
+  }
+
+
+  .hydrolysis-result-wrapper {
+    width: min(80cqw, 600px);
+  }
+
+
+  .hydrolysis-result-inner {
+    padding: 5px 10px 7px;
+  }
+
+
+  .hydrolysis-result-label h1 {
+    font-size: 14px;
+  }
+
+
+  .hydrolysis-result-heading h1 {
+    font-size: 15px;
+  }
+
+
+  .hydrolysis-result-heading p {
+    font-size: 11px;
+  }
+
+
+  .hydrolysis-result-card-title {
+    margin-bottom: 3px;
+  }
+
+
+  .hydrolysis-result-reaction-row {
+    min-height: 34px;
+  }
+
+
+  .hydrolysis-result-button {
+    min-height: 32px;
+
+    margin-top: 6px;
+  }
+
+}
+
+
+/* =========================================================
+   NARROW WIDTH
+   ========================================================= */
+
+@container lab (max-width: 600px) {
+
+  .hydrolysis-result-wrapper {
+    width: 100%;
+  }
+
+
+  .hydrolysis-result-inner {
+    padding-inline: 10px;
+  }
+
+
+  .hydrolysis-result-button {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   VERY NARROW WIDTH
+   ========================================================= */
+
+@container lab (max-width: 380px) {
+
+  .hydrolysis-result-data-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .hydrolysis-result-heading h1 {
+    font-size: 16px;
+  }
+
+
+  .hydrolysis-result-reaction-row {
+    gap: 5px;
+  }
+
+
+  .hydrolysis-result-color {
+    width: 20px;
+
+    height: 20px;
+  }
+
+}
