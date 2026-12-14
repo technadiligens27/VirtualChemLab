@@ -120,7 +120,21 @@ useEffect(() => {
     })
 
     }, [lessonStep])
+    useEffect(() => {
 
+    const model = testube02Ref?.current
+    if (!model) return
+    model.traverse((child) => {
+
+    const childName =child.name?.toLowerCase() || ""
+
+    if (childName.includes("bung")) {
+        child.visible = lessonStep !== 109
+        child.updateMatrixWorld(true)
+        }
+    })
+
+    }, [lessonStep])
 
     useEffect(() => {
         const testubeConfigs = [
@@ -314,8 +328,8 @@ useEffect(() => {
             text={
             <>
                 <strong>Scroll Down</strong> to pour the
-                <strong> Iodobutane Solution</strong> into the
-                <strong> Silver Nitrate Solution</strong>.
+                <strong>Silver Nitrate</strong> into the
+                <strong> Iodobutane Solution </strong>.
             </>
             }
         />
@@ -335,31 +349,21 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Pick up the <strong>Last Remaining Test Tube</strong> with
-                your <strong>Right Hand</strong>.
+                Keep The <strong>Iodobutane Test Tube</strong> back
+                on the <strong>Table</strong>.
             </>
             }
         />
         )}
 
-        {lessonStep === 105 && (
-        <DialogBox
-            text={
-            <>
-                Click the <strong>Held Test Tube</strong> and select
-                <strong> Place in Beaker</strong>.
-            </>
-            }
-        />
-        )}
 
         {lessonStep === 106 && (
         <DialogBox
-            text={
-            <>
-                Place the <strong>Beaker</strong> back on the table.
-            </>
-            }
+                text={
+                <>
+                 Now Click The<strong> Glass Beaker </strong>and Take The <strong>Bromobutane Test Tube</strong>
+                </>
+                }
         />
         )}
 
@@ -367,10 +371,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Click the <strong>Beaker</strong> and remove the
-                <strong> Iodobutane</strong> and
-                <strong> Silver Nitrate Test Tubes</strong> from the
-                water bath.
+             Click Again The<strong> Glass Beaker </strong>and Now Take a<strong> Second Silver Nitrate Test Tube</strong>
+
             </>
             }
         />
@@ -380,8 +382,8 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Click the <strong>Iodobutane Test Tube</strong> and
-                select <strong>Remove Bung</strong>.
+                Press <strong>P</strong> to enter
+                <strong> Pouring Mode</strong>.
             </>
             }
         />
@@ -391,8 +393,9 @@ useEffect(() => {
         <DialogBox
             text={
             <>
-                Press <strong>P</strong> to enter
-                <strong> Pouring Mode</strong>.
+                <strong>Scroll Down</strong> to pour the
+                <strong> Silver Nitrate</strong> into the
+                <strong> Bromobutane Solution</strong>.
             </>
             }
         />

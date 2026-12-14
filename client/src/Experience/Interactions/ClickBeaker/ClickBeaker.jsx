@@ -56,7 +56,7 @@ const ClickObject = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,setIsAddFunnelToMode,isAddFunnelToMode,
     setIsPlaceInMantle,setIsAddDistillationHead,isAddWarmWater,setIsAddWarmWater,isPlaceModelInBeaker,setIsPlaceModelInBeaker,
     isModelInHeatingMat,setIsModelInHeatingMat,setIsDipMode,setShowBunsenFlame,setIsAirHoleOpen,selectedObjectName,setSelectedObjectName,
-    setIsInsertTubesInBeaker
+    setIsInsertTubesInBeaker,testube05RefOriginalStateRef
   } = useContext(InteractionContext)
 
   const {
@@ -96,7 +96,7 @@ const ClickObject = () => {
     boilingTube01Ref,graduatedCylinder100Ref,graduatedBeakerRef,conicalBungRef,graduatedPipetteRef,
     conicalBeakerRef02,seperatingFunnelRef,separatingFunnelBungRef,heatingMantleRef,condensorRef,waterOutTubeRef,waterInTubeRef,
     heatingMatRef,bunsenBurnerRef,gasTubeRef,nichromeWireRef,powderContainer,testube01RefOriginalStateRef,
-    testube04RefOriginalStateRef
+    testube04RefOriginalStateRef,testube02OriginalStateRef
   } = useContext(ModelContext)
 
   const { lessonStep,setSelectedLesson,setShowErrorMsgNo, isMainGuideline,selectedLesson,isTutorialMode,setLessonStep,safetyStep} =
@@ -934,7 +934,7 @@ const ClickObject = () => {
   // =====================================================
 
   if ([10,10.2,10.3,10.4,10.5].includes(selectedLesson)) {
-    if (![8,9,14,17,18,25,32,39,40,47,52,79,95].includes(lessonStep)) {
+    if (![8,9,14,17,18,25,32,39,40,47,52,79,95,104].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
@@ -1002,7 +1002,9 @@ const ClickObject = () => {
    10.4: {
       95: "main-graduated-cylinder",
     },
-
+   10.5: {
+      104: "main-testube-01",
+    },
     // =========================
     // LESSON 11
     // =========================
@@ -1470,7 +1472,13 @@ const ClickObject = () => {
   ) {
     setLessonStep(41)
   }
-
+  if (
+    handData.name === "main-testube-01" &&
+    selectedLesson === 10.5 &&
+    lessonStep === 104
+  ) {
+    setLessonStep(105)
+  }
   if (
     handData.name === "main-testube-03" &&
     selectedLesson === 10 &&
@@ -4805,7 +4813,9 @@ useEffect(()=>{
   if(selectedLesson==10.4 && lessonStep ==94){
       autoKeepBackOnTable("left",95,"main-testube-06")
   }
-
+  if(selectedLesson==10.5 && lessonStep ==105){
+      autoKeepBackOnTable("right",106,"main-testube-04")
+  }
 },[selectedLesson,lessonStep,selectedRightHand,selectedLeftHand])
 
 useEffect(()=>{
@@ -5328,56 +5338,70 @@ useEffect(()=>{
     }
 
 
-const handleTakeSilverNitrateTestube = (testubeRef) => {
+const handleTakeSilverNitrateTestube = (
+  testubeRef,
+  originalStateRef,
+  tubeNumber,
+  currentStep,
+  nextStep
+) => {
 
   const model = testubeRef?.current
 
   if (!model) return
 
-  const original = testube01RefOriginalStateRef.current
+  const original = originalStateRef?.current
 
   if (!original && !model.parent) return
 
-  // Take Iodobutane test tube into left hand
   setSelectedRightHand({
     hand: "right",
-    name: "main-testube-04",
-    ref: testube04Ref,
-    originalParent: original?.parent || model.parent,
-    originalPosition: original?.position.clone() || model.position.clone(),
-    originalRotation: original?.rotation.clone() || model.rotation.clone(),
-  })
+    name: `main-testube-${String(tubeNumber).padStart(2, "0")}`,
+    ref: testubeRef,
+    originalParent:original?.parent || model.parent,
+    originalPosition:original?.position.clone() || model.position.clone(),
+    originalRotation:original?.rotation.clone() || model.rotation.clone(),
 
-  // // Remove test tube from beaker placement state
-  // setTestubesInBeaker((prev) => ({
-  //   ...prev,
-  //   tube1: false,
-  // }))
+  })
 
   model.visible = true
   setSelectedObject(null)
-
-  if (selectedLesson === 10.5 && lessonStep === 100) {
-    setLessonStep(101)
+  if ( selectedLesson === 10.5 && lessonStep === currentStep) {
+    setLessonStep(nextStep)
   }
 
 }
 
 
   const renderNormalBeakerTableButtons = ()=>{
-
-    if(selectedObject?.name === "main-normal-beaker" && selectedLesson===10.5 && [100].includes(lessonStep)){
+    if ( selectedObject?.name === "main-normal-beaker" && selectedLesson === 10.5 &&[100].includes(lessonStep)) {
+      return (
+        <>
+          <button onClick={() => handleTakeSilverNitrateTestube(testube04Ref, testube04RefOriginalStateRef,4,100,101)}>
+            Take a Silver Nitrate Test Tube
+          </button>
+        </>
+      )
+    } 
+    if ( selectedObject?.name === "main-normal-beaker" && selectedLesson === 10.5 && [107].includes(lessonStep)) {
+      return (
+        <>
+          <button onClick={() => handleTakeSilverNitrateTestube(testube05Ref,testube05RefOriginalStateRef,5,107,108)}>
+            Take a Silver Nitrate Test Tube
+          </button>
+        </>
+      )
+    } 
+    if(selectedObject?.name === "main-normal-beaker" && selectedLesson===10.5 && [106].includes(lessonStep)){
       return(
             <>
-              <button onClick={()=>handleTakeSilverNitrateTestube(testube04Ref)}>
-                Take a Silver Nitrate Test Tube
+              <button onClick={()=>handleTakeHydrolysisTestube(testube02Ref,testube02OriginalStateRef,2,106,107)}>
+                Take Bromobutane Test Tube
               </button> 
         
             </>
           )  
     }
-    
-
     if(selectedObject?.name === "main-normal-beaker" && selectedLesson===14.2 && [82].includes(lessonStep)){
       return (
         <button onClick={removeBeakerFromCenter}>
@@ -5786,66 +5810,85 @@ const handleTakeSilverNitrateTestube = (testubeRef) => {
   }
 
 
-const handleTakeIodobutaneTestube = () => {
+const handleTakeHydrolysisTestube = (
+  modelRef,
+  originalStateRef,
+  tubeNumber,
+  currentStep,
+  nextStep
+) => {
 
-  const model = testube01Ref?.current
+  const model = modelRef?.current
 
   if (!model) return
 
-  const original = testube01RefOriginalStateRef.current
+  const original = originalStateRef?.current
 
   if (!original && !model.parent) return
 
-  // Take Iodobutane test tube into left hand
   setSelectedLeftHand({
-    hand: "left",
-    name: "main-testube-01",
-    ref: testube01Ref,
-    originalParent: original?.parent || model.parent,
-    originalPosition: original?.position.clone() || model.position.clone(),
-    originalRotation: original?.rotation.clone() || model.rotation.clone(),
-  })
 
-  // Remove test tube from beaker placement state
+    hand: "left",
+
+    name: `main-testube-${String(tubeNumber).padStart(2, "0")}`,
+
+    ref: modelRef,
+
+    originalParent:
+      original?.parent || model.parent,
+
+    originalPosition:
+      original?.position.clone() || model.position.clone(),
+
+    originalRotation:
+      original?.rotation.clone() || model.rotation.clone(),
+
+  })
   setTestubesInBeaker((prev) => ({
+
     ...prev,
-    tube1: false,
+
+    [`tube${tubeNumber}`]: false,
+
   }))
 
   model.visible = true
+
   setSelectedObject(null)
 
-  if (selectedLesson === 10.5 && lessonStep === 99) {
-    setLessonStep(100)
+  if (
+    selectedLesson === 10.5 &&
+    lessonStep === currentStep
+  ) {
+
+    setLessonStep(nextStep)
+
   }
 
 }
-
-
-
   const renderNormalBeakerHeldButtons=()=>{
 
       if([10.5].includes(selectedLesson) && [99].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
           return(
             <>
-              <button onClick={handleTakeIodobutaneTestube}>
+              <button onClick={()=>handleTakeHydrolysisTestube(testube01Ref,testube01RefOriginalStateRef,1,99,100)}>
                 Take Iodobutane Test Tube
               </button> 
         
             </>
           )        
         }
+     
+      // if([10.5].includes(selectedLesson) && [100].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
+      //     return(
+      //       <>
+      //         <button onClick={handleTakeIodobutaneTestube}>
+      //           Take a Silver Nitrate Test Tube
+      //         </button> 
         
-      if([10.5].includes(selectedLesson) && [100].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
-          return(
-            <>
-              <button onClick={handleTakeIodobutaneTestube}>
-                Take a Silver Nitrate Test Tube
-              </button> 
-        
-            </>
-          )        
-        }          
+      //       </>
+      //     )        
+      //   }          
 
 
 

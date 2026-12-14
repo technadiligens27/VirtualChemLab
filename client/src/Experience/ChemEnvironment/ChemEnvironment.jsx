@@ -35,7 +35,7 @@ const ChemEnvironment = () => {
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
-         testube04RefOriginalStateRef
+         testube04RefOriginalStateRef,testube05RefOriginalStateRef
          
   } = useContext(ModelContext);
 
@@ -462,7 +462,15 @@ if (conicalBeakerRef02.current && ! conicalFlask02OriginalStateRef.current) {
     parent: conicalBeakerRef02.current.parent,
   }
 }
-
+if (testube05Ref.current && !testube05RefOriginalStateRef.current) {
+    testube05RefOriginalStateRef.current = {
+    position: testube05Ref.current.position.clone(),
+    rotation:testube05Ref.current.rotation.clone(),
+    quaternion: testube05Ref.current.quaternion.clone(),
+    scale: testube05Ref.current.scale.clone(),
+    parent: testube05Ref.current.parent,
+  }
+}
 if (testube01Ref.current && !testube01RefOriginalStateRef.current) {
     testube01RefOriginalStateRef.current = {
     position: testube01Ref.current.position.clone(),

@@ -231,6 +231,8 @@ const [feedbackAnswers,setFeedbackAnswers] = useState({
   const [showConfirmAnotherLesson,setShowConfirmAnotherLesson] = useState(false)
   const [showError,setShowError] = useState(false)
 
+  const [speedUpAmount,setSpeedUpAmount] = useState(false)
+
   // =========================================================
   // DETECT TOUCHSCREEN INPUT
   // =========================================================
@@ -298,7 +300,7 @@ const resetInteractions = () => {
   setSelectedLeftHand(false)
   setSelectedRightHand(false)
 
-setChairStep(0)
+  setChairStep(0)
   // =======================================================
   // FILL BEAKER UI
   // =======================================================
@@ -575,7 +577,8 @@ setMobileStartTitration(false);
 setMobileClampHandle(false);
 setMobileFillCondensor(false);
 setMobileDropperSqueeze(false);
-setIsInsertTubesInBeaker(false)
+setIsInsertTubesInBeaker(false);
+setSpeedUpAmount(false)
 }
   return (
     <InteractionContext.Provider
@@ -695,7 +698,7 @@ setIsInsertTubesInBeaker(false)
         showSwirlModel,setShowSwirlModel,mobileStartTitration, setMobileStartTitration,
         mobileClampHandle,setMobileClampHandle,mobileFillCondensor,setMobileFillCondensor,
         setMobileDropperSqueeze,mobileDropperSqueeze,
-        isInsertTubesInBeaker,setIsInsertTubesInBeaker
+        isInsertTubesInBeaker,setIsInsertTubesInBeaker,speedUpAmount,setSpeedUpAmount
 
       }}
     >

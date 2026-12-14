@@ -673,26 +673,21 @@ useFrame((_, delta) => {
   return (
     <>
 
-      {selectedLesson==10.5 && lessonStep===102 &&selectedLeftHand?.name ===
-        "main-testube-01" &&
-        selectedRightHand?.name ===
-          "main-testube-04" && (
+      {selectedLesson === 10.5 &&
+        [102, 109].includes(lessonStep) &&
+        selectedLeftHand?.name === (lessonStep === 102 ? "main-testube-01" : "main-testube-02") &&
+        selectedRightHand?.name === (lessonStep === 102 ? "main-testube-04" : "main-testube-05") && (
           <PourFromModel
             isPouring={isPouring}
-            modelRef={
-              testube04Ref
-            }
-            otherModelRef={
-              testube01Ref
-            }
+            modelRef={lessonStep === 102 ? testube04Ref : testube05Ref}
+            otherModelRef={lessonStep === 102 ? testube01Ref : testube02Ref}
             modelLiquidEndScale={0}
-            otherLiquidEndScale={25}
-            otherLiquidColor = {"#ffffff"}
+            otherLiquidEndScale={lessonStep === 102 ? 25 : 103}
+            otherLiquidColor="#ffffff"
             speed={35}
-             pourScale = {10}
+            pourScale={10}
           />
-        )}
-
+      )}
 
       {selectedLeftHand?.name ===
         "main-Conical-Flask-02" &&

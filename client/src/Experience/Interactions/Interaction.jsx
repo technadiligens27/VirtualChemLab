@@ -374,7 +374,7 @@ useEffect(()=>{
       {[14.2,14.3].includes(selectedLesson) && lessonStep>=83 && lessonStep<98 && isModelCentre &&
        (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)}
 
-      {selectedLesson==10.5 && isModelCentre && (<PlaceModelCentre modelXOffset={-1} modelRef={normalBeakerRef}/>)}
+      {selectedLesson==10.5 && isModelCentre && (<PlaceModelCentre modelXScale = {1.3} modelXOffset={-1} modelRef={normalBeakerRef}/>)}
 
       {/* {selectedLesson==14.3 && lessonStep>=85 && lessonStep<98 &&  isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)} */}
       {selectedLesson==14.3 && lessonStep>=98 && lessonStep<106.1 &&isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-0.1} modelZOffset={2.5} 
@@ -803,23 +803,67 @@ useEffect(()=>{
         />
       }
 
-      {
-        selectedLesson===10.5 && [102].includes(lessonStep) && <PouringMode02
-          pourModelRef = {testube04Ref}
-          receiveModelRef = {testube01Ref}
-          hand={"right"} 
-          pourModelXOffset = {2.2}
-          pourModelYOffset = {-0.8}
-          pourModelZOffset = {0}        
-          receiveModelXOffset ={0}
-          pourModelScale={0.8}
-          receiveModelScale={0.8}
-          receiveModelYOffset={0}
-          receiveModelBaseX={-0.8}
-        />
-      }
+      {selectedLesson === 10.5 &&
+        [102, 109].includes(lessonStep) && (
+          <PouringMode02
+            pourModelRef={lessonStep === 102 ? testube04Ref : testube05Ref}
+            receiveModelRef={lessonStep === 102 ? testube01Ref : testube02Ref}
+            hand="right"
+            pourModelXOffset={2.2}
+            pourModelYOffset={-0.8}
+            pourModelZOffset={0}
+            receiveModelXOffset={0}
+            pourModelScale={0.8}
+            receiveModelScale={0.8}
+            receiveModelYOffset={0}
+            receiveModelBaseX={-0.8}
+          />
+      )}
 
-      {selectedLesson==10.5 && lessonStep==103 && <IodobutaneHydolysisReaction modelRef={testube01Ref}/>}
+      {selectedLesson==10.5 && lessonStep>=103 && <IodobutaneHydolysisReaction modelRef={testube01Ref}/>}
+
+    {selectedLesson === 10.5 &&
+      lessonStep>=110 && (
+        <IodobutaneHydolysisReaction
+          modelRef={testube02Ref}
+          modelYRotation={-1}
+
+          totalTime={85}
+          finalLiquidColor="#F5ECD2"
+          finalLiquidOpacity={0.4}
+
+          liquidColorStartPercentage={90}
+          liquidColorTransitionTime={5}
+
+          powderMeshName="bubble-bromobutane"
+          powderPercentage={100}
+          powderScale={1}
+
+          powderMinScale={0.5}
+          powderMaxScale={1.2}
+
+          powderGrowthEnabled={true}
+          powderGrowthDuration={0.8}
+
+          powderAppearanceStartPercentage={100}
+          powderAppearanceDuration={5}
+
+          powderfallDistance={0.15}
+          powderFallSpeed={0.025}
+
+          powderXrange={0.05}
+          powderYrange={0.4}
+          powderZrange={0.1}
+
+          powderFloatEnabled={true}
+          powderFloatSpeed={1}
+          powderFloatX={0.015}
+          powderFloatY={0.055}
+          powderFloatZ={0.055}
+        />
+    )}
+
+
 
       {[15,15.2].includes(selectedLesson) && isModelInHeatingMat && <PlaceModelInHeatingMat modelRef={bunsenBurnerRef}/>}
 
