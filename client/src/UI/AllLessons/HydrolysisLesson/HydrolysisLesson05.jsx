@@ -13,11 +13,13 @@ import HydrolysisResult from "./HydrolysisResult.jsx";
 import HydrolysisSummary from "./HydrolysisSummary/HydrolysisSummary.jsx";
 import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
 import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 
 const HydrolysisLesson05 = ()=>{
 
   const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,setIsModelCentre,showQuestionCardNo,
-    setFillPipette,setIsReactionTimerRunning,setPipetteDroplet,setIsPlaceModelInBeaker,showEnthalyResultOne,setSelectedLeftHand,
+    setFillPipette,setIsReactionTimerRunning,setPipetteDroplet,setIsPlaceModelInBeaker,showEnthalyResultOne,setSelectedLeftHand,isTouchDevice,
     setShowEnthalyResultOne,setShowQuestionCardNo} =
      useContext(InteractionContext)
     
@@ -151,60 +153,47 @@ useEffect(() => {
 }, [lessonStep])
 
 
-    useEffect(() => {
-        const testubeConfigs = [
-            {
-              ref: testube01Ref,
-              scaleY: 15,
-            },
-            {
-              ref: testube02Ref,
-              scaleY: 39,
-            },
-            {
-              ref: testube03Ref,
-              scaleY: 68.5576,
-            },
-            {
-              ref: testube04Ref,
-              scaleY: 35,
-            },
-            {
-              ref: testube05Ref,
-              scaleY: 35,
-            },
-            {
-              ref: testube06Ref,
-              scaleY: 35,
-            },
-           
-        ]
+useEffect(() => {
+  const testubeConfigs = [
+    { ref: testube01Ref, scaleY: 15 },
+    { ref: testube02Ref, scaleY: 39 },
+    { ref: testube03Ref, scaleY: 68.5576 },
+    { ref: testube04Ref, scaleY: 35 },
+    { ref: testube05Ref, scaleY: 35 },
+    { ref: testube06Ref, scaleY: 35 },
+  ]
 
-        testubeConfigs.forEach(({ ref, scaleY }) => {
-            const model = ref?.current
+  testubeConfigs.forEach(({ ref, scaleY }) => {
+    const model = ref?.current
 
-            if (!model) return
+    if (!model) return
 
-            model.traverse((child) => {
-            const childName =
-                child.name?.toLowerCase() || ""
-            if (
-            child.isMesh &&
-            childName.includes("liquid")
-            ) {
-            child.visible = true
+    model.traverse((child) => {
+      const childName = child.name?.toLowerCase() || ""
 
-            child.material.transparent = true
-            child.material.opacity = 0.35
-            child.material.needsUpdate = true
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble")
+      ) {
+        child.visible = true
 
-            child.scale.y = scaleY
+        // Create an independent material
+        child.material = child.material.clone()
 
-            child.updateMatrixWorld(true)
-            }
-                        })
-        })
-        }, [])
+        // Reset liquid colour
+        child.material.color.set("#FFFFFF")
+        child.material.transparent = true
+        child.material.opacity = 0.35
+        child.material.needsUpdate = true
+
+        child.scale.y = scaleY
+
+        child.updateMatrixWorld(true)
+      }
+    })
+  })
+}, [])
 
     useEffect(()=>{
         setSafetyStep(4)
@@ -331,7 +320,7 @@ useEffect(() => {
                 }
             />
         )}
-        {lessonStep === 101 && (
+        {lessonStep === 101 && !isTouchDevice && (
             <DialogBox
             text={
             <>
@@ -341,24 +330,52 @@ useEffect(() => {
             }
             />
         )}
+        {lessonStep === 101 && isTouchDevice &&(
+            <DialogBox
+            text={
+            <>
+                <strong>Enter Pour Mode</strong>
+            </>
+            }
+            />
+        )}
+        {isTouchDevice &&
+          lessonStep === 101 &&
+           (
 
-        {lessonStep === 102 && (
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setLessonStep(102)
+              }}
+            />
+      )}
+
+        {lessonStep === 102 && !isTouchDevice && (
         <DialogBox
             text={
             <>
                 <strong>Scroll Down</strong> to pour the
-                <strong>Silver Nitrate</strong> into the
+                <strong> Silver Nitrate</strong> into the
                 <strong> Iodobutane Solution </strong>.
             </>
             }
         />
         )}
-
+        {lessonStep === 102 && isTouchDevice && (
+        <DialogBox
+            text={
+            <>
+                <strong>Pour Silver Nitrate</strong> 
+            </>
+            }
+        />
+        )}
         {lessonStep === 103 && (
         <DialogBox
             text={
             <>
-                <strong>Observe</strong>
+                <strong>This Reaction May Take Around 40-50 seconds</strong>
             </>
             }
         />
@@ -397,7 +414,7 @@ useEffect(() => {
         />
         )}
 
-        {lessonStep === 108 && (
+        {lessonStep === 108 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -408,7 +425,28 @@ useEffect(() => {
         />
         )}
 
-        {lessonStep === 109 && (
+        {lessonStep === 108 && isTouchDevice &&(
+            <DialogBox
+            text={
+            <>
+                <strong>Enter Pour Mode</strong>
+            </>
+            }
+            />
+        )}
+        {isTouchDevice &&
+          lessonStep === 108 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setLessonStep(109)
+              }}
+            />
+      )}
+
+        {lessonStep === 109 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -419,14 +457,20 @@ useEffect(() => {
             }
         />
         )}
-
+        {lessonStep === 109 && isTouchDevice && (
+        <DialogBox
+            text={
+            <>
+                <strong>Pour Silver Nitrate</strong> 
+            </>
+            }
+        />
+        )}
         {lessonStep === 110 && (
         <DialogBox
             text={
             <>
-                <strong>Scroll Down</strong> to pour the
-                <strong> Iodobutane Solution</strong> into the
-                <strong> Silver Nitrate Solution</strong>.
+                <strong>This Reaction May Take Over 1 Minute</strong>
             </>
             }
         />
@@ -475,7 +519,7 @@ useEffect(() => {
         />
         )}
 
-        {lessonStep === 115 && (
+        {lessonStep === 115 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -486,7 +530,29 @@ useEffect(() => {
         />
         )}
 
-        {lessonStep === 116 && (
+        {lessonStep === 115 && isTouchDevice &&(
+            <DialogBox
+            text={
+            <>
+                <strong>Enter Pour Mode</strong>
+            </>
+            }
+            />
+        )}
+        {isTouchDevice &&
+          lessonStep === 115 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setLessonStep(116)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 116 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -497,12 +563,20 @@ useEffect(() => {
             }
         />
         )}
-
+        {lessonStep === 116 && isTouchDevice && (
+        <DialogBox
+            text={
+            <>
+                <strong>Pour Silver Nitrate</strong> 
+            </>
+            }
+        />
+        )}
         {lessonStep === 117 && (
         <DialogBox
             text={
             <>
-                <strong>Observe</strong>
+                <strong>This Reaction May Take Over 9 Minutes</strong>
             </>
             }
         />
@@ -684,7 +758,153 @@ useEffect(() => {
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}            
+<ExperimentTaskSidebar
+  title="Hydrolysis of Halogenoalkanes"
+  tasks={[
+    // =============================================
+    // LESSON 10 — PREPARATION AND ETHANOL
+    // =============================================
 
+    {
+      id: 1,
+      text: "Prepare the warm water bath",
+      selectedLesson: 10,
+      startStep: 3,
+      completedStep: 10,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+
+    {
+      id: 3,
+      text: "Add ethanol to the iodobutane test tube",
+      selectedLesson: 10,
+      startStep: 19,
+      completedStep: 26,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 4,
+      text: "Add ethanol to the bromobutane test tube",
+      selectedLesson: 10,
+      startStep: 26,
+      completedStep: 33,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 5,
+      text: "Add ethanol to the chlorobutane test tube",
+      selectedLesson: 10,
+      startStep: 33,
+      completedStep: 41,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.2 — ADD HALOGENOALKANES
+    // =============================================
+
+    {
+      id: 6,
+      text: "Transfer iodobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 41,
+      completedStep: 53,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 7,
+      text: "Transfer bromobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 53,
+      completedStep: 63,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 8,
+      text: "Transfer chlorobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 63,
+      completedStep: 74,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.3 — PREPARE TEST TUBES
+    // =============================================
+
+    {
+      id: 9,
+      text: "Place bungs on all three test tubes",
+      selectedLesson: 10.3,
+      startStep: 74,
+      completedStep: 77,
+      completedInLessons: [10.4, 10.5],
+    },
+
+    {
+      id: 10,
+      text: "Place the test tubes in the water bath",
+      selectedLesson: 10.3,
+      startStep: 77,
+      completedStep: 80,
+      completedInLessons: [10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.4 — PREPARE SILVER NITRATE
+    // =============================================
+
+    {
+      id: 11,
+      text: "Prepare three silver nitrate test tubes",
+      selectedLesson: 10.4,
+      startStep: 80,
+      completedStep: 96,
+      completedInLessons: [10.5],
+    },
+
+    // =============================================
+    // LESSON 10.5 — HEATING AND REACTIONS
+    // =============================================
+
+    {
+      id: 12,
+      text: "Warm the reactant solutions in the water bath",
+      selectedLesson: 10.5,
+      startStep: 96,
+      completedStep: 99,
+    },
+
+    {
+      id: 13,
+      text: "React iodobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 99,
+      completedStep: 106,
+    },
+
+    {
+      id: 14,
+      text: "React bromobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 106,
+      completedStep: 113,
+    },
+
+    {
+      id: 15,
+      text: "React chlorobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 113,
+      completedStep: 120,
+    },
+  ]}
+/>
         </>
     )
 }

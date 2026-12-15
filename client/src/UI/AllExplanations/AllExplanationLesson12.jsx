@@ -6,17 +6,13 @@ const AllExplanationLesson12 = ()=>{
 
     const {lessonStep,setIsExplanationOpen,isExplanationOpen} = useContext(MainGuidelineContext);
 
-    useEffect(()=>{
-        if([5,6,9,14,18,23,32,38,42,43,53,54,56,61,66,67,73,76,78,85,87,103,104].includes(lessonStep)){
-            setIsExplanationOpen(true)
-        }
-    },[lessonStep])
+    useEffect(() => {
+        const explanationSteps = [5, 6, 9, 14, 18, 23, 32, 38, 42, 43, 53, 54, 56, 61, 66, 67, 73, 76, 78, 85, 87, 103, 104]
 
-    useEffect(()=>{
-        if([].includes(lessonStep)){
-            setIsExplanationOpen(false)
-        }
-    },[lessonStep])    
+        setIsExplanationOpen(
+            explanationSteps.includes(lessonStep)
+        )
+        }, [lessonStep, setIsExplanationOpen]) 
 
     if(!isExplanationOpen)return
     return(

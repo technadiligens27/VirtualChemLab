@@ -34,23 +34,52 @@
 
     transform: translateX(-50%);
 
+    /* DEFAULT UNBLURRED STATE */
+
+    filter: none;
+
+    opacity: 1;
+
+    pointer-events: auto;
+
     transition:
         filter 0.25s ease,
         opacity 0.25s ease;
 }
 
 
+/* ==========================================
+   Z-INDEX
+========================================== */
+
 .dialog-z-index {
     z-index: 999;
 }
 
 
-.dialog-box-blurred {
+/* ==========================================
+   BLURRED STATE
+========================================== */
+
+.dialog-box-container.dialog-box-blurred {
     filter: blur(4px);
 
     opacity: 0.55;
 
     pointer-events: none;
+}
+
+
+/* ==========================================
+   UNBLURRED STATE
+========================================== */
+
+.dialog-box-container.dialog-box-unblurred {
+    filter: none;
+
+    opacity: 1;
+
+    pointer-events: auto;
 }
 
 
@@ -201,6 +230,17 @@
 
 .question-btn:active {
     transform: translateY(0);
+}
+
+
+/* ==========================================
+   DISABLED BUTTONS DURING EXPLANATIONS
+========================================== */
+
+.dialog-box-container.dialog-box-blurred button:disabled {
+    cursor: default;
+
+    pointer-events: none;
 }
 
 
@@ -476,7 +516,7 @@ or (max-height: 280px) {
 
 
     .dialog-box-text {
-        font-size: 11px;
+        font-size: 10px;
     }
 
 

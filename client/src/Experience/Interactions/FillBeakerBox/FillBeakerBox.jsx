@@ -41,7 +41,7 @@ const FillBeakerBox = () => {
     if([10,10.4].includes(selectedLesson)){
       return [
         { name: "Water (H2O)", color: "#0073a0", imgPath: "./water.webp" },
-        { name: "Ethanol (C2H5OH)", color: "#f3f4f6", imgPath: "./Ethanol.webp" },
+        { name: "Ethanol (C2H5OH)", color: "#f3f4f6", imgPath: "./Hcl.webp" },
         { name: "Hydrochloric Acid (HCl)", color: "#f8fafc", imgPath: "./Hcl.webp" },
         { name: "Sodium Hydroxide (NaOH)", color: "#e0f2fe", imgPath: "./Protein.webp" },
         { name: "Starch solution", color: "#e5e7eb", imgPath: "./Hcl.webp" },

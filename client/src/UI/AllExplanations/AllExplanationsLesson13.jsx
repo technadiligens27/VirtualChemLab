@@ -12,11 +12,7 @@ const AllExplanationLesson13 = ()=>{
         }
     },[lessonStep])
 
-    // useEffect(()=>{
-    //     if([29].includes(lessonStep)){
-    //         setIsExplanationOpen(false)
-    //     }
-    // },[lessonStep])    
+
 
     if(!isExplanationOpen)return
     return(

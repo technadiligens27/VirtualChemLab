@@ -81,10 +81,8 @@ pipetteDroplet,
 
   const shouldDisableScrollUp = (
     (selectedLesson === 11 && lessonStep === 8) ||
-    (selectedLesson === 10.2 && [43,50,60,70].includes(lessonStep)) ||
-
-    (selectedLesson === 14.4 &&
-      [134, 135, 136, 137].includes(lessonStep))
+    (selectedLesson === 10.2 && [43,44,48,50,60,70].includes(lessonStep)) ||
+    (selectedLesson === 14.4 && [134, 135, 136, 137].includes(lessonStep))
   )
 
   const shouldDisableScrollDown = (
@@ -322,7 +320,7 @@ pipetteDroplet,
     if (isTouchDevice) {
 
       setMobileSqueezePipette(false)
-
+c
     }
 
     // =======================================

@@ -1020,14 +1020,15 @@ useEffect(() => {
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
       {selectedLesson==10.5 && [98].includes(lessonStep) && <ReactionTimer right={'40%'} isRunning={true} onSkip={()=>{setLessonStep(99)}}/>}
+
       {selectedLesson==10.5 && [103,104].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={51} 
-      onClose={()=>{setLessonStep(104)}} speedUpBoolean={true}/>}
+      onClose={()=>{setLessonStep(104)}} speedUpBoolean={true} top={"5"}/>}
 
       {selectedLesson==10.5 && [110].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={81} 
-      onClose={()=>{setLessonStep(111)}} speedUpBoolean={true}/>}
+      onClose={()=>{setLessonStep(111)}} speedUpBoolean={true} top={"5"}/>}
 
       {selectedLesson==10.5 && [117].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={594} 
-      onClose={()=>{setLessonStep(118)}} speedUpBoolean={true}/>}
+      onClose={()=>{setLessonStep(118)}} speedUpBoolean={true} top={"5"}/>}
 
 
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   

@@ -20,31 +20,47 @@ const DialogBox = ({
   onbtn2Click,
   onbtn3Click,
 }) => {
+
   const {
     isFillBeakerBoxOpen,
   } = useContext(InteractionContext)
 
   const {
-    isExplanationOpen,showPowderBox
+    isExplanationOpen,
+    showPowderBox,
   } = useContext(MainGuidelineContext)
+
+  // ==========================================
+  // DETERMINE BLUR STATE
+  // ==========================================
+
+  const isBlurred = isExplanationOpen === true
 
   return (
     <div
       className={`
         dialog-box-container
+
         ${
           (isFillBeakerBoxOpen || showPowderBox)
             ? "dialog-z-index"
             : ""
         }
+
         ${
-          isExplanationOpen
+          isBlurred
             ? "dialog-box-blurred"
-            : ""
+            : "dialog-box-unblurred"
         }
       `}
     >
+
+      {/* ==========================================
+          DIALOG CONTENT
+      ========================================== */}
+
       <div className="dialog-box-inner">
+
         <div className="dialog-icon-container">
           <img
             src="./info.webp"
@@ -55,13 +71,20 @@ const DialogBox = ({
         <p className="dialog-box-text">
           {text}
         </p>
+
       </div>
 
+      {/* ==========================================
+          BUTTON CONTAINER
+      ========================================== */}
+
       <div className="result-dialog-btn-container">
+
         {onbtnClick && (
           <button
             className="result-btn"
             onClick={onbtnClick}
+            disabled={isBlurred}
           >
             {button1Text}
           </button>
@@ -71,6 +94,7 @@ const DialogBox = ({
           <button
             className="question-btn"
             onClick={onbtn2Click}
+            disabled={isBlurred}
           >
             {button2Text}
           </button>
@@ -80,11 +104,14 @@ const DialogBox = ({
           <button
             className="dialog-third-btn"
             onClick={onbtn3Click}
+            disabled={isBlurred}
           >
             {button3Text}
           </button>
         )}
+
       </div>
+
     </div>
   )
 }

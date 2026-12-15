@@ -150,7 +150,8 @@ useEffect(() => {
 useEffect(()=>{
   console.log("fill Pipette2:",fillPippette)
   console.log("lessonStep:",lessonStep)
-},[fillPippette])
+  console.log("selectedLesson:",selectedLesson)
+},[fillPippette,lessonStep,selectedLesson])
 
   return (
     <>
@@ -783,6 +784,9 @@ useEffect(()=>{
             receiveModelScale={0.8}
             receiveModelYOffset={-0.5}
             receiveModelBaseX={-0.8}
+            mobilePourModelXOffset={1.6}
+            mobilePourModelYOffset={-0.8}
+
           />
         )
       }
@@ -817,6 +821,8 @@ useEffect(()=>{
             receiveModelScale={0.8}
             receiveModelYOffset={0}
             receiveModelBaseX={-0.8}
+            mobilePourModelXOffset={1.8}
+
           />
       )}
 
@@ -829,8 +835,8 @@ useEffect(()=>{
           modelYRotation={-1}
 
           totalTime={85}
-          finalLiquidColor="#F5ECD2"
-          finalLiquidOpacity={0.4}
+          finalLiquidColor="#E8D8AC"
+          finalLiquidOpacity={0.6}
 
           liquidColorStartPercentage={90}
           liquidColorTransitionTime={5}

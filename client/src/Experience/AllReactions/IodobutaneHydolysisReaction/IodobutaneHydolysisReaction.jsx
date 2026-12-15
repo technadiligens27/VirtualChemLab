@@ -122,8 +122,9 @@ const IodobutaneHydolysisReaction = ({
   // ==========================================
 
   const {
-    speedUpAmount,
+    speedUpAmount,setSpeedUpAmount
   } = useContext(InteractionContext)
+
 
 
   // ==========================================
@@ -179,6 +180,11 @@ const IodobutaneHydolysisReaction = ({
   )
 
 
+  useEffect(()=>{
+    if([111,104,118].includes(lessonStep)){
+      setSpeedUpAmount(1)
+    }
+  },[lessonStep])
   // ==========================================
   // APPLY MODEL ROTATION
   // ==========================================
@@ -1095,15 +1101,16 @@ const IodobutaneHydolysisReaction = ({
       hasReactionCompletedRef.current = true
 
 
-      // Advance lesson step
-      // if(selectedLesson ==10.5 && lessonStep==103){
-      //   setLessonStep(104)
-      // }
+      if(selectedLesson ==10.5 && lessonStep==103){
+        setLessonStep(104)
+      }
 
-
-      console.log(
-        "Reaction completed. Lesson step changed to 13"
-      )
+      if(selectedLesson ==10.5 && lessonStep==110){
+        setLessonStep(111)
+      }
+      if(selectedLesson ==10.5 && lessonStep==117){
+        setLessonStep(118)
+      }
 
     }
 

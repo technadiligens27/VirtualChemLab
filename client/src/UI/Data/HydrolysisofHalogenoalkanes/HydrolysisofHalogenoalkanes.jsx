@@ -331,13 +331,13 @@ export const guidelineData = [
   {
     id: "9",
 
-    title: "Measure the Iodobutane Reaction",
+    title: "Measure the Reaction",
 
     description:
-      "Observe the Iodobutane reaction and measure the time taken for cloudiness or precipitate to appear.",
+      "Observe the reaction and measure the time taken for cloudiness or precipitate to appear.",
 
     implementationSteps: [
-      "Start timing the Iodobutane reaction.",
+      "Start timing the reaction.",
       "Observe the mixture carefully.",
       "Watch for cloudiness or precipitate.",
       "Record the reaction time.",

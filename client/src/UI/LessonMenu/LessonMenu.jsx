@@ -345,39 +345,39 @@ const LessonMenu = () => {
       divider: "purple",
     },
 
-    {
-      id: 10.2,
-      name: "Rates of Hydrolysis of Halogenoalkanes",
-      imgPath: "./AlkaliTest.webp",
-      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
-      number: 10.2,
-      divider: "purple",
-    },
-    {
-      id: 10.3,
-      name: "Rates of Hydrolysis of Halogenoalkanes",
-      imgPath: "./AlkaliTest.webp",
-      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
-      number: 10.3,
-      divider: "purple",
-    },
+    // {
+    //   id: 10.2,
+    //   name: "Rates of Hydrolysis of Halogenoalkanes",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+    //   number: 10.2,
+    //   divider: "purple",
+    // },
+    // {
+    //   id: 10.3,
+    //   name: "Rates of Hydrolysis of Halogenoalkanes",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+    //   number: 10.3,
+    //   divider: "purple",
+    // },
 
-    {
-      id: 10.4,
-      name: "Rates of Hydrolysis of Halogenoalkanes",
-      imgPath: "./AlkaliTest.webp",
-      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
-      number: 10.4,
-      divider: "purple",
-    },
-    {
-      id: 10.5,
-      name: "Rates of Hydrolysis of Halogenoalkanes",
-      imgPath: "./AlkaliTest.webp",
-      text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
-      number: 10.5,
-      divider: "purple",
-    },
+    // {
+    //   id: 10.4,
+    //   name: "Rates of Hydrolysis of Halogenoalkanes",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+    //   number: 10.4,
+    //   divider: "purple",
+    // },
+    // {
+    //   id: 10.5,
+    //   name: "Rates of Hydrolysis of Halogenoalkanes",
+    //   imgPath: "./AlkaliTest.webp",
+    //   text: "Measure temperature changes in two reactions, calculate their molar enthalpy changes.",
+    //   number: 10.5,
+    //   divider: "purple",
+    // },
   ]
 
   const lessonsPerPage = 3
@@ -480,7 +480,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,10,10.2,10.3,10.4,10.5,11,12,13,14,14.3,14.4].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (

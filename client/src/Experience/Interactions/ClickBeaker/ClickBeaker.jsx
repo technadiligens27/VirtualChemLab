@@ -811,6 +811,12 @@ const ClickObject = () => {
   }
 
   
+  useEffect(()=>{
+    console.log("selectedLesson:",selectedLesson)
+  },[selectedLesson])
+
+
+
 
  const keepBackOnTable = (hand) => {
   const handData = getHandData(hand)
@@ -1115,6 +1121,8 @@ const ClickObject = () => {
     }
   }
 
+
+  
   const expectedObject =
     expectedObjects[selectedLesson]?.[
       lessonStep
@@ -1499,9 +1507,10 @@ const ClickObject = () => {
 
   if (
     handData.name === "pipette" &&
-    selectedLesson === 10 &&
+    selectedLesson === 10.2 &&
     lessonStep === 73
   ) {
+    setSelectedLesson(10.3)
     setLessonStep(74)
   }
 
@@ -4804,7 +4813,7 @@ useEffect(()=>{
       autoKeepBackOnTable("left",73,"main-testube-03")
   }
   if(selectedLesson==10.2 && lessonStep ==73){
-      autoKeepBackOnTable("right",74,"pipette")
+      autoKeepBackOnTable("right",74,"pipette",10.3)
   }
   if(selectedLesson==10.4 && lessonStep ==84){
       autoKeepBackOnTable("left",85,"main-testube-04")
@@ -5629,7 +5638,7 @@ const handleTakeSilverNitrateTestube = (
     if(selectedLesson===10 && lessonStep==30){
       setIsAddLiquid(false)
     }
-    if(selectedLesson===10.4 && lessonStep==90){
+    if(selectedLesson===10.4 && [90,86].includes(lessonStep)){
       setIsAddLiquid(false)
     }
 

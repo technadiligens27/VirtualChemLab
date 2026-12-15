@@ -22,7 +22,7 @@ const ExperimentTaskSidebar = ({
   const {
     selectedLesson,
     lessonStep,
-    labResetKey,
+    labResetKey,isExplanationOpen
   } = useContext(MainGuidelineContext)
 
   const sidebarRef = useRef(null)

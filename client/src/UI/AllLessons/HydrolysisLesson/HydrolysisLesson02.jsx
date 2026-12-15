@@ -9,29 +9,22 @@ import SafetyScreen from "../../SafetyScreen/SafetyScreen.jsx";
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext.jsx";
 import HessGuidelines from "../../HessGuidelines/HessGuidelines.jsx";
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
+import HydrolysisLesson03 from "./HydrolysisLesson03.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 
 const HydrolysisLesson02 = ()=>{
 
   const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,
-setFillPipette,
-setPipetteDroplet,
+setFillPipette,isTouchDevice,
+setPipetteDroplet,setMobileSqueezePipette,
     showEnthalyResultOne,setShowEnthalyResultOne} = useContext(InteractionContext)
     
   const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep
 } = useContext(MainGuidelineContext);
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,
-        labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
+        labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,normalBeakerRef,
     iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef} = useContext(ModelContext)
-
-
-    useEffect(() => {
-
-    if (!chlorobutanebottleCapRef.current) return
-
-    chlorobutanebottleCapRef.current.visible = lessonStep !== 65
-
-    }, [lessonStep])
-
 
 useEffect(() => {
 
@@ -125,44 +118,45 @@ console.log("Rendered")
         // INITIALIZE TEST TUBE LIQUIDS ON MOUNT
         // =============================================
 
-        useEffect(() => {
-        const testubeConfigs = [
-            {
-            ref: testube01Ref,
-            scaleY: 15,
-            },
-            {
-            ref: testube02Ref,
-            scaleY: 39,
-            },
-            {
-            ref: testube03Ref,
-            scaleY: 68.5576,
-            },
-        ]
+useEffect(() => {
+  const testubeConfigs = [
+    { ref: testube01Ref, scaleY: 15 },
+    { ref: testube02Ref, scaleY: 39 },
+    { ref: testube03Ref, scaleY: 68.5576 },
+  ]
 
-        testubeConfigs.forEach(({ ref, scaleY }) => {
-            const model = ref?.current
+  testubeConfigs.forEach(({ ref, scaleY }) => {
+    const model = ref?.current
 
-            if (!model) return
+    if (!model) return
 
-            model.traverse((child) => {
-            const childName =
-                child.name?.toLowerCase() || ""
+    model.traverse((child) => {
+      const childName = child.name?.toLowerCase() || ""
 
-            if (
-                child.isMesh &&
-                childName.includes("liquid")
-            ) {
-                child.visible = true
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble")
+      ) {
+        child.visible = true
 
-                child.scale.y = scaleY
+        // Create an independent material
+        child.material = child.material.clone()
 
-                child.updateMatrixWorld(true)
-            }
-            })
-        })
-        }, [])
+        // Reset liquid material
+        child.material.color.set("#FFFFFF")
+        child.material.transparent = true
+        child.material.opacity = 0.35
+        child.material.needsUpdate = true
+
+        // Set liquid level
+        child.scale.y = scaleY
+
+        child.updateMatrixWorld(true)
+      }
+    })
+  })
+}, [])
 
     useEffect(()=>{
         setSafetyStep(4)
@@ -173,30 +167,25 @@ console.log("Rendered")
         gloveleftRef.current.visible = false 
     },[])
 
-    useEffect(()=>{
-        if(lessonStep==45){
-            iodobutanebottleCapRef.current.visible=false
-        }
-        if(lessonStep==55){
-            bromobutanebottleCapRef.current.visible=false
-        }
-    },[lessonStep])
+useEffect(() => {
+  if (iodobutanebottleCapRef.current) {
+    iodobutanebottleCapRef.current.visible = lessonStep !== 45
+  }
 
-    useEffect(()=>{
-        if(lessonStep==47){
-            setIsPipetteMode(false)
-            iodobutanebottleCapRef.current.visible=true
-        }
-       if([52,57,62].includes(lessonStep)){
-            setIsPipetteMode(false);
-            bromobutanebottleCapRef.current.visible=false
-        }
-        if(lessonStep==67 || lessonStep==72){
-            setIsPipetteMode(false)
-        }
+  if (bromobutanebottleCapRef.current) {
+    bromobutanebottleCapRef.current.visible = lessonStep !== 55
+  }
 
+  if (chlorobutanebottleCapRef.current) {
+    chlorobutanebottleCapRef.current.visible = lessonStep !== 65
+  }
+}, [lessonStep, selectedLesson])
 
-    },[lessonStep])
+useEffect(() => {
+  if ([47, 52, 57, 62, 67, 72].includes(lessonStep)) {
+    setIsPipetteMode(false)
+  }
+}, [lessonStep])
 
     useEffect(() => {
 
@@ -239,7 +228,7 @@ console.log("Rendered")
           />
         )}
 
-        {lessonStep === 43 && (
+        {lessonStep === 43 && !isTouchDevice && (
           <DialogBox
             text={
               <>
@@ -249,8 +238,30 @@ console.log("Rendered")
             }
           />
         )}
+        {lessonStep === 43 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Squeeze the pipette filler</strong>.
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 43 &&
+           (
 
-        {lessonStep === 44 && (
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}       
+
+
+
+        {lessonStep === 44 && !isTouchDevice && (
           <DialogBox
             text={
               <>
@@ -260,8 +271,31 @@ console.log("Rendered")
             }
           />
         )}
+        {lessonStep === 44 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
 
-        {lessonStep === 45 && (
+
+      {isTouchDevice &&
+          lessonStep === 44 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}      
+
+
+        {lessonStep === 45 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -271,6 +305,30 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 45 && isTouchDevice && (
+        <DialogBox
+            text={
+            <>
+                <strong>Release Pipette Filler</strong> to draw the liquid
+            </>
+            }
+        />
+        )}
+
+      {isTouchDevice &&
+          lessonStep === 45 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}  
+
+
 
         {lessonStep === 46 && (
         <DialogBox
@@ -305,7 +363,7 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 49 && (
+        {lessonStep === 49 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -316,7 +374,31 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 50 && (
+        {lessonStep === 49 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+
+      {isTouchDevice &&
+          lessonStep === 49 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}      
+
+
+
+        {lessonStep === 50  && !isTouchDevice &&(
         <DialogBox
             text={
             <>
@@ -326,6 +408,28 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 50 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Squeeze the pipette filler</strong> to add 4 Drops
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 50 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}       
+
 
         {lessonStep === 51 && (
         <DialogBox
@@ -360,7 +464,7 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 54 && (
+        {lessonStep === 54 && !isTouchDevice &&(
         <DialogBox
             text={
             <>
@@ -370,8 +474,29 @@ console.log("Rendered")
             }
         />
         )}
+        {lessonStep === 54 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 54 &&
+           (
 
-        {lessonStep === 55 && (
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}     
+
+
+        {lessonStep === 55 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -381,6 +506,28 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 55 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Release the pipette filler</strong> to draw liquid
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 55 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}    
+
 
         {lessonStep === 56 && (
         <DialogBox
@@ -415,7 +562,7 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 59 && (
+        {lessonStep === 59 && !isTouchDevice &&  (
         <DialogBox
             text={
             <>
@@ -426,7 +573,30 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 60 && (
+        {lessonStep === 59 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 59 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}     
+
+
+
+        {lessonStep === 60&& !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -436,6 +606,28 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 60 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Squeeze the pipette filler</strong> to add 4 Drops
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 60 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}    
+
 
         {lessonStep === 61 && (
         <DialogBox
@@ -470,7 +662,7 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 64 && (
+        {lessonStep === 64 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -481,7 +673,29 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 65 && (
+        {lessonStep === 64 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 64 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}   
+
+
+        {lessonStep === 65 && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -491,6 +705,30 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 65 && isTouchDevice && (
+        <DialogBox
+            text={
+            <>
+                <strong>Release Pipette Filler</strong> to draw the liquid
+            </>
+            }
+        />
+        )}
+
+      {isTouchDevice &&
+          lessonStep === 65 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}  
+
+
 
         {lessonStep === 66 && (
         <DialogBox
@@ -526,7 +764,7 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 69 && (
+        {lessonStep === 69 && !isTouchDevice &&(
         <DialogBox
             text={
             <>
@@ -537,7 +775,30 @@ console.log("Rendered")
         />
         )}
 
-        {lessonStep === 70 && (
+        {lessonStep === 69 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 69 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}   
+
+
+
+        {lessonStep === 70  && !isTouchDevice && (
         <DialogBox
             text={
             <>
@@ -547,6 +808,28 @@ console.log("Rendered")
             }
         />
         )}
+
+        {lessonStep === 70 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Squeeze the pipette filler</strong> to add 4 Drops
+              </>
+            }
+          />
+        )}
+      {isTouchDevice &&
+          lessonStep === 70 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}    
+
 
         {lessonStep === 71 && (
         <DialogBox
@@ -579,11 +862,14 @@ console.log("Rendered")
             }
         />
         )}
+{/* 
+        {selectedLesson === 10.3 &&
+        lessonStep >= 74 && (
+            <HydrolysisLesson03 />
+        )} */}
 
-        {lessonStep >=74 && lessonStep <82 && <SulfamicGuidelines guidelineData={guidelineData[4]}/>}
 
-
-        {lessonStep === 74 && <DialogBox text={'Take Testube to left Hand'}/>}
+        {/* {lessonStep === 74 && <DialogBox text={'Take Testube to left Hand'}/>}
         {lessonStep === 75 && <DialogBox text={'Select Testube again and Place Bung'}/>}
         {lessonStep === 76 && <DialogBox text={'Take Testube to Right Hand'}/>}
         {lessonStep === 77 && <DialogBox text={'Click tetsube again and select Place Bung'}/>}
@@ -643,9 +929,156 @@ console.log("Rendered")
         {lessonStep === 120 && <DialogBox text={'Press P to exit Pouring Mode'}/>}
         {lessonStep === 121 && <DialogBox text={'Keep Left Testtube back In Table'}/>}
         {lessonStep === 122 && <DialogBox text={'Keep Right Testtube back In Table'}/>}
-        {lessonStep === 123 && <DialogBox text={'123'}/>}
+        {lessonStep === 123 && <DialogBox text={'123'}/>} */}
+
+<ExperimentTaskSidebar
+  title="Hydrolysis of Halogenoalkanes"
+  tasks={[
+    // =============================================
+    // LESSON 10 — PREPARATION AND ETHANOL
+    // =============================================
+
+    {
+      id: 1,
+      text: "Prepare the warm water bath",
+      selectedLesson: 10,
+      startStep: 3,
+      completedStep: 10,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
 
 
+
+    {
+      id: 3,
+      text: "Add ethanol to the iodobutane test tube",
+      selectedLesson: 10,
+      startStep: 19,
+      completedStep: 26,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 4,
+      text: "Add ethanol to the bromobutane test tube",
+      selectedLesson: 10,
+      startStep: 26,
+      completedStep: 33,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 5,
+      text: "Add ethanol to the chlorobutane test tube",
+      selectedLesson: 10,
+      startStep: 33,
+      completedStep: 41,
+      completedInLessons: [10.2, 10.3, 10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.2 — ADD HALOGENOALKANES
+    // =============================================
+
+    {
+      id: 6,
+      text: "Transfer iodobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 41,
+      completedStep: 53,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 7,
+      text: "Transfer bromobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 53,
+      completedStep: 63,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    {
+      id: 8,
+      text: "Transfer chlorobutane using the pipette",
+      selectedLesson: 10.2,
+      startStep: 63,
+      completedStep: 74,
+      completedInLessons: [10.3, 10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.3 — PREPARE TEST TUBES
+    // =============================================
+
+    {
+      id: 9,
+      text: "Place bungs on all three test tubes",
+      selectedLesson: 10.3,
+      startStep: 74,
+      completedStep: 77,
+      completedInLessons: [10.4, 10.5],
+    },
+
+    {
+      id: 10,
+      text: "Place the test tubes in the water bath",
+      selectedLesson: 10.3,
+      startStep: 77,
+      completedStep: 80,
+      completedInLessons: [10.4, 10.5],
+    },
+
+    // =============================================
+    // LESSON 10.4 — PREPARE SILVER NITRATE
+    // =============================================
+
+    {
+      id: 11,
+      text: "Prepare three silver nitrate test tubes",
+      selectedLesson: 10.4,
+      startStep: 80,
+      completedStep: 96,
+      completedInLessons: [10.5],
+    },
+
+    // =============================================
+    // LESSON 10.5 — HEATING AND REACTIONS
+    // =============================================
+
+    {
+      id: 12,
+      text: "Warm the reactant solutions in the water bath",
+      selectedLesson: 10.5,
+      startStep: 96,
+      completedStep: 99,
+    },
+
+    {
+      id: 13,
+      text: "React iodobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 99,
+      completedStep: 106,
+    },
+
+    {
+      id: 14,
+      text: "React bromobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 106,
+      completedStep: 113,
+    },
+
+    {
+      id: 15,
+      text: "React chlorobutane with silver nitrate and observe",
+      selectedLesson: 10.5,
+      startStep: 113,
+      completedStep: 120,
+    },
+  ]}
+/>
 
         {/* {lessonStep >=114 && <HessGuidelines guidelineData={guidelineData[8]}/>} */}
 
