@@ -73,6 +73,7 @@ import HydrolysisLesson04 from "./AllLessons/HydrolysisLesson/HydrolysisLesson04
 import HydrolysisLesson05 from "./AllLessons/HydrolysisLesson/HydrolysisLesson05"
 import HydrolysisResult from "./AllLessons/HydrolysisLesson/HydrolysisResult"
 import HydrolysisSummary from "./AllLessons/HydrolysisLesson/HydrolysisSummary/HydrolysisSummary"
+import EffectOfMolecularLesson from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularLesson"
 
 const mainContent = [
   {
@@ -229,20 +230,24 @@ useEffect(()=>{
 
   useEffect(()=>{
     setShowChlorobutaneRef(
-      (selectedLesson==10.2 && lessonStep==63)
+      (selectedLesson==10.2 && lessonStep==63) ||
+      (selectedLesson==16 && lessonStep===18)
+
     )
   },[lessonStep,selectedLesson])
 
   useEffect(()=>{
     setShowPipetteArrow(
-      (selectedLesson==10.2 && lessonStep==42)
+      (selectedLesson==10.2 && lessonStep==42) ||
+      (selectedLesson==16 && lessonStep==4)
     )
   },[selectedLesson,lessonStep])
 
 
   useEffect(()=>{
     setShowIodobutaneArrow(
-      (selectedLesson==10.2 && lessonStep==41)
+      (selectedLesson==10.2 && lessonStep==41) ||
+      (selectedLesson==16 && lessonStep===3)
     )
   },[selectedLesson,lessonStep])
 
@@ -281,7 +286,8 @@ useEffect(()=>{
       (selectedLesson==14.3 && lessonStep ==121) ||
       (selectedLesson ==10 && lessonStep==26) ||
       (selectedLesson==10.2 && lessonStep==58) ||
-      (selectedLesson==10.3 && lessonStep==75) 
+      (selectedLesson==10.3 && lessonStep==75) ||
+      (selectedLesson==16 && lessonStep==14)
     )
   },[selectedLesson,lessonStep])
 
@@ -434,14 +440,17 @@ useEffect(()=>{
       (selectedLesson==13 && lessonStep==15) ||
       (selectedLesson == 10 && lessonStep==33) ||
       (selectedLesson == 10.2 && lessonStep==68) ||
-      (selectedLesson==10.3 && lessonStep==76) 
+      (selectedLesson==10.3 && lessonStep==76) ||
+      (selectedLesson==16 && lessonStep==21)
 
     )
   },[selectedLesson,lessonStep])
 
   useEffect(()=>{
     setshowBromobutaneArrow(
-      (selectedLesson ===10.2 && lessonStep==53)
+      (selectedLesson ===10.2 && lessonStep==53) ||
+      (selectedLesson==16 && lessonStep===11)
+
     )
   },[selectedLesson,lessonStep])
   
@@ -613,7 +622,8 @@ useEffect(() => {
     (selectedLesson == 14.3 && lessonStep === 110) ||
     (selectedLesson==10 && lessonStep == 21) ||
     (selectedLesson==10.2 && lessonStep == 48) ||
-     (selectedLesson==10.3 && lessonStep==74)
+     (selectedLesson==10.3 && lessonStep==74) ||
+     (selectedLesson==16 && lessonStep==7)
 
 
   )
@@ -1016,6 +1026,15 @@ useEffect(() => {
           <FlameTest/>
         )
        }
+
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===16 && (
+          <EffectOfMolecularLesson/>
+        )
+       }
+
+
         <AllExplanations/>
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
@@ -1140,7 +1159,7 @@ useEffect(() => {
        {/* <TitreValueRecorded/> */}
 
        {/* <MolarVolumeSummary/> */}
-        {showConfirmAnotherLesson && <ConfirmResetLesson/>}
+        {showConfirmAnotherLesson && <ConfirmResetLesson button1Text={"Yes"} button2Text={"No"} text="Do You Want To Choose Another Lesson"/>}
        {showFeedBackForm && <FeedbackForm onSkip={()=>{setShowFeedBackForm(false)}} onSubmit={()=>{setShowFeedBackForm(false)}}/>}
       {/* {<FeedbackForm/>}  */}
       {/* <Loader01/> */}

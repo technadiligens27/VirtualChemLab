@@ -3,12 +3,17 @@ import "./ConfirmResetLesson.css"
 import { useResetLesson } from "../ResetLessonButton/ResetLessonButton"
 import { InteractionContext } from "../../Contexts/InteractionContext/InteractionContext"
 
-const ConfirmResetLesson = ({ onYesClick, onNoClick }) => {
+const ConfirmResetLesson = ({
+  text = "Do you want to choose another lesson?",
+  button1Text,
+  button2Text,
+  onYesClick,
+  onNoClick,
+}) => {
   const questionId = useId()
-  console.log("confirm-reset-lesson")  
   const resetLesson = useResetLesson()
 
-  const {setShowConfirmAnotherLesson} = useContext(InteractionContext)
+  const { setShowConfirmAnotherLesson } = useContext(InteractionContext)
 
   return (
     <div
@@ -22,27 +27,47 @@ const ConfirmResetLesson = ({ onYesClick, onNoClick }) => {
         </div>
 
         <p id={questionId} className="confirm-reset-lesson__question">
-          Do you want to choose another lesson?
+          {text}
         </p>
       </div>
 
-      <div className="confirm-reset-lesson__actions">
-        <button
-          type="button"
-          className="confirm-reset-lesson__button confirm-reset-lesson__button--yes"
-          onClick={()=>{resetLesson()}}
-        >
-          Yes
-        </button>
+      {(button1Text || button2Text) && (
+        <div className="confirm-reset-lesson__actions">
 
-        <button
-          type="button"
-          className="confirm-reset-lesson__button confirm-reset-lesson__button--no"
-          onClick={()=>{setShowConfirmAnotherLesson(false)}}
-        >
-          No
-        </button>
-      </div>
+          {button1Text && (
+            <button
+              type="button"
+              className="confirm-reset-lesson__button confirm-reset-lesson__button--yes"
+              onClick={() => {
+                if (onYesClick) {
+                  onYesClick()
+                } else {
+                  resetLesson()
+                }
+              }}
+            >
+              {button1Text}
+            </button>
+          )}
+
+          {button2Text && (
+            <button
+              type="button"
+              className="confirm-reset-lesson__button confirm-reset-lesson__button--no"
+              onClick={() => {
+                if (onNoClick) {
+                  onNoClick()
+                } else {
+                  setShowConfirmAnotherLesson(false)
+                }
+              }}
+            >
+              {button2Text}
+            </button>
+          )}
+
+        </div>
+      )}
     </div>
   )
 }

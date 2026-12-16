@@ -825,6 +825,14 @@ const ClickObject = () => {
   // GENERAL LESSON STEP VALIDATION
   // =====================================================
 
+    if([16,16.1,16.2].includes(selectedLesson)){
+    if(![10,17].includes(lessonStep)){
+      setShowErrorMsgNo(1)
+      setSelectedObject(null)
+      return
+    }
+  }
+
   if([15,15.2].includes(selectedLesson)){
     if(![0,12,24].includes(lessonStep)){
       setShowErrorMsgNo(1)
@@ -834,42 +842,14 @@ const ClickObject = () => {
   }
 
   if ([12, 12.1, 12.2].includes(selectedLesson)) {
-    if (
-      ![
-        0,
-        13,
-        21,
-        25,
-        50,
-        51,
-        59,
-        62,
-        71,
-        76,
-        81,
-        88,
-        95,
-        100,
-        100.5
-      ].includes(lessonStep)
-    ) {
+    if (![0,13,21,25,50,51,59,62,71,76,81,88,95,100,100.5].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
   }
 
   if ([11, 11.1].includes(selectedLesson)) {
-    if (
-      ![
-        11,
-        16,
-        23,
-        39,
-        44,
-        49,
-        62,
-      ].includes(lessonStep)
-    ) {
+    if (![11,16,23,39,44,49,62].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
@@ -882,47 +862,15 @@ const ClickObject = () => {
     }
   }
 
-  if (
-    [
-      14,
-      14.1,
-      14.2,
-      14.3,
-      14.4,
-    ].includes(selectedLesson)
-  ) {
-    if (
-      ![
-        10,
-        14,
-        24,
-        33,
-        50,
-        69,
-        93,
-        97,
-        113,
-        120,
-        126,
-        132,
-        140,
-        146,
-      ].includes(lessonStep)
-    ) {
+  if ([14,14.1,14.2,14.3,14.4].includes(selectedLesson)) {
+    if (![10,14,24,33,50,69,93,97,113,120,126,132,140,146].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
   }
 
   if (selectedLesson === 8) {
-    if (
-      ![
-        7,
-        15,
-        17,
-        42,
-      ].includes(lessonStep)
-    ) {
+    if (![7,15,17,42].includes(lessonStep)) {
       setShowErrorMsgNo(1)
       return
     }
@@ -1118,7 +1066,13 @@ const ClickObject = () => {
     15:{
       12:"water-bottle",
       24:"main-normal-beaker"
-    }
+    },
+
+    16: {
+      10: "main-testube-01",
+      17: "main-testube-02",
+    },
+
   }
 
 
@@ -1139,6 +1093,13 @@ const ClickObject = () => {
   // =====================================================
   // LESSON STEP CHANGES
   // =====================================================
+
+  if (handData.name === "main-testube-01" && selectedLesson === 16 && lessonStep === 10) {
+    setLessonStep(11)
+  }
+  if (handData.name === "main-testube-02" && selectedLesson === 16 && lessonStep === 17) {
+    setLessonStep(18)
+  }
 
   if (
     handData.name === "main-normal-beaker" &&
@@ -2187,7 +2148,20 @@ const clickableObjects = selectableObjects
 
   const validateRightHandPick = (objectName) => {
     if (!isMainGuideline) return true
-    
+     if([16,16.1,16.2].includes(selectedLesson)){
+      if(![4].includes(lessonStep)){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([4].includes(lessonStep) && objectName !== "pipette"){
+        setShowErrorMsgNo(1)
+        return
+      }
+
+
+
+    }   
+
     if([15,15.2].includes(selectedLesson)){
       if(![6,25].includes(lessonStep)){
         setShowErrorMsgNo(1)
@@ -2479,6 +2453,38 @@ const clickableObjects = selectableObjects
 
   const validateLeftHandPick = (objectName) => {
     if (!isMainGuideline) return true
+
+    if([16,16.1,16.2].includes(selectedLesson)){
+      if(![3,7,11,14,18,21].includes(lessonStep)){
+         setShowErrorMsgNo(1)
+        return       
+      }
+      if([3].includes(lessonStep) && objectName!== "iodobutane-bottle"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([7].includes(lessonStep) && objectName!== "main-testube-01"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([11].includes(lessonStep) && objectName!== "bromobutane-bottle"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([14].includes(lessonStep) && objectName!== "main-testube-02"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([18].includes(lessonStep) && objectName!== "chlorobutane-bottle"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([21].includes(lessonStep) && objectName!== "main-testube-03"){
+        setShowErrorMsgNo(1)
+        return
+      }
+
+    }
 
     if([15].includes(selectedLesson)){
       if(![0,9,14].includes(lessonStep)){
@@ -3398,7 +3404,7 @@ const canShowMainHoldingButton = () => {
 
 
 const renderHandSelectionButtons = () => {
-if (isTutorialMode && ![8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2].includes(selectedLesson)) {
+if (isTutorialMode && ![8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2,16,16.1,16.2].includes(selectedLesson)) {
     return <p>Can't pick now</p>
   }
 
@@ -4064,7 +4070,7 @@ const disposeCup = () => {
 
   const addPottasiumCarbinateToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4107,7 +4113,7 @@ const disposeCup = () => {
   }
 
   const addPotassiumHydrogencarbonateToSpoon = ()=>{
-    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4447,7 +4453,7 @@ const disposeCup = () => {
 
   const addSulfamicAcidToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4,10.5].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4780,6 +4786,19 @@ const autoKeepBackOnTable = (
 
   })
 }
+
+useEffect(()=>{
+  if(selectedLesson==16 && lessonStep==6.5){
+      autoKeepBackOnTable("left",7,"iodobutane-bottle")
+  }
+  if(selectedLesson==16 && lessonStep==13.5){
+      autoKeepBackOnTable("left",14,"bromobutane-bottle")
+  }
+  if(selectedLesson==16 && lessonStep==20.5){
+      autoKeepBackOnTable("left",21,"chlorobutane-bottle")
+  }
+},[lessonStep,selectedLesson])
+
 
 useEffect(()=>{
   if(selectedLesson==10 && lessonStep ==9){
@@ -6762,6 +6781,7 @@ const renderPolystereneHeldButtons=()=>{
 const handlePipetteMode = ()=>{
   if(selectedLesson==10.2 && ![44,49,54,59,64,69].includes(lessonStep)) return
   if(selectedLesson===14.4 && lessonStep!==136) return  
+  if([16,16.1].includes(selectedLesson) && ![5,8,12,15,19,22].includes(lessonStep)) return
 
   setIsPipetteMode(true)
   setSelectedObject(null)
@@ -6814,7 +6834,7 @@ const renderPipetteHeldButtons = () => {
           </button>
         )}
 
-        {isPipetteMode && (
+        {isPipetteMode && ![10,10.2,10.3,10.4,10.5,16,16.1,16.2].includes(selectedLesson)  &&(
           <button onClick={handleRemovePipetteMode}>
             Exit Pipette Mode
           </button>

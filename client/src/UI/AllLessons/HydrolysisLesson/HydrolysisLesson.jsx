@@ -67,12 +67,6 @@ useEffect(() => {
             setShowApparatus(true)
           }}/>}
 
-        {/* {lessonStep === 2 && (
-        <SafetyScreen safetyData={safetyInstructionData} onContinue={() => {setLessonStep((previous) => previous + 1 )}}
-            onBack={() => {setLessonStep((previous) => previous - 1)}}
-        />)} */}
-
-
         {
   showApparatus && (
     <ApparatusOverview

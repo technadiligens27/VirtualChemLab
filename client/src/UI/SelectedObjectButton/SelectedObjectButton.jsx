@@ -1,6 +1,7 @@
 import { useContext } from "react"
 import "./SelectedObjectButton.css"
 import { InteractionContext } from "../../Contexts/InteractionContext/InteractionContext"
+import { MainGuidelineContext } from "../../Contexts/MainGuidelineContext/MainGuidelineContext";
 
 const SelectedObjectButton = ({
   name = "Selected Object",
@@ -10,6 +11,7 @@ const SelectedObjectButton = ({
 
 
  const {selectedObjectName,setSelectedObjectName} = useContext(InteractionContext);
+ const {selectedLesson} = useContext(MainGuidelineContext)
 
  const showName = (
   selectedObjectName
@@ -213,14 +215,11 @@ const SelectedObjectButton = ({
     "metal-salt-container":
       "Metal Salt Container",
 
-    "iodobutane-bottle":
-      "Iodobutane Bottle",
+"iodobutane-bottle": selectedLesson !== 16 ? "Iodobutane Bottle" : "1-Bromobutane Bottle",      
 
-    "bromobutane-bottle":
-      "Bromobutane Bottle",
+    "bromobutane-bottle": selectedLesson !== 16 ? "Bromobutane Bottle" : "2-Bromobutane Bottle",
 
-    "chlorobutane-bottle":
-      "Chlorobutane Bottle",
+    "chlorobutane-bottle": selectedLesson !== 16 ? "Chlorobutane Bottle" : "2-Bromo-2-methylpropane",
   }
 
   return (

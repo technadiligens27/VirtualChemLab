@@ -82,12 +82,15 @@ pipetteDroplet,
   const shouldDisableScrollUp = (
     (selectedLesson === 11 && lessonStep === 8) ||
     (selectedLesson === 10.2 && [43,44,48,50,60,70].includes(lessonStep)) ||
-    (selectedLesson === 14.4 && [134, 135, 136, 137].includes(lessonStep))
+    (selectedLesson === 14.4 && [134, 135, 136, 137].includes(lessonStep)) ||
+    (selectedLesson=== 16 && ![6,13,20].includes(lessonStep))
   )
 
   const shouldDisableScrollDown = (
    ( selectedLesson === 14.4 && [134, 135, 136, 139].includes(lessonStep)) ||
-   (selectedLesson==10.2 && ![43,50,60,65,70].includes(lessonStep))
+   (selectedLesson==10.2 && ![43,50,60,65,70].includes(lessonStep)) ||
+    (selectedLesson=== 16 && ![4.5,9,16,23].includes(lessonStep)) 
+
   )
 
   // =========================================
@@ -193,15 +196,13 @@ pipetteDroplet,
           setPipetteDroplet(true)
 
         }
-
-        if (
-          selectedLesson === 10.2 &&
-          lessonStep === 43
-        ) {
-
+        if (selectedLesson === 10.2 && lessonStep === 43) {
           setLessonStep(44)
-
         }
+        if (selectedLesson === 16 && lessonStep === 4.5) {
+          setLessonStep(5)
+        }
+
       }
     }
 
@@ -527,7 +528,7 @@ c
 
   return (
     <>
-      {selectedLesson !==10.2 && isFullySqueezed && (
+      {![10.2,16].includes(selectedLesson) && isFullySqueezed && (
         <PourDropletsFromModel
           modelRef={graduatedPipetteRef}
           fallAxis="y"
@@ -542,7 +543,7 @@ c
           otherModelLiquidOpacity={0.35}
         />
       )}
-      {selectedLesson ==10.2 && isFullySqueezed && pipetteDroplet && (
+      {[10.2,16].includes(selectedLesson) && isFullySqueezed && pipetteDroplet && (
         <PourDropletsFromModel
           modelRef={pipetteRef}
           fallAxis="y"

@@ -40,17 +40,11 @@ const EnthalpyLessonOverview = ({
             </div>
 
             <div className="reaction-one-type">
-              <div className="reaction-one-fire-icon">
-                {reactionIcon}
-              </div>
-
+   
               <span>{reactionType}</span>
             </div>
 
             <div className="reaction-one-equation">
-              <div className="reaction-one-flask-icon">
-                ⚗
-              </div>
 
               <div className="reaction-one-equation-text">
                 {equation.map((equationPart) => (

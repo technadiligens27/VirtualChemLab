@@ -1,336 +1,805 @@
 import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext.jsx";
 import { MainGuidelineContext } from "../../../Contexts/MainGuidelineContext/MainGuidelineContext.jsx";
 import EnthalpyLessonOverview from "../../EnthalpyLessonOverview.jsx/EnthalpyLessonOverview.jsx";
-import {hydrolysisReactionData,guidelineData} from '../../Data/HydrolysisofHalogenoalkanes/HydrolysisofHalogenoalkanes.jsx'
 import { useContext, useEffect } from "react";
 import DialogBox from "../../AllDialogBox/DialogBox/DialogBox.jsx";
-import {safetyInstructionData} from '../../Data/SafetyInstruction/SafetyInstruction.jsx'
-import SafetyScreen from "../../SafetyScreen/SafetyScreen.jsx";
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext.jsx";
-import HessGuidelines from "../../HessGuidelines/HessGuidelines.jsx";
 import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
-import HydrolysisLesson02 from "./HydrolysisLesson02.jsx";
+import {effectOfMolecularData,guidelineData} from "../../Data/effectOfMolecularData/effectOfMolecularData.jsx"
+import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
+import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
+import ConfirmResetLesson from "../../ConfirmResetLesson/ConfirmResetLesson.jsx";
 
 const EffectOfMolecularLesson = ()=>{
 
-  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,
+  const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,
+setFillPipette,isTouchDevice,isPipetteMode,setMobileSqueezePipette,
+setPipetteDroplet,setIsPlaceModelInBeaker,
     showEnthalyResultOne,setShowEnthalyResultOne} = useContext(InteractionContext)
     
-  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow} = useContext(MainGuidelineContext);
-  const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,
-        labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef} = useContext(ModelContext)
+  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showApparatus,setShowApparatus,
+} = useContext(MainGuidelineContext);
+  const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,testube04Ref,
+    testube05Ref,testube06Ref,
+        labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
+    iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef} = useContext(ModelContext)
+ 
+ 
+  useEffect(()=>{
+    if(iodobutanebottleCapRef.current){
+      iodobutanebottleCapRef.current.visible = !isPipetteMode
+    }
+   if(bromobutanebottleCapRef.current){
+      bromobutanebottleCapRef.current.visible = !isPipetteMode
+    }
+   if(chlorobutanebottleCapRef.current){
+      chlorobutanebottleCapRef.current.visible = !isPipetteMode
+    }
+
+  },[isPipetteMode])  
+
+  useEffect(()=>{
+    if([7,10,13.5,17,20.5].includes(lessonStep)){
+      setIsPipetteMode(false)
+    }
+  },[lessonStep])
 
 
+    useEffect(() => {
 
+      if (selectedLesson === 16 && [12,19].includes(lessonStep)) {
+          setFillPipette(false)
+          setIsPipetteFilled(false)
+          setPipetteDroplet(false)
+      }
+
+    }, [selectedLesson, lessonStep])
+
+
+  useEffect(() => {
+    const model = normalBeakerRef?.current
+
+    if (!model) return
+
+    model.traverse((child) => {
+      const childName = child.name?.toLowerCase() || ""
+
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble")
+      ) {
+        // Clone material independently
+        child.material = child.material.clone()
+
+        child.visible = true
+        child.scale.y = 0.6
+
+        // Set liquid colour and opacity
+        child.material.color.set("#0073a0")
+        child.material.transparent = true
+        child.material.opacity = 0.35
+        child.material.needsUpdate = true
+
+        child.updateMatrixWorld(true)
+      }
+    })
+  }, [])
+
+useEffect(() => {
+  const testubeConfigs = [
+    { ref: testube01Ref, scaleY: 15 },
+    { ref: testube02Ref, scaleY: 39 },
+    { ref: testube03Ref, scaleY: 68.5576 },
+    { ref: testube04Ref, scaleY: 35 },
+    { ref: testube05Ref, scaleY: 35 },
+    { ref: testube06Ref, scaleY: 35 },
+  ]
+
+  testubeConfigs.forEach(({ ref, scaleY }) => {
+    const model = ref?.current
+
+    if (!model) return
+
+    model.traverse((child) => {
+      const childName = child.name?.toLowerCase() || ""
+
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble")
+      ) {
+        // Clone material and colour independently
+        child.material = child.material.clone()
+        child.material.color = child.material.color.clone()
+
+        child.visible = true
+        child.scale.y = scaleY
+
+        child.material.color.set("#FFFFFF")
+        child.material.transparent = true
+        child.material.opacity = 0.35
+        child.material.needsUpdate = true
+
+        child.updateMatrixWorld(true)
+      }
+    })
+  })
+}, [])
     return(
         <>
-         {lessonStep===1 && <EnthalpyLessonOverview reactionData={hydrolysisReactionData[0]} onStartLesson={() => {
-            setLessonStep(2)
+         {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={effectOfMolecularData[0]} onStartLesson={() => {
+            setShowApparatus(true)
           }}/>}
 
+        {
+          showApparatus && (
+            <ApparatusOverview
+              title="Apparatus Overview"
 
-        {lessonStep >=3 && lessonStep <10 && <SulfamicGuidelines guidelineData={guidelineData[0]}/>}
+              onContinue={() => {
+                setShowApparatus(false)
+                setLessonStep(2.5)
+              }}
 
-        {lessonStep===3 && (<DialogBox text={<>
-          Click the <strong>Glass beaker</strong> and select <strong>left hand</strong>.          
+              apparatusItems={[
+                {
+                  id: "glass-beaker",
+
+                  name: "Glass Beaker",
+
+                  modelName:
+                    "main-normal-beaker",
+
+                  imagePath:
+                    "./main-normal-beaker.webp",
+
+                  description:
+                    "Used as a warm water bath to heat the reactant solutions to the same temperature before mixing.",
+                },
+
+                {
+                  id: "kettle",
+
+                  name: "Kettle",
+
+                  modelName:
+                    "kettle",
+
+                  imagePath:
+                    "./kettle.webp",
+
+                  description:
+                    "Used to supply warm water for preparing the water bath.",
+                },
+
+                {
+                  id: "test-tubes",
+
+                  name: "Test Tubes",
+
+                  modelName:
+                    "main-testube-01",
+
+                  imagePath:
+                    "./testube-apparatus.webp",
+
+                  description:
+    "Used to hold primary, secondary and tertiary bromoalkanes and silver nitrate solutions separately before mixing.",
+                },
+
+
+                {
+                  id: "measuring-cylinder",
+
+                  name: "Measuring Cylinder",
+
+                  modelName:
+                    "main-graduated-cylinder",
+
+                  imagePath:
+                    "./measuring-cylinder-100.webp",
+
+                  description:
+                    "Used to measure 5 cm³ of ethanol and 5 cm³ of silver nitrate solution for each reaction.",
+                },
+
+                {
+                  id: "pipette",
+
+                  name: "Dropping Pipette",
+
+                  modelName:
+                    "pipette",
+
+                  imagePath:
+                    "./Pipette.webp",
+
+                  description:
+    "Used to transfer small quantities of 1-bromobutane, 2-bromobutane and 2-bromo-2-methylpropane into their respective labelled test tubes.",
+                },
+
+                {
+                  id: "rubber-bung",
+
+                  name: "Rubber Bung",
+
+                  modelName:
+                    "testube-bung",
+
+                  imagePath:
+                    "./bung.webp",
+
+                  description:
+                    "Used to close the halogenoalkane test tubes and minimise evaporation before the solutions are mixed.",
+                },
+
+                {
+                  id: "stopwatch",
+
+                  name: "Stopwatch",
+
+                  modelName:
+                    "stopwatch",
+
+                  imagePath:
+                    "./stopwatch.webp",
+
+                  description:
+                    "Used to measure the time taken for a precipitate to appear, allowing the rates of hydrolysis to be compared.",
+                },
+              ]}
+
+              onSelectApparatus={(apparatus) => {
+                console.log(
+                  "Selected apparatus:",
+                  apparatus.modelName
+                )
+              }}
+            />
+          )
+        }       
+
+        {lessonStep === 2.5 && (
+          <ConfirmResetLesson
+            text="Since we covered the preparation process in the previous experiment, the water bath and reactant solutions have been prepared in advance."
+            button1Text="Continue"
+            onYesClick={() => {setLessonStep(3)}}
+          />
+        )}
+
+          {lessonStep===3 && (<DialogBox text={<>
+          Click the <strong>1-bromobutane bottle </strong> and select <strong>left hand</strong>.          
           </>}/>
         )}
  
-        {lessonStep === 4 && (
+        {lessonStep === 4 &&  (
           <DialogBox 
             text={ 
               <>
-                Click the <strong>Kettle</strong> and select
-                <strong> Right hand</strong>.
+                Pick up the <strong>Pipette</strong>
+              </>
+            }
+          />
+        )} 
+
+        {lessonStep === 4.5 && !isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+                Scroll Down To <strong> Squeeze Pipette Filler</strong>
+              </>
+            }
+          />
+        )} 
+        {lessonStep === 4.5 && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+               <strong> Squeeze Pipette Filler</strong>
               </>
             }
           />
         )} 
         
-        {lessonStep === 5 && (
+      {isTouchDevice &&
+          lessonStep === 5 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+               setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 5 && !isTouchDevice && (
           <DialogBox
             text={
               <>
-                Press <strong>P</strong> to enter{" "}
-                <strong>Pouring Mode</strong>.
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
               </>
             }
           />
         )}
 
-        {lessonStep === 6 && (
+        {lessonStep === 5 && isTouchDevice && (
           <DialogBox
             text={
               <>
-                Scroll <strong>down</strong> to pour
-                water from the <strong>kettle</strong>.
+                <strong>Enter Pipette Mode</strong>.
               </>
             }
           />
         )}
+
+        {isTouchDevice &&
+          lessonStep === 5 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}
+
+        {lessonStep === 6 && !isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Scroll Up</strong> to draw <strong>1-bromobutane</strong> solution
+              </>
+            }
+          />
+        )}
+
+        {lessonStep === 6 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Release Pipette Filler</strong> to draw <strong>1-bromobutane</strong> solution
+              </>
+            }
+          />
+        )}
+
+        {isTouchDevice &&
+          lessonStep === 6 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}
 
         {lessonStep === 7 && (
           <DialogBox
             text={
               <>
-                Press <strong>P</strong> to exit{" "}
-                <strong>Pouring Mode</strong>.
+               Now Let's Pick Up A <strong> Test Tube</strong> 
               </>
             }
           />
         )}
 
 
-      {lessonStep === 8 && (
+      {lessonStep === 8 && !isTouchDevice && (
         <DialogBox
-          text={
-            <>
-              Click the held <strong>Beaker</strong> and
-              select <strong>Keep Back on Table</strong>.
-            </>
-          }
+
+            text={
+              <>
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
+              </>
+            }
         />
       )}       
 
+        {lessonStep === 8 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
 
-      {lessonStep === 9 && (
+        {isTouchDevice &&
+          lessonStep === 8 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}
+
+
+      {lessonStep === 9 && !isTouchDevice &&(
         <DialogBox
           text={
             <>
-              Click the held <strong>Kettle</strong> and
-              select <strong>Keep Back on Table</strong>.
+              Scroll Down To <strong>Pour 1-Bromobutane</strong> to the 
+              <strong> Test Tube</strong>.
             </>
           }
         />
       )}
 
-        {lessonStep >=10 && lessonStep <19 && <SulfamicGuidelines guidelineData={guidelineData[1]}/>}
-
-        {lessonStep === 10 && <DialogBox text={'Select Testube and click Left Hand Option'}/>}
-        {lessonStep === 11 && <DialogBox text={'Click the held Testube and select Label (Iodobutane)'}/>}
-        {lessonStep === 12 && <DialogBox text={'Click the Second Testube in The Rack and select Right hand Option'}/>}
-        {lessonStep === 13 && <DialogBox text={'Click the held Testube and select Label (Iodobutane)'}/>}
-        {lessonStep === 14 && <DialogBox text={'Keep Left Hand Testube on the rack'}/>}
-        {lessonStep === 15 && <DialogBox text={'Now select The Last Testube and select Left Hand Option'}/>}
-        {lessonStep === 16 && <DialogBox text={'Now click Tetsube and select label'}/>}
-        {lessonStep === 17 && <DialogBox text={'Now keep the right hand testube back in table'}/>}
-        {lessonStep === 18 && <DialogBox text={'Now keep the Left hand testube back in table'}/>}
-
-        {lessonStep >=19 && lessonStep <41 && <SulfamicGuidelines guidelineData={guidelineData[2]}/>}
-
-        {lessonStep === 19 && (
-          <DialogBox
-            text={
-              <>
-                Click the <strong>Measuring Cylinder</strong> and
-                select the <strong>Right Hand</strong> option.
-              </>
-            }
-          />
-        )}
-
-        {lessonStep === 20 && (
-          <DialogBox
-            text={
-              <>
-                Click the held <strong>Measuring Cylinder</strong>{" "}
-                and select <strong>Add Liquid</strong>.
-              </>
-            }
-          />
-        )}
-
-        {lessonStep === 20.5 && (
-          <DialogBox
-            text={
-              <>
-                Add <strong>5 cm³ of ethanol</strong>.
-              </>
-            }
-          />
-        )}
-
-
-        {lessonStep === 21 && (
-          <DialogBox
-            text={
-              <>
-                Click the labelled <strong>Iodobutane test tube</strong>{" "}
-                and select the <strong>Left Hand</strong> option.
-              </>
-            }
-          />
-        )}
-
-        {lessonStep === 22 && (
-          <DialogBox
-            text={
-              <>
-                Press <strong>P</strong> to enter{" "}
-                <strong>Pouring Mode</strong>.
-              </>
-            }
-          />
-        )}
-
-        {lessonStep === 23 && (
-          <DialogBox
-            text={
-              <>
-                <strong>Scroll Down</strong> to pour the{" "}
-                <strong>Ethanol</strong> into the <strong>Testube</strong>.
-              </>
-            }
-          />
-        )}
-        {lessonStep === 24 && <DialogBox text={'Press P to exit Pour Mode'}/>}
-
-      {lessonStep === 25 && (
+      {lessonStep === 9 && isTouchDevice && (
         <DialogBox
           text={
             <>
-              Click the held <strong>Test Tube</strong> and
-              select <strong>Keep Back on Table</strong>.
+             <strong>Squeeze Pipette Filler To Pour 1-Bromobutane</strong> 
             </>
           }
         />
-      )}      
+      )}
 
-      {lessonStep === 26 && (
-          <DialogBox
-            text={
-              <>
-                Click the labelled <strong>Bromobutane Test Tube</strong>{" "}
-                and select the <strong>Left Hand</strong>
-              </>
-            }
-          />
-        )}
-        
-        
-        {lessonStep === 27 && (
-          <DialogBox
-            text={
-              <>
-                Click the held <strong>Measuring Cylinder</strong>{" "}
-                and select <strong>Add Ethanol 5cm³</strong>.
-              </>
-            }
-          />
-        )} 
-        
-        {lessonStep === 28 && (
-          <DialogBox
-            text={
-              <>
-                Add <strong>5 cm³ of ethanol</strong>.
-              </>
-            }
-          />
-        )}
-        
-        {lessonStep === 29 && (
-          <DialogBox
-            text={
-              <>
-                Press <strong>P</strong> to enter{" "}
-                <strong>Pouring Mode</strong>.
-              </>
-            }
-          />
-        )}
-        
-        
-        {lessonStep === 30 && (
-          <DialogBox
-            text={
-              <>
-               <strong> Scroll Down</strong> to pour.
-              </>
-            }
-          />
-        )}
+        {isTouchDevice &&
+          lessonStep === 9 &&
+           (
 
-        {lessonStep === 32 && (
-          <DialogBox
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+      {lessonStep === 10 && !isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              Click Held <strong>1-Bromobutane Test Tube</strong> and <strong>Keep Back On The Table</strong>
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 10 && isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              Click Held <strong>Test Tube</strong> and <strong>Keep Back On Table</strong>
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 11  &&(
+        <DialogBox
+          text={
+            <>
+              Pick Up The <strong> 2-Bromobutane Bottle </strong> 
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 12 && !isTouchDevice && (
+        <DialogBox
+
             text={
               <>
-                Click the held <strong>Test Tube</strong> and
-                select <strong>Keep Back on Table</strong>.
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
               </>
             }
-          />
-        )}
-      {lessonStep === 33 && (
+        />
+      )}    
+
+
+        {lessonStep === 12 && isTouchDevice && (
           <DialogBox
             text={
               <>
-                Click the labelled <strong>Chlorobutane Test Tube</strong>{" "}
-                and select the <strong>Left Hand</strong>
-              </>
-            }
-          />
-        )}
-        {lessonStep === 34 && (
-          <DialogBox
-            text={
-              <>
-                Click the held <strong>Measuring Cylinder</strong>{" "}
-                and select <strong>Add Ethanol 5cm³</strong>.
-              </>
-            }
-          />
-        )} 
-        
-        {lessonStep === 35 && (
-          <DialogBox
-            text={
-              <>
-                Press <strong>P</strong> to enter{" "}
-                <strong>Pouring Mode</strong>.
-              </>
-            }
-          />
-        )}
-        
-        
-        {lessonStep === 36 && (
-          <DialogBox
-            text={
-              <>
-               <strong> Scroll Down</strong> to pour.
+                <strong>Enter Pipette Mode</strong>.
               </>
             }
           />
         )}
 
+        {isTouchDevice &&
+          lessonStep === 12 &&
+           (
 
-        {lessonStep === 39 && (
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}
+
+        {lessonStep === 13 && !isTouchDevice && (
           <DialogBox
             text={
               <>
-                Click the <strong>Held Test Tube</strong> and
-                select <strong>Keep Back on Table</strong>.
+                <strong>Scroll Up</strong> to draw <strong>2-bromobutane</strong> solution
               </>
             }
           />
         )}
-        
-        {lessonStep === 40 && (
+
+        {lessonStep === 13 && isTouchDevice && (
           <DialogBox
             text={
               <>
-                Keep the <strong>Held Measuring Cylinder</strong>
-                 <strong>Back on Table</strong>.
+                <strong>Release Pipette Filler</strong> to draw <strong>2-bromobutane</strong> solution
               </>
             }
           />
         )}
 
+        {isTouchDevice &&
+          lessonStep === 13 &&
+           (
 
-        {lessonStep > 40 && <HydrolysisLesson02/>}
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}
+        {lessonStep === 14 &&  (
+          <DialogBox
+          text={
+            <>
+              Pick Up The <strong> 2-Bromobutane Labelled Test Tube</strong> 
+            </>
+          }
+          />
+        )}
 
-        </>
+ 
+      {lessonStep === 15 && !isTouchDevice && (
+        <DialogBox
+
+            text={
+              <>
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
+              </>
+            }
+        />
+      )}    
+
+
+        {lessonStep === 15 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+
+        {isTouchDevice &&
+          lessonStep === 15 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}    
+
+
+
+      {lessonStep === 16 && !isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              Scroll Down To <strong>Pour 2-Bromobutane</strong> to the 
+              <strong> Test Tube</strong>.
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 16 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+             <strong>Squeeze Pipette Filler To Pour 2-Bromobutane</strong> 
+            </>
+          }
+        />
+      )}
+
+        {isTouchDevice &&
+          lessonStep === 16 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+      {lessonStep === 17 && (
+        <DialogBox
+          text={
+            <>
+              Click Held <strong>Test Tube</strong> and <strong>Keep Back On Table</strong>
+            </>
+          }
+        />
+      )}
+
+      {lessonStep===18 && (<DialogBox text={<>
+        Pick Up the <strong>2-Bromo-2-methylpropane Bottle </strong>       
+        </>}/>
+      )}
+    
+ 
+      {lessonStep === 19 && !isTouchDevice && (
+        <DialogBox
+
+            text={
+              <>
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
+              </>
+            }
+        />
+      )}    
+
+
+        {lessonStep === 19 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+
+        {isTouchDevice &&
+          lessonStep === 19 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}    
+        {lessonStep === 20 && !isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Scroll Up</strong> to draw <strong>2-bromo-2-methylpropane</strong> solution
+              </>
+            }
+          />
+        )}
+
+        {lessonStep === 20 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Release Pipette Filler</strong> to draw <strong>2-bromo-2-methylpropane</strong> solution
+              </>
+            }
+          />
+        )}
+
+        {isTouchDevice &&
+          lessonStep === 20 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}
+
+        {lessonStep === 21 &&  (
+          <DialogBox
+          text={
+            <>
+              Pick Up The <strong>2-bromo-2-methylpropane Test Tube</strong> 
+            </>
+          }
+          />
+        )}
+
+      {lessonStep === 22 && !isTouchDevice && (
+        <DialogBox
+
+            text={
+              <>
+                Click Held <strong>Pipette</strong> and select
+                <strong> Pipette Mode</strong>.
+              </>
+            }
+        />
+      )}    
+
+
+        {lessonStep === 22 && isTouchDevice && (
+          <DialogBox
+            text={
+              <>
+                <strong>Enter Pipette Mode</strong>.
+              </>
+            }
+          />
+        )}
+
+        {isTouchDevice &&
+          lessonStep === 22 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )} 
+
+
+      {lessonStep === 23 && !isTouchDevice &&(
+        <DialogBox
+          text={
+            <>
+              Scroll Down To <strong>Pour 2-bromo-2-methylpropane</strong> to the 
+              <strong> Test Tube</strong>.
+            </>
+          }
+        />
+      )}
+
+      {lessonStep === 23 && isTouchDevice && (
+        <DialogBox
+          text={
+            <>
+             <strong>Squeeze Pipette Filler To Pour 2-bromo-2-methylpropane</strong> 
+            </>
+          }
+        />
+      )}
+
+        {isTouchDevice &&
+          lessonStep === 23 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+     </>
     )
 }
 

@@ -61,6 +61,28 @@ const PipetteMode = ({
   // LESSON STEP CONTROL
   // =========================================
 
+
+  useEffect(()=>{
+    if ( selectedLesson === 16 && lessonStep === 5) {
+      setLessonStep(6)
+    }
+    if ( selectedLesson === 16 && lessonStep === 8) {
+      setLessonStep(9)
+    }
+    if ( selectedLesson === 16 && lessonStep === 12) {
+      setLessonStep(13)
+    }
+    if ( selectedLesson === 16 && lessonStep === 15) {
+      setLessonStep(16)
+    }
+    if ( selectedLesson === 16 && lessonStep === 19) {
+      setLessonStep(20)
+    }
+    if ( selectedLesson === 16 && lessonStep === 22) {
+      setLessonStep(23)
+    }
+  },[lessonStep,selectedLesson])
+
   useEffect(() => {
 
     if (

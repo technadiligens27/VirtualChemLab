@@ -282,8 +282,8 @@ useEffect(()=>{
         <PipetteMode pipetteModeRef={pipetteRef} modelRef={chlorobutaneBottleRef}  modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
           
 
-       {selectedLesson!==10.2 && fillPippette && isPipetteMode && (<FillPipette/>)} 
-       {selectedLesson==10.2 && fillPippette && isPipetteMode && (<FillPipette amount={10}/>)} 
+       {![10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
+       {[10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={10}/>)} 
 
       {pipetteDroplet && <PipetteDroplets/>}
 

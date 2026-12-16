@@ -60,24 +60,25 @@ const FillPipette = ({
 
     setIsPipetteFilled(true)
 
-    // LESSON 10.2
-    if (
-      selectedLesson === 10.2 &&
-      lessonStep === 45
-    ) {
-      setLessonStep(47)
+    if ( selectedLesson === 16 && lessonStep === 6) {
+      setLessonStep(6.5)
     }
-    if (
-      selectedLesson === 10.2 &&
-      lessonStep === 55
-    ) {
-      setLessonStep(57)
+    if ( selectedLesson === 16 && lessonStep === 13) {
+      setLessonStep(13.5)
     }
 
-    if (
-      selectedLesson === 10.2 &&
-      lessonStep === 65
-    ) {
+    if ( selectedLesson === 16 && lessonStep === 20) {
+      setLessonStep(20.5)
+    }
+
+    // LESSON 10.2
+    if ( selectedLesson === 10.2 && lessonStep === 45) {
+      setLessonStep(47)
+    }
+    if ( selectedLesson === 10.2 && lessonStep === 55) {
+      setLessonStep(57)
+    }
+    if ( selectedLesson === 10.2 && lessonStep === 65) {
       setLessonStep(67)
     }
 
