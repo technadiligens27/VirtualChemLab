@@ -673,6 +673,23 @@ useFrame((_, delta) => {
   return (
     <>
 
+      {selectedLesson === 16.2 &&
+        [36, 42,48].includes(lessonStep) &&
+        selectedLeftHand?.name === (lessonStep === 36 ? "main-testube-01" : lessonStep === 48 ? "main-testube-03" :"main-testube-02") &&
+        selectedRightHand?.name === (lessonStep === 36 ? "main-testube-04" :lessonStep === 48 ? "main-testube-06"  : "main-testube-05") && (
+          <PourFromModel
+            isPouring={isPouring}
+            modelRef={lessonStep === 36 ?  testube04Ref :lessonStep === 48? testube06Ref  : testube05Ref}
+            otherModelRef={lessonStep === 36 ? testube01Ref :lessonStep === 48? testube03Ref :  testube02Ref}
+            modelLiquidEndScale={0}
+            otherLiquidEndScale={lessonStep === 36 ? 25 : lessonStep === 48 ? 103 : 103}
+            otherLiquidColor="#ffffff"
+            speed={35}
+            pourScale={10}
+          />
+      )}
+
+
       {selectedLesson === 10.5 &&
         [102, 109,116].includes(lessonStep) &&
         selectedLeftHand?.name === (lessonStep === 102 ? "main-testube-01" : lessonStep === 116 ? "main-testube-03" :"main-testube-02") &&

@@ -376,6 +376,7 @@ useEffect(()=>{
        (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)}
 
       {selectedLesson==10.5 && isModelCentre && (<PlaceModelCentre modelXScale = {1.3} modelXOffset={-1} modelRef={normalBeakerRef}/>)}
+      {selectedLesson==16.2 && isModelCentre && (<PlaceModelCentre modelXScale = {1.3} modelXOffset={-1} modelRef={normalBeakerRef}/>)}
 
       {/* {selectedLesson==14.3 && lessonStep>=85 && lessonStep<98 &&  isModelCentre && (<PlaceModelCentre  modelYScale={0.8} modelXScale={0.9} modelXOffset={-0.3} modelZOffset={0} modelRef={conicalBeakerRef02}/>)} */}
       {selectedLesson==14.3 && lessonStep>=98 && lessonStep<106.1 &&isModelCentre && (<PlaceModelCentre modelZScale={0.8}  modelYScale={0.9} modelXScale={0.8} modelXOffset={-0.1} modelZOffset={2.5} 
@@ -664,7 +665,14 @@ useEffect(()=>{
       {isPlaceModelInBeaker && [10.5].includes(selectedLesson)&& lessonStep>97 && <PlaceModelInBeaker modelRef={testube04Ref} yOffset={0.7} xOffset={-1}  zOffset={0.7 }/>}
       {isPlaceModelInBeaker && [10.5].includes(selectedLesson)&&lessonStep>97   && <PlaceModelInBeaker modelRef={testube05Ref} yOffset={0.7} xOffset={0} zOffset={0.7}/>}
       {isPlaceModelInBeaker && [10.5].includes(selectedLesson)&&lessonStep>97  && <PlaceModelInBeaker modelRef={testube06Ref} yOffset={0.7} xOffset={1} zOffset={0.7}/>}
-      
+
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson) && lessonStep>30 && <PlaceModelInBeaker modelRef={testube01Ref} yOffset={0.7}  xOffset={1}/>}
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson) && lessonStep>30 && <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}  xOffset={0}/>}
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson) && lessonStep>30 && <PlaceModelInBeaker modelRef={testube03Ref} yOffset={0.7}  xOffset={-1}/>}
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&& lessonStep>31 && <PlaceModelInBeaker modelRef={testube04Ref} yOffset={0.7} xOffset={-1}  zOffset={0.7 }/>}
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&&lessonStep>31   && <PlaceModelInBeaker modelRef={testube05Ref} yOffset={0.7} xOffset={0} zOffset={0.7}/>}
+      {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&&lessonStep>31  && <PlaceModelInBeaker modelRef={testube06Ref} yOffset={0.7} xOffset={1} zOffset={0.7}/>}
+
       {selectedLeftHand?.name==="main-testube-02" && isChlorideIonReaction && <ChlorideIonReaction modelRef={testube02Ref}/>}
       {/* {
        selectedLesson==14.3 && lessonStep>=98 && <KeepBackOnTable modelRef={conicalBeakerRef02} modelTablePosRef={tableConicalPos}/>
@@ -825,6 +833,155 @@ useEffect(()=>{
 
           />
       )}
+
+
+      {selectedLesson === 16.2 &&
+        [36,42,48].includes(lessonStep) && (
+          <PouringMode02
+            pourModelRef={lessonStep === 36 ? testube04Ref : lessonStep===42 ? testube05Ref : testube06Ref}
+            receiveModelRef={lessonStep === 36 ?  testube01Ref : lessonStep===42 ? testube02Ref : testube03Ref}
+            hand="right"
+            pourModelXOffset={2.2}
+            pourModelYOffset={-0.8}
+            pourModelZOffset={0}
+            receiveModelXOffset={0}
+            pourModelScale={0.8}
+            receiveModelScale={0.8}
+            receiveModelYOffset={0}
+            receiveModelBaseX={-0.8}
+            mobilePourModelXOffset={1.8}
+
+          />
+      )}
+
+
+    {selectedLesson === 16.2 &&
+      lessonStep>=37 && (
+          <IodobutaneHydolysisReaction
+          modelRef={testube01Ref}
+          modelYRotation={-1}
+
+          totalTime={45}
+          finalLiquidColor="#E8D8AC"
+          finalLiquidOpacity={0.6}
+
+          liquidColorStartPercentage={90}
+          liquidColorTransitionTime={5}
+
+          powderMeshName="bubble-iodobutane"
+          powderColor="#DFD2AC"
+          powderPercentage={100}
+          powderScale={1}
+
+          powderMinScale={0.5}
+          powderMaxScale={1.2}
+
+          powderGrowthEnabled={true}
+          powderGrowthDuration={0.8}
+
+          powderAppearanceStartPercentage={100}
+          powderAppearanceDuration={0}
+
+          powderfallDistance={0.15}
+          powderFallSpeed={0.025}
+
+          powderXrange={0.05}
+          powderYrange={0.4}
+          powderZrange={0.1}
+
+          powderFloatEnabled={true}
+          powderFloatSpeed={1}
+          powderFloatX={0.015}
+          powderFloatY={0.055}
+          powderFloatZ={0.055}
+        />
+    )}
+
+    {selectedLesson === 16.2 &&
+      lessonStep>=49 && (
+          <IodobutaneHydolysisReaction
+          modelRef={testube03Ref}
+          modelYRotation={-1}
+
+          totalTime={10}
+          finalLiquidColor="#E8D8AC"
+          finalLiquidOpacity={0.6}
+
+          liquidColorStartPercentage={90}
+          liquidColorTransitionTime={1}
+
+          powderMeshName="bubble-chlorobutane"
+          powderColor="#DFD2AC"
+          powderPercentage={100}
+          powderScale={1}
+
+          powderMinScale={0.5}
+          powderMaxScale={1.2}
+
+          powderGrowthEnabled={true}
+          powderGrowthDuration={0.8}
+
+          powderAppearanceStartPercentage={100}
+          powderAppearanceDuration={0}
+
+          powderfallDistance={0.15}
+          powderFallSpeed={0.025}
+
+          powderXrange={0.05}
+          powderYrange={0.4}
+          powderZrange={0.1}
+
+          powderFloatEnabled={true}
+          powderFloatSpeed={1}
+          powderFloatX={0.015}
+          powderFloatY={0.055}
+          powderFloatZ={0.055}
+        />
+    )}
+
+
+    {selectedLesson === 16.2 &&
+      lessonStep>=43 && (
+        <IodobutaneHydolysisReaction
+          modelRef={testube02Ref}
+          modelYRotation={-1}
+
+          totalTime={30}
+          finalLiquidColor="#E8D8AC"
+          finalLiquidOpacity={0.4}
+
+          liquidColorStartPercentage={90}
+          liquidColorTransitionTime={5}
+
+          powderMeshName="bubble-bromobutane"
+          powderColor="#DFD2AC"
+          powderPercentage={100}
+          powderScale={1}
+
+          powderMinScale={0.5}
+          powderMaxScale={1.2}
+
+          powderGrowthEnabled={true}
+          powderGrowthDuration={0.8}
+
+          powderAppearanceStartPercentage={100}
+          powderAppearanceDuration={0}
+
+          powderfallDistance={0.15}
+          powderFallSpeed={0.025}
+
+          powderXrange={0.05}
+          powderYrange={0.4}
+          powderZrange={0.1}
+
+          powderFloatEnabled={true}
+          powderFloatSpeed={1}
+          powderFloatX={0.015}
+          powderFloatY={0.055}
+          powderFloatZ={0.055}
+        />
+    )}
+
 
       {selectedLesson==10.5 && lessonStep>=103 && <IodobutaneHydolysisReaction modelRef={testube01Ref}/>}
 

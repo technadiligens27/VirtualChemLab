@@ -1859,38 +1859,34 @@ const HoldRight = ({
       event
     ) => {
       if (event.code === "KeyP") {
-        if (
-          selectedLesson == 12 &&
-          lessonStep == 18
-        ) {
+        if (selectedLesson == 16.2 && lessonStep == 47) {
+          setLessonStep(48)
+        }
+        if (selectedLesson == 16.2 && lessonStep == 41) {
+          setLessonStep(42)
+        }
+
+        if (selectedLesson == 16.2 && lessonStep == 35) {
+          setLessonStep(36)
+        }
+
+        if (selectedLesson == 12 &&lessonStep == 18) {
           setLessonStep(19)
         }
 
-        if (
-          selectedLesson == 12.2 &&
-          lessonStep == 56
-        ) {
+        if (selectedLesson == 12.2 &&lessonStep == 56) {
           setLessonStep(57)
         }
 
-        if (
-          selectedLesson == 12.1 &&
-          lessonStep == 27
-        ) {
+        if (selectedLesson == 12.1 &&lessonStep == 27) {
           setLessonStep(28)
         }
 
-        if (
-          selectedLesson == 12.1 &&
-          lessonStep == 33
-        ) {
+        if (selectedLesson == 12.1 &&lessonStep == 33) {
           setLessonStep(34)
         }
 
-        if (
-          selectedLesson == 12.1 &&
-          lessonStep == 39
-        ) {
+        if (selectedLesson == 12.1 &&lessonStep == 39) {
           setLessonStep(40)
         }
 
@@ -2060,7 +2056,7 @@ const HoldRight = ({
           14.4,
           15,
           10,
-          13,10.4,10.5
+          13,10.4,10.5,16.2
         ].includes(selectedLesson) && (
           <PouringMode hand="right" />
         )}

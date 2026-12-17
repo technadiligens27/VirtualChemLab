@@ -74,6 +74,9 @@ import HydrolysisLesson05 from "./AllLessons/HydrolysisLesson/HydrolysisLesson05
 import HydrolysisResult from "./AllLessons/HydrolysisLesson/HydrolysisResult"
 import HydrolysisSummary from "./AllLessons/HydrolysisLesson/HydrolysisSummary/HydrolysisSummary"
 import EffectOfMolecularLesson from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularLesson"
+import EffectOfMolecularLesson02 from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularLesson02"
+import EffectOfMolecularStructureResult from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularStructureResult/EffectOfMolecularStructureResult"
+import EffectOfMolecularSummary from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularSummary/EffectOfMolecularSummary"
 
 const mainContent = [
   {
@@ -287,7 +290,9 @@ useEffect(()=>{
       (selectedLesson ==10 && lessonStep==26) ||
       (selectedLesson==10.2 && lessonStep==58) ||
       (selectedLesson==10.3 && lessonStep==75) ||
-      (selectedLesson==16 && lessonStep==14)
+      (selectedLesson==16 && lessonStep==14) ||
+      (selectedLesson==16.2 && lessonStep==27) 
+
     )
   },[selectedLesson,lessonStep])
 
@@ -345,7 +350,8 @@ useEffect(()=>{
       (selectedLesson==15 && lessonStep==6) ||
       (selectedLesson==10 && lessonStep==3) ||
       (selectedLesson==10.3 && lessonStep==77) ||
-      (selectedLesson==10.5 && lessonStep==96)
+      (selectedLesson==10.5 && lessonStep==96) ||
+      (selectedLesson==16.2 && lessonStep==29)
 
     )
   }, [selectedLesson, lessonStep])
@@ -441,7 +447,8 @@ useEffect(()=>{
       (selectedLesson == 10 && lessonStep==33) ||
       (selectedLesson == 10.2 && lessonStep==68) ||
       (selectedLesson==10.3 && lessonStep==76) ||
-      (selectedLesson==16 && lessonStep==21)
+      (selectedLesson==16 && lessonStep==21) ||
+      (selectedLesson==16.2 && lessonStep==28 )
 
     )
   },[selectedLesson,lessonStep])
@@ -623,8 +630,8 @@ useEffect(() => {
     (selectedLesson==10 && lessonStep == 21) ||
     (selectedLesson==10.2 && lessonStep == 48) ||
      (selectedLesson==10.3 && lessonStep==74) ||
-     (selectedLesson==16 && lessonStep==7)
-
+     (selectedLesson==16 && lessonStep==7) ||
+     (selectedLesson==16.2 && lessonStep==26)
 
   )
 }, [selectedLesson, lessonStep])
@@ -1034,6 +1041,7 @@ useEffect(() => {
         )
        }
 
+       {selectedLesson==16.2 && <EffectOfMolecularLesson02/>}
 
         <AllExplanations/>
 
@@ -1049,7 +1057,13 @@ useEffect(() => {
       {selectedLesson==10.5 && [117].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={594} 
       onClose={()=>{setLessonStep(118)}} speedUpBoolean={true} top={"5"}/>}
 
-
+      {selectedLesson==16.2 && [32].includes(lessonStep) && <ReactionTimer right={'40%'} isRunning={true} onSkip={()=>{setLessonStep(33)}}/>}
+      {selectedLesson==16.2 && [37,38].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={45} 
+      onClose={()=>{setLessonStep(38)}} speedUpBoolean={true} top={"5"}/>}
+      {selectedLesson==16.2 && [43,44].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={30} 
+      onClose={()=>{setLessonStep(44)}} speedUpBoolean={true} top={"5"}/>}
+      {selectedLesson==16.2 && [49,50].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={10} 
+      onClose={()=>{setLessonStep(50)}} speedUpBoolean={true} top={"5"}/>}
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
 
       {isTouchDevice && showMobilePourButton && !mobilePour && (
@@ -1060,7 +1074,6 @@ useEffect(() => {
           }}
           />
         )}
-
 
      {/* <FillBeakerBox/> */}
 

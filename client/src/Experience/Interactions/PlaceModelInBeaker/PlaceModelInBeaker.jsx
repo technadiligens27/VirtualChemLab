@@ -46,35 +46,26 @@ const PlaceModelInBeaker = ({
   // =========================================
   // LESSON STEP
   // =========================================
+  useEffect(()=>{
+    if(selectedLesson==16.2 && lessonStep ==30){
+      setLessonStep(31)
+    }
+
+
+  },[selectedLesson,lessonStep])
 
   useEffect(() => {
-
-    if (
-      selectedLesson === 14.4 &&
-      lessonStep === 143
-    ) {
+    if (selectedLesson === 14.4 && lessonStep === 143) {
       setLessonStep(144)
     }
+  }, [selectedLesson,lessonStep,setLessonStep])
 
-  }, [
-    selectedLesson,
-    lessonStep,
-    setLessonStep,
-  ])
+
   useEffect(() => {
-
-    if (
-      selectedLesson === 10.3 &&
-      lessonStep === 78
-    ) {
+    if (selectedLesson === 10.3 &&lessonStep === 78) {
       setLessonStep(79)
     }
-
-  }, [
-    selectedLesson,
-    lessonStep,
-    setLessonStep,
-  ])
+  }, [selectedLesson,lessonStep,setLessonStep])
 
   // =========================================
   // PLACE MODEL IN BEAKER

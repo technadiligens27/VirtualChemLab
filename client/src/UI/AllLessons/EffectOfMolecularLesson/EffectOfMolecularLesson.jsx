@@ -39,7 +39,7 @@ setPipetteDroplet,setIsPlaceModelInBeaker,
   },[isPipetteMode])  
 
   useEffect(()=>{
-    if([7,10,13.5,17,20.5].includes(lessonStep)){
+    if([7,10,13.5,17,20.5,24].includes(lessonStep)){
       setIsPipetteMode(false)
     }
   },[lessonStep])
@@ -126,6 +126,36 @@ useEffect(() => {
     })
   })
 }, [])
+
+useEffect(() => {
+  const testubeRefs = [
+    testube01Ref,
+    testube02Ref,
+    testube03Ref,
+  ]
+
+  testubeRefs.forEach((ref) => {
+    const model = ref?.current
+
+    if (!model) return
+
+    model.traverse((child) => {
+      const childName = child.name?.toLowerCase() || ""
+
+      if (childName.includes("label2")) {
+        child.visible = true
+
+        // Make all children of label2 visible
+        child.traverse((labelChild) => {
+          labelChild.visible = true
+        })
+      }
+    })
+
+    model.updateMatrixWorld(true)
+  })
+}, [])
+
     return(
         <>
          {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={effectOfMolecularData[0]} onStartLesson={() => {
@@ -798,6 +828,18 @@ useEffect(() => {
             />
       )}
 
+      {lessonStep === 24  &&(
+        <DialogBox
+          text={
+            <>
+              Click Held <strong>Test Tube</strong> and <strong>Keep Back On Table</strong>
+            </>
+          }
+        />
+      )}
+
+
+      
 
      </>
     )

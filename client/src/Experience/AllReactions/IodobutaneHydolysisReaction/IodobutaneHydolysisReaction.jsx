@@ -48,6 +48,8 @@ const IodobutaneHydolysisReaction = ({
 
   powderMeshName = "bubble-iodobutane",
 
+  powderColor,
+
   powderPercentage = 100,
 
   powderScale = 1,
@@ -116,25 +118,24 @@ const IodobutaneHydolysisReaction = ({
 
 }) => {
 
-
   // ==========================================
   // GLOBAL REACTION SPEED
   // ==========================================
 
   const {
-    speedUpAmount,setSpeedUpAmount
+    speedUpAmount,
+    setSpeedUpAmount,
   } = useContext(InteractionContext)
-
-
 
   // ==========================================
   // LESSON CONTEXT
   // ==========================================
 
   const {
-    setLessonStep,selectedLesson,lessonStep
+    setLessonStep,
+    selectedLesson,
+    lessonStep,
   } = useContext(MainGuidelineContext)
-
 
   // ==========================================
   // LIQUID REFS
@@ -148,7 +149,6 @@ const IodobutaneHydolysisReaction = ({
 
   const targetColorRef = useRef(null)
 
-
   // ==========================================
   // REACTION REFS
   // ==========================================
@@ -158,7 +158,6 @@ const IodobutaneHydolysisReaction = ({
   const isFinishedRef = useRef(false)
 
   const hasReactionCompletedRef = useRef(false)
-
 
   // ==========================================
   // POWDER REFS
@@ -170,7 +169,6 @@ const IodobutaneHydolysisReaction = ({
     new WeakMap()
   )
 
-
   // ==========================================
   // MATERIAL MANAGEMENT
   // ==========================================
@@ -179,12 +177,26 @@ const IodobutaneHydolysisReaction = ({
     new WeakMap()
   )
 
+  const ownedPowderMaterialsRef = useRef(
+    new WeakMap()
+  )
 
-  useEffect(()=>{
-    if([111,104,118].includes(lessonStep)){
+  const originalPowderColorsRef = useRef(
+    new WeakMap()
+  )
+
+  // ==========================================
+  // RESET REACTION SPEED
+  // ==========================================
+
+  useEffect(() => {
+
+    if ([111, 104, 118].includes(lessonStep)) {
       setSpeedUpAmount(1)
     }
-  },[lessonStep])
+
+  }, [lessonStep])
+
   // ==========================================
   // APPLY MODEL ROTATION
   // ==========================================
@@ -196,25 +208,136 @@ const IodobutaneHydolysisReaction = ({
     if (!model) return
 
     if (modelXRotation !== undefined) {
-
       model.rotation.x = modelXRotation
-
     }
 
     if (modelYRotation !== undefined) {
-
       model.rotation.y = modelYRotation
-
     }
 
     if (modelZRotation !== undefined) {
-
       model.rotation.z = modelZRotation
-
     }
 
   }
 
+  // ==========================================
+  // APPLY POWDER MATERIAL COLOUR
+  // ==========================================
+
+  const applyPowderColor = (particle) => {
+
+    if (!particle.material) return
+
+    // Restore original colour if powderColor
+    // is no longer provided
+
+    if (powderColor === undefined || powderColor === null) {
+
+      const originalColors =
+        originalPowderColorsRef.current.get(particle)
+
+      if (!originalColors) return
+
+      const materials = Array.isArray(particle.material)
+        ? particle.material
+        : [particle.material]
+
+      materials.forEach((material, index) => {
+
+        if (material?.color && originalColors[index]) {
+
+          material.color.copy(originalColors[index])
+
+          material.needsUpdate = true
+
+        }
+
+      })
+
+      return
+
+    }
+
+    // ======================================
+    // CLONE POWDER MATERIALS INDEPENDENTLY
+    // ======================================
+
+    if (
+      ownedPowderMaterialsRef.current.get(particle) !==
+      particle.material
+    ) {
+
+      const previousOwnedMaterial =
+        ownedPowderMaterialsRef.current.get(particle)
+
+      const originalMaterials = Array.isArray(particle.material)
+        ? particle.material
+        : [particle.material]
+
+      // Save original material colours
+
+      originalPowderColorsRef.current.set(
+        particle,
+        originalMaterials.map((material) =>
+          material?.color?.clone() || null
+        )
+      )
+
+      // Clone single or multiple materials
+
+      const clonedMaterial = Array.isArray(particle.material)
+
+        ? particle.material.map((material) =>
+            material.clone()
+          )
+
+        : particle.material.clone()
+
+      particle.material = clonedMaterial
+
+      ownedPowderMaterialsRef.current.set(
+        particle,
+        clonedMaterial
+      )
+
+      // Dispose previously owned materials
+
+      if (Array.isArray(previousOwnedMaterial)) {
+
+        previousOwnedMaterial.forEach((material) => {
+          material?.dispose()
+        })
+
+      } else {
+
+        previousOwnedMaterial?.dispose()
+
+      }
+
+    }
+
+    // ======================================
+    // APPLY CUSTOM POWDER COLOUR
+    // ======================================
+
+    const materials = Array.isArray(particle.material)
+      ? particle.material
+      : [particle.material]
+
+    materials.forEach((material) => {
+
+      if (material?.color) {
+
+        material.color.set(powderColor)
+
+        material.needsUpdate = true
+
+      }
+
+    })
+
+  }
 
   // ==========================================
   // INITIALIZE REACTION
@@ -225,7 +348,6 @@ const IodobutaneHydolysisReaction = ({
     const model = modelRef?.current
 
     if (!model) return
-
 
     // ========================================
     // RESET REACTION
@@ -240,7 +362,6 @@ const IodobutaneHydolysisReaction = ({
     liquidRef.current = null
 
     powderParticlesRef.current = []
-
 
     // ========================================
     // FIND MAIN LIQUID
@@ -269,7 +390,6 @@ const IodobutaneHydolysisReaction = ({
 
     })
 
-
     // ========================================
     // INITIALIZE LIQUID MATERIAL
     // ========================================
@@ -279,7 +399,6 @@ const IodobutaneHydolysisReaction = ({
     if (liquid) {
 
       liquid.visible = true
-
 
       // Clone only when necessary
 
@@ -305,19 +424,15 @@ const IodobutaneHydolysisReaction = ({
 
       }
 
-
       liquid.material.transparent = true
 
       liquid.material.needsUpdate = true
 
-
       initialColorRef.current =
         liquid.material.color.clone()
 
-
       initialOpacityRef.current =
         liquid.material.opacity
-
 
       targetColorRef.current =
         new THREE.Color(finalLiquidColor)
@@ -330,7 +445,6 @@ const IodobutaneHydolysisReaction = ({
 
     }
 
-
     // ========================================
     // FIND POWDER PARTICLES
     // ========================================
@@ -339,7 +453,6 @@ const IodobutaneHydolysisReaction = ({
 
     const targetPowderName =
       powderMeshName.toLowerCase()
-
 
     model.traverse((child) => {
 
@@ -355,8 +468,15 @@ const IodobutaneHydolysisReaction = ({
 
         child.visible = false
 
+        // ====================================
+        // APPLY CUSTOM POWDER COLOUR
+        // ====================================
 
-        // Save original particle position
+        applyPowderColor(child)
+
+        // ====================================
+        // SAVE ORIGINAL PARTICLE POSITION
+        // ====================================
 
         if (
           !originalPowderPositionsRef.current.has(child)
@@ -369,13 +489,11 @@ const IodobutaneHydolysisReaction = ({
 
         }
 
-
         // Restore original particle position
 
         child.position.copy(
           originalPowderPositionsRef.current.get(child)
         )
-
 
         // Reset particle scale
 
@@ -383,19 +501,16 @@ const IodobutaneHydolysisReaction = ({
 
         child.updateMatrixWorld(true)
 
-
         allPowderParticles.push(child)
 
       }
 
     })
 
-
     console.log(
       "Powder particles found:",
       allPowderParticles.length
     )
-
 
     // ========================================
     // CALCULATE SELECTED POWDER COUNT
@@ -407,12 +522,10 @@ const IodobutaneHydolysisReaction = ({
       100
     )
 
-
     const powderCount = Math.round(
       allPowderParticles.length *
       (percentage / 100)
     )
-
 
     // ========================================
     // RANDOMLY SHUFFLE PARTICLES
@@ -421,7 +534,6 @@ const IodobutaneHydolysisReaction = ({
     const shuffledParticles = [
       ...allPowderParticles
     ]
-
 
     for (
       let i = shuffledParticles.length - 1;
@@ -443,13 +555,11 @@ const IodobutaneHydolysisReaction = ({
 
     }
 
-
     const selectedParticles =
       shuffledParticles.slice(
         0,
         powderCount
       )
-
 
     // ========================================
     // CALCULATE POWDER APPEARANCE TIMING
@@ -462,23 +572,19 @@ const IodobutaneHydolysisReaction = ({
         100
       )
 
-
     const appearanceStartTime =
       Math.max(0, totalTime) *
       (appearancePercentage / 100)
 
-
     const appearanceEndTime =
       appearanceStartTime +
       Math.max(0, powderAppearanceDuration)
-
 
     // ========================================
     // INITIALIZE INDIVIDUAL PARTICLES
     // ========================================
 
     selectedParticles.forEach((particle, index) => {
-
 
       // ======================================
       // ORIGINAL POSITION
@@ -488,7 +594,6 @@ const IodobutaneHydolysisReaction = ({
         originalPowderPositionsRef.current
           .get(particle)
           .clone()
-
 
       // ======================================
       // RANDOM POSITION OFFSETS
@@ -500,13 +605,11 @@ const IodobutaneHydolysisReaction = ({
           powderXrange
         )
 
-
       const randomY =
         THREE.MathUtils.randFloat(
           -powderYrange,
           powderYrange
         )
-
 
       const randomZ =
         THREE.MathUtils.randFloat(
@@ -514,14 +617,12 @@ const IodobutaneHydolysisReaction = ({
           powderZrange
         )
 
-
       const startPosition =
         new THREE.Vector3(
           originalPosition.x + randomX,
           originalPosition.y + randomY,
           originalPosition.z + randomZ
         )
-
 
       // ======================================
       // RANDOM INDIVIDUAL PARTICLE SIZE
@@ -534,7 +635,6 @@ const IodobutaneHydolysisReaction = ({
           powderMaxScale
         )
 
-
       // ======================================
       // RANDOM FALLING DISTANCE
       // ======================================
@@ -545,7 +645,6 @@ const IodobutaneHydolysisReaction = ({
           powderfallDistance
         )
 
-
       // ======================================
       // RANDOM FALLING SPEED
       // ======================================
@@ -555,7 +654,6 @@ const IodobutaneHydolysisReaction = ({
           powderFallSpeed * 0.5,
           powderFallSpeed * 1.5
         )
-
 
       // ======================================
       // INDIVIDUAL APPEARANCE TIME
@@ -569,7 +667,6 @@ const IodobutaneHydolysisReaction = ({
             appearanceStartTime,
             appearanceEndTime
           )
-
 
       // ======================================
       // RANDOM GROWTH DURATION
@@ -585,7 +682,6 @@ const IodobutaneHydolysisReaction = ({
           )
         )
 
-
       // ======================================
       // RANDOM FLOATING PHASES
       // ======================================
@@ -599,7 +695,6 @@ const IodobutaneHydolysisReaction = ({
       const floatPhaseZ =
         Math.random() * Math.PI * 2
 
-
       // ======================================
       // INDIVIDUAL FLOATING SPEED
       // ======================================
@@ -609,7 +704,6 @@ const IodobutaneHydolysisReaction = ({
           0.6,
           1.4
         )
-
 
       // ======================================
       // INDIVIDUAL FLOATING INTENSITY
@@ -621,13 +715,11 @@ const IodobutaneHydolysisReaction = ({
           1
         )
 
-
       // ======================================
       // INITIAL PARTICLE TRANSFORM
       // ======================================
 
       particle.position.copy(startPosition)
-
 
       particle.scale.setScalar(
         powderGrowthEnabled
@@ -635,11 +727,9 @@ const IodobutaneHydolysisReaction = ({
           : individualScale
       )
 
-
       particle.visible = false
 
       particle.updateMatrixWorld(true)
-
 
       // ======================================
       // SAVE PARTICLE DATA
@@ -688,6 +778,7 @@ const IodobutaneHydolysisReaction = ({
     liquidColorTransitionTime,
 
     powderMeshName,
+    powderColor,
     powderPercentage,
 
     powderScale,
@@ -709,7 +800,6 @@ const IodobutaneHydolysisReaction = ({
 
   ])
 
-
   // ==========================================
   // REACTION ANIMATION
   // ==========================================
@@ -718,13 +808,11 @@ const IodobutaneHydolysisReaction = ({
 
     if (!modelRef?.current) return
 
-
     // ========================================
     // MAINTAIN MODEL ROTATION
     // ========================================
 
     applyModelRotation()
-
 
     // ========================================
     // GLOBAL REACTION SPEED
@@ -738,7 +826,6 @@ const IodobutaneHydolysisReaction = ({
 
         : 1
 
-
     // ========================================
     // UPDATE SIMULATED REACTION TIME
     // ========================================
@@ -746,20 +833,16 @@ const IodobutaneHydolysisReaction = ({
     elapsedTimeRef.current +=
       delta * reactionSpeed
 
-
     const elapsedTime =
       elapsedTimeRef.current
 
-
     const liquid = liquidRef.current
-
 
     // ========================================
     // LIQUID COLOUR AND OPACITY ANIMATION
     // ========================================
 
     if (liquid && !isFinishedRef.current) {
-
 
       // ======================================
       // CALCULATE LIQUID CHANGE START TIME
@@ -772,11 +855,9 @@ const IodobutaneHydolysisReaction = ({
           100
         )
 
-
       const colorStartTime =
         Math.max(0, totalTime) *
         (colorStartPercentage / 100)
-
 
       // ======================================
       // CALCULATE TRANSITION PROGRESS
@@ -784,7 +865,6 @@ const IodobutaneHydolysisReaction = ({
 
       const colorElapsedTime =
         elapsedTime - colorStartTime
-
 
       const progress =
 
@@ -803,7 +883,6 @@ const IodobutaneHydolysisReaction = ({
                 1
               )
 
-
       // Smooth colour transition
 
       const smoothProgress =
@@ -813,9 +892,7 @@ const IodobutaneHydolysisReaction = ({
           1
         )
 
-
       liquid.visible = true
-
 
       // ======================================
       // LIQUID COLOUR TRANSITION
@@ -827,7 +904,6 @@ const IodobutaneHydolysisReaction = ({
         smoothProgress
       )
 
-
       // ======================================
       // LIQUID OPACITY TRANSITION
       // ======================================
@@ -838,7 +914,6 @@ const IodobutaneHydolysisReaction = ({
           finalLiquidOpacity,
           smoothProgress
         )
-
 
       // ======================================
       // FINAL LIQUID VALUES
@@ -864,13 +939,11 @@ const IodobutaneHydolysisReaction = ({
 
     }
 
-
     // ========================================
     // POWDER PARTICLE ANIMATION
     // ========================================
 
     powderParticlesRef.current.forEach((data) => {
-
 
       const {
 
@@ -900,7 +973,6 @@ const IodobutaneHydolysisReaction = ({
 
       } = data
 
-
       // ======================================
       // WAIT FOR PARTICLE APPEARANCE
       // ======================================
@@ -913,17 +985,14 @@ const IodobutaneHydolysisReaction = ({
 
       }
 
-
       // ======================================
       // SHOW PARTICLE
       // ======================================
 
       particle.visible = true
 
-
       const particleElapsedTime =
         elapsedTime - startTime
-
 
       // ======================================
       // GRADUAL PARTICLE GROWTH
@@ -939,14 +1008,12 @@ const IodobutaneHydolysisReaction = ({
             1
           )
 
-
         const smoothGrowth =
           THREE.MathUtils.smoothstep(
             growthProgress,
             0,
             1
           )
-
 
         particle.scale.setScalar(
           Math.max(
@@ -963,7 +1030,6 @@ const IodobutaneHydolysisReaction = ({
 
       }
 
-
       // ======================================
       // DOWNWARD FALLING MOVEMENT
       // ======================================
@@ -974,26 +1040,20 @@ const IodobutaneHydolysisReaction = ({
           fallDistance
         )
 
-
       // ======================================
       // SUBTLE FLOATING MOVEMENT
       // ======================================
 
       let floatX = 0
-
       let floatY = 0
-
       let floatZ = 0
 
-
       if (powderFloatEnabled) {
-
 
         const floatTime =
           particleElapsedTime *
           powderFloatSpeed *
           floatSpeedMultiplier
-
 
         // Horizontal movement
 
@@ -1004,7 +1064,6 @@ const IodobutaneHydolysisReaction = ({
           powderFloatX *
           floatIntensity
 
-
         // Vertical movement
 
         floatY =
@@ -1013,7 +1072,6 @@ const IodobutaneHydolysisReaction = ({
           ) *
           powderFloatY *
           floatIntensity
-
 
         // Depth movement
 
@@ -1026,7 +1084,6 @@ const IodobutaneHydolysisReaction = ({
 
       }
 
-
       // ======================================
       // CALCULATE FINAL PARTICLE POSITION
       // ======================================
@@ -1034,16 +1091,13 @@ const IodobutaneHydolysisReaction = ({
       let finalX =
         startPosition.x + floatX
 
-
       let finalY =
         startPosition.y -
         currentFallDistance +
         floatY
 
-
       let finalZ =
         startPosition.z + floatZ
-
 
       // ======================================
       // OPTIONAL PARTICLE BOUNDARIES
@@ -1057,13 +1111,11 @@ const IodobutaneHydolysisReaction = ({
           powderMaxX
         )
 
-
         finalY = THREE.MathUtils.clamp(
           finalY,
           powderMinY,
           powderMaxY
         )
-
 
         finalZ = THREE.MathUtils.clamp(
           finalZ,
@@ -1072,7 +1124,6 @@ const IodobutaneHydolysisReaction = ({
         )
 
       }
-
 
       // ======================================
       // APPLY FINAL PARTICLE POSITION
@@ -1085,7 +1136,6 @@ const IodobutaneHydolysisReaction = ({
       )
 
     })
-
 
     // ========================================
     // REACTION COMPLETION
@@ -1100,22 +1150,29 @@ const IodobutaneHydolysisReaction = ({
 
       hasReactionCompletedRef.current = true
 
-
-      if(selectedLesson ==10.5 && lessonStep==103){
+      if (selectedLesson == 10.5 && lessonStep == 103) {
         setLessonStep(104)
       }
 
-      if(selectedLesson ==10.5 && lessonStep==110){
+      if (selectedLesson == 10.5 && lessonStep == 110) {
         setLessonStep(111)
       }
-      if(selectedLesson ==10.5 && lessonStep==117){
+
+      if (selectedLesson == 10.5 && lessonStep == 117) {
         setLessonStep(118)
       }
-
+      if (selectedLesson == 16.2 && lessonStep == 37) {
+        setLessonStep(38)
+      }
+      if (selectedLesson == 16.2 && lessonStep == 43) {
+        setLessonStep(44)
+      }
+      if (selectedLesson == 16.2 && lessonStep == 49) {
+        setLessonStep(50)
+      }
     }
 
   })
-
 
   return null
 
