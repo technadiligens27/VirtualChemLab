@@ -492,7 +492,7 @@ useEffect(() => {
           />
         )}
         
-        {lessonStep === 29 && isTouchDevice && (
+        {lessonStep === 29 && !isTouchDevice && (
           <DialogBox
             text={
               <>

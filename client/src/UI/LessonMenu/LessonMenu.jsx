@@ -339,10 +339,10 @@ const LessonMenu = () => {
 {
   id: 10,
   name: "Halogenoalkane Hydrolysis",
-  imgPath: "./AlkaliTest.webp",
+  imgPath: "./hydrolysis-lesson.webp",
   text: "Compare hydrolysis rates by measuring the time taken for precipitates to form",
   number: 8,
-  divider: "purple",
+  divider: "cream",
       difficulty: "Medium",
 
       difficultyLevel: 3,
@@ -352,7 +352,7 @@ const LessonMenu = () => {
 {
   id: 16,
   name: "Hydrolysis – Effect of Molecular Structure",
-  imgPath: "./AlkaliTest.webp",
+  imgPath: "./hydrolysis-lesson.webp",
   text: "Explore how molecular structure affects hydrolysis rates.",
   number: 9,
   divider: "Yellow",
@@ -365,7 +365,7 @@ const LessonMenu = () => {
 {
   id: 16.2,
   name: "Hydrolysis – Effect of Molecular Structure",
-  imgPath: "./AlkaliTest.webp",
+  imgPath: "./hydrolysis-lesson.webp",
   text: "Explore how molecular structure affects hydrolysis rates.",
   number: 16.2,
   divider: "Yellow",
@@ -512,7 +512,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4,16,16.2].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (
