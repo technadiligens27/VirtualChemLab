@@ -13,6 +13,7 @@ import EffectOfMolecularStructureResult from "./EffectOfMolecularStructureResult
 import EffectOfMolecularSummary from "./EffectOfMolecularSummary/EffectOfMolecularSummary.jsx";
 import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
 import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
 
 const EffectOfMolecularLesson02 = ()=>{
 
@@ -149,9 +150,7 @@ useEffect(() => {
   })
 }, [])
 
-
 useEffect(() => {
-
   const testubes = [
     { ref: testube01Ref, hideStep: 36 },
     { ref: testube02Ref, hideStep: 42 },
@@ -159,27 +158,27 @@ useEffect(() => {
   ]
 
   testubes.forEach(({ ref, hideStep }) => {
-
     const model = ref?.current
 
     if (!model) return
 
     model.traverse((child) => {
-
       const childName = child.name?.toLowerCase() || ""
 
       if (childName.includes("bung")) {
 
-        child.visible = lessonStep !== hideStep
+        if (lessonStep === hideStep) {
+          child.visible = false
+        }
+
+        if (lessonStep > hideStep) {
+          child.visible = true
+        }
 
         child.updateMatrixWorld(true)
-
       }
-
     })
-
   })
-
 }, [lessonStep])
 useEffect(() => {
   const testubeRefs = [
@@ -211,6 +210,7 @@ useEffect(() => {
 }, [])
     return(
         <>
+        {lessonStep>=26 && lessonStep<29 && <SulfamicGuidelines guidelineData={guidelineData[4]}/>}
 
           {lessonStep===26 && (<DialogBox text={<>
           Click the <strong>1-bromobutane test tube </strong> and select <strong>Add Bung</strong>.          
@@ -237,6 +237,7 @@ useEffect(() => {
           />
         )} 
 
+        {lessonStep>=29 && lessonStep<33 && <SulfamicGuidelines guidelineData={guidelineData[5]}/>}
 
         {lessonStep === 29  && (
           <DialogBox 
@@ -287,6 +288,10 @@ useEffect(() => {
           />
         )} 
 
+        {lessonStep>=33 && lessonStep<50 && <SulfamicGuidelines guidelineData={guidelineData[6]}/>}
+
+
+
         {lessonStep === 33  && (
           <DialogBox 
             text={ 
@@ -307,7 +312,7 @@ useEffect(() => {
           />
         )}
 
-        {lessonStep === 35  && (
+        {lessonStep === 35  && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
@@ -316,7 +321,34 @@ useEffect(() => {
             }
           />
         )}
-        {lessonStep === 36  && (
+
+
+        {lessonStep === 35  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Enter Pour Mode</strong>
+              </>
+            }
+          />
+        )}
+
+
+      {isTouchDevice &&
+          lessonStep === 35 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+               setLessonStep(36)
+              }}
+            />
+      )}
+
+
+
+        {lessonStep === 36  && !isTouchDevice &&(
           <DialogBox 
             text={ 
               <>
@@ -325,6 +357,18 @@ useEffect(() => {
             }
           />
         )}
+
+        {lessonStep === 36  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Pour Silver Nitrate</strong>
+              </>
+            }
+          />
+        )}
+
+
         {lessonStep === 37  && (
           <DialogBox 
             text={ 
@@ -364,7 +408,7 @@ useEffect(() => {
           />
         )}
 
-        {lessonStep === 41  && (
+        {lessonStep === 41  && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
@@ -374,7 +418,31 @@ useEffect(() => {
           />
         )}
 
-        {lessonStep === 42  && (
+
+        {lessonStep === 41  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Enter Pour Mode</strong>
+              </>
+            }
+          />
+        )}
+
+
+      {isTouchDevice &&
+          lessonStep === 41 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+               setLessonStep(42)
+              }}
+            />
+      )}
+
+        {lessonStep === 42  && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
@@ -383,6 +451,18 @@ useEffect(() => {
             }
           />
         )}
+
+        {lessonStep === 42  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Pour Silver Nitrate</strong>
+              </>
+            }
+          />
+        )}
+
+
         {lessonStep === 43  && (
           <DialogBox 
             text={ 
@@ -421,7 +501,7 @@ useEffect(() => {
             }
           />
         )}
-        {lessonStep === 47  && (
+        {lessonStep === 47  && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
@@ -431,11 +511,45 @@ useEffect(() => {
           />
         )}
 
-        {lessonStep === 48  && (
+
+        {lessonStep ===47  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Enter Pour Mode</strong>
+              </>
+            }
+          />
+        )}
+
+
+      {isTouchDevice &&
+          lessonStep === 47 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+               setLessonStep(48)
+              }}
+            />
+      )}
+
+        {lessonStep === 48  && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
               <strong>Scroll Down  </strong>to <strong>Pour Silver Nitrate</strong>
+              </>
+            }
+          />
+        )}
+
+        {lessonStep === 48  && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+              <strong>Pour Silver Nitrate</strong>
               </>
             }
           />
@@ -628,6 +742,92 @@ useEffect(() => {
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}
+
+
+<ExperimentTaskSidebar
+  title="Effect of Molecular Structure on Hydrolysis Rate"
+  tasks={[
+    // =============================================
+    // LESSON 16 — ADD BROMOALKANES
+    // =============================================
+
+    {
+      id: 1,
+      text: "Transfer 1-bromobutane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 3,
+      completedStep: 11,
+      completedInLessons: [16.2],
+    },
+
+    {
+      id: 2,
+      text: "Transfer 2-bromobutane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 11,
+      completedStep: 18,
+      completedInLessons: [16.2],
+    },
+
+    {
+      id: 3,
+      text: "Transfer 2-bromo-2-methylpropane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 18,
+      completedStep: 26,
+      completedInLessons: [16.2],
+    },
+
+    // =============================================
+    // LESSON 16.2 — PREPARE AND HEAT TEST TUBES
+    // =============================================
+
+    {
+      id: 4,
+      text: "Place bungs on the three bromoalkane test tubes",
+      selectedLesson: 16.2,
+      startStep: 26,
+      completedStep: 29,
+    },
+
+    {
+      id: 5,
+      text: "Warm all six test tubes in the water bath",
+      selectedLesson: 16.2,
+      startStep: 29,
+      completedStep: 33,
+    },
+
+    // =============================================
+    // LESSON 16.2 — COMPARE HYDROLYSIS RATES
+    // =============================================
+
+    {
+      id: 6,
+      text: "React 1-bromobutane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 33,
+      completedStep: 39,
+    },
+
+    {
+      id: 7,
+      text: "React 2-bromobutane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 39,
+      completedStep: 45,
+    },
+
+    {
+      id: 8,
+      text: "React 2-bromo-2-methylpropane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 45,
+      completedStep: 51,
+    },
+  ]}
+/>
+
      </>
     )
 }

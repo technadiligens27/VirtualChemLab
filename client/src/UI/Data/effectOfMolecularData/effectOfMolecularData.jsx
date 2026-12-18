@@ -226,7 +226,7 @@ export const guidelineData = [
       "Return the pipette and chemical bottles to the table.",
     ],
 
-    image: "./addHalogenoalkanes.webp",
+    image: "./addHalogenoalkanes2.webp",
 
     onButtonContinue: () => {
       setHessGuidelineNumber(false)
@@ -242,67 +242,43 @@ export const guidelineData = [
       "Loosely fit a bung into each test tube after the ethanol and bromoalkane have been added. This helps minimise evaporation while the mixtures are warmed in the water bath.",
 
     implementationSteps: [
-      "Pick up the 1-Bromobutane test tube.",
       "Loosely fit a bung into the test tube.",
       "Repeat for the 2-Bromobutane test tube.",
       "Repeat for the 2-Bromo-2-methylpropane test tube.",
       "Check that all three bungs are loosely fitted.",
     ],
 
-    image: "./bungTestTubes.webp",
+    image: "./addBung2.webp",
 
     onButtonContinue: () => {
       setHessGuidelineNumber(false)
     },
   },
 
-  {
-    id: 6,
+{
+  id: 6,
 
-    title: "Warm the Bromoalkane Mixtures",
+  title: "Warm All Six Test Tubes",
 
-    description:
-      "Place the three test tubes into the warm water bath. Warming the mixtures to approximately the same temperature ensures that temperature does not affect the comparison between the different bromoalkanes.",
+  description:
+    "Place all six test tubes, including the three bromoalkane mixtures and the three silver nitrate solutions, into the warm water bath. This ensures that all solutions reach the same temperature for a fair comparison of reaction rates.",
 
-    implementationSteps: [
-      "Pick up the beaker containing the warm water bath.",
-      "Place the 1-Bromobutane test tube into the water bath.",
-      "Place the 2-Bromobutane test tube into the water bath.",
-      "Place the 2-Bromo-2-methylpropane test tube into the water bath.",
-      "Make sure all three test tubes are standing securely in the water bath.",
-      "Allow the mixtures to warm.",
-    ],
+  implementationSteps: [
+    "Pick up the beaker containing the warm water bath.",
+    "Place the three bromoalkane test tubes into the water bath.",
+    "Place the three silver nitrate test tubes into the water bath.",
+    "Make sure all six test tubes are standing securely in the water bath.",
+    "Allow all six solutions to reach approximately 50°C.",
+  ],
 
-    image: "./testTubesInWaterBath.webp",
+  image: "./testTubesInWaterBath.webp",
 
-    onButtonContinue: () => {
-      setHessGuidelineNumber(false)
-    },
+  onButtonContinue: () => {
+    setHessGuidelineNumber(false)
   },
+},
 
-  {
-    id: 7,
 
-    title: "Prepare the Silver Nitrate",
-
-    description:
-      "Prepare three separate portions of silver nitrate solution. Each bromoalkane mixture must receive the same volume of silver nitrate so that their hydrolysis rates can be compared accurately.",
-
-    implementationSteps: [
-      "Select an empty test tube.",
-      "Add 5 cm³ of 0.05 mol dm⁻³ silver nitrate solution.",
-      "Prepare a second test tube containing 5 cm³ of silver nitrate.",
-      "Prepare a third test tube containing 5 cm³ of silver nitrate.",
-      "Place the three silver nitrate test tubes in the water bath.",
-      "Allow all six solutions to reach approximately 50°C.",
-    ],
-
-    image: "./prepareSilverNitrate.webp",
-
-    onButtonContinue: () => {
-      setHessGuidelineNumber(false)
-    },
-  },
 
   {
     id: 8,
@@ -322,7 +298,7 @@ export const guidelineData = [
       "Repeat the same procedure for the remaining bromoalkanes.",
     ],
 
-    image: "./startHydrolysisReaction.webp",
+    image: "./compareHydrolysisResults2.webp",
 
     onButtonContinue: () => {
       setHessGuidelineNumber(false)

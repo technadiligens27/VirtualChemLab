@@ -9,6 +9,7 @@ import {effectOfMolecularData,guidelineData} from "../../Data/effectOfMolecularD
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 import ConfirmResetLesson from "../../ConfirmResetLesson/ConfirmResetLesson.jsx";
+import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
 
 const EffectOfMolecularLesson = ()=>{
 
@@ -298,6 +299,8 @@ useEffect(() => {
           />
         )}
 
+        {lessonStep>=3 && lessonStep<25 && <SulfamicGuidelines guidelineData={guidelineData[3]}/>}
+
           {lessonStep===3 && (<DialogBox text={<>
           Click the <strong>1-bromobutane bottle </strong> and select <strong>left hand</strong>.          
           </>}/>
@@ -333,7 +336,7 @@ useEffect(() => {
         )} 
         
       {isTouchDevice &&
-          lessonStep === 5 &&
+          lessonStep === 4.5 &&
            (
 
             <MobileDialogBox
@@ -838,7 +841,89 @@ useEffect(() => {
         />
       )}
 
+<ExperimentTaskSidebar
+  title="Effect of Molecular Structure on Hydrolysis Rate"
+  tasks={[
+    // =============================================
+    // LESSON 16 — ADD BROMOALKANES
+    // =============================================
 
+    {
+      id: 1,
+      text: "Transfer 1-bromobutane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 3,
+      completedStep: 11,
+      completedInLessons: [16.2],
+    },
+
+    {
+      id: 2,
+      text: "Transfer 2-bromobutane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 11,
+      completedStep: 18,
+      completedInLessons: [16.2],
+    },
+
+    {
+      id: 3,
+      text: "Transfer 2-bromo-2-methylpropane into the labelled test tube",
+      selectedLesson: 16,
+      startStep: 18,
+      completedStep: 26,
+      completedInLessons: [16.2],
+    },
+
+    // =============================================
+    // LESSON 16.2 — PREPARE AND HEAT TEST TUBES
+    // =============================================
+
+    {
+      id: 4,
+      text: "Place bungs on the three bromoalkane test tubes",
+      selectedLesson: 16.2,
+      startStep: 26,
+      completedStep: 29,
+    },
+
+    {
+      id: 5,
+      text: "Warm all six test tubes in the water bath",
+      selectedLesson: 16.2,
+      startStep: 29,
+      completedStep: 33,
+    },
+
+    // =============================================
+    // LESSON 16.2 — COMPARE HYDROLYSIS RATES
+    // =============================================
+
+    {
+      id: 6,
+      text: "React 1-bromobutane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 33,
+      completedStep: 39,
+    },
+
+    {
+      id: 7,
+      text: "React 2-bromobutane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 39,
+      completedStep: 45,
+    },
+
+    {
+      id: 8,
+      text: "React 2-bromo-2-methylpropane with silver nitrate and measure the reaction time",
+      selectedLesson: 16.2,
+      startStep: 45,
+      completedStep: 51,
+    },
+  ]}
+/>
       
 
      </>

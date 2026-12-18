@@ -5757,6 +5757,7 @@ const handleTakeSilverNitrateTestube = (
       setLessonStep(92)
     }
     setIsAddLiquid(true)
+    setSelectedObject(null)
   }
 
 

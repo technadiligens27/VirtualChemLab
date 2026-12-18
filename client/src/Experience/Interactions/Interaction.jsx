@@ -265,7 +265,7 @@ useEffect(()=>{
   />}
       
        {(selectedLeftHand?.name === "main-testube-01" && selectedRightHand?.name === "pipette") &&
-        isPipetteMode &&<PipetteMode pipetteModeRef={pipetteRef} modelRef={testube01Ref} yOffset={3} xOffset={-0.2} pipetteModeRefScale={1.2}/>}
+        isPipetteMode &&<PipetteMode pipetteModeRef={pipetteRef} modelRef={testube01Ref} yOffset={3} xOffset={-0.2} pipetteModeRefScale={1.2} modelRefYRotation={0.7}/>}
 
         {(selectedLeftHand?.name === "main-testube-02" && selectedRightHand?.name === "pipette") &&
         isPipetteMode &&<PipetteMode pipetteModeRef={pipetteRef} modelRef={testube02Ref} yOffset={3} xOffset={-0.2} 
@@ -972,7 +972,7 @@ useEffect(()=>{
 
           powderXrange={0.05}
           powderYrange={0.4}
-          powderZrange={0.1}
+          powderZrange={0.07}
 
           powderFloatEnabled={true}
           powderFloatSpeed={1}

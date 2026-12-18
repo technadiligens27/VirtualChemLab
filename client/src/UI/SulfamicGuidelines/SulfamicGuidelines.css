@@ -1267,3 +1267,27 @@ or (max-height: 280px) {
     }
 
 }
+
+/* =========================================================
+   MOBILE PANEL POSITION
+========================================================= */
+
+@media (pointer: coarse) {
+
+    @container lab (max-width: 950px) or (max-height: 450px) {
+
+        .sulfamic-overlay-open .sulfamic-guideline {
+            left: -15px;
+        }
+
+        .sulfamic-overlay-closed .sulfamic-guideline {
+            left: 0;
+        }
+
+        .sulfamic-guideline {
+            transition: left 0.8s ease;
+        }
+
+    }
+
+}
