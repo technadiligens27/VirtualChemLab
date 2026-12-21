@@ -767,6 +767,17 @@ const PourDropletsFromModel = ({
     // =========================================
     // LESSON STEP
     // =========================================
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 13 && selectedLesson === 17) {
+      setLessonStep(14)
+    }
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 12 && selectedLesson === 17) {
+      setLessonStep(12.5)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 10 && selectedLesson === 17) {
+      setLessonStep(11)
+    }
+
     if (hasFinished && !hasAdvancedRef.current && lessonStep === 23 && selectedLesson === 16) {
       setLessonStep(24)
     }

@@ -841,7 +841,7 @@ useEffect(() => {
         />
       )}
 
-<ExperimentTaskSidebar
+{lessonStep >=3 && <ExperimentTaskSidebar
   title="Effect of Molecular Structure on Hydrolysis Rate"
   tasks={[
     // =============================================
@@ -923,7 +923,8 @@ useEffect(() => {
       completedStep: 51,
     },
   ]}
-/>
+/>}
+
       
 
      </>

@@ -94,6 +94,8 @@ export const ModelProvider = ({ children }) => {
   const bromobutanebottleCapRef = useRef(null)
   const chlorobutanebottleCapRef = useRef(null)
 
+  const testubeRack01Ref = useRef(null)
+
 
   const saltRef = useRef(null);
 
@@ -246,7 +248,7 @@ export const ModelProvider = ({ children }) => {
         iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,
         testube02RefOriginalStateRef,testube03RefOriginalStateRef,testube04RefOriginalStateRef,testube05RefOriginalStateRef,
-        testube06RefOriginalStateRef
+        testube06RefOriginalStateRef,testubeRack01Ref
       }}
     >
       {children}

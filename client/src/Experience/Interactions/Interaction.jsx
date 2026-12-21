@@ -83,6 +83,7 @@ import ShowPowderInEmptyContainer from "./showPowderInEmptyContainer/showPowderI
 import OpenAirHole from "./OpenAirHole/OpenAirHole";
 import ReactionTimer from "../../UI/ReactionTimer/ReactionTimer";
 import IodobutaneHydolysisReaction from "../AllReactions/IodobutaneHydolysisReaction/IodobutaneHydolysisReaction";
+import PipetteRubberAnimation from "./PipetteRubberAnimation/PipetteRubberAnimation";
 
 const Interaction = () => {
   const {
@@ -105,7 +106,7 @@ const Interaction = () => {
         conicalBeakerRef,phenopthalineBottleRef,mainBuiretteRef,funnelRef,methylBottleRef,
         naohBottleRef,boilingTube01Ref,conicalBeakerRef02,seperatingFunnelRef,graduatedBeakerRef,roundBeakerRef,
         tableConicalPos,heatingMantleRef,condensorRef,pipetteRef,graduatedPipetteRef,waterBottleRef,heatingMatRef,
-        bunsenBurnerRef,nichromeWireRef,powderContainer,kettleRef
+        bunsenBurnerRef,nichromeWireRef,powderContainer,kettleRef,testubeRack01Ref
       } = useContext(ModelContext)
 
   const {lessonStep,isTutorialMode,safetyStep,setLessonStep,selectedLesson} = useContext(MainGuidelineContext)
@@ -282,10 +283,11 @@ useEffect(()=>{
         <PipetteMode pipetteModeRef={pipetteRef} modelRef={chlorobutaneBottleRef}  modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
           
 
-       {![10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
+       {![10.2,16,17].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
        {[10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={10}/>)} 
+       {[17].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#D9822B"/>)} 
 
-      {pipetteDroplet && <PipetteDroplets/>}
+      {selectedLesson !=17 && pipetteDroplet && <PipetteDroplets/>}
 
       {testubesInBeaker.tube1 && <PlaceTestubeInBeaker testubeRef={testube01Ref} hand="right" xPos={-1}            scale={0.8} />}
       {testubesInBeaker.tube2 && <PlaceTestubeInBeaker testubeRef={testube02Ref} hand="right" xPos={0}             scale={0.8} />}
@@ -389,6 +391,13 @@ useEffect(()=>{
       (<PlaceModelCentre modelZScale={1}  modelYScale={1} modelXScale={1} modelXOffset={6} modelZOffset={2.5} mobileModelXOffset={5.5}  modelRef={conicalBeakerRef02}/>)}
 
       {[15,15.2].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1} modelZScale={1} modelYScale={1} modelYOffset={0} modelXOffset={-1} modelRef={heatingMatRef}/>)}
+
+      {[17].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={-1} modelRef={testubeRack01Ref}/>)}
+
+      {[17].includes(selectedLesson) && lessonStep >=10 && lessonStep<11 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-3.3} modelRef={pipetteRef}/>)}
+      {[17].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2} modelRef={pipetteRef}/>)}
+      {[17].includes(selectedLesson) && lessonStep >=13 && lessonStep<14 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={0} modelRef={pipetteRef}/>)}
+
 
       {isDeliveryTubeConnected && (<ConnectDeliveryTube  modelRef= {boilingTube01Ref}/>)}
 
@@ -657,8 +666,7 @@ useEffect(()=>{
           <FillConicalBeaker modelRef={normalBeakerRef} amount={0.5} color={"#0073a0"} opacity={0.35}/>
         )
       }
-      {isPlaceModelInBeaker &&  selectedLesson!==10.3 &&   <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}/>}
-      
+      {isPlaceModelInBeaker &&  selectedLesson!==10.3 &&   <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}/>}  
       {isPlaceModelInBeaker && [10.3,10.4,10.5].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube01Ref} yOffset={0.7}  xOffset={1}/>}
       {isPlaceModelInBeaker && [10.3,10.4,10.5].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}  xOffset={0}/>}
       {isPlaceModelInBeaker && [10.3,10.4,10.5].includes(selectedLesson) && <PlaceModelInBeaker modelRef={testube03Ref} yOffset={0.7}  xOffset={-1}/>}
@@ -1100,6 +1108,9 @@ useEffect(()=>{
       {isAddLiquid && <FillConicalBeaker modelRef={graduatedBeakerRef} amount={0.105068} color="#f3f4f6" opacity={0.38}/>}  
 
       {/* {selectedLesson==15 && lessonStep===18.1 && <OpenAirHole/>} */}
+
+        {/* {selectedLesson==17 && lessonStep>=10 && <PipetteRubberAnimation modelRef={pipetteRef}/>} */}
+
 
     </>
   );

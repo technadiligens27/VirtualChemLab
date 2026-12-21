@@ -127,6 +127,8 @@ const PlaceModelCentre = ({
     setLessonStep,
   ])
 
+console.log("Place Model In Center")
+
   useEffect(() => {
     if (
       selectedLesson === 14.1 &&

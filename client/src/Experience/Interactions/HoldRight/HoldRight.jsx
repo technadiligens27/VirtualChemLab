@@ -1854,11 +1854,19 @@ const HoldRight = ({
     lessonStep,
   ])
 
+
+  useEffect(()=>{
+    if(selectedLesson==17 && lessonStep==4){
+      setLessonStep(5)
+    }
+  },[lessonStep,selectedLesson])
+
   useEffect(() => {
     const handleKeyDown = (
       event
     ) => {
       if (event.code === "KeyP") {
+        
         if (selectedLesson == 16.2 && lessonStep == 47) {
           setLessonStep(48)
         }

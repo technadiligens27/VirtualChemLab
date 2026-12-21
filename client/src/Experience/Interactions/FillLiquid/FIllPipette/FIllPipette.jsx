@@ -10,6 +10,9 @@ import { MainGuidelineContext } from "../../../../Contexts/MainGuidelineContext/
 const FillPipette = ({
   amount = 19,
   fillSpeed = 9.9,
+
+  color = "#FFFFFF",
+  opacity = 1,
 }) => {
 
   const { pipetteRef } = useContext(ModelContext)
@@ -29,7 +32,7 @@ const FillPipette = ({
   const isFinishedRef = useRef(false)
 
   // ==========================================
-  // FIND LIQUID CHILD
+  // FIND LIQUID CHILD AND SET MATERIAL
   // ==========================================
 
   useEffect(() => {
@@ -39,14 +42,29 @@ const FillPipette = ({
     pipetteRef.current.traverse((child) => {
 
       if (
+        child.isMesh &&
         child.name?.toLowerCase().includes("liquid")
       ) {
+
         liquidRef.current = child
+
+        // Clone material independently
+        child.material = child.material.clone()
+
+        // Set liquid colour
+        child.material.color.set(color)
+
+        // Set liquid opacity
+        child.material.transparent = true
+        child.material.opacity = opacity
+
+        child.material.needsUpdate = true
+
       }
 
     })
 
-  }, [pipetteRef])
+  }, [pipetteRef, color, opacity])
 
   // ==========================================
   // HANDLE FILLING COMPLETION
@@ -60,25 +78,33 @@ const FillPipette = ({
 
     setIsPipetteFilled(true)
 
-    if ( selectedLesson === 16 && lessonStep === 6) {
+    if (selectedLesson === 17 && lessonStep === 8) {
+      setLessonStep(9)
+    }
+
+    if (selectedLesson === 16 && lessonStep === 6) {
       setLessonStep(6.5)
     }
-    if ( selectedLesson === 16 && lessonStep === 13) {
+
+    if (selectedLesson === 16 && lessonStep === 13) {
       setLessonStep(13.5)
     }
 
-    if ( selectedLesson === 16 && lessonStep === 20) {
+    if (selectedLesson === 16 && lessonStep === 20) {
       setLessonStep(20.5)
     }
 
     // LESSON 10.2
-    if ( selectedLesson === 10.2 && lessonStep === 45) {
+
+    if (selectedLesson === 10.2 && lessonStep === 45) {
       setLessonStep(47)
     }
-    if ( selectedLesson === 10.2 && lessonStep === 55) {
+
+    if (selectedLesson === 10.2 && lessonStep === 55) {
       setLessonStep(57)
     }
-    if ( selectedLesson === 10.2 && lessonStep === 65) {
+
+    if (selectedLesson === 10.2 && lessonStep === 65) {
       setLessonStep(67)
     }
 

@@ -77,6 +77,7 @@ import EffectOfMolecularLesson from "./AllLessons/EffectOfMolecularLesson/Effect
 import EffectOfMolecularLesson02 from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularLesson02"
 import EffectOfMolecularStructureResult from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularStructureResult/EffectOfMolecularStructureResult"
 import EffectOfMolecularSummary from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularSummary/EffectOfMolecularSummary"
+import AnalysisUnknownLesson from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson.jsx"
 
 const mainContent = [
   {
@@ -234,7 +235,8 @@ useEffect(()=>{
   useEffect(()=>{
     setShowChlorobutaneRef(
       (selectedLesson==10.2 && lessonStep==63) ||
-      (selectedLesson==16 && lessonStep===18)
+      (selectedLesson==16 && lessonStep===18) ||
+      (selectedLesson==17 && lessonStep==5)
 
     )
   },[lessonStep,selectedLesson])
@@ -242,7 +244,8 @@ useEffect(()=>{
   useEffect(()=>{
     setShowPipetteArrow(
       (selectedLesson==10.2 && lessonStep==42) ||
-      (selectedLesson==16 && lessonStep==4)
+      (selectedLesson==16 && lessonStep==4) ||
+      (selectedLesson ==17 && lessonStep==4)
     )
   },[selectedLesson,lessonStep])
 
@@ -959,6 +962,15 @@ useEffect(() => {
         selectedLesson === 11 && (
           <HCLTitration/>
         )}     
+
+
+     {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson === 17 && (
+          <AnalysisUnknownLesson />
+        )}   
+
+
 
      {selectedLesson ==10 && isReactionTimerRunning && <ReactionTimer isRunning={isReactionTimerRunning}/>}
 

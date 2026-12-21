@@ -42,16 +42,19 @@ const PipetteRubberAnimation = ({
     setFillPipette,
     isPipetteFilled,
     setPipetteDroplet,
-pipetteDroplet,
+    pipetteDroplet,
     isTouchDevice,
     mobileSqueezePipette,
-    setMobileSqueezePipette,fillPipette
-
+    setMobileSqueezePipette,
+    fillPipette,
   } = useContext(InteractionContext)
 
   const {
-    graduatedPipetteRef,pipetteRef,
-    testube02Ref,testube01Ref
+    graduatedPipetteRef,
+    pipetteRef,
+    testube02Ref,
+    testube01Ref,
+    testube03Ref
   } = useContext(ModelContext)
 
   const [
@@ -64,15 +67,18 @@ pipetteDroplet,
   const originalRubberScaleXRef =
     useRef(null)
 
-  console.log("UUUU")
-
   // =========================================
   // AUTOMATIC RELEASE LESSON STEPS
   // =========================================
 
   const shouldAutoRelease = (
-    selectedLesson === 14.4 &&
-    lessonStep === 139
+    (selectedLesson === 14.4 && lessonStep === 139) ||
+    (selectedLesson === 17 && lessonStep === 11) ||
+    (selectedLesson === 17 && lessonStep === 12.5) ||
+    (selectedLesson === 17 && lessonStep === 14) 
+
+
+
   )
 
   // =========================================
@@ -82,15 +88,16 @@ pipetteDroplet,
   const shouldDisableScrollUp = (
     (selectedLesson === 11 && lessonStep === 8) ||
     (selectedLesson === 10.2 && [43,44,48,50,60,70].includes(lessonStep)) ||
-    (selectedLesson === 14.4 && [134, 135, 136, 137].includes(lessonStep)) ||
-    (selectedLesson=== 16 && ![6,13,20].includes(lessonStep))
+    (selectedLesson === 14.4 && [134,135,136,137].includes(lessonStep)) ||
+    (selectedLesson === 16 && ![6,13,20].includes(lessonStep)) ||
+    (selectedLesson === 17 && [6,7,10,12,13].includes(lessonStep))
   )
 
   const shouldDisableScrollDown = (
-   ( selectedLesson === 14.4 && [134, 135, 136, 139].includes(lessonStep)) ||
-   (selectedLesson==10.2 && ![43,50,60,65,70].includes(lessonStep)) ||
-    (selectedLesson=== 16 && ![4.5,9,16,23].includes(lessonStep)) 
-
+    (selectedLesson === 14.4 && [134,135,136,139].includes(lessonStep)) ||
+    (selectedLesson === 10.2 && ![43,50,60,65,70].includes(lessonStep)) ||
+    (selectedLesson === 16 && ![4.5,9,16,23].includes(lessonStep)) ||
+    (selectedLesson === 17 && ![6,10,11,12,13].includes(lessonStep))
   )
 
   // =========================================
@@ -116,10 +123,13 @@ pipetteDroplet,
           child.scale.x
 
       }
+
     })
 
     if (!rubberRef.current) {
+
       console.log("Rubber child not found")
+
     }
 
     return () => {
@@ -139,6 +149,45 @@ pipetteDroplet,
     }
 
   }, [modelRef])
+
+  // =========================================
+  // HANDLE AUTOMATIC RELEASE COMPLETION
+  // =========================================
+
+  const handleAutoReleaseComplete = () => {
+
+    if (selectedLesson === 14.4 && lessonStep === 139) {
+
+      console.log(
+        "Pipette fully released - Moving to step 140"
+      )
+
+      if (isTouchDevice) {
+        setMobileSqueezePipette(false)
+      }
+
+      setLessonStep(140)
+
+    }
+
+    // =======================================
+    // LESSON 17 — NEW
+    // =======================================
+
+    if (selectedLesson === 17 && lessonStep === 11) {
+      setIsFullySqueezed(false)
+      setPipetteDroplet(false)
+      setMobileSqueezePipette(false)
+      setLessonStep(12)
+    }
+    if (selectedLesson === 17 && lessonStep === 12.5) {
+      setIsFullySqueezed(false)
+      setPipetteDroplet(false)
+      setMobileSqueezePipette(false)
+      setLessonStep(13)
+    }
+
+  }
 
   // =========================================
   // CONTROL RUBBER
@@ -174,7 +223,8 @@ pipetteDroplet,
         return
       }
 
-      const previousScaleX = rubber.scale.x
+      const previousScaleX =
+        rubber.scale.x
 
       rubber.scale.x = Math.max(
         rubber.scale.x - scaleAmount,
@@ -196,14 +246,21 @@ pipetteDroplet,
           setPipetteDroplet(true)
 
         }
+
         if (selectedLesson === 10.2 && lessonStep === 43) {
           setLessonStep(44)
         }
+
         if (selectedLesson === 16 && lessonStep === 4.5) {
           setLessonStep(5)
         }
 
+        if (selectedLesson === 17 && lessonStep === 6) {
+          setLessonStep(7)
+        }
+
       }
+
     }
 
     // =======================================
@@ -218,7 +275,8 @@ pipetteDroplet,
         return
       }
 
-      const previousScaleX = rubber.scale.x
+      const previousScaleX =
+        rubber.scale.x
 
       rubber.scale.x = Math.min(
         rubber.scale.x + scaleAmount,
@@ -238,46 +296,23 @@ pipetteDroplet,
       if (fullyReleased) {
 
         console.log("Rubber fully released")
-        console.log("fillPipette:",fillPipette)
 
-        // if (
-        //   selectedLesson === 10.2 &&
-        //   lessonStep === 45
-        // ) {
+        console.log("fillPipette:", fillPipette)
 
-        //   setLessonStep(46)
-
-        // }
-
-        // if (
-        //   selectedLesson === 10.2 &&
-        //   lessonStep === 55
-        // ) {
-
-        //   setLessonStep(56)
-
-        // }
-
-        if (
-          selectedLesson === 10 &&
-          lessonStep === 65
-        ) {
-
+        if (selectedLesson === 10 && lessonStep === 65) {
           setLessonStep(66)
-
         }
 
         // ===================================
-        // LESSON 14.4 — UPDATED
+        // LESSON 14.4
         // ===================================
 
-        if (
-          selectedLesson === 14.4 &&
-          [138, 139].includes(lessonStep)
-        ) {
+        if (selectedLesson === 14.4 && [138,139].includes(lessonStep)) {
 
           if (isTouchDevice) {
+
             setMobileSqueezePipette(false)
+
           }
 
           console.log(
@@ -287,10 +322,23 @@ pipetteDroplet,
           setLessonStep(140)
 
         }
+
+        // ===================================
+        // LESSON 17 — NEW
+        // ===================================
+
+        if (selectedLesson === 17 && [11,12.5].includes(lessonStep)) {
+
+          handleAutoReleaseComplete()
+
+        }
+
       }
+
     }
 
     rubber.updateMatrixWorld(true)
+
   }
 
   // =========================================
@@ -314,36 +362,34 @@ pipetteDroplet,
 
     if (autoReleaseSpeed <= 0) return
 
+    console.log(
+      "Automatic rubber release started",
+      {
+        selectedLesson,
+        lessonStep,
+      }
+    )
+
     // =======================================
-    // RESET MOBILE SQUEEZE STATE — UPDATED
+    // RESET MOBILE SQUEEZE STATE
     // =======================================
 
     if (isTouchDevice) {
 
       setMobileSqueezePipette(false)
-c
+
     }
 
     // =======================================
-    // ALREADY FULLY RELEASED — UPDATED
+    // ALREADY FULLY RELEASED
     // =======================================
 
     if (rubber.scale.x >= originalScaleX) {
 
-      if (
-        selectedLesson === 14.4 &&
-        lessonStep === 139
-      ) {
-
-        console.log(
-          "Pipette already released - Moving to step 140"
-        )
-
-        setLessonStep(140)
-
-      }
+      handleAutoReleaseComplete()
 
       return
+
     }
 
     // =======================================
@@ -356,7 +402,10 @@ c
 
         clearInterval(interval)
 
+        handleAutoReleaseComplete()
+
         return
+
       }
 
       controlRubberScale(
@@ -402,12 +451,11 @@ c
 
     const handleWheel = (event) => {
 
-      // Disable manual control during
-      // automatic release.
-
       if (shouldAutoRelease) return
 
-      // Scroll down = squeeze rubber.
+      // =====================================
+      // SCROLL DOWN — SQUEEZE
+      // =====================================
 
       if (event.deltaY > 0) {
 
@@ -419,7 +467,9 @@ c
 
       }
 
-      // Scroll up = release rubber.
+      // =====================================
+      // SCROLL UP — RELEASE
+      // =====================================
 
       if (event.deltaY < 0) {
 
@@ -430,6 +480,7 @@ c
         controlRubberScale("up")
 
       }
+
     }
 
     window.addEventListener(
@@ -467,9 +518,6 @@ c
 
     if (!isTouchDevice) return
 
-    // Disable manual mobile control during
-    // automatic release.
-
     if (shouldAutoRelease) return
 
     const rubber = rubberRef.current
@@ -500,6 +548,7 @@ c
         )
 
       }
+
     }
 
     // =======================================
@@ -518,6 +567,7 @@ c
         )
 
       }
+
     }
 
   })
@@ -528,7 +578,77 @@ c
 
   return (
     <>
-      {![10.2,16].includes(selectedLesson) && isFullySqueezed && (
+
+      {/* ====================================
+          LESSON 17 — TEST TUBE 01
+          ==================================== */}
+
+      {selectedLesson === 17 && lessonStep === 10 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={20}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={25}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D9822B"
+        />
+      )}
+      {selectedLesson === 17 && lessonStep === 12 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={10}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={25}
+          otherModelRef={testube02Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D9822B"
+        />
+      )}
+
+
+      {selectedLesson === 17 && lessonStep === 13 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={0}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={25}
+          otherModelRef={testube03Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D9822B"
+        />
+      )}
+
+      {/* ====================================
+          LESSON 17 — TEST TUBE 02
+          ==================================== */}
+
+
+
+
+
+
+
+      {/* ====================================
+          OTHER LESSONS
+          ==================================== */}
+
+      {![10.2,16,17].includes(selectedLesson) && isFullySqueezed && (
         <PourDropletsFromModel
           modelRef={graduatedPipetteRef}
           fallAxis="y"
@@ -543,6 +663,11 @@ c
           otherModelLiquidOpacity={0.35}
         />
       )}
+
+      {/* ====================================
+          LESSONS 10.2 AND 16
+          ==================================== */}
+
       {[10.2,16].includes(selectedLesson) && isFullySqueezed && pipetteDroplet && (
         <PourDropletsFromModel
           modelRef={pipetteRef}

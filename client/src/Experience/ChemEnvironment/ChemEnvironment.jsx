@@ -35,7 +35,7 @@ const ChemEnvironment = () => {
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
-         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef
+         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref
          
   } = useContext(ModelContext);
 
@@ -232,9 +232,9 @@ const hideVerticalObjects=(root)=>{
 
   const action = actions[names[3]]
 
-  const actionDeliveryGas01 = actions[names[6]]
-  const actionDeliveryGas02 = actions[names[7]]
-  const actionDeliveryGas03 = actions[names[8]]
+  const actionDeliveryGas01 = actions["delivery-gas-bubbleAction"]
+  const actionDeliveryGas02 = actions["delivery-gas-bubbleAction.001"]
+  const actionDeliveryGas03 = actions["delivery-gas-bubbleAction.002"]
 
   const actionDistillationGas01 = actions[names[0]]
   const actionDistillationGas02 = actions[names[1]]
@@ -386,6 +386,7 @@ const hideVerticalObjects=(root)=>{
     gasTubeRef.current = scene.getObjectByName("gas-tube");
     gasTubeRef.current.visible = false
 
+    testubeRack01Ref.current=scene.getObjectByName('testube-rack-01');
 
     conicalBeakerLiquidRef.current=scene.getObjectByName('conical-liquid-25.');
 

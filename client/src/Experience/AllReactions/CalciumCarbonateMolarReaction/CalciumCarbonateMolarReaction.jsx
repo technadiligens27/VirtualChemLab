@@ -454,9 +454,9 @@ const CalciumCarbonateMolarReaction = ({
           // REACTION COMPLETED
           // ======================================
 
-          if(selectedLesson===13 && lessonStep===27){
-            setLessonStep(28)
-          }
+          // if(selectedLesson===13 && lessonStep===28){
+          //   setLessonStep(29)
+          // }
 
           return
         }
