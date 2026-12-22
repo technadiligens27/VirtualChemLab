@@ -283,11 +283,11 @@ useEffect(()=>{
         <PipetteMode pipetteModeRef={pipetteRef} modelRef={chlorobutaneBottleRef}  modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
           
 
-       {![10.2,16,17].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
+       {![10.2,16,17,18].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
        {[10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={10}/>)} 
-       {[17].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#D9822B" opacity={0.35}/>)} 
+       {[17,18].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#D9822B" opacity={0.35}/>)} 
 
-      {selectedLesson !=17 && pipetteDroplet && <PipetteDroplets/>}
+      {![17,18].includes(selectedLesson) && pipetteDroplet && <PipetteDroplets/>}
 
       {testubesInBeaker.tube1 && <PlaceTestubeInBeaker testubeRef={testube01Ref} hand="right" xPos={-1}            scale={0.8} />}
       {testubesInBeaker.tube2 && <PlaceTestubeInBeaker testubeRef={testube02Ref} hand="right" xPos={0}             scale={0.8} />}
@@ -400,6 +400,11 @@ useEffect(()=>{
       {[17].includes(selectedLesson) && lessonStep >=10 && lessonStep<11 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-4.3} modelRef={pipetteRef}/>)}
       {[17].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2} modelRef={pipetteRef}/>)}
       {[17].includes(selectedLesson) && lessonStep >=13 && lessonStep<14 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={0} modelRef={pipetteRef}/>)}
+
+      {[18].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={1} modelRef={testubeRack01Ref}/>)}
+      {[18].includes(selectedLesson) && lessonStep >=9 && lessonStep<11 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2.3} modelRef={pipetteRef}/>)}
+      {[18].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={0} modelRef={pipetteRef}/>)}
+      {[18].includes(selectedLesson) && lessonStep >=13 && lessonStep<14 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={2} modelRef={pipetteRef}/>)}
 
 
       {isDeliveryTubeConnected && (<ConnectDeliveryTube  modelRef= {boilingTube01Ref}/>)}

@@ -214,3 +214,105 @@ export const bromineWaterGuidelineData = [
     },
   },
 ]
+
+export const potassiumDichromateData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Organic Unknowns",
+
+    title: (
+      <>
+        Acidified Potassium
+        <br />
+        Dichromate Test
+      </>
+    ),
+
+    reactionType:
+      "Oxidation Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: "Alcohol",
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: "[O]",
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: "Aldehyde / Ketone",
+      },
+      {
+        id: "plus-2",
+        content: "+",
+      },
+      {
+        id: "product-2",
+        content: (
+          <>
+            H<sub>2</sub>O
+          </>
+        ),
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Acidified potassium dichromate(VI) solution is initially orange.",
+      "The solution changes from orange to green when a primary or secondary alcohol is oxidised.",
+      "A warm water bath increases the rate of oxidation.",
+      "Samples that do not react under these conditions remain orange.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>organic liquids</strong> using acidified
+        potassium dichromate(VI) solution.
+      </>,
+
+      <>
+        We will warm the samples in a{" "}
+        <strong>60°C water bath</strong> to encourage
+        the oxidation reaction.
+      </>,
+
+      <>
+        We will observe the{" "}
+        <strong>orange-to-green colour change</strong>{" "}
+        to identify which unknown liquid contains an
+        oxidisable functional group.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with acidified potassium dichromate(VI), and handle heated test tubes carefully.",
+
+    buttonText: "Start Experiment",
+  },
+]

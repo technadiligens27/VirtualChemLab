@@ -901,13 +901,11 @@ const HoldLeft = ({
     },
   }
 
-  // useEffect(()=>{
-  //   if(lessonStep===3 && isMainGuideline){
-  //     setLessonStep(4);
-  //     setShowNormalBeakerArrow(false)
-  //   }
-  // },[lessonStep])
-
+  useEffect(() => {
+    if (selectedLesson === 18 && lessonStep === 4) {
+      setLessonStep(5)
+    }   
+  }, [selectedLesson,lessonStep])
   useEffect(() => {
     if (selectedLesson === 16 && lessonStep === 3) {
       setLessonStep(4)
@@ -1478,16 +1476,10 @@ const HoldLeft = ({
   ])
 
   useEffect(() => {
-    if (
-      selectedLesson === 15 &&
-      lessonStep === 9
-    ) {
+    if (selectedLesson === 15 && lessonStep === 9) {
       setLessonStep(10)
     }
-  }, [
-    selectedLesson,
-    lessonStep,
-  ])
+  }, [selectedLesson,lessonStep])
 
   useEffect(() => {
     const canvas =

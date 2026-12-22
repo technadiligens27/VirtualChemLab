@@ -1243,6 +1243,13 @@ const HoldRight = ({
       ?.toLowerCase()
       .includes("litmus")
 
+  useEffect(() => {
+    if (selectedLesson === 18 &&lessonStep === 3) {
+      setLessonStep(4)
+    }
+  }, [lessonStep,selectedLesson])
+
+
 
   useEffect(() => {
     if (selectedLesson === 16 &&lessonStep === 4) {

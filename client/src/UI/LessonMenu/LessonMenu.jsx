@@ -426,6 +426,22 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
     //   number: 10.5,
     //   divider: "purple",
     // },
+
+{
+  id: 18,
+  name: "Acidified Potassium Dichromate(VI) Test",
+  imgPath: "./hydrolysis-lesson.webp",
+text: "Test unknown organic liquids for unsaturation by observing colour changes in bromine water",
+  number: 11,
+  divider: "cream",
+      difficulty: "Easy",
+
+      difficultyLevel: 2,
+
+      difficultyClass: "easy",  
+},
+
+
   ]
 
   const lessonsPerPage = 3
@@ -530,7 +546,6 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
               (lesson) => {
                 const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4,16,17,17.1].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
-
                 return (
                   <div
                     className={`

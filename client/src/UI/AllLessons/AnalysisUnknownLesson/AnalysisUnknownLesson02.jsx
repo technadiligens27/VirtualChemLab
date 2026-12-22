@@ -437,7 +437,7 @@ useEffect(() => {
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}
-        {lessonStep >=15 && <ExperimentTaskSidebar
+  <ExperimentTaskSidebar
   title="Bromine Water Test"
   tasks={[
     // =============================================
@@ -508,7 +508,7 @@ useEffect(() => {
       completedStep: 24,
     },
   ]}
-/>}
+/>
         </>
     )
 }

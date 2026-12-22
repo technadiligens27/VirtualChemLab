@@ -160,7 +160,7 @@ useEffect(() => {
     "bromine-bottle",
 
   imagePath:
-    "./bromine-bottle.webp",
+    "./bromin-bottle.webp",
 
   description:
     "Used to store bromine water, which is added to the unknown organic liquids to test for carbon–carbon double bonds.",

@@ -80,6 +80,7 @@ import EffectOfMolecularSummary from "./AllLessons/EffectOfMolecularLesson/Effec
 import AnalysisUnknownLesson from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson.jsx"
 import AnalysisUnknownLesson02 from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson02.jsx"
 import BromineWaterSummary from "./Summary/BromineWaterSummary/BromineWaterSummary.jsx"
+import PotassiumDichromateLesson from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson.jsx"
 
 const mainContent = [
   {
@@ -247,7 +248,8 @@ useEffect(()=>{
     setShowPipetteArrow(
       (selectedLesson==10.2 && lessonStep==42) ||
       (selectedLesson==16 && lessonStep==4) ||
-      (selectedLesson ==17 && lessonStep==4)
+      (selectedLesson ==17 && lessonStep==4) ||
+      (selectedLesson==18 && lessonStep==3)
     )
   },[selectedLesson,lessonStep])
 
@@ -255,7 +257,8 @@ useEffect(()=>{
   useEffect(()=>{
     setShowIodobutaneArrow(
       (selectedLesson==10.2 && lessonStep==41) ||
-      (selectedLesson==16 && lessonStep===3)
+      (selectedLesson==16 && lessonStep===3) ||
+      (selectedLesson==18 && lessonStep==4)
     )
   },[selectedLesson,lessonStep])
 
@@ -1058,6 +1061,14 @@ useEffect(() => {
        }
 
        {selectedLesson==16.2 && <EffectOfMolecularLesson02/>}
+
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===18 && (
+          <PotassiumDichromateLesson/>
+        )
+       }
+
 
         <AllExplanations/>
 

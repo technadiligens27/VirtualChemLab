@@ -67,6 +67,12 @@ const PipetteMode = ({
     }
   },[lessonStep,selectedLesson])
 
+  useEffect(()=>{
+    if ( selectedLesson === 18 && lessonStep === 6) {
+      setLessonStep(7)
+    }
+  },[lessonStep,selectedLesson])
+
 
   useEffect(()=>{
     if ( selectedLesson === 16 && lessonStep === 5) {

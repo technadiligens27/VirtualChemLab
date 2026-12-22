@@ -87,14 +87,13 @@ const AllExplanationLesson17 = ()=>{
       )}
       {lessonStep === 23 && (
         <Explanations
-        text={
-        <>
-            The <strong>orange colour</strong> of the bromine water turned
-            <strong> colourless</strong>, indicating a <strong>positive result</strong>.
-            This suggests that the unknown organic liquid contains a
-            <strong> carbon–carbon double bond (C=C)</strong>.
-        </>
-        }
+            text={
+            <>
+                The <strong>orange colour</strong> of the bromine water remains unchanged,
+                indicating a <strong>negative result</strong>. This suggests that the
+                unknown organic liquid does not contain a <strong>carbon–carbon double bond (C=C)</strong>.
+            </>
+            }
                 top="25%"
           left="35%"
           height="180px"
