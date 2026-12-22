@@ -936,10 +936,16 @@ const HoldLeft = ({
     if (selectedLesson === 17 && lessonStep === 5) {
       setLessonStep(6)
     }
-    if (selectedLesson === 17 && lessonStep === 14) {
-      setLessonStep(15)
+    if (selectedLesson === 17.1 && lessonStep === 15) {
+      setLessonStep(16)
     }
-
+    if (selectedLesson === 17.1 && lessonStep === 18) {
+      setLessonStep(19)
+    }
+    if (selectedLesson === 17.1 && lessonStep === 21) {
+      setLessonStep(22)
+    }
+    
   }, [selectedLesson,lessonStep])
 
 

@@ -16,6 +16,7 @@ import ChlorinationSeparatingFunnelColorChange from "../ChlorinationSeparatingFu
 import { ModelContext } from "../../../Contexts/ModelContext/ModelContext"
 
 import { InteractionContext } from "../../../Contexts/InteractionContext/InteractionContext"
+import ColourChangeLiquid from "../ColourChangeLiquid/ColourChangeLiquid"
 
 const SwirlModel = ({
   modelRef,
@@ -54,7 +55,7 @@ const SwirlModel = ({
   } = useContext(InteractionContext)
 
   const {
-    seperatingFunnelRef,
+    seperatingFunnelRef,testube02Ref
   } = useContext(ModelContext)
 
   // =========================================
@@ -725,6 +726,19 @@ const SwirlModel = ({
           "✅ Returned to original rotation"
         )
 
+        if (!lessonAdvancedRef.current && selectedLesson === 17.1 && lessonStep === 22) {
+          lessonAdvancedRef.current = true
+          setLessonStep(23)
+        }
+        if (!lessonAdvancedRef.current && selectedLesson === 17.1 && lessonStep === 16) {
+          lessonAdvancedRef.current = true
+          setLessonStep(17)
+        }
+
+        if (!lessonAdvancedRef.current && selectedLesson === 17.1 && lessonStep === 19) {
+          lessonAdvancedRef.current = true
+          setLessonStep(20)
+        }
         // =========================================
         // LESSON 14 — STEP 21
         // =========================================
@@ -746,34 +760,18 @@ const SwirlModel = ({
         // LESSON 12.1 — STEP 32
         // =========================================
 
-        if (
-          !lessonAdvancedRef.current &&
-          selectedLesson === 12.1 &&
-          lessonStep === 32
-        ) {
-
-          lessonAdvancedRef.current =
-            true
-
+        if ( !lessonAdvancedRef.current && selectedLesson === 12.1 && lessonStep === 32) {
+          lessonAdvancedRef.current = true
           setLessonStep(33)
-
         }
 
         // =========================================
         // LESSON 12.1 — STEP 38
         // =========================================
 
-        if (
-          !lessonAdvancedRef.current &&
-          selectedLesson === 12.1 &&
-          lessonStep === 38
-        ) {
-
-          lessonAdvancedRef.current =
-            true
-
+        if ( !lessonAdvancedRef.current && selectedLesson === 12.1 && lessonStep === 38) {
+          lessonAdvancedRef.current =true
           setLessonStep(39)
-
         }
 
         // =========================================
@@ -987,6 +985,21 @@ const SwirlModel = ({
           />
 
         )}
+      {isSwirling &&
+        selectedLesson === 17.1 &&
+        [19].includes(lessonStep) && (
+
+          <ColourChangeLiquid
+            modelRef={testube02Ref}
+            colorTo="#FFFFFF"
+            opacity={0.35}
+            colorChangeSpeed={0.2}
+
+          />
+
+        )}
+
+
 
     </>
   )

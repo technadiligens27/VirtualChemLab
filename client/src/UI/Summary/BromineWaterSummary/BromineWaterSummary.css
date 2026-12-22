@@ -1,0 +1,1803 @@
+
+/* =========================================================
+   BROMINE WATER SUMMARY OVERLAY
+   ========================================================= */
+
+.bromine-summary-overlay {
+  position: absolute;
+  inset: 0;
+
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100cqw;
+  height: 100cqh;
+
+  padding: 1.5cqw;
+
+  overflow: hidden;
+
+  background: transparent;
+
+  font-family: "Baloo Thambi 2", sans-serif;
+
+  transition:
+    background-color 0.35s ease,
+    backdrop-filter 0.35s ease;
+}
+
+
+.bromine-summary-overlay *,
+.bromine-summary-overlay *::before,
+.bromine-summary-overlay *::after {
+  box-sizing: border-box;
+}
+
+
+.bromine-summary-overlay-open {
+  background: rgba(14, 11, 35, 0.6);
+
+  backdrop-filter: blur(7px);
+
+  -webkit-backdrop-filter: blur(7px);
+}
+
+
+.bromine-summary-overlay-closed {
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MAIN CONTAINER
+   ========================================================= */
+
+.bromine-summary-container {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+
+  width: min(92cqw, 1500px);
+  height: min(88cqh, 890px);
+
+  max-height: 95cqh;
+
+  padding:
+    clamp(45px, 9cqh, 76px)
+    clamp(14px, 2cqw, 30px)
+    clamp(12px, 3cqh, 26px);
+
+  overflow: visible;
+
+  border: clamp(5px, 0.65cqw, 9px) solid #ffcb4d;
+
+  border-radius: clamp(18px, 2cqw, 30px);
+
+  background: #ffffff;
+
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   TOP TAB
+   ========================================================= */
+
+.bromine-summary-tab {
+  position: absolute;
+
+  top: -5px;
+  left: 50%;
+
+  z-index: 3;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(160px, 30cqw, 430px);
+
+  height: clamp(35px, 8cqh, 67px);
+
+  transform: translateX(-50%);
+
+  border-radius: 0 0 38px 38px;
+
+  background: #ffcb4d;
+
+  color: #2d1979;
+
+  font-size: clamp(18px, 2cqw, 34px);
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   SIDE TOGGLE
+   ========================================================= */
+
+.bromine-summary-side-toggle {
+  position: absolute;
+
+  top: 50%;
+
+  right: calc(-1 * clamp(30px, 4cqw, 60px));
+
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: clamp(30px, 4cqw, 60px);
+
+  height: clamp(65px, 18cqh, 145px);
+
+  padding: 0;
+
+  transform: translateY(-50%);
+
+  border: none;
+
+  border-radius: 0 20px 20px 0;
+
+  background: #ffcb4d;
+
+  cursor: pointer;
+
+  pointer-events: auto;
+}
+
+
+.bromine-summary-side-toggle:hover {
+  background: #f0b52d;
+}
+
+
+.bromine-summary-side-toggle img {
+  width: clamp(16px, 2cqw, 28px);
+
+  height: clamp(16px, 2cqw, 28px);
+
+  object-fit: contain;
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   MAIN LAYOUT
+   ========================================================= */
+
+.bromine-summary-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.78fr)
+    minmax(0, 1.45fr);
+
+  gap: clamp(12px, 2.2cqw, 36px);
+
+  flex: 1;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT RESULT CARD
+   ========================================================= */
+
+.bromine-summary-result-card {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  border: 2px solid #a78aff;
+
+  border-radius: clamp(10px, 1.3cqw, 18px);
+
+  background: #fbf9ff;
+}
+
+
+/* =========================================================
+   RESULT HEADER
+   ========================================================= */
+
+.bromine-summary-result-header {
+  display: flex;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  gap: clamp(6px, 0.9cqw, 13px);
+
+  min-height: clamp(34px, 7cqh, 59px);
+
+  padding:
+    clamp(6px, 1.3cqh, 11px)
+    clamp(10px, 1.5cqw, 21px);
+
+  background: #6242b3;
+
+  color: #ffffff;
+}
+
+
+.bromine-summary-result-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: clamp(18px, 2.2cqw, 31px);
+
+  height: clamp(18px, 2.2cqw, 31px);
+
+  border: 2px solid #ffffff;
+
+  border-radius: 50%;
+
+  font-size: clamp(10px, 1.1cqw, 16px);
+}
+
+
+.bromine-summary-result-header h2 {
+  margin: 0;
+
+  font-size: clamp(14px, 1.45cqw, 25px);
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   EXPERIMENT IMAGE AREA
+   ========================================================= */
+
+.bromine-summary-image-area {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 1 0 auto;
+
+  min-height: clamp(110px, 24cqh, 220px);
+
+  padding: clamp(8px, 1.5cqw, 20px);
+
+  background: radial-gradient(
+    circle at center,
+    #ffffff 0%,
+    #faf7ff 63%,
+    #f0ebff 100%
+  );
+}
+
+
+.bromine-summary-image {
+  display: block;
+
+  width: 100%;
+
+  height: clamp(110px, 28cqh, 300px);
+
+  object-fit: contain;
+}
+
+
+/* =========================================================
+   CSS TEST TUBES
+   ========================================================= */
+
+.bromine-summary-tubes {
+  display: flex;
+
+  align-items: flex-end;
+  justify-content: space-evenly;
+
+  gap: clamp(8px, 1.2cqw, 20px);
+
+  width: 100%;
+}
+
+
+.bromine-summary-tube-item {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+
+  min-width: 0;
+
+  gap: 3px;
+}
+
+
+.bromine-summary-test-tube {
+  position: relative;
+
+  width: clamp(26px, 4.5cqw, 62px);
+
+  height: clamp(75px, 19cqh, 180px);
+
+  overflow: hidden;
+
+  border: 2px solid #8e8aa3;
+
+  border-top: 0;
+
+  border-radius: 0 0 35px 35px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(220, 227, 246, 0.45),
+    rgba(255, 255, 255, 0.85),
+    rgba(220, 227, 246, 0.35)
+  );
+
+  box-shadow:
+    inset 4px 0 6px rgba(255, 255, 255, 0.8),
+    0 5px 10px rgba(34, 24, 80, 0.08);
+}
+
+
+.bromine-summary-test-tube::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  z-index: 3;
+
+  width: 100%;
+  height: 5px;
+
+  border: 1px solid #8e8aa3;
+
+  border-radius: 50%;
+
+  background: #f5f4fc;
+}
+
+
+.bromine-summary-test-tube::after {
+  content: "";
+
+  position: absolute;
+
+  top: 8%;
+  left: 12%;
+
+  z-index: 2;
+
+  width: 11%;
+  height: 73%;
+
+  border-radius: 999px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   TEST TUBE LIQUID
+   ========================================================= */
+
+.bromine-summary-tube-liquid {
+  position: absolute;
+
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 65%;
+
+  border-radius: 0 0 32px 32px;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(110, 100, 70, 0.16) 0.8px,
+      transparent 1px
+    );
+
+  background-size: 7px 9px;
+
+  box-shadow:
+    inset -5px 0 8px rgba(70, 60, 100, 0.06);
+}
+
+
+.bromine-summary-tube-liquid::before {
+  content: "";
+
+  position: absolute;
+
+  top: -3px;
+  left: 0;
+
+  width: 100%;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background-color: inherit;
+
+  border-bottom: 1px solid rgba(100, 90, 120, 0.15);
+}
+
+
+.bromine-summary-tube-item strong {
+  color: #351c7c;
+
+  font-size: clamp(14px, 1.5cqw, 23px);
+
+  font-weight: 900;
+
+  margin-top: 5px;
+}
+
+
+.bromine-summary-tube-item span {
+  color: #687084;
+
+  font-size: clamp(10px, 1cqw, 15px);
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   RESULT LABEL
+   ========================================================= */
+
+.bromine-summary-label {
+  flex-shrink: 0;
+
+  width: 88%;
+
+  min-height: clamp(28px, 5cqh, 45px);
+
+  margin:
+    clamp(5px, 1.2cqh, 11px)
+    auto
+    clamp(4px, 0.9cqh, 8px);
+
+  padding:
+    clamp(4px, 1cqh, 9px)
+    clamp(8px, 1.2cqw, 18px);
+
+  border-radius: clamp(7px, 0.9cqw, 13px);
+
+  background: #6242b3;
+
+  color: #ffffff;
+
+  font-size: clamp(12px, 1.25cqw, 21px);
+
+  font-weight: 800;
+
+  text-align: center;
+}
+
+
+.bromine-summary-data-note {
+  flex-shrink: 0;
+
+  margin: 0 10px 7px;
+
+  color: #687084;
+
+  font-size: clamp(10px, 0.9cqw, 13px);
+
+  font-weight: 700;
+
+  text-align: center;
+}
+
+
+/* =========================================================
+   REACTION LIST
+   ========================================================= */
+
+.bromine-summary-reaction-list {
+  display: flex;
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  gap: clamp(5px, 1cqh, 9px);
+
+  padding:
+    0
+    clamp(8px, 1.4cqw, 20px)
+    clamp(5px, 1.2cqh, 11px);
+}
+
+
+.bromine-summary-reaction-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: clamp(6px, 0.8cqw, 12px);
+
+  min-width: 0;
+
+  padding: clamp(6px, 1.3cqh, 12px);
+
+  border: 1px solid #d8cbfb;
+
+  border-radius: clamp(7px, 0.9cqw, 13px);
+
+  background: #f7f4ff;
+}
+
+
+/* =========================================================
+   PRECIPITATE COLOUR
+   ========================================================= */
+
+.bromine-summary-color {
+  flex: 0 0 auto;
+
+  width: clamp(20px, 2.8cqw, 38px);
+
+  height: clamp(20px, 2.8cqw, 38px);
+
+  border: 2px solid rgba(60, 40, 100, 0.16);
+
+  border-radius: 50%;
+}
+
+
+/* =========================================================
+   REACTION INFO
+   ========================================================= */
+
+.bromine-summary-reaction-info {
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  min-width: 0;
+
+  line-height: 1.3;
+}
+
+
+.bromine-summary-reaction-info strong {
+  color: #351c7c;
+
+  font-size: clamp(12px, 1.15cqw, 18px);
+
+  font-weight: 900;
+
+  overflow-wrap: anywhere;
+}
+
+
+.bromine-summary-reaction-info span {
+  color: #59657b;
+
+  font-size: clamp(10px, 0.9cqw, 13px);
+}
+
+
+.bromine-summary-reaction-info small {
+  margin-top: 3px;
+
+  color: #74649e;
+
+  font-size: clamp(9px, 0.8cqw, 12px);
+}
+
+
+.bromine-summary-reaction-time {
+  flex-shrink: 0;
+
+  color: #351c7c;
+
+  font-size: clamp(14px, 1.5cqw, 23px);
+
+  font-weight: 900;
+
+  white-space: nowrap;
+
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =========================================================
+   REACTIVITY ORDER
+   ========================================================= */
+
+.bromine-summary-order {
+  display: flex;
+
+  flex-direction: column;
+
+  flex-shrink: 0;
+
+  align-items: center;
+
+  gap: 3px;
+
+  margin:
+    0
+    clamp(8px, 1.4cqw, 20px)
+    clamp(5px, 1.2cqh, 11px);
+
+  padding: clamp(7px, 1.4cqh, 13px);
+
+  border: 1px solid #b995ff;
+
+  border-radius: clamp(7px, 0.9cqw, 13px);
+
+  background: #eee6ff;
+
+  color: #351c7c;
+
+  text-align: center;
+}
+
+
+.bromine-summary-order span {
+  font-size: clamp(10px, 0.95cqw, 14px);
+
+  font-weight: 700;
+}
+
+
+.bromine-summary-order strong {
+  font-size: clamp(12px, 1.25cqw, 19px);
+
+  font-weight: 900;
+}
+
+
+.bromine-summary-order small {
+  color: #74649e;
+
+  font-size: clamp(10px, 0.85cqw, 12px);
+}
+
+
+/* =========================================================
+   CHEMICAL EQUATIONS
+   ========================================================= */
+
+.bromine-summary-equation-box {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  gap: 4px;
+
+  margin:
+    0
+    clamp(7px, 1cqw, 15px)
+    clamp(7px, 1.7cqh, 15px);
+
+  padding: clamp(5px, 1cqh, 9px);
+
+  border: 1px solid #d5c6f6;
+
+  border-radius: 11px;
+
+  background: #f3effd;
+
+  color: #351c7c;
+
+  text-align: center;
+}
+
+
+.bromine-summary-equation-box span {
+  color: #74649e;
+
+  font-size: clamp(10px, 0.85cqw, 13px);
+
+  font-weight: 700;
+}
+
+
+.bromine-summary-equation-box strong {
+  font-size: clamp(11px, 1cqw, 16px);
+
+  font-weight: 800;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   RIGHT SUMMARY CONTENT
+   ========================================================= */
+
+.bromine-summary-content {
+  display: flex;
+  flex-direction: column;
+
+  min-width: 0;
+  min-height: 0;
+
+  overflow-x: hidden;
+  overflow-y: auto;
+
+  padding-right: 5px;
+
+  overscroll-behavior: contain;
+}
+
+
+/* =========================================================
+   SCROLLBARS
+   ========================================================= */
+
+.bromine-summary-content::-webkit-scrollbar,
+.bromine-summary-result-card::-webkit-scrollbar,
+.bromine-summary-layout::-webkit-scrollbar {
+  width: clamp(4px, 0.5cqw, 7px);
+}
+
+
+.bromine-summary-content::-webkit-scrollbar-thumb,
+.bromine-summary-result-card::-webkit-scrollbar-thumb,
+.bromine-summary-layout::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+
+  background: #c8b9f1;
+}
+
+
+/* =========================================================
+   SUMMARY CARDS
+   ========================================================= */
+
+.bromine-summary-card {
+  min-width: 0;
+
+  border: 2px solid #b9dfbb;
+
+  border-radius: clamp(10px, 1.3cqw, 18px);
+
+  background: linear-gradient(
+    115deg,
+    #eaffe9,
+    #f4fff1
+  );
+
+  color: #21165e;
+}
+
+
+.bromine-summary-aim-card {
+  flex-shrink: 0;
+
+  padding:
+    clamp(10px, 1.8cqw, 25px)
+    clamp(12px, 2.3cqw, 35px);
+}
+
+
+.bromine-summary-card h2 {
+  margin: 0;
+
+  font-size: clamp(16px, 1.8cqw, 30px);
+
+  font-weight: 800;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   HEADING UNDERLINE
+   ========================================================= */
+
+.bromine-summary-heading-line {
+  width: clamp(40px, 5cqw, 76px);
+
+  height: clamp(3px, 0.6cqh, 5px);
+
+  margin:
+    clamp(4px, 0.9cqh, 8px)
+    0
+    clamp(7px, 1.6cqh, 14px);
+
+  border-radius: 999px;
+
+  background: #a88cff;
+}
+
+
+.bromine-summary-card p {
+  margin: 0;
+
+  color: #273044;
+
+  font-size: clamp(12px, 1.05cqw, 17px);
+
+  line-height: 1.45;
+}
+
+
+.bromine-summary-aim-card p {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: clamp(7px, 0.9cqw, 13px);
+}
+
+
+/* =========================================================
+   MIDDLE GRID
+   ========================================================= */
+
+.bromine-summary-middle-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1.05fr)
+    minmax(0, 0.95fr);
+
+  gap: clamp(8px, 1.1cqw, 16px);
+
+  flex-shrink: 0;
+
+  margin-top: clamp(8px, 1.8cqh, 16px);
+}
+
+
+.bromine-summary-learned-card,
+.bromine-summary-observation-card {
+  padding: clamp(10px, 1.8cqw, 26px);
+}
+
+
+/* =========================================================
+   WHAT WE LEARNED
+   ========================================================= */
+
+.bromine-summary-card ul {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: clamp(6px, 1.4cqh, 12px);
+
+  margin: 0;
+
+  padding: 0;
+
+  list-style: none;
+}
+
+
+.bromine-summary-card li {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: clamp(6px, 0.75cqw, 11px);
+
+  color: #273044;
+
+  font-size: clamp(11px, 1cqw, 16px);
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   GREEN CHECK ICON
+   ========================================================= */
+
+.bromine-summary-check {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex: 0 0 auto;
+
+  width: clamp(16px, 1.7cqw, 25px);
+
+  height: clamp(16px, 1.7cqw, 25px);
+
+  border-radius: 50%;
+
+  background: #16ad52;
+
+  color: #ffffff;
+
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(11px, 1.2cqw, 17px);
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   KEY OBSERVATIONS
+   ========================================================= */
+
+.bromine-summary-observation-list {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: clamp(5px, 1.1cqh, 10px);
+}
+
+
+.bromine-summary-observation-list div {
+  display: flex;
+
+  flex-direction: column;
+
+  padding:
+    clamp(5px, 1cqh, 9px)
+    clamp(6px, 0.8cqw, 11px);
+
+  border-left: 4px solid #a88cff;
+
+  border-radius: 0 9px 9px 0;
+
+  background: rgba(255, 255, 255, 0.62);
+}
+
+
+.bromine-summary-observation-list strong {
+  color: #351c7c;
+
+  font-size: clamp(11px, 1cqw, 16px);
+}
+
+
+.bromine-summary-observation-list span {
+  margin-top: 2px;
+
+  color: #4f5a6d;
+
+  font-size: clamp(10px, 0.9cqw, 14px);
+
+  line-height: 1.3;
+}
+
+
+/* =========================================================
+   BOND ENTHALPY CARD
+   ========================================================= */
+
+.bromine-summary-bond-card,
+.bromine-summary-accuracy-card,
+.bromine-summary-conclusion-card {
+  flex-shrink: 0;
+
+  margin-top: clamp(8px, 1.8cqh, 16px);
+
+  padding:
+    clamp(10px, 1.8cqw, 25px)
+    clamp(12px, 2.3cqw, 35px);
+}
+
+
+/* =========================================================
+   BOND GRID
+   ========================================================= */
+
+.bromine-summary-bond-grid {
+  display: grid;
+
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+
+  gap: clamp(5px, 0.9cqw, 12px);
+}
+
+
+.bromine-summary-bond-grid div {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 3px;
+
+  min-width: 0;
+
+  padding:
+    clamp(6px, 1.5cqh, 14px)
+    clamp(4px, 0.7cqw, 10px);
+
+  border: 1px solid #c4b5ed;
+
+  border-radius: clamp(7px, 0.9cqw, 13px);
+
+  background: rgba(255, 255, 255, 0.75);
+
+  color: #351c7c;
+
+  text-align: center;
+}
+
+
+.bromine-summary-bond-grid span {
+  font-size: clamp(13px, 1.4cqw, 21px);
+
+  font-weight: 900;
+}
+
+
+.bromine-summary-bond-grid strong {
+  font-size: clamp(11px, 1.1cqw, 17px);
+
+  font-weight: 900;
+
+  overflow-wrap: anywhere;
+}
+
+
+.bromine-summary-bond-grid small {
+  color: #657085;
+
+  font-size: clamp(9px, 0.85cqw, 13px);
+
+  font-weight: 700;
+}
+
+
+.bromine-summary-card
+.bromine-summary-bond-description {
+  margin-top: clamp(6px, 1.2cqh, 12px);
+}
+
+
+/* =========================================================
+   CONCLUSION
+   ========================================================= */
+
+.bromine-summary-conclusion-card strong {
+  color: #351c7c;
+}
+
+
+/* =========================================================
+   ACTION BUTTONS
+   ========================================================= */
+
+.bromine-summary-actions {
+  display: flex;
+
+  justify-content: flex-end;
+
+  flex-wrap: wrap;
+
+  gap: clamp(6px, 0.8cqw, 12px);
+
+  flex-shrink: 0;
+
+  margin-top: clamp(8px, 1.8cqh, 16px);
+
+  padding-bottom: clamp(5px, 2cqh, 20px);
+}
+
+
+.bromine-summary-button {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  min-width: clamp(75px, 10cqw, 145px);
+
+  min-height: clamp(32px, 6cqh, 49px);
+
+  padding:
+    clamp(5px, 1.1cqh, 10px)
+    clamp(10px, 1.4cqw, 21px);
+
+  border-radius: 999px;
+
+  font-family: "Baloo Thambi 2", sans-serif;
+
+  font-size: clamp(12px, 1.15cqw, 19px);
+
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background-color 0.18s ease;
+}
+
+
+.bromine-summary-button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 17px rgba(65, 36, 145, 0.22);
+}
+
+
+.bromine-summary-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+
+.bromine-summary-button:disabled,
+.bromine-summary-side-toggle:disabled {
+  opacity: 0.65;
+
+  cursor: default;
+}
+
+
+.bromine-summary-results-button,
+.bromine-summary-questions-button {
+  border: 3px solid #4e2a9b;
+
+  background: #ffffff;
+
+  color: #4e2a9b;
+}
+
+
+.bromine-summary-results-button:hover,
+.bromine-summary-questions-button:hover {
+  background: #f5efff;
+}
+
+
+/* =========================================================
+   FINISH LESSON BUTTON
+   ========================================================= */
+
+.bromine-summary-finish-button {
+  gap: clamp(5px, 0.7cqw, 10px);
+
+  border: 3px solid #4e2a9b;
+
+  background: #4e2a9b;
+
+  color: #ffffff;
+}
+
+
+.bromine-summary-finish-button span {
+  font-family: Arial, sans-serif;
+
+  font-size: clamp(20px, 2.2cqw, 31px);
+
+  font-weight: 400;
+
+  line-height: 0.5;
+}
+
+
+/* =========================================================
+   TABLET / SMALL LAPTOP
+   ========================================================= */
+
+@container lab (max-width: 1100px) {
+
+  .bromine-summary-container {
+    width: 92cqw;
+
+    height: 92cqh;
+
+    padding:
+      clamp(40px, 9cqh, 65px)
+      2cqw
+      2cqh;
+  }
+
+
+  .bromine-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.4fr);
+
+    gap: 1.5cqw;
+  }
+
+
+  .bromine-summary-middle-grid {
+    gap: 8px;
+  }
+
+
+  .bromine-summary-card h2 {
+    font-size: clamp(16px, 2cqw, 24px);
+  }
+
+
+  .bromine-summary-card p,
+  .bromine-summary-card li {
+    font-size: clamp(12px, 1.3cqw, 15px);
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE LANDSCAPE / SHORT CONTAINER
+   ========================================================= */
+
+@container lab (max-height: 500px) {
+
+  .bromine-summary-overlay {
+    padding: 1cqw;
+  }
+
+
+  .bromine-summary-container {
+    width: 90cqw;
+
+    height: 94cqh;
+
+    padding: 38px 12px 10px;
+
+    border-width: 5px;
+
+    border-radius: 18px;
+  }
+
+
+  .bromine-summary-tab {
+    top: -5px;
+
+    width: 30cqw;
+
+    height: 32px;
+
+    font-size: 19px;
+
+    border-radius: 0 0 20px 20px;
+  }
+
+
+  .bromine-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.85fr)
+      minmax(0, 1.5fr);
+
+    gap: 10px;
+  }
+
+
+  .bromine-summary-result-card {
+    border-radius: 10px;
+
+    overflow-y: auto;
+  }
+
+
+  .bromine-summary-result-header {
+    min-height: 32px;
+
+    padding: 5px 9px;
+  }
+
+
+  .bromine-summary-result-header h2 {
+    font-size: 15px;
+  }
+
+
+  .bromine-summary-result-icon {
+    width: 20px;
+
+    height: 20px;
+
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-image-area {
+    min-height: 95px;
+
+    padding: 6px;
+  }
+
+
+  .bromine-summary-image {
+    height: 27cqh;
+
+    min-height: 85px;
+  }
+
+
+  .bromine-summary-test-tube {
+    width: clamp(26px, 4cqw, 40px);
+
+    height: clamp(65px, 19cqh, 95px);
+  }
+
+
+  .bromine-summary-tube-item strong {
+    font-size: 14px;
+
+    margin-top: 3px;
+  }
+
+
+  .bromine-summary-tube-item span {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-label {
+    min-height: 28px;
+
+    margin: 5px auto;
+
+    padding: 4px 8px;
+
+    font-size: 13px;
+  }
+
+
+  .bromine-summary-data-note {
+    font-size: 10px;
+
+    margin-bottom: 5px;
+  }
+
+
+  .bromine-summary-reaction-list {
+    gap: 4px;
+
+    padding: 0 8px 6px;
+  }
+
+
+  .bromine-summary-reaction-row {
+    padding: 5px;
+
+    gap: 6px;
+  }
+
+
+  .bromine-summary-color {
+    width: 22px;
+
+    height: 22px;
+  }
+
+
+  .bromine-summary-reaction-info strong {
+    font-size: 12px;
+  }
+
+
+  .bromine-summary-reaction-info span {
+    font-size: 10px;
+  }
+
+
+  .bromine-summary-reaction-info small {
+    font-size: 10px;
+  }
+
+
+  .bromine-summary-reaction-time {
+    font-size: 14px;
+  }
+
+
+  .bromine-summary-order {
+    margin: 0 8px 6px;
+
+    padding: 5px;
+  }
+
+
+  .bromine-summary-order strong {
+    font-size: 12px;
+  }
+
+
+  .bromine-summary-equation-box {
+    margin: 0 7px 7px;
+
+    padding: 5px;
+  }
+
+
+  .bromine-summary-equation-box strong {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-aim-card,
+  .bromine-summary-learned-card,
+  .bromine-summary-observation-card,
+  .bromine-summary-bond-card,
+  .bromine-summary-accuracy-card,
+  .bromine-summary-conclusion-card {
+    padding: 10px;
+  }
+
+
+  .bromine-summary-card h2 {
+    font-size: 17px;
+  }
+
+
+  .bromine-summary-card p,
+  .bromine-summary-card li {
+    font-size: 12px;
+
+    line-height: 1.35;
+  }
+
+
+  .bromine-summary-heading-line {
+    width: 40px;
+
+    height: 3px;
+
+    margin: 4px 0 7px;
+  }
+
+
+  .bromine-summary-middle-grid {
+    margin-top: 8px;
+
+    gap: 8px;
+  }
+
+
+  .bromine-summary-check {
+    width: 17px;
+
+    height: 17px;
+
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-card ul {
+    gap: 7px;
+  }
+
+
+  .bromine-summary-observation-list {
+    gap: 5px;
+  }
+
+
+  .bromine-summary-observation-list strong {
+    font-size: 12px;
+  }
+
+
+  .bromine-summary-observation-list span {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-bond-card,
+  .bromine-summary-accuracy-card,
+  .bromine-summary-conclusion-card {
+    margin-top: 8px;
+  }
+
+
+  .bromine-summary-bond-grid {
+    gap: 5px;
+  }
+
+
+  .bromine-summary-bond-grid div {
+    padding: 6px 4px;
+  }
+
+
+  .bromine-summary-bond-grid span {
+    font-size: 14px;
+  }
+
+
+  .bromine-summary-bond-grid strong {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-bond-grid small {
+    font-size: 10px;
+  }
+
+
+  .bromine-summary-actions {
+    margin-top: 8px;
+
+    gap: 5px;
+  }
+
+
+  .bromine-summary-button {
+    min-width: 75px;
+
+    min-height: 34px;
+
+    padding: 5px 10px;
+
+    border-width: 2px;
+
+    font-size: 12px;
+  }
+
+
+  .bromine-summary-finish-button span {
+    font-size: 20px;
+  }
+
+
+  .bromine-summary-side-toggle {
+    right: -30px;
+
+    width: 30px;
+
+    height: 70px;
+
+    border-radius: 0 12px 12px 0;
+  }
+
+
+  .bromine-summary-side-toggle img {
+    width: 18px;
+
+    height: 18px;
+  }
+
+}
+
+
+/* =========================================================
+   SMALL LANDSCAPE DEVICES
+   ========================================================= */
+
+@container lab (max-width: 750px) and (max-height: 500px) {
+
+  .bromine-summary-layout {
+    grid-template-columns:
+      minmax(0, 0.9fr)
+      minmax(0, 1.3fr);
+
+    gap: 8px;
+  }
+
+
+  .bromine-summary-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .bromine-summary-actions {
+    justify-content: stretch;
+  }
+
+
+  .bromine-summary-button {
+    flex: 1;
+
+    min-width: 0;
+  }
+
+
+  .bromine-summary-reaction-info strong {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-reaction-time {
+    font-size: 13px;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SHORT MOBILE LANDSCAPE
+   ========================================================= */
+
+@container lab (max-height: 360px) {
+
+  .bromine-summary-container {
+    padding: 32px 8px 7px;
+
+    border-width: 4px;
+
+    border-radius: 12px;
+  }
+
+
+  .bromine-summary-tab {
+    height: 27px;
+
+    font-size: 16px;
+  }
+
+
+  .bromine-summary-layout {
+    gap: 7px;
+  }
+
+
+  .bromine-summary-card h2 {
+    font-size: 15px;
+  }
+
+
+  .bromine-summary-card p,
+  .bromine-summary-card li {
+    font-size: 11px;
+  }
+
+
+  .bromine-summary-test-tube {
+    height: 65px;
+  }
+
+
+  .bromine-summary-image-area {
+    min-height: 85px;
+  }
+
+
+  .bromine-summary-button {
+    min-height: 30px;
+  }
+
+}
+
+
+/* =========================================================
+   NARROW PORTRAIT CONTAINER
+   ========================================================= */
+
+@container lab (max-width: 600px) and (min-height: 501px) {
+
+  .bromine-summary-container {
+    width: 86cqw;
+
+    height: 92cqh;
+
+    padding: 48px 10px 12px;
+  }
+
+
+  .bromine-summary-layout {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding-right: 4px;
+  }
+
+
+  .bromine-summary-result-card {
+    flex-shrink: 0;
+
+    min-height: auto;
+
+    overflow: visible;
+  }
+
+
+  .bromine-summary-image {
+    height: 25cqh;
+  }
+
+
+  .bromine-summary-test-tube {
+    width: 45px;
+
+    height: 120px;
+  }
+
+
+  .bromine-summary-content {
+    flex-shrink: 0;
+
+    overflow: visible;
+
+    padding-right: 0;
+  }
+
+
+  .bromine-summary-middle-grid {
+    grid-template-columns: 1fr;
+  }
+
+
+  .bromine-summary-tab {
+    width: 65%;
+
+    height: 38px;
+
+    font-size: 22px;
+  }
+
+
+  .bromine-summary-actions {
+    flex-direction: column;
+  }
+
+
+  .bromine-summary-button {
+    width: 100%;
+
+    min-height: 44px;
+
+    font-size: 15px;
+  }
+
+}
+
+/* Clear solutions, not precipitates */
+.bromine-summary-tube-liquid {
+  background-image: none;
+  background-size: auto;
+}
+.bromine-summary-reaction-time {
+  font-size: clamp(10px, 1cqw, 16px);
+}
+.bromine-summary-tube-item span {
+  text-align: center;
+}
+.bromine-summary-side-toggle {
+  right: calc(-1 * clamp(30px, 4cqw, 60px));
+}

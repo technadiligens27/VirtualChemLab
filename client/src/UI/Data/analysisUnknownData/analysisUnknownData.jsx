@@ -1,4 +1,4 @@
-export const unknownAnalysisReactionData = [
+export const bromineData = [
   {
     id: 1,
 
@@ -95,5 +95,122 @@ export const unknownAnalysisReactionData = [
       "Wear goggles and suitable gloves, use clean test tubes for each test and handle chemical reagents under appropriate laboratory supervision.",
 
     buttonText: "Start Experiment",
+  },
+]
+
+export const bromineWaterGuidelineData = [
+  {
+    id: 1,
+
+    title: "Prepare the Unknown Organic Liquids",
+
+    description:
+      "Prepare three labelled test tubes containing the unknown organic liquids. Correct labelling allows the observations from the bromine water test to be matched to each unknown sample.",
+
+    implementationSteps: [
+      "Prepare three clean test tubes.",
+      "Label each test tube according to its unknown sample.",
+      "Add the appropriate unknown organic liquid to each test tube.",
+      "Place all three test tubes in the test tube rack.",
+      "Ensure that each unknown sample can be clearly identified.",
+    ],
+
+    image: "./prepareUnknownOrganicLiquids.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Draw Bromine Water into the Pipette",
+
+    description:
+      "Use a dropping pipette to collect bromine water from the reagent bottle. Bromine water is an orange-coloured reagent used to test for unsaturation in organic compounds.",
+
+    implementationSteps: [
+      "Pick up the dropping pipette.",
+      "Pick up the bromine water bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the bromine water bottle.",
+      "Release the pipette filler to draw bromine water.",
+    ],
+
+    image: "./drawBromineWater.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Add Bromine Water to the Test Tubes",
+
+    description:
+      "Add the same quantity of bromine water to each test tube containing an unknown organic liquid. Using equal quantities of the reagent allows the colour changes to be compared under similar conditions.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add bromine water to the first unknown liquid.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of bromine water.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addBromineWater.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+{
+  id: 4,
+
+  title: "Swirl and Test the Unknown Liquids",
+
+  description:
+    "Gently swirl each test tube to thoroughly mix the unknown organic liquid with bromine water. Observe whether the orange colour disappears or remains unchanged in each tube.",
+
+  implementationSteps: [
+    "Gently swirl the first test tube three times.",
+    "Observe and record whether the bromine water is decolourised.",
+    "Repeat the same procedure for the second test tube.",
+    "Repeat the same procedure for the third test tube.",
+    "Compare the colour changes in all three test tubes.",
+  ],
+
+  image: "./swirlBromineWater.webp",
+
+  onButtonContinue: () => {
+    setHessGuidelineNumber(false)
+  },
+},
+  {
+    id: 6,
+
+    title: "Compare the Bromine Water Results",
+
+    description:
+      "Compare the final colours of the three reaction mixtures. Decolourisation of bromine water indicates a positive result and suggests possible unsaturation, while an unchanged orange colour indicates a negative result.",
+
+    implementationSteps: [
+      "Observe all three test tubes carefully.",
+      "Identify which mixtures have become colourless.",
+      "Identify which mixtures have retained their orange colour.",
+      "Record the positive and negative test results.",
+      "Compare the chemical reactivity of the unknown liquids.",
+    ],
+
+    image: "./compareBromineWaterResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
   },
 ]

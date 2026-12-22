@@ -10,7 +10,7 @@ import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 import ConfirmResetLesson from "../../ConfirmResetLesson/ConfirmResetLesson.jsx";
 import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
-import {unknownAnalysisReactionData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
+import {bromineData,bromineWaterGuidelineData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
 
 
 const AnalysisUnknownLesson = ()=>{
@@ -27,7 +27,9 @@ setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
     iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef} = useContext(ModelContext)
  
- 
+    useEffect(()=>{
+      chlorobutanebottleCapRef.current.visible = !isPipetteMode
+    },[isPipetteMode])
 
     useEffect(()=>{
       if(lessonStep==9){
@@ -45,44 +47,42 @@ setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,
     },[])
 
 
-  useEffect(() => {
-    const model = normalBeakerRef?.current
+  // useEffect(() => {
+  //   const model = normalBeakerRef?.current
 
-    if (!model) return
+  //   if (!model) return
 
-    model.traverse((child) => {
-      const childName = child.name?.toLowerCase() || ""
+  //   model.traverse((child) => {
+  //     const childName = child.name?.toLowerCase() || ""
 
-      if (
-        child.isMesh &&
-        childName.includes("liquid") &&
-        !childName.includes("bubble")
-      ) {
-        // Clone material independently
-        child.material = child.material.clone()
+  //     if (
+  //       child.isMesh &&
+  //       childName.includes("liquid") &&
+  //       !childName.includes("bubble")
+  //     ) {
+  //       // Clone material independently
+  //       child.material = child.material.clone()
 
-        child.visible = true
-        child.scale.y = 0.6
+  //       child.visible = true
+  //       child.scale.y = 0.6
 
-        // Set liquid colour and opacity
-        child.material.color.set("#0073a0")
-        child.material.transparent = true
-        child.material.opacity = 0.35
-        child.material.needsUpdate = true
+  //       // Set liquid colour and opacity
+  //       child.material.color.set("#0073a0")
+  //       child.material.transparent = true
+  //       child.material.opacity = 0.35
+  //       child.material.needsUpdate = true
 
-        child.updateMatrixWorld(true)
-      }
-    })
-  }, [])
+  //       child.updateMatrixWorld(true)
+  //     }
+  //   })
+  // }, [])
 
 useEffect(() => {
   const testubeConfigs = [
-    { ref: testube01Ref, scaleY: 15 },
-    { ref: testube02Ref, scaleY: 39 },
-    { ref: testube03Ref, scaleY: 68.5576 },
-    { ref: testube04Ref, scaleY: 35 },
-    { ref: testube05Ref, scaleY: 35 },
-    { ref: testube06Ref, scaleY: 35 },
+    { ref: testube01Ref, scaleY: 20.5239},
+    { ref: testube02Ref, scaleY: 86.123 },
+    { ref: testube03Ref, scaleY: 86.123 },
+
   ]
 
   testubeConfigs.forEach(({ ref, scaleY }) => {
@@ -121,7 +121,7 @@ useEffect(() => {
     return(
         <>    
       
-       {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={unknownAnalysisReactionData[0]} onStartLesson={() => {
+       {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={bromineData[0]} onStartLesson={() => {
           setShowApparatus(true)
        }}/>}
 
@@ -151,20 +151,20 @@ useEffect(() => {
             "Used as a warm water bath to heat the organic samples during oxidation, Fehling's and hydrolysis tests.",
         },
 
-        {
-          id: "kettle",
+{
+  id: "bromine-bottle",
 
-          name: "Kettle",
+  name: "Bromine Water Bottle",
 
-          modelName:
-            "kettle",
+  modelName:
+    "bromine-bottle",
 
-          imagePath:
-            "./kettle.webp",
+  imagePath:
+    "./bromine-bottle.webp",
 
-          description:
-            "Used to supply warm water for preparing the water bath.",
-        },
+  description:
+    "Used to store bromine water, which is added to the unknown organic liquids to test for carbon–carbon double bonds.",
+},
 
         {
           id: "test-tubes",
@@ -181,35 +181,6 @@ useEffect(() => {
             "Used to hold the unknown organic liquids and inorganic solutions while carrying out chemical tests.",
         },
 
-        {
-          id: "test-tube-rack",
-
-          name: "Test Tube Rack",
-
-          modelName:
-            "testube-rack",
-
-          imagePath:
-            "./testube-rack.webp",
-
-          description:
-            "Used to hold labelled test tubes upright and keep the unknown samples organised throughout the experiment.",
-        },
-
-        {
-          id: "measuring-cylinder",
-
-          name: "Measuring Cylinder",
-
-          modelName:
-            "main-graduated-cylinder",
-
-          imagePath:
-            "./measuring-cylinder-100.webp",
-
-          description:
-            "Used to measure the required volumes of liquid reagents and distilled water.",
-        },
 
         {
           id: "pipette",
@@ -226,95 +197,7 @@ useEffect(() => {
             "Used to transfer small quantities of unknown organic liquids and chemical reagents into the test tubes.",
         },
 
-        {
-          id: "rubber-bung",
 
-          name: "Rubber Bung",
-
-          modelName:
-            "testube-bung",
-
-          imagePath:
-            "./bung.webp",
-
-          description:
-            "Used to temporarily close test tubes during suitable mixing and shaking procedures.",
-        },
-
-        {
-          id: "thermometer",
-
-          name: "Thermometer",
-
-          modelName:
-            "thermometer",
-
-          imagePath:
-            "./thermometer.webp",
-
-          description:
-            "Used to monitor the temperature of the water bath during the organic chemical tests.",
-        },
-
-        {
-          id: "spatula",
-
-          name: "Spatula",
-
-          modelName:
-            "spatula",
-
-          imagePath:
-            "./spatula.webp",
-
-          description:
-            "Used to transfer small quantities of the unknown inorganic solids X, Y and Z into their respective test tubes.",
-        },
-
-        {
-          id: "wash-bottle",
-
-          name: "Wash Bottle",
-
-          modelName:
-            "wash-bottle",
-
-          imagePath:
-            "./wash-bottle.webp",
-
-          description:
-            "Used to supply distilled water for dissolving the unknown inorganic solids and rinsing laboratory equipment.",
-        },
-
-        {
-          id: "delivery-tube",
-
-          name: "Delivery Tube",
-
-          modelName:
-            "delivery-tube",
-
-          imagePath:
-            "./delivery-tube.webp",
-
-          description:
-            "Used to transfer carbon dioxide gas into limewater to confirm the presence of carbonate ions.",
-        },
-
-        {
-          id: "delivery-tube-bung",
-
-          name: "Rubber Bung with Delivery Tube",
-
-          modelName:
-            "delivery-tube-bung",
-
-          imagePath:
-            "./delivery-tube-bung.webp",
-
-          description:
-            "Used to connect the gas-producing test tube to the delivery tube during the carbonate test.",
-        },
       ]}
 
       onSelectApparatus={(apparatus) => {
@@ -328,13 +211,16 @@ useEffect(() => {
 }
 
 
-        {lessonStep === 3 && (
-          <ConfirmResetLesson
-            text="Since we covered the preparation process in the previous experiment, the water bath and reactant solutions have been prepared in advance."
-            button1Text="Continue"
-            onYesClick={() => {setLessonStep(4)}}
-          />
-        )}
+{lessonStep === 3 && (
+  <ConfirmResetLesson
+    text="Three test tubes have been prepared in advance, each containing a different unknown organic liquid. We will now test these samples using bromine water."
+    button1Text="Continue"
+    onYesClick={() => {setLessonStep(4)}}
+  />
+)}
+
+        {lessonStep>=4 && lessonStep <9.5 && <SulfamicGuidelines guidelineData={bromineWaterGuidelineData[1]}/>}
+
 
         {lessonStep === 4 &&  (
           <DialogBox 
@@ -355,7 +241,7 @@ useEffect(() => {
           />
         )}
 
-        {lessonStep === 6 &&  (
+        {lessonStep === 6 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -365,7 +251,29 @@ useEffect(() => {
           />
         )} 
 
-        {lessonStep === 7 &&  (
+        {lessonStep === 6 && isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong>Squeeze the</strong> the <strong>Pipette Filler </strong> 
+              </>
+            }
+          />
+        )} 
+        {isTouchDevice &&
+          lessonStep === 6 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 7 && !isTouchDevice && (
           <DialogBox 
             text={ 
               <>
@@ -374,7 +282,29 @@ useEffect(() => {
             }
           />
         )}    
-        {lessonStep === 8 &&  (
+        {lessonStep === 7 && isTouchDevice && (
+          <DialogBox 
+            text={ 
+              <>
+               <strong>Enter Pipette Mode </strong>
+              </>
+            }
+          />
+        )}   
+        {isTouchDevice &&
+          lessonStep === 7 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pipette Mode"
+              onbtnClick={() => {
+                setIsPipetteMode(true)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 8 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -383,7 +313,31 @@ useEffect(() => {
             }
           />
         )}  
-        {lessonStep === 9.5 &&  (
+
+
+        {lessonStep === 8 && isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong>Release Pipette Filler</strong>
+              </>
+            }
+          />
+        )}  
+        {isTouchDevice &&
+          lessonStep === 8 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Release"
+              onbtnClick={() => {
+                setMobileSqueezePipette(false)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 9.5 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -392,7 +346,35 @@ useEffect(() => {
             }
           />
         )}  
-        {lessonStep === 10 &&  (
+
+        {lessonStep === 9.5 && isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong>Enter Pour Mode</strong>
+              </>
+            }
+          />
+        )} 
+
+
+        {isTouchDevice &&
+          lessonStep === 9.5 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Pour Mode"
+              onbtnClick={() => {
+                setLessonStep(10)
+              }}
+            />
+      )}
+
+
+        {lessonStep>=9.5 && lessonStep <24 && <SulfamicGuidelines guidelineData={bromineWaterGuidelineData[2]}/>}
+
+
+        {lessonStep === 10 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -401,16 +383,61 @@ useEffect(() => {
             }
           />
         )}
+        {lessonStep === 10 && isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> 
+              </>
+            }
+          />
+        )}
+        {isTouchDevice &&
+          lessonStep === 10 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
         {lessonStep === 11 &&  (
           <DialogBox 
             text={ 
               <>
-               <strong> Scroll Down11 </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+               <strong> Scroll Down </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
               </>
             }
           />
-        )}         
-        {lessonStep === 12 &&  (
+        )}  
+
+        {lessonStep === 12 && isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+              </>
+            }
+          />
+        )}
+        {isTouchDevice &&
+          lessonStep === 12 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+        {lessonStep === 12 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -428,7 +455,7 @@ useEffect(() => {
             }
           />
         )} 
-        {lessonStep === 13 &&  (
+        {lessonStep === 13 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -438,17 +465,101 @@ useEffect(() => {
           />
         )}  
 
-
-
-        {lessonStep === 15 &&  (
+        {lessonStep === 13 && isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
-               Click the  <strong>Test Tube Rack </strong> and Pick Up the <strong>First Test Tube </strong>
+               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
               </>
             }
           />
         )}
+        {isTouchDevice &&
+          lessonStep === 13 &&
+           (
+
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
+
+
+        {lessonStep >4 && <ExperimentTaskSidebar
+  title="Bromine Water Test"
+  tasks={[
+    // =============================================
+    // LESSON 17 — ADD BROMINE WATER
+    // =============================================
+
+    {
+      id: 1,
+      text: "Draw bromine water into the pipette",
+      selectedLesson: 17,
+      startStep: 4,
+      completedStep: 9.5,
+      completedInLessons: [17.1],
+    },
+
+    {
+      id: 2,
+      text: "Add bromine water to the first test tube",
+      selectedLesson: 17,
+      startStep: 9.5,
+      completedStep: 11,
+      completedInLessons: [17.1],
+    },
+
+    {
+      id: 3,
+      text: "Add bromine water to the second test tube",
+      selectedLesson: 17,
+      startStep: 11,
+      completedStep: 12.5,
+      completedInLessons: [17.1],
+    },
+
+    {
+      id: 4,
+      text: "Add bromine water to the third test tube",
+      selectedLesson: 17,
+      startStep: 12.5,
+      completedStep: 15,
+      completedInLessons: [17.1],
+    },
+
+    // =============================================
+    // LESSON 17.1 — SWIRL AND OBSERVE
+    // =============================================
+
+    {
+      id: 5,
+      text: "Gently swirl the first test tube and observe the colour change",
+      selectedLesson: 17.1,
+      startStep: 15,
+      completedStep: 18,
+    },
+
+    {
+      id: 6,
+      text: "Gently swirl the second test tube and observe the colour change",
+      selectedLesson: 17.1,
+      startStep: 18,
+      completedStep: 21,
+    },
+
+    {
+      id: 7,
+      text: "Gently swirl the third test tube and observe the colour change",
+      selectedLesson: 17.1,
+      startStep: 21,
+      completedStep: 24,
+    },
+  ]}
+/>}
+
 
 
         </>

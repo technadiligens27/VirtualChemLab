@@ -829,8 +829,8 @@ const ClickObject = () => {
   // =====================================================
   // GENERAL LESSON STEP VALIDATION
   // =====================================================
-  if([17].includes(selectedLesson)){
-    if(![0].includes(lessonStep)){
+  if([17,17.1].includes(selectedLesson)){
+    if(![0,17,20,23].includes(lessonStep)){
       setShowErrorMsgNo(1)
       setSelectedObject(null)
       return
@@ -1088,8 +1088,10 @@ const ClickObject = () => {
       50:"main-testube-03"
     },
 
-    17: {
-      10: "main-testube-01",
+    17.1: {
+      17: "main-testube-01",
+      20:"main-testube-02",
+      23:"main-testube-03"
     },
   }
 
@@ -1108,6 +1110,20 @@ const ClickObject = () => {
   // =====================================================
   // LESSON STEP CHANGES
   // =====================================================
+
+  if (handData.name === "main-testube-03" && selectedLesson === 17.1 && lessonStep === 23) {
+    setLessonStep(24)
+  }
+
+  if (handData.name === "main-testube-02" && selectedLesson === 17.1 && lessonStep === 20) {
+    setLessonStep(21)
+  }
+
+  if (handData.name === "main-testube-01" && selectedLesson === 17.1 && lessonStep === 17) {
+    setLessonStep(18)
+  }
+
+
   if (handData.name === "main-testube-03" && selectedLesson === 16.2 && lessonStep === 50) {
     setLessonStep(50.5)
   }
@@ -1814,6 +1830,7 @@ const ClickObject = () => {
     handData.originalRotation
   )
 
+ 
   object.scale.set(1, 1, 1)
   object.updateMatrixWorld(true)
 
@@ -2184,7 +2201,7 @@ const clickableObjects = selectableObjects
   const validateRightHandPick = (objectName) => {
     if (!isMainGuideline) return true
 
-     if([17].includes(selectedLesson)){
+     if([17,17.1].includes(selectedLesson)){
       if(![4].includes(lessonStep)){
         setShowErrorMsgNo(1)
         return
@@ -2503,8 +2520,8 @@ const clickableObjects = selectableObjects
   const validateLeftHandPick = (objectName) => {
     if (!isMainGuideline) return true
 
-    if([17].includes(selectedLesson)){
-      if(![5,14].includes(lessonStep)){
+    if([17,17.1].includes(selectedLesson)){
+      if(![5,14,15,18,21].includes(lessonStep)){
          setShowErrorMsgNo(1)
         return       
       }
@@ -2513,7 +2530,7 @@ const clickableObjects = selectableObjects
         return
       }
 
-      if([14].includes(lessonStep) && objectName!== "main-testube-01"){
+      if([15].includes(lessonStep) && objectName!== "main-testube-01"){
         setShowErrorMsgNo(1)
         return
       }
@@ -3474,7 +3491,7 @@ const canShowMainHoldingButton = () => {
 
 
 const renderHandSelectionButtons = () => {
-if (isTutorialMode && ![17,8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2,16,16.1,16.2].includes(selectedLesson)) {
+if (isTutorialMode && ![17,17.1,8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2,16,16.1,16.2].includes(selectedLesson)) {
     return <p>Can't pick now</p>
   }
 
@@ -4844,7 +4861,13 @@ const autoKeepBackOnTable = (
 
     object.position.copy(originalPosition)
     object.rotation.copy(originalRotation)
+    if(objectName === "pipette" && selectedLesson==17 && lessonStep==14){
+          object.scale.set(2.27749, 2.27749, 2.57988)
+
+    }
+    else{
     object.scale.set(1, 1, 1)
+    }
 
     object.visible = true
     object.updateMatrixWorld(true)
@@ -4865,7 +4888,7 @@ useEffect(()=>{
       autoKeepBackOnTable("left",9.5,"chlorobutane-bottle")
   }  
   if(selectedLesson==17 && lessonStep==14){
-      autoKeepBackOnTable("right",15,"pipette")
+      autoKeepBackOnTable("right",15,"pipette",17.1)
   } 
 },[lessonStep,selectedLesson])
 
@@ -5473,7 +5496,7 @@ useEffect(()=>{
       )
     } 
 
-     if (selectedLesson === 17 && [14].includes(lessonStep) &&
+     if ([17.1].includes(selectedLesson) && [15].includes(lessonStep) &&
       selectedObject?.name ===  "main-testube-01" ) {
       return (
         <button onClick={pickObjectWithLeftHand}>
@@ -5481,8 +5504,22 @@ useEffect(()=>{
         </button>
       )
     } 
-
-
+     if ([17.1].includes(selectedLesson) && [18].includes(lessonStep) &&
+      selectedObject?.name ===  "main-testube-02" ) {
+      return (
+        <button onClick={pickObjectWithLeftHand}>
+          Pick Up Test Tube
+        </button>
+      )
+    } 
+     if ([17.1].includes(selectedLesson) && [21].includes(lessonStep) &&
+      selectedObject?.name ===  "main-testube-03" ) {
+      return (
+        <button onClick={pickObjectWithLeftHand}>
+          Pick Up Test Tube
+        </button>
+      )
+    } 
     }
 
 
@@ -7006,7 +7043,7 @@ const renderPipetteHeldButtons = () => {
         )}
 
         {[17].includes(selectedLesson) && [9.5].includes(lessonStep)  &&(
-          <button onClick={()=>{setLessonStep(10)}}>
+          <button onClick={()=>{setLessonStep(10);setSelectedObject(null)}}>
             Pour Mode
           </button>
         )}
@@ -7461,10 +7498,22 @@ const renderHeldObjectButtons = () => {
       multiplier={
         (selectedLesson === 8 && lessonStep === 13) ? 0 :
         (selectedLesson === 9 && lessonStep === 11) ? 0 :
-        (selectedLesson === 17 && lessonStep === 14) ? 8.2 :
+        (selectedLesson === 17.1 && lessonStep === 15) ? 8.2 :
         1.2
       }
     />
+
+      <ClickHitbox
+      modelRef={testube02Ref}
+      multiplier={
+        (selectedLesson === 17.1 && lessonStep === 18 ) ? 8.2 : 1 
+      
+      }
+    />    
+
+
+
+    
     <ClickHitbox
       modelRef={redLitmusRef}
       multiplier={2}
@@ -7524,12 +7573,15 @@ const renderHeldObjectButtons = () => {
       multiplier={1.5}
     />
 
-    {
-      selectedLesson===13 && ([24,31].includes(lessonStep)) &&
-      <ClickHitbox modelRef={testube03Ref}
-      multiplier={5}
-      />
-    }
+    <ClickHitbox
+      modelRef={testube03Ref}
+      multiplier={
+        (selectedLesson === 13 && [24,31].includes(lessonStep)) ? 5 :
+        (selectedLesson === 17.1 && lessonStep === 21) ? 8.2 :
+        1
+      }
+    />
+
 
     {
       selectedLesson==14.3 && lessonStep== 101 &&

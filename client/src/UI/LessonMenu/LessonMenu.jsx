@@ -365,16 +365,16 @@ const LessonMenu = () => {
 
 {
   id: 17,
-  name: "Analysis",
+  name: "Bromine Water Test",
   imgPath: "./hydrolysis-lesson.webp",
-  text: "Compare hydrolysis rates by measuring the time taken for precipitates to form",
-  number: 17,
+text: "Test unknown organic liquids for unsaturation by observing colour changes in bromine water",
+  number: 10,
   divider: "cream",
-      difficulty: "Medium",
+      difficulty: "Easy",
 
-      difficultyLevel: 3,
+      difficultyLevel: 2,
 
-      difficultyClass: "medium",  
+      difficultyClass: "easy",  
 },
 
 
@@ -528,7 +528,7 @@ const LessonMenu = () => {
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4,16,17].includes(lesson.id)
+                const isLessonLocked = ![8,15,9,10,11,12,13,14,14.3,14.4,16,17,17.1].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
 
                 return (

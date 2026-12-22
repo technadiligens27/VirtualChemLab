@@ -78,6 +78,8 @@ import EffectOfMolecularLesson02 from "./AllLessons/EffectOfMolecularLesson/Effe
 import EffectOfMolecularStructureResult from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularStructureResult/EffectOfMolecularStructureResult"
 import EffectOfMolecularSummary from "./AllLessons/EffectOfMolecularLesson/EffectOfMolecularSummary/EffectOfMolecularSummary"
 import AnalysisUnknownLesson from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson.jsx"
+import AnalysisUnknownLesson02 from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson02.jsx"
+import BromineWaterSummary from "./Summary/BromineWaterSummary/BromineWaterSummary.jsx"
 
 const mainContent = [
   {
@@ -970,7 +972,9 @@ useEffect(() => {
           <AnalysisUnknownLesson />
         )}   
 
-
+      {
+        selectedLesson == 17.1 && (<AnalysisUnknownLesson02/>)
+       }
 
      {selectedLesson ==10 && isReactionTimerRunning && <ReactionTimer isRunning={isReactionTimerRunning}/>}
 
