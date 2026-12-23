@@ -1,13 +1,24 @@
-import { useEffect, useRef } from "react"
+import { useContext, useEffect, useRef } from "react"
 import { useFrame } from "@react-three/fiber"
 import * as THREE from "three"
+
+import {
+  MainGuidelineContext,
+} from "../../../Contexts/MainGuidelineContext/MainGuidelineContext"
 
 const ColourChangeLiquid = ({
   modelRef,
   colorTo = "#FFFFFF",
   opacity = 0.35,
   colorChangeSpeed = 1,
+  startDelay = 0,
 }) => {
+
+  const {
+    selectedLesson,
+    lessonStep,
+    setLessonStep,
+  } = useContext(MainGuidelineContext)
 
   const liquidMaterialsRef = useRef([])
 
@@ -16,6 +27,10 @@ const ColourChangeLiquid = ({
   )
 
   const progressRef = useRef(0)
+
+  const delayTimerRef = useRef(0)
+
+  const hasAdvancedRef = useRef(false)
 
   // =========================================
   // FIND LIQUID CHILDREN
@@ -30,6 +45,10 @@ const ColourChangeLiquid = ({
     liquidMaterialsRef.current = []
 
     progressRef.current = 0
+
+    delayTimerRef.current = 0
+
+    hasAdvancedRef.current = false
 
     targetColorRef.current.set(colorTo)
 
@@ -78,7 +97,7 @@ const ColourChangeLiquid = ({
 
     })
 
-  }, [modelRef, colorTo, opacity])
+  }, [modelRef, colorTo, opacity, startDelay])
 
   // =========================================
   // ANIMATE COLOUR AND OPACITY
@@ -89,6 +108,22 @@ const ColourChangeLiquid = ({
     if (!liquidMaterialsRef.current.length) return
 
     if (progressRef.current >= 1) return
+
+    // =========================================
+    // START DELAY
+    // =========================================
+
+    if (delayTimerRef.current < startDelay) {
+
+      delayTimerRef.current += delta
+
+      return
+
+    }
+
+    // =========================================
+    // COLOUR CHANGE PROGRESS
+    // =========================================
 
     progressRef.current = Math.min(
       progressRef.current + delta * colorChangeSpeed,
@@ -118,6 +153,20 @@ const ColourChangeLiquid = ({
       )
 
     })
+
+    // =========================================
+    // COLOUR CHANGE COMPLETED
+    // =========================================
+
+    if (progress >= 1 && !hasAdvancedRef.current) {
+
+      hasAdvancedRef.current = true
+
+      if (selectedLesson === 18.1 && lessonStep === 17) {
+        setLessonStep(17.5)
+      }
+
+    }
 
   })
 

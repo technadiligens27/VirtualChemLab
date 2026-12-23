@@ -905,6 +905,9 @@ const HoldLeft = ({
     if (selectedLesson === 18 && lessonStep === 4) {
       setLessonStep(5)
     }   
+    if (selectedLesson === 18.1 && lessonStep === 15) {
+      setLessonStep(16)
+    }   
   }, [selectedLesson,lessonStep])
   useEffect(() => {
     if (selectedLesson === 16 && lessonStep === 3) {

@@ -84,6 +84,7 @@ import OpenAirHole from "./OpenAirHole/OpenAirHole";
 import ReactionTimer from "../../UI/ReactionTimer/ReactionTimer";
 import IodobutaneHydolysisReaction from "../AllReactions/IodobutaneHydolysisReaction/IodobutaneHydolysisReaction";
 import PipetteRubberAnimation from "./PipetteRubberAnimation/PipetteRubberAnimation";
+import ColourChangeLiquid from "./ColourChangeLiquid/ColourChangeLiquid";
 
 const Interaction = () => {
   const {
@@ -401,11 +402,20 @@ useEffect(()=>{
       {[17].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2} modelRef={pipetteRef}/>)}
       {[17].includes(selectedLesson) && lessonStep >=13 && lessonStep<14 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={0} modelRef={pipetteRef}/>)}
 
-      {[18].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={1} modelRef={testubeRack01Ref}/>)}
+      {[18,18.1].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={1} modelRef={testubeRack01Ref}/>)}
       {[18].includes(selectedLesson) && lessonStep >=9 && lessonStep<11 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2.3} modelRef={pipetteRef}/>)}
       {[18].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={0} modelRef={pipetteRef}/>)}
       {[18].includes(selectedLesson) && lessonStep >=13 && lessonStep<14 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={2} modelRef={pipetteRef}/>)}
+  
+      { [18.1].includes(selectedLesson) && lessonStep >=16 &&  <FillThermometer amount={0.727127}/>}  
 
+      {[18.1].includes(selectedLesson) && lessonStep >=16 && <InsertThermometer 
+        modelRef={normalBeakerRef} 
+        thermometerXOffset={-2} 
+        thermometerZOffset={0} 
+        thermometerYOffset={-1}
+        thermometerScale={1.1}
+        />}
 
       {isDeliveryTubeConnected && (<ConnectDeliveryTube  modelRef= {boilingTube01Ref}/>)}
 
@@ -688,6 +698,18 @@ useEffect(()=>{
       {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&& lessonStep>31 && <PlaceModelInBeaker modelRef={testube04Ref} yOffset={0.7} xOffset={-1}  zOffset={0.7 }/>}
       {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&&lessonStep>31   && <PlaceModelInBeaker modelRef={testube05Ref} yOffset={0.7} xOffset={0} zOffset={0.7}/>}
       {isPlaceModelInBeaker && [16.2].includes(selectedLesson)&&lessonStep>31  && <PlaceModelInBeaker modelRef={testube06Ref} yOffset={0.7} xOffset={1} zOffset={0.7}/>}
+
+      {isPlaceModelInBeaker && [18.1].includes(selectedLesson) && lessonStep>16 && <PlaceModelInBeaker modelRef={testube01Ref} yOffset={0.7}  xOffset={1}/>}
+      {isPlaceModelInBeaker && [18.1].includes(selectedLesson) && lessonStep>16 && <PlaceModelInBeaker modelRef={testube02Ref} yOffset={0.7}  xOffset={0}/>}
+      {isPlaceModelInBeaker && [18.1].includes(selectedLesson) && lessonStep>16 && <PlaceModelInBeaker modelRef={testube03Ref} yOffset={0.7}  xOffset={-1}/>}
+
+    {selectedLesson==18.1 && lessonStep==17 &&       <ColourChangeLiquid
+        modelRef={testube01Ref}
+        colorTo="#228B22"
+        opacity={0.35}
+        colorChangeSpeed={0.2}
+        startDelay={4}
+      />}
 
       {selectedLeftHand?.name==="main-testube-02" && isChlorideIonReaction && <ChlorideIonReaction modelRef={testube02Ref}/>}
       {/* {

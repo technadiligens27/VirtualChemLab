@@ -316,3 +316,101 @@ export const potassiumDichromateData = [
     buttonText: "Start Experiment",
   },
 ]
+
+
+export const potassiumDichromateGuidelineData = [
+
+
+  {
+    id: 2,
+
+    title: "Draw Potassium Dichromate into the Pipette",
+
+    description:
+      "Use a dropping pipette to collect acidified potassium dichromate(VI) solution from the reagent bottle. This orange-coloured reagent is used to identify organic compounds that can undergo oxidation.",
+
+    implementationSteps: [
+      "Pick up the dropping pipette.",
+      "Pick up the potassium dichromate bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./pottassium-dichromate-draw.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Add Potassium Dichromate to the Test Tubes",
+
+    description:
+      "Add the same quantity of acidified potassium dichromate(VI) solution to each unknown organic liquid. Using equal quantities of the reagent allows the oxidation reactions to be compared under similar conditions.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add acidified potassium dichromate to the first unknown liquid.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of potassium dichromate solution.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addPotassiumDichromate.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Observe the Oxidation Reactions",
+
+    description:
+      "Observe the colour of each reaction mixture while the test tubes are warmed. A change from orange to green indicates that the acidified potassium dichromate(VI) has been reduced during oxidation of the organic compound.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for a colour change from orange to green.",
+      "Observe the reactions in the remaining test tubes.",
+      "Identify which reaction mixtures remain orange.",
+      "Record the colour changes of all three samples.",
+    ],
+
+    image: "./oxidation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Compare the Potassium Dichromate Results",
+
+    description:
+      "Compare the final colours of the three reaction mixtures. A green colour indicates a positive oxidation test, while an unchanged orange colour indicates that oxidation has not occurred under the experimental conditions.",
+
+    implementationSteps: [
+      "Observe the final colours of all three test tubes.",
+      "Identify which mixtures have turned green.",
+      "Identify which mixtures have remained orange.",
+      "Record the positive and negative test results.",
+      "Compare the oxidation behaviour of the unknown organic liquids.",
+    ],
+
+    image: "./comparePotassiumDichromateResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

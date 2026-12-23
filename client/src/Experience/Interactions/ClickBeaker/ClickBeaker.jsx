@@ -831,7 +831,7 @@ const ClickObject = () => {
   // =====================================================
 
   if([18,18.1].includes(selectedLesson)){
-    if(![0].includes(lessonStep)){
+    if(![0,17.5].includes(lessonStep)){
       setShowErrorMsgNo(1)
       setSelectedObject(null)
       return
@@ -1104,7 +1104,7 @@ const ClickObject = () => {
     },
 
     18.1: {
-
+      17.5:"main-normal-beaker"
     },
 
   }
@@ -1124,7 +1124,9 @@ const ClickObject = () => {
   // =====================================================
   // LESSON STEP CHANGES
   // =====================================================
-
+  if (handData.name === "main-normal-beaker" && selectedLesson === 18.1 && lessonStep === 17.5) {
+    setLessonStep(18)
+  }
   if (handData.name === "main-testube-03" && selectedLesson === 17.1 && lessonStep === 23) {
     setLessonStep(24)
   }
@@ -2551,7 +2553,7 @@ const clickableObjects = selectableObjects
     if (!isMainGuideline) return true
 
     if([18,18.1].includes(selectedLesson)){
-      if(![4].includes(lessonStep)){
+      if(![4,15].includes(lessonStep)){
          setShowErrorMsgNo(1)
         return       
       }
@@ -2560,7 +2562,10 @@ const clickableObjects = selectableObjects
         setShowErrorMsgNo(1)
         return
       }
-
+      if([15].includes(lessonStep) && objectName!== "main-normal-beaker"){
+        setShowErrorMsgNo(1)
+        return
+      }
     }
 
 
@@ -4202,7 +4207,7 @@ const disposeCup = () => {
 
   const addPottasiumCarbinateToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4245,7 +4250,7 @@ const disposeCup = () => {
   }
 
   const addPotassiumHydrogencarbonateToSpoon = ()=>{
-    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4585,7 +4590,7 @@ const disposeCup = () => {
 
   const addSulfamicAcidToSpoon = ()=>{
 
-    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17].includes(selectedLesson)){
+    if([10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4937,7 +4942,7 @@ useEffect(()=>{
       autoKeepBackOnTable("left",8,"iodobutane-bottle")
   }  
   if(selectedLesson==18 && lessonStep==14){
-      autoKeepBackOnTable("right",15,"pipette")
+      autoKeepBackOnTable("right",15,"pipette",18.1)
   }  
 },[lessonStep,selectedLesson])
 
@@ -5755,14 +5760,14 @@ const handleTakeSilverNitrateTestube = (
         </button>
       )
     }
+    if (selectedObject?.name === "main-normal-beaker" && [18,18.1].includes(selectedLesson) && [15].includes(lessonStep)) {
+      return (
+        <button onClick={pickObjectWithLeftHand}>
+          Pick Up
+        </button>
+      )
+    }
 
-    // if(selectedObject?.name === "main-normal-beaker" && !isTutorialMode){
-    //   return (
-    //     <button onClick={()=>{handleRemoveTubes()}}>
-    //       Remove Tubes from Water Bath
-    //     </button>
-    //   )
-    // }
   }
 
   const advanceNextStep = ()=>{
@@ -6137,6 +6142,10 @@ const handleTakeSilverNitrateTestube = (
     if(selectedLesson==16.2 && lessonStep ==31){
       setLessonStep(32)
     }
+    if(selectedLesson==18.1 && lessonStep ==16){
+      setLessonStep(17)
+    }
+
    setIsPlaceModelInBeaker(true)
     setSelectedObject(null)
   }
@@ -6232,6 +6241,17 @@ const handleTakeHydrolysisTestube = (
           </>
         )        
       }  
+        if([18.1].includes(selectedLesson) && [16].includes(lessonStep) && selectedObject.name === "main-normal-beaker"){
+        return(
+          <>
+            <button onClick={handleTubesInBeaker}>
+              Insert Tubes In Beaker
+            </button> 
+       
+          </>
+        )        
+      }  
+
        if(selectedLesson==14.4 && lessonStep==145 && selectedObject.name === "main-normal-beaker"){
         return(
           <>

@@ -10,15 +10,17 @@ import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
 import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
 import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
-import {potassiumDichromateData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
+import {potassiumDichromateData,potassiumDichromateGuidelineData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
 import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
+import SulfamicGuidelines from "../../SulfamicGuidelines/SulfamicGuidelines.jsx";
+import ConfirmResetLesson from "../../ConfirmResetLesson/ConfirmResetLesson.jsx";
 
 
 const PotassiumDichromateLesson = ()=>{
 
   const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,setIsModelCentre,showQuestionCardNo,
     setFillPipette,setIsReactionTimerRunning,setPipetteDroplet,setIsPlaceModelInBeaker,showEnthalyResultOne,setSelectedLeftHand,isTouchDevice,
-    setShowEnthalyResultOne,setShowQuestionCardNo,} =
+    setShowEnthalyResultOne,setShowQuestionCardNo,isPipetteMode,setMobileSqueezePipette} =
      useContext(InteractionContext)
     
   const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showSummary,
@@ -27,14 +29,24 @@ const PotassiumDichromateLesson = ()=>{
 
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
-    iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef,
+    iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef,boilingTube01Ref,
 testube04Ref,testube05Ref,testube06Ref} = useContext(ModelContext)
+
+useEffect(()=>{
+  if(boilingTube01Ref.current){
+    boilingTube01Ref.current.visible = false
+  }
+},[])
 
 useEffect(()=>{
   if(lessonStep==7.5){
     setIsPipetteMode(false)
   }
 },[lessonStep])
+
+useEffect(()=>{
+  iodobutanebottleCapRef.current.visible = !isPipetteMode
+},[isPipetteMode])
 
     useEffect(()=>{
       if([8,11].includes(lessonStep)){
@@ -206,7 +218,7 @@ useEffect(() => {
 
       onContinue={() => {
         setShowApparatus(false)
-        setLessonStep(3)
+        setLessonStep(2)
       }}
 
       apparatusItems={[
@@ -226,21 +238,6 @@ useEffect(() => {
         },
 
         {
-          id: "kettle",
-
-          name: "Kettle",
-
-          modelName:
-            "kettle",
-
-          imagePath:
-            "./kettle.webp",
-
-          description:
-            "Used to supply warm water for preparing the water bath.",
-        },
-
-        {
           id: "potassium-dichromate-bottle",
 
           name: "Acidified Potassium Dichromate(VI) Bottle",
@@ -249,7 +246,7 @@ useEffect(() => {
             "potassium-dichromate-bottle",
 
           imagePath:
-            "./potassium-dichromate-bottle.webp",
+            "./pottassium-dichromate.webp",
 
           description:
             "Used to store acidified potassium dichromate(VI) solution, which tests whether the unknown organic liquids can be oxidised.",
@@ -312,6 +309,17 @@ useEffect(() => {
   )
 }
 
+
+{lessonStep === 2 && (
+  <ConfirmResetLesson
+    text="Three test tubes have been prepared in advance, each containing a different unknown organic liquid. We will now test these samples using pottassium dichromate water."
+    button1Text="Continue"
+    onYesClick={() => {setLessonStep(3)}}
+  />
+)}
+
+
+  {lessonStep>=3 && <SulfamicGuidelines guidelineData={potassiumDichromateGuidelineData[0]}/>}
 
         {lessonStep === 3 &&  (
           <DialogBox 
@@ -453,7 +461,7 @@ useEffect(() => {
             <MobileDialogBox
               button1Text="Pour Mode"
               onbtnClick={() => {
-                setLessonStep(10)
+                setLessonStep(9)
               }}
             />
       )}
@@ -532,7 +540,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Third Test Tube
               </>
             }
           />
@@ -548,6 +556,71 @@ useEffect(() => {
               }}
             />
       )}
+
+      {lessonStep>=8 && <ExperimentTaskSidebar
+  title="Potassium Dichromate(VI) Test"
+  tasks={[
+    // =============================================
+    // LESSON 18 — ADD POTASSIUM DICHROMATE
+    // =============================================
+
+    {
+      id: 1,
+      text: "Draw acidified potassium dichromate(VI) into the pipette",
+      selectedLesson: 18,
+      startStep: 3,
+      completedStep: 8,
+      completedInLessons: [18.1],
+    },
+
+    {
+      id: 2,
+      text: "Add potassium dichromate(VI) to the first test tube",
+      selectedLesson: 18,
+      startStep: 8,
+      completedStep: 11,
+      completedInLessons: [18.1],
+    },
+
+    {
+      id: 3,
+      text: "Add potassium dichromate(VI) to the second test tube",
+      selectedLesson: 18,
+      startStep: 11,
+      completedStep: 13,
+      completedInLessons: [18.1],
+    },
+
+    {
+      id: 4,
+      text: "Add potassium dichromate(VI) to the third test tube",
+      selectedLesson: 18,
+      startStep: 13,
+      completedStep: 15,
+      completedInLessons: [18.1],
+    },
+
+    // =============================================
+    // LESSON 18.1 — HEAT AND OBSERVE
+    // =============================================
+
+    {
+      id: 5,
+      text: "Place the three test tubes into the warm water bath",
+      selectedLesson: 18.1,
+      startStep: 15,
+      completedStep: 17,
+    },
+
+    {
+      id: 6,
+      text: "Observe and compare the colour changes in the three test tubes",
+      selectedLesson: 18.1,
+      startStep: 17,
+      completedStep: 18,
+    },
+  ]}
+/>}
 
         </>
     )

@@ -81,6 +81,7 @@ import AnalysisUnknownLesson from "./AllLessons/AnalysisUnknownLesson/AnalysisUn
 import AnalysisUnknownLesson02 from "./AllLessons/AnalysisUnknownLesson/AnalysisUnknownLesson02.jsx"
 import BromineWaterSummary from "./Summary/BromineWaterSummary/BromineWaterSummary.jsx"
 import PotassiumDichromateLesson from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson.jsx"
+import PotassiumDichromateLesson02 from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson02.jsx"
 
 const mainContent = [
   {
@@ -359,7 +360,8 @@ useEffect(()=>{
       (selectedLesson==10 && lessonStep==3) ||
       (selectedLesson==10.3 && lessonStep==77) ||
       (selectedLesson==10.5 && lessonStep==96) ||
-      (selectedLesson==16.2 && lessonStep==29)
+      (selectedLesson==16.2 && lessonStep==29) ||
+      (selectedLesson===18.1 && lessonStep==15)
 
     )
   }, [selectedLesson, lessonStep])
@@ -1069,6 +1071,10 @@ useEffect(() => {
         )
        }
 
+       {
+        selectedLesson==18.1 && <PotassiumDichromateLesson02/>
+       }
+
 
         <AllExplanations/>
 
@@ -1092,6 +1098,11 @@ useEffect(() => {
       {selectedLesson==16.2 && [49,50].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={10} 
       onClose={()=>{setLessonStep(50)}} speedUpBoolean={true} top={"5"}/>}
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
+
+      {/* {selectedLesson==18.1 && [17].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={true} isRunning={true} 
+      onSkip={()=>{setLessonStep(18)}} speedUpBoolean={false} top={"5"}/>} */}
+
+
 
       {isTouchDevice && showMobilePourButton && !mobilePour && (
         <MobileDialogBox

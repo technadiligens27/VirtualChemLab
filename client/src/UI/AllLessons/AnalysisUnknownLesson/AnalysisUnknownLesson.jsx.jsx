@@ -23,13 +23,19 @@ setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,
   const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showApparatus,setShowApparatus,
 } = useContext(MainGuidelineContext);
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,testube04Ref,
-    testube05Ref,testube06Ref,
+    testube05Ref,testube06Ref,boilingTube01Ref,
         labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,gogglesRef,gloverightRef, gloveleftRef,
     iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef} = useContext(ModelContext)
  
     useEffect(()=>{
       chlorobutanebottleCapRef.current.visible = !isPipetteMode
     },[isPipetteMode])
+
+useEffect(()=>{
+  if(boilingTube01Ref.current){
+    boilingTube01Ref.current.visible = false
+  }
+},[])    
 
     useEffect(()=>{
       if(lessonStep==9){

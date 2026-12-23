@@ -12,6 +12,7 @@ import ModelFocusLesson15 from "./ModelFocusLesson15"
 import ModelFocusLesson10 from "./ModelFocusLesson10"
 import ModelFocusLesson16 from "./ModelFocusLesson16"
 import ModelFocusLesson17 from "./ModelFocusLesson17"
+import ModelFocusLesson18 from "./ModelFocusLesson18"
 
 const AllModeFocusModes = () =>{
 
@@ -29,6 +30,7 @@ const AllModeFocusModes = () =>{
         {isExplanationOpen && [10,10.1,10.2,10.3,10.4,10.5].includes(selectedLesson) && <ModelFocusLesson10/> } 
         {isExplanationOpen && [16,16.2].includes(selectedLesson) && <ModelFocusLesson16/> } 
         {isExplanationOpen && [17,17.1].includes(selectedLesson) && <ModelFocusLesson17/> } 
+        {isExplanationOpen && [18,18.1].includes(selectedLesson) && <ModelFocusLesson18/> } 
 
         </>
     )
