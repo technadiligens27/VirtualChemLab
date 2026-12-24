@@ -1249,7 +1249,11 @@ const HoldRight = ({
     }
   }, [lessonStep,selectedLesson])
 
-
+  useEffect(() => {
+    if (selectedLesson === 19 &&lessonStep === 4) {
+      setLessonStep(5)
+    }
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
     if (selectedLesson === 16 &&lessonStep === 4) {

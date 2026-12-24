@@ -117,6 +117,9 @@ const PourDropletsFromModel = ({
   const originalOtherLiquidScaleYRef =
     useRef(null)
 
+  const otherLiquidColorsRef =
+    useRef([])
+
 
   // =========================================
   // INITIALIZE
@@ -140,6 +143,8 @@ const PourDropletsFromModel = ({
     originalLiquidScaleYRef.current =
       null
 
+
+    otherLiquidColorsRef.current = []
 
     // Reset other model
     otherLiquidRef.current =
@@ -307,9 +312,11 @@ const PourDropletsFromModel = ({
                     if (
                       cloned.color
                     ) {
-                      cloned.color.set(
-                        otherModelLiquidColour
-                      )
+                      otherLiquidColorsRef.current.push({
+                        material: cloned,
+                        originalColor: cloned.color.clone(),
+                        targetColor: cloned.color.clone().set(otherModelLiquidColour),
+                      })
                     }
 
 
@@ -338,9 +345,11 @@ const PourDropletsFromModel = ({
               if (
                 child.material.color
               ) {
-                child.material.color.set(
-                  otherModelLiquidColour
-                )
+                otherLiquidColorsRef.current.push({
+                  material: child.material,
+                  originalColor: child.material.color.clone(),
+                  targetColor: child.material.color.clone().set(otherModelLiquidColour),
+                })
               }
 
 
@@ -437,6 +446,8 @@ const PourDropletsFromModel = ({
       originalLiquidScaleYRef.current =
         null
 
+
+      otherLiquidColorsRef.current = []
 
       otherLiquidRef.current =
         null
@@ -579,6 +590,15 @@ const PourDropletsFromModel = ({
           1
         )
     }
+
+
+    otherLiquidColorsRef.current.forEach(({ material, originalColor, targetColor }) => {
+      material.color.lerpColors(
+        originalColor,
+        targetColor,
+        hasLoopLimit ? overallProgress : Math.min(animationTime / fullCycleTime, 1)
+      )
+    })
 
 
     // =========================================
@@ -767,6 +787,20 @@ const PourDropletsFromModel = ({
     // =========================================
     // LESSON STEP
     // =========================================
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 14.5 && selectedLesson === 19) {
+      setLessonStep(15)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 13 && selectedLesson === 19) {
+      setLessonStep(14)
+    }
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 10 && selectedLesson === 19) {
+      setLessonStep(11)
+    }
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 12 && selectedLesson === 19) {
+      setLessonStep(12.5)
+    }
 
      if (hasFinished && !hasAdvancedRef.current && lessonStep === 13 && selectedLesson === 18) {
       setLessonStep(14)

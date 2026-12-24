@@ -43,6 +43,82 @@ const ShowPowderBottomOfModel = ({
       return
     }
 
+    const liquidMeshes = []
+
+    // =========================================
+    // FIX LIQUID MATERIAL RENDERING
+    // =========================================
+
+    model.traverse((child) => {
+
+      const childName =
+        child.name?.toLowerCase() || ""
+
+      if (
+        child.isMesh &&
+        childName.includes("liquid") &&
+        !childName.includes("bubble") &&
+        !childName.includes("powder") &&
+        child.material
+      ) {
+
+        const originalMaterial =
+          child.material
+
+        const originalVisible =
+          child.visible
+
+        const originalRenderOrder =
+          child.renderOrder
+
+        const updateLiquidMaterial = (material) => {
+
+          const clonedMaterial =
+            material.clone()
+
+          clonedMaterial.transparent =
+            true
+
+          clonedMaterial.depthWrite =
+            false
+
+          clonedMaterial.depthTest =
+            true
+
+          clonedMaterial.needsUpdate =
+            true
+
+          return clonedMaterial
+        }
+
+        child.material =
+          Array.isArray(originalMaterial)
+            ? originalMaterial.map(updateLiquidMaterial)
+            : updateLiquidMaterial(originalMaterial)
+
+        const clonedMaterials =
+          Array.isArray(child.material)
+            ? child.material
+            : [child.material]
+
+        // Keep liquid visible
+        child.visible = true
+
+        // Render liquid after powder
+        child.renderOrder = 2
+
+        liquidMeshes.push({
+          object: child,
+          originalMaterial,
+          originalVisible,
+          originalRenderOrder,
+          clonedMaterials,
+        })
+
+      }
+
+    })
+
     const powderMeshes = []
 
     const targetScale =
@@ -86,6 +162,12 @@ const ShowPowderBottomOfModel = ({
       const originalScale =
         child.scale.clone()
 
+      const originalRenderOrder =
+        child.renderOrder
+
+      const originalFrustumCulled =
+        child.frustumCulled
+
       const originalMaterials =
         Array.isArray(originalMaterial)
           ? originalMaterial
@@ -109,8 +191,12 @@ const ShowPowderBottomOfModel = ({
               true
 
             clonedMaterial.opacity = 0
+
             clonedMaterial.depthWrite =
               false
+
+            clonedMaterial.depthTest =
+              true
 
             clonedMaterial.needsUpdate =
               true
@@ -126,9 +212,14 @@ const ShowPowderBottomOfModel = ({
 
       child.visible = false
 
-      child.scale.copy(
-        targetScale
-      )
+      console.log("Original powder scale:", originalScale.toArray())
+      console.log("Target powder scale:", targetScale.toArray())
+      console.log("Powder position:", child.position.toArray())
+
+      child.scale.copy(originalScale).multiply(targetScale)
+
+      // Render powder before liquid
+      child.renderOrder = 1
 
       child.frustumCulled = false
       child.updateMatrixWorld(true)
@@ -139,6 +230,8 @@ const ShowPowderBottomOfModel = ({
         originalMaterial,
         originalVisible,
         originalScale,
+        originalRenderOrder,
+        originalFrustumCulled,
       })
     })
 
@@ -162,6 +255,8 @@ const ShowPowderBottomOfModel = ({
           originalMaterial,
           originalVisible,
           originalScale,
+          originalRenderOrder,
+          originalFrustumCulled,
         }) => {
           materials.forEach(
             (material) => {
@@ -179,7 +274,46 @@ const ShowPowderBottomOfModel = ({
             originalScale
           )
 
+          object.renderOrder =
+            originalRenderOrder
+
+          object.frustumCulled =
+            originalFrustumCulled
+
           object.updateMatrixWorld(true)
+        }
+      )
+
+      // =====================================
+      // RESTORE ORIGINAL LIQUID PROPERTIES
+      // =====================================
+
+      liquidMeshes.forEach(
+        ({
+          object,
+          originalMaterial,
+          originalVisible,
+          originalRenderOrder,
+          clonedMaterials,
+        }) => {
+
+          object.material =
+            originalMaterial
+
+          object.visible =
+            originalVisible
+
+          object.renderOrder =
+            originalRenderOrder
+
+          clonedMaterials.forEach(
+            (material) => {
+              material?.dispose()
+            }
+          )
+
+          object.updateMatrixWorld(true)
+
         }
       )
 
@@ -247,13 +381,17 @@ const ShowPowderBottomOfModel = ({
               return
             }
 
-            material.transparent = true
+            material.transparent =
+              currentOpacity < 1
 
             material.opacity =
               currentOpacity
 
             material.depthWrite =
               currentOpacity >= 1
+
+            material.depthTest =
+              true
 
             material.color?.set(
               powderColor

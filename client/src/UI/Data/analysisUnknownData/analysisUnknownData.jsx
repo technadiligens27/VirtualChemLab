@@ -414,3 +414,230 @@ export const potassiumDichromateGuidelineData = [
     },
   },
 ]
+
+export const fehlingData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Organic Unknowns",
+
+    title: (
+      <>
+        Fehling's
+        <br />
+        Solution Test
+      </>
+    ),
+
+    reactionType:
+      "Oxidation-Reduction Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: "Aldehyde",
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            Cu<sup>2+</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: "Carboxylate",
+      },
+      {
+        id: "plus-2",
+        content: "+",
+      },
+      {
+        id: "product-2",
+        content: (
+          <>
+            Cu<sub>2</sub>O
+          </>
+        ),
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Fehling's solution is initially deep blue.",
+      "A brick-red precipitate forms when a suitable aldehyde is oxidised.",
+      "Heating the reaction mixtures in a water bath encourages the reaction.",
+      "Samples that give a negative result remain blue without forming a brick-red precipitate.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>organic liquids</strong> and a known
+        aldehyde using freshly prepared Fehling's solution.
+      </>,
+
+      <>
+        We will warm all four samples in a{" "}
+        <strong>hot water bath</strong> to encourage
+        the oxidation-reduction reaction.
+      </>,
+
+      <>
+        We will observe the formation of a{" "}
+        <strong>brick-red precipitate</strong> to
+        identify which unknown liquids give a
+        positive aldehyde test.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with alkaline Fehling's solution, and handle heated test tubes carefully.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const fehlingGuidelineData = [
+  {
+    id: 1,
+
+    title: "Draw Fehling's Solution into the Pipette",
+
+    description:
+      "Use a dropping pipette to collect freshly prepared Fehling's solution from the reagent bottle. This deep-blue reagent is used to test for the presence of aldehydes in organic compounds.",
+
+    implementationSteps: [
+      "Pick up the dropping pipette.",
+      "Pick up the Fehling's solution bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawFehlingSolution.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Add Fehling's Solution to the Test Tubes",
+
+    description:
+      "Add the same quantity of Fehling's solution to each unknown organic liquid and the positive control. Using equal quantities of the reagent allows the reactions to be compared under similar experimental conditions.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add Fehling's solution to the first unknown liquid.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of Fehling's solution.",
+      "Repeat the procedure for the third test tube.",
+      "Add Fehling's solution to the fourth test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addFehlingSolution.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Warm the Test Tubes",
+
+    description:
+      "Place all four test tubes into a hot water bath to encourage the oxidation-reduction reaction. Heating increases the reaction rate and allows a brick-red precipitate to form in samples that give a positive result.",
+
+    implementationSteps: [
+      "Pick up the prepared hot water bath.",
+      "Position the water bath near the test tubes.",
+      "Place all four test tubes into the water bath.",
+      "Allow the reaction mixtures to warm.",
+      "Observe each test tube carefully.",
+    ],
+
+    image: "./fehlingWaterBath.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Observe the Precipitate Formation",
+
+    description:
+      "Observe each reaction mixture while the test tubes are warmed. The formation of a brick-red copper(I) oxide precipitate indicates that copper(II) ions have been reduced during oxidation of the organic compound.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for the formation of a brick-red precipitate.",
+      "Observe the reactions in the remaining test tubes.",
+      "Allow the precipitate particles to settle.",
+      "Identify which reaction mixtures remain blue.",
+      "Record the observations of all four samples.",
+    ],
+
+    image: "./fehlingPrecipitateFormation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Compare the Fehling's Test Results",
+
+    description:
+      "Compare the final appearance of all four reaction mixtures. A brick-red precipitate indicates a positive Fehling's test, while an unchanged blue solution without precipitate indicates a negative result under the experimental conditions.",
+
+    implementationSteps: [
+      "Observe the final appearance of all four test tubes.",
+      "Identify which samples have formed a brick-red precipitate.",
+      "Identify which samples have remained blue.",
+      "Compare the unknown samples with the positive control.",
+      "Record the positive and negative test results.",
+      "Identify which unknown liquids may contain aldehyde groups.",
+    ],
+
+    image: "./compareFehlingResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

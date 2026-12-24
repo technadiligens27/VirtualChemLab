@@ -109,7 +109,9 @@ const FillPipette = ({
     if (selectedLesson === 10.2 && lessonStep === 65) {
       setLessonStep(67)
     }
-
+    if (selectedLesson === 19 && lessonStep === 8) {
+      setLessonStep(9)
+    }
   }
 
   // ==========================================

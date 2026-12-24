@@ -82,6 +82,8 @@ import AnalysisUnknownLesson02 from "./AllLessons/AnalysisUnknownLesson/Analysis
 import BromineWaterSummary from "./Summary/BromineWaterSummary/BromineWaterSummary.jsx"
 import PotassiumDichromateLesson from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson.jsx"
 import PotassiumDichromateLesson02 from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson02.jsx"
+import FehlingLessonOrganic from "./AllLessons/FehlingLesson/FehlingLessonOrganic.jsx"
+import FehlingLessonOrganic02 from "./AllLessons/FehlingLesson/FehlingLessonOrganic02.jsx"
 
 const mainContent = [
   {
@@ -250,7 +252,8 @@ useEffect(()=>{
       (selectedLesson==10.2 && lessonStep==42) ||
       (selectedLesson==16 && lessonStep==4) ||
       (selectedLesson ==17 && lessonStep==4) ||
-      (selectedLesson==18 && lessonStep==3)
+      (selectedLesson==18 && lessonStep==3) ||
+      (selectedLesson==19 && lessonStep==4)
     )
   },[selectedLesson,lessonStep])
 
@@ -361,7 +364,8 @@ useEffect(()=>{
       (selectedLesson==10.3 && lessonStep==77) ||
       (selectedLesson==10.5 && lessonStep==96) ||
       (selectedLesson==16.2 && lessonStep==29) ||
-      (selectedLesson===18.1 && lessonStep==15)
+      (selectedLesson===18.1 && lessonStep==15) ||
+      (selectedLesson==19.1 && lessonStep===16)
 
     )
   }, [selectedLesson, lessonStep])
@@ -466,7 +470,8 @@ useEffect(()=>{
   useEffect(()=>{
     setshowBromobutaneArrow(
       (selectedLesson ===10.2 && lessonStep==53) ||
-      (selectedLesson==16 && lessonStep===11)
+      (selectedLesson==16 && lessonStep===11) ||
+      (selectedLesson==19 && lessonStep==5)
 
     )
   },[selectedLesson,lessonStep])
@@ -1075,7 +1080,15 @@ useEffect(() => {
         selectedLesson==18.1 && <PotassiumDichromateLesson02/>
        }
 
-
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===19 && (
+          <FehlingLessonOrganic/>
+        )
+       }
+       {
+        selectedLesson==19.1 && <FehlingLessonOrganic02/>
+       }
         <AllExplanations/>
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}

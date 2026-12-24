@@ -22,7 +22,8 @@ export const ModelProvider = ({ children }) => {
   const testube04Ref = useRef(null);
   const testube05Ref = useRef(null);
   const testube06Ref = useRef(null);
-  
+  const testube07Ref = useRef(null);
+
   const filterPaperRef = useRef(null);
   const filterFoldedPaperRef = useRef(null);
   const funnelRef = useRef(null)
@@ -248,7 +249,7 @@ export const ModelProvider = ({ children }) => {
         iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,
         testube02RefOriginalStateRef,testube03RefOriginalStateRef,testube04RefOriginalStateRef,testube05RefOriginalStateRef,
-        testube06RefOriginalStateRef,testubeRack01Ref
+        testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref
       }}
     >
       {children}

@@ -35,7 +35,7 @@ const ChemEnvironment = () => {
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
-         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref
+         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref
          
   } = useContext(ModelContext);
 
@@ -320,9 +320,11 @@ const hideVerticalObjects=(root)=>{
     testube01Ref.current = scene.getObjectByName('main-testube-01');
     testube02Ref.current = scene.getObjectByName('main-testube-02');
     testube03Ref.current = scene.getObjectByName('main-testube-03');
-    testube04Ref.current = scene.getObjectByName('main-testube-04')
-    testube05Ref.current = scene.getObjectByName('main-testube-05')
-    testube06Ref.current = scene.getObjectByName('main-testube-06')
+    testube04Ref.current = scene.getObjectByName('main-testube-04');
+    testube05Ref.current = scene.getObjectByName('main-testube-05');
+    testube06Ref.current = scene.getObjectByName('main-testube-06');
+    testube07Ref.current = scene.getObjectByName('main-testube-07')
+    testube07Ref.current.visible = false    
     filterPaperRef.current = scene.getObjectByName('main-filter-paper');
     metalSaltRef.current = scene.getObjectByName("metal-salt");
     metalSaltRef.current.visible = false
