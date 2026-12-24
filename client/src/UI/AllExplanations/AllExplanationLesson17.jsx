@@ -32,7 +32,7 @@ const AllExplanationLesson17 = ()=>{
           left="45%"
           height="180px"
           width="380px"
-          compactLeft={"40%"}
+          compactLeft={"20%"}
         />
       )}
       {lessonStep === 16 && (

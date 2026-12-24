@@ -55,6 +55,7 @@ export const useResetLesson = () => {
   testube04Ref,
   testube05Ref,
   testube06Ref,
+  testube07Ref,
 
   testube01CapRef,
   testube03CapRef,
@@ -285,7 +286,7 @@ const resetDistillationGasAnimations = () => {
   testube03Ref,
   testube04Ref,
   testube05Ref,
-  testube06Ref,
+  testube06Ref,testube07Ref,
 
   testube01CapRef,
   testube03CapRef,

@@ -28,7 +28,7 @@ setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,
     iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,normalBeakerRef} = useContext(ModelContext)
  
     useEffect(()=>{
-      chlorobutanebottleCapRef.current.visible = !isPipetteMode
+      bromobutanebottleCapRef.current.visible = !isPipetteMode
     },[isPipetteMode])
 
 useEffect(()=>{
@@ -164,17 +164,16 @@ useEffect(() => {
 {
   id: "bromine-bottle",
 
-  name: "Bromine Water Bottle",
+  name: "Fehling Solution",
 
   modelName:
     "bromine-bottle",
 
   imagePath:
-    "./bromin-bottle.webp",
+    "./Fehling-solution.webp",
 
   description:
-    "Used to store bromine water, which is added to the unknown organic liquids to test for carbon–carbon double bonds.",
-},
+"Used to store Fehling's solution, which is added to the unknown organic liquids to test for the presence of aldehyde functional groups.",},
 
         {
           id: "test-tubes",
@@ -566,9 +565,17 @@ useEffect(() => {
               }}
             />
       )}
+        {lessonStep === 14.5 && !isTouchDevice &&  (
+          <DialogBox 
+            text={ 
+              <>
+               <strong> Scroll Down </strong> to Pour <strong>Fehling Solution</strong> into the Fourth Test Tube
+              </>
+            }
+          />
+        )}  
 
-
-        {lessonStep === 14.5 &&  (
+        {lessonStep === 14.5 && isTouchDevice &&  (
           <DialogBox 
             text={ 
               <>
@@ -578,7 +585,17 @@ useEffect(() => {
           />
         )}
 
+        {isTouchDevice &&
+          lessonStep === 14.5 &&
+           (
 
+            <MobileDialogBox
+              button1Text="Squeeze"
+              onbtnClick={() => {
+                setMobileSqueezePipette(true)
+              }}
+            />
+      )}
 
 
 

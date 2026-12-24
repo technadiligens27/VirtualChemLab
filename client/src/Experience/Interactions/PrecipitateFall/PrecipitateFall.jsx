@@ -10,7 +10,7 @@ const PrecipitateFall = ({
   modelRef,
 
   // Falling settings
-  distance = 0.9,
+  distance = 0.85,
   speed = 0.2,
 
   // Delay settings (seconds)
@@ -24,7 +24,7 @@ const PrecipitateFall = ({
 
   // Bubble scale
   bubbleScale = 0.9,
-  scaleRandomness = 0,
+  scaleRandomness = 0.01,
 
   // Bubble appearance
   bubbleColor = "#B7410E",

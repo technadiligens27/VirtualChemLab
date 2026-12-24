@@ -32,7 +32,7 @@ const AllExplanationLesson19 = ()=>{
           left="45%"
           height="180px"
           width="380px"
-          compactLeft={"40%"}
+          compactLeft={"30%"}
         />
       )}
       {lessonStep === 16 && (
@@ -49,7 +49,7 @@ const AllExplanationLesson19 = ()=>{
           left="15%"
           height="180px"
           width="380px"
-          compactLeft={"40%"}
+          compactLeft={"5%"}
         />
       )}
 
@@ -102,24 +102,10 @@ const AllExplanationLesson19 = ()=>{
           height="180px"
           width="380px"
           compactLeft={"40%"}
+          compactTop={"5%"}
         />
       )}
-      {lessonStep === 23 && (
-        <Explanations
-            text={
-            <>
-                The <strong>orange colour</strong> of the bromine water remains unchanged,
-                indicating a <strong>negative result</strong>. This suggests that the
-                unknown organic liquid does not contain a <strong>carbon–carbon double bond (C=C)</strong>.
-            </>
-            }
-                top="25%"
-          left="35%"
-          height="180px"
-          width="380px"
-          compactLeft={"40%"}
-        />
-      )}
+
     </>
   )
 }

@@ -61,7 +61,7 @@
   display: flex;
   flex-direction: column;
 
-  width: min(92cqw, 1500px);
+  width: min(86cqw, 1500px);
   height: min(88cqh, 890px);
 
   max-height: 95cqh;

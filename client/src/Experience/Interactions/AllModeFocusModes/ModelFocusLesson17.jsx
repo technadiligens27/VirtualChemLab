@@ -18,8 +18,8 @@ const ModelFocusLesson17 = ()=>{
         {lessonStep==9.5 && <ModelFocusMode modelRef={pipetteRef} blurResolution={350} blurStrength={3}/> } 
         {lessonStep==16 && <ModelFocusMode modelRef={testube01Ref} blurResolution={350} blurStrength={3}/> } 
         {lessonStep==17 && <ModelFocusMode modelRef={testube01Ref} blurResolution={350} blurStrength={3}/> } 
-        {lessonStep==20 && <ModelFocusMode modelRef={testube01Ref} blurResolution={350} blurStrength={3}/> } 
-        {lessonStep==23 && <ModelFocusMode modelRef={testube01Ref} blurResolution={350} blurStrength={3}/> } 
+        {lessonStep==20 && <ModelFocusMode modelRef={testube02Ref} blurResolution={350} blurStrength={3}/> } 
+        {lessonStep==23 && <ModelFocusMode modelRef={testube03Ref} blurResolution={350} blurStrength={3}/> } 
 
         </>
     )

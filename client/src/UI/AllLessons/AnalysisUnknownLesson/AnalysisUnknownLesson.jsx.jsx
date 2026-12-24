@@ -411,15 +411,7 @@ useEffect(() => {
       )}
 
 
-        {lessonStep === 11 &&  (
-          <DialogBox 
-            text={ 
-              <>
-               <strong> Scroll Down </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
-              </>
-            }
-          />
-        )}  
+
 
         {lessonStep === 12 && isTouchDevice &&  (
           <DialogBox 
@@ -452,15 +444,7 @@ useEffect(() => {
             }
           />
         )}  
-        {lessonStep === 12.5 &&  (
-          <DialogBox 
-            text={ 
-              <>
-               <strong> Scroll Down </strong> to Pour <strong>Bromine Water</strong> into the Third Test Tube
-              </>
-            }
-          />
-        )} 
+
         {lessonStep === 13 && !isTouchDevice &&  (
           <DialogBox 
             text={ 
@@ -475,7 +459,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Third Test Tube
               </>
             }
           />

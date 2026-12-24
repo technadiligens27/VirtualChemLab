@@ -822,6 +822,7 @@ useEffect(() => {
     powderContainer,
     metalSaltRef,
     normalPrecipitateRef,
+    testube07Ref
   ]
 
   labModels.forEach((modelRef) => {

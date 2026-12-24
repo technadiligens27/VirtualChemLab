@@ -829,7 +829,13 @@ const ClickObject = () => {
   // =====================================================
   // GENERAL LESSON STEP VALIDATION
   // =====================================================
-
+  if([19,19.1].includes(selectedLesson)){
+    if(![19].includes(lessonStep)){
+      setShowErrorMsgNo(1)
+      setSelectedObject(null)
+      return
+    }
+  }
   if([18,18.1].includes(selectedLesson)){
     if(![0,17.5].includes(lessonStep)){
       setShowErrorMsgNo(1)
@@ -1106,7 +1112,9 @@ const ClickObject = () => {
     18.1: {
       17.5:"main-normal-beaker"
     },
-
+    19.1: {
+      19:"main-normal-beaker"
+    },
   }
 
 
@@ -1124,6 +1132,10 @@ const ClickObject = () => {
   // =====================================================
   // LESSON STEP CHANGES
   // =====================================================
+  if (handData.name === "main-normal-beaker" && selectedLesson === 19.1 && lessonStep === 19) {
+    setLessonStep(20)
+  }
+
   if (handData.name === "main-normal-beaker" && selectedLesson === 18.1 && lessonStep === 17.5) {
     setLessonStep(18)
   }
@@ -1167,7 +1179,13 @@ const ClickObject = () => {
   if (handData.name === "main-testube-02" && selectedLesson === 16 && lessonStep === 17) {
     setLessonStep(18)
   }
-
+  if (
+    handData.name === "main-normal-beaker" &&
+    selectedLesson === 19.1 &&
+    lessonStep === 19
+  ) {
+    setLessonStep(20)
+  }
   if (
     handData.name === "main-normal-beaker" &&
     selectedLesson === 15 &&

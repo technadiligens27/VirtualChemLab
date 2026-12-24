@@ -14,6 +14,7 @@ import BromineWaterSummary from "../../Summary/BromineWaterSummary/BromineWaterS
 import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
 import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
 import {bromineWaterGuidelineData, fehlingGuidelineData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
+import FehlingsTestSummary from "../../Summary/FehlingsTestSummary/FehlingsTestSummary.jsx";
 
 
 const FehlingLessonOrganic02 = ()=>{
@@ -211,7 +212,7 @@ useEffect(() => {
     },
   ]}
 />
-  {lessonStep>=16 && <SulfamicGuidelines guidelineData={fehlingGuidelineData[2]} />}
+  {lessonStep>=16 && lessonStep<19 &&<SulfamicGuidelines guidelineData={fehlingGuidelineData[2]} />}
 
         {lessonStep === 16 &&  (
           <DialogBox 
@@ -253,9 +254,11 @@ useEffect(() => {
             }
           />
         )}
-        {lessonStep >= 24 &&  <BromineWaterSummary onQuestions={()=>{setShowQuestionCardNo(17.1);setShowSummary(false)}} onEndLesson={()=>{resetLesson()}}/>}
 
-        {lessonStep > 23 && (
+
+        {lessonStep > 19 &&  <FehlingsTestSummary  onQuestions={()=>{setShowQuestionCardNo(19.1);setShowSummary(false)}} onEndLesson={()=>{resetLesson()}}/>}
+
+        {lessonStep > 19 && (
         <DialogBox
             text={
             <>
@@ -272,23 +275,23 @@ useEffect(() => {
         />
         )}
 
-{showQuestionCardNo === 17.1 && (
+{showQuestionCardNo === 19.1 && (
   <QuestionCard
-    questionSetTitle="Question Set — Bromine Water Test"
+    questionSetTitle="Question Set — Fehling's Test"
     questionNumber={1}
-    question="What is the initial colour of bromine water?"
+    question="What is the initial colour of Fehling's solution?"
     answers={[
       {
         id: "A",
-        text: "Blue",
-      },
-      {
-        id: "B",
         text: "Orange",
       },
       {
+        id: "B",
+        text: "Blue",
+      },
+      {
         id: "C",
-        text: "Colourless",
+        text: "Brick red",
       },
       {
         id: "D",
@@ -296,59 +299,59 @@ useEffect(() => {
       },
     ]}
     correctAnswer="B"
-    hintText="Recall the colour of the reagent before adding it to the unknown liquids."
-    correctMessage="Correct! Bromine water has an orange colour before reacting with the unknown liquids."
-    incorrectMessage="Incorrect. Bromine water is orange before the reaction takes place."
+    hintText="Recall the colour of the reagent before adding it to the unknown organic liquids."
+    correctMessage="Correct! Fehling's solution has a blue colour due to the presence of copper(II) ions."
+    incorrectMessage="Incorrect. Fehling's solution is blue before the reaction takes place."
     submitButtonText="Submit Answer"
     continueButtonText="Continue"
-    onContinue={() => {setShowQuestionCardNo(17.2)}}
+    onContinue={() => {setShowQuestionCardNo(19.2)}}
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}
 
-{showQuestionCardNo === 17.2 && (
+{showQuestionCardNo === 19.2 && (
   <QuestionCard
-    questionSetTitle="Question Set — Bromine Water Test"
+    questionSetTitle="Question Set — Fehling's Test"
     questionNumber={2}
-    question="Which colour change indicates a positive bromine water test?"
+    question="Which observation indicates a positive Fehling's test?"
     answers={[
       {
         id: "A",
-        text: "Colourless to orange",
+        text: "Formation of a white precipitate",
       },
       {
         id: "B",
-        text: "Orange to blue",
+        text: "The solution remains blue",
       },
       {
         id: "C",
-        text: "Orange to colourless",
+        text: "Formation of a brick-red precipitate",
       },
       {
         id: "D",
-        text: "Orange remains unchanged",
+        text: "Formation of gas bubbles",
       },
     ]}
     correctAnswer="C"
-    hintText="Think about what happens to the colour when bromine is consumed during the reaction."
-    correctMessage="Correct! Bromine water changes from orange to colourless in a positive test."
-    incorrectMessage="Incorrect. A positive bromine water test is indicated by the disappearance of the orange colour."
+    hintText="Think about the solid formed when copper(II) ions are reduced during the reaction."
+    correctMessage="Correct! A positive Fehling's test produces a brick-red copper(I) oxide precipitate."
+    incorrectMessage="Incorrect. A positive Fehling's test is indicated by the formation of a brick-red precipitate."
     submitButtonText="Submit Answer"
     continueButtonText="Continue"
-    onContinue={() => {setShowQuestionCardNo(17.3)}}
+    onContinue={() => {setShowQuestionCardNo(19.3)}}
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}
 
-{showQuestionCardNo === 17.3 && (
+{showQuestionCardNo === 19.3 && (
   <QuestionCard
-    questionSetTitle="Question Set — Bromine Water Test"
+    questionSetTitle="Question Set — Fehling's Test"
     questionNumber={3}
-    question="Which functional group in alkenes reacts with bromine water?"
+    question="Which functional group is Fehling's solution commonly used to identify?"
     answers={[
       {
         id: "A",
-        text: "Carbon–carbon double bond (C=C)",
+        text: "Aldehyde group (–CHO)",
       },
       {
         id: "B",
@@ -360,47 +363,47 @@ useEffect(() => {
       },
       {
         id: "D",
-        text: "Carbon–carbon single bond (C–C)",
+        text: "Carbon–carbon double bond (C=C)",
       },
     ]}
     correctAnswer="A"
-    hintText="Consider the structural feature that makes alkenes unsaturated."
-    correctMessage="Correct! The carbon–carbon double bond reacts with bromine through electrophilic addition."
-    incorrectMessage="Incorrect. Alkenes contain a carbon–carbon double bond that reacts with bromine, causing decolourisation."
+    hintText="Consider the functional group that can be oxidised to a carboxylate ion during this reaction."
+    correctMessage="Correct! Fehling's solution is commonly used to identify aldehydes, which reduce copper(II) ions to copper(I) oxide."
+    incorrectMessage="Incorrect. Fehling's solution is commonly used to test for aldehyde functional groups."
     submitButtonText="Submit Answer"
     continueButtonText="Continue"
-    onContinue={() => {setShowQuestionCardNo(17.4)}}
+    onContinue={() => {setShowQuestionCardNo(19.4)}}
     onExit={() => {setShowQuestionCardNo(null)}}
   />
 )}
 
-{showQuestionCardNo === 17.4 && (
+{showQuestionCardNo === 19.4 && (
   <QuestionCard
-    questionSetTitle="Question Set — Bromine Water Test"
+    questionSetTitle="Question Set — Fehling's Test"
     questionNumber={4}
-    question="Why were the test tubes gently swirled after adding bromine water?"
+    question="Why were the test tubes placed in a warm water bath?"
     answers={[
       {
         id: "A",
-        text: "To increase the temperature of the liquids",
+        text: "To evaporate Fehling's solution",
       },
       {
         id: "B",
-        text: "To evaporate the bromine water",
+        text: "To prevent precipitate formation",
       },
       {
         id: "C",
-        text: "To prevent the reaction from occurring",
+        text: "To dilute the reaction mixtures",
       },
       {
         id: "D",
-        text: "To ensure thorough mixing of the reactants",
+        text: "To increase the rate of reaction",
       },
     ]}
     correctAnswer="D"
-    hintText="Think about the importance of contact between the unknown liquid and bromine water."
-    correctMessage="Correct! Gentle swirling ensures thorough mixing and sufficient contact between the reactants."
-    incorrectMessage="Incorrect. Swirling helps the reactants mix thoroughly, allowing the colour change to be observed clearly."
+    hintText="Think about how increasing the temperature affects the rate of a chemical reaction."
+    correctMessage="Correct! Warming the reaction mixtures increases the reaction rate and encourages precipitate formation in positive samples."
+    incorrectMessage="Incorrect. The warm water bath increases the rate of reaction, allowing positive results to be observed more readily."
     submitButtonText="Submit Answer"
     continueButtonText="Finish Questions"
     onContinue={() => {setShowQuestionCardNo(null)}}
