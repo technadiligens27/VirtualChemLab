@@ -170,6 +170,7 @@ export const ModelProvider = ({ children }) => {
   const testube04RefOriginalStateRef = useRef(null)
   const testube05RefOriginalStateRef = useRef(null)
   const testube06RefOriginalStateRef = useRef(null)
+  const pipetteRefOriginalStateRef = useRef(null)
 
   const frontWallRef = useRef(null)
   const leftWallRef = useRef(null)
@@ -249,7 +250,7 @@ export const ModelProvider = ({ children }) => {
         iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,
         testube02RefOriginalStateRef,testube03RefOriginalStateRef,testube04RefOriginalStateRef,testube05RefOriginalStateRef,
-        testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref
+        testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,pipetteRefOriginalStateRef
       }}
     >
       {children}

@@ -1243,6 +1243,17 @@ const HoldRight = ({
       ?.toLowerCase()
       .includes("litmus")
 
+
+  useEffect(() => {
+    if (selectedLesson === 20 &&lessonStep === 4) {
+      setLessonStep(5)
+    }
+    if (selectedLesson === 20.1 &&lessonStep === 21) {
+      setLessonStep(22)
+    }    
+  }, [lessonStep,selectedLesson])
+
+
   useEffect(() => {
     if (selectedLesson === 18 &&lessonStep === 3) {
       setLessonStep(4)
@@ -1297,64 +1308,34 @@ const HoldRight = ({
   ])
 
   useEffect(() => {
-    if (
-      selectedLesson === 14.1 &&
-      lessonStep === 44
-    ) {
+    if (selectedLesson === 14.1 &&lessonStep === 44) {
       setLessonStep(45)
     }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
-    if (
-      selectedLesson === 13 &&
-      lessonStep === 3.1
-    ) {
+    if (selectedLesson === 13 &&lessonStep === 3.1) {
       setLessonStep(3.2)
     }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
-    if (
-      selectedLesson === 13 &&
-      lessonStep === 5
-    ) {
+    if (selectedLesson === 13 &&lessonStep === 5) {
       setLessonStep(6)
     }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
-    if (
-      selectedLesson === 13 &&
-      lessonStep === 16
-    ) {
+    if (selectedLesson === 13 &&lessonStep === 16) {
       setLessonStep(17)
     }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
-    if (
-      selectedLesson === 8 &&
-      lessonStep === 5
-    ) {
+    if (selectedLesson === 8 &&lessonStep === 5) {
       setLessonStep(6)
     }
-  }, [
-    lessonStep,
-    selectedLesson,
-  ])
+  }, [lessonStep,selectedLesson])
 
   useEffect(() => {
     if (

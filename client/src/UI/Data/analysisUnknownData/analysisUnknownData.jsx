@@ -641,3 +641,271 @@ export const fehlingGuidelineData = [
     },
   },
 ]
+
+export const halogenData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Organic Unknowns",
+
+    title: (
+      <>
+        Halogen
+        <br />
+        Identification Test
+      </>
+    ),
+
+    reactionType:
+      "Hydrolysis and Precipitation Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: (
+          <>
+            Ag<sup>+</sup>
+          </>
+        ),
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            X<sup>−</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: "AgX(s)",
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Hydrolysis releases halide ions from halogenoalkanes.",
+      "Dilute nitric acid neutralises excess sodium hydroxide before silver nitrate is added.",
+      "Silver chloride forms a white precipitate, silver bromide forms a cream precipitate, and silver iodide forms a yellow precipitate.",
+      "Samples that do not release halide ions remain without a characteristic silver halide precipitate.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>organic liquids</strong> to determine
+        whether they contain halogens.
+      </>,
+
+      <>
+        We will warm the samples with{" "}
+        <strong>ethanol and dilute sodium hydroxide</strong>{" "}
+        to encourage hydrolysis and release halide ions.
+      </>,
+
+      <>
+        We will acidify the mixtures and add{" "}
+        <strong>silver nitrate solution</strong> to
+        identify the halide ions through characteristic
+        precipitate formation.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with chemical reagents, keep ethanol away from naked flames, and handle heated test tubes carefully.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const halogenGuidelineData = [
+
+
+{
+    id: 2,
+
+    title: "Add Ethanolic Sodium Hydroxide",
+
+    description:
+      "Add ethanolic sodium hydroxide solution to each unknown organic liquid. Ethanol helps dissolve the organic samples, while hydroxide ions promote hydrolysis of halogenoalkanes, releasing halide ions into the reaction mixture.",
+
+    implementationSteps: [
+      "Pick up the ethanolic sodium hydroxide solution bottle.",
+      "Measure the required quantity of ethanolic sodium hydroxide.",
+      "Add the solution to the first test tube.",
+      "Repeat the procedure for the second test tube.",
+      "Add the same quantity to the third test tube.",
+      "Return the apparatus to the table.",
+    ],
+
+    image: "./addHalogenSodiumHydroxide.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+},
+
+  {
+    id: 3,
+
+    title: "Warm the Test Tubes",
+
+    description:
+      "Place all three test tubes into a warm water bath to encourage hydrolysis. Heating increases the reaction rate and allows halide ions to be released from any halogenoalkanes present.",
+
+    implementationSteps: [
+      "Pick up the prepared warm water bath.",
+      "Position the water bath near the test tubes.",
+      "Place all three test tubes into the water bath.",
+      "Allow the reaction mixtures to warm for five minutes.",
+      "Remove the test tubes and allow them to cool.",
+    ],
+
+    image: "./halogenWaterBath.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Acidify the Reaction Mixtures",
+
+    description:
+      "Add dilute nitric acid to each reaction mixture to neutralise excess sodium hydroxide. This prevents hydroxide ions from interfering with the silver nitrate test by forming silver oxide.",
+
+    implementationSteps: [
+      "Pick up a clean dropping pipette.",
+      "Draw dilute nitric acid into the pipette.",
+      "Add dilute nitric acid to the first test tube.",
+      "Repeat the procedure for the second test tube.",
+      "Acidify the reaction mixture in the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./acidifyHalogenMixtures.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Draw Silver Nitrate into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect silver nitrate solution from the reagent bottle. Silver nitrate reacts with chloride, bromide and iodide ions to form characteristic insoluble precipitates.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the silver nitrate bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawHalogenSilverNitrate.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Add Silver Nitrate to the Test Tubes",
+
+    description:
+      "Add silver nitrate solution to each acidified reaction mixture. If chloride, bromide or iodide ions are present, they will react with silver ions to form a silver halide precipitate.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add silver nitrate solution to the first sample.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of silver nitrate solution.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./acidifyHalogenMixtures.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 7,
+
+    title: "Observe the Precipitate Formation",
+
+    description:
+      "Observe each reaction mixture carefully after adding silver nitrate solution. The formation and colour of a silver halide precipitate can be used to identify the halide ions released during hydrolysis.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for cloudiness or precipitate formation.",
+      "Observe the reactions in the remaining test tubes.",
+      "Allow any precipitate particles to settle.",
+      "Identify the colour of each precipitate formed.",
+      "Record the observations of all three samples.",
+    ],
+
+    image: "./halogenPrecipitateFormation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 8,
+
+    title: "Compare the Halogen Test Results",
+
+    description:
+      "Compare the final appearance of all three reaction mixtures. White, cream and yellow precipitates indicate chloride, bromide and iodide ions respectively, while the absence of a precipitate indicates a negative result under the experimental conditions.",
+
+    implementationSteps: [
+      "Observe the final appearance of all three test tubes.",
+      "Identify which samples have formed a precipitate.",
+      "Compare the colours of the precipitates.",
+      "Identify which samples remain without a precipitate.",
+      "Record the positive and negative test results.",
+      "Identify the possible halogens present in the unknown liquids.",
+    ],
+
+    image: "./compareHalogenResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

@@ -269,6 +269,47 @@ const HoldLeft = ({
         ],
       },
     },
+    "testube-rack-01": {
+      desktop: {
+        position: [
+          -0,
+          -2,
+          -5,
+        ],
+
+        rotation: [
+          0,
+          0,
+          0,
+        ],
+
+        scale: [
+          1,
+          1,
+          1,
+        ],
+      },
+
+      compact: {
+        position: [
+          -0,
+          -2,
+          -5,
+        ],
+
+        rotation: [
+          0,
+          0,
+          0,
+        ],
+
+        scale: [
+          1,
+          1,
+          1,
+        ],
+      },
+    },
 
     "main-red-litmus": {
       desktop: {
@@ -900,6 +941,24 @@ const HoldLeft = ({
       },
     },
   }
+
+
+  useEffect(() => {
+    if (selectedLesson === 20 && lessonStep === 5) {
+      setLessonStep(6)
+    } 
+    if (selectedLesson === 20.1 && lessonStep === 15) {
+      setLessonStep(16)
+    } 
+    if (selectedLesson === 20.1 && lessonStep === 22) {
+      setLessonStep(23)
+    }    
+    if (selectedLesson === 20.2 && lessonStep === 34) {
+      setLessonStep(35)
+    }     
+    
+  }, [selectedLesson,lessonStep])
+
 
   useEffect(() => {
     if (selectedLesson === 19 && lessonStep === 5) {

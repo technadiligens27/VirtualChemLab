@@ -27,15 +27,55 @@ const ShowPowderBottomOfModel = ({
   // Number: 0.8
   // Or array: [1, 0.5, 1]
   powderScale = 1,
+
+  // Powder Y position offset.
+  powderYOffset = 0,
+
 }) => {
+
   const powderMeshesRef = useRef([])
   const elapsedTimeRef = useRef(0)
   const initializedRef = useRef(false)
 
+  // =========================================
+  // NORMALIZE MODEL NAME
+  // =========================================
+
+  const normalizeName = (name) => {
+    return (name || "")
+      .toLowerCase()
+      .replace(/[-_\s]/g, "")
+  }
+
+  // =========================================
+  // CHECK POUR POWDER HIERARCHY
+  // =========================================
+
+  const isPourPowder = (object) => {
+
+    let current = object
+
+    while (current) {
+
+      if (
+        normalizeName(current.name)
+          .includes("pourpowder")
+      ) {
+        return true
+      }
+
+      current = current.parent
+    }
+
+    return false
+  }
+
   useEffect(() => {
+
     const model = modelRef?.current
 
     if (!model) {
+
       console.warn(
         "[ShowPowderBottomOfModel] Model was not found."
       )
@@ -53,6 +93,14 @@ const ShowPowderBottomOfModel = ({
 
       const childName =
         child.name?.toLowerCase() || ""
+
+      // Always hide pouring powder
+      if (isPourPowder(child)) {
+
+        child.visible = false
+
+        return
+      }
 
       if (
         child.isMesh &&
@@ -114,9 +162,7 @@ const ShowPowderBottomOfModel = ({
           originalRenderOrder,
           clonedMaterials,
         })
-
       }
-
     })
 
     const powderMeshes = []
@@ -134,22 +180,35 @@ const ShowPowderBottomOfModel = ({
             powderScale
           )
 
+    // =========================================
+    // FIND BOTTOM POWDER MESHES
+    // =========================================
+
     model.traverse((child) => {
+
+      const normalizedName =
+        normalizeName(child.name)
+
+      // =======================================
+      // HIDE POURING POWDER
+      // =======================================
+
+      if (isPourPowder(child)) {
+
+        child.visible = false
+
+        return
+      }
+
       if (!child.isMesh) {
         return
       }
 
-      const normalizedName =
-        (
-          child.name?.toLowerCase() ||
-          ""
-        ).replace(/[-_\s]/g, "")
+      // =======================================
+      // ONLY SELECT NORMAL POWDER MESHES
+      // =======================================
 
-      if (
-        !normalizedName.includes(
-          "powder"
-        )
-      ) {
+      if (!normalizedName.includes("powder")) {
         return
       }
 
@@ -161,6 +220,9 @@ const ShowPowderBottomOfModel = ({
 
       const originalScale =
         child.scale.clone()
+
+      const originalPosition =
+        child.position.clone()
 
       const originalRenderOrder =
         child.renderOrder
@@ -176,6 +238,7 @@ const ShowPowderBottomOfModel = ({
       const clonedMaterials =
         originalMaterials.map(
           (material) => {
+
             if (!material) {
               return null
             }
@@ -210,18 +273,49 @@ const ShowPowderBottomOfModel = ({
           ? clonedMaterials
           : clonedMaterials[0]
 
+      // Initially invisible
       child.visible = false
 
-      console.log("Original powder scale:", originalScale.toArray())
-      console.log("Target powder scale:", targetScale.toArray())
-      console.log("Powder position:", child.position.toArray())
+      console.log(
+        "Selected bottom powder:",
+        child.name
+      )
 
-      child.scale.copy(originalScale).multiply(targetScale)
+      console.log(
+        "Original powder scale:",
+        originalScale.toArray()
+      )
+
+      console.log(
+        "Target powder scale:",
+        targetScale.toArray()
+      )
+
+      console.log(
+        "Powder position:",
+        child.position.toArray()
+      )
+
+      // =========================================
+      // APPLY POWDER SCALE
+      // =========================================
+
+      child.scale
+        .copy(originalScale)
+        .multiply(targetScale)
+
+      // =========================================
+      // APPLY POWDER Y POSITION OFFSET
+      // =========================================
+
+      child.position.y =
+        originalPosition.y + powderYOffset
 
       // Render powder before liquid
       child.renderOrder = 1
 
       child.frustumCulled = false
+
       child.updateMatrixWorld(true)
 
       powderMeshes.push({
@@ -230,6 +324,7 @@ const ShowPowderBottomOfModel = ({
         originalMaterial,
         originalVisible,
         originalScale,
+        originalPosition,
         originalRenderOrder,
         originalFrustumCulled,
       })
@@ -239,15 +334,22 @@ const ShowPowderBottomOfModel = ({
       powderMeshes
 
     elapsedTimeRef.current = 0
+
     initializedRef.current = true
 
     if (powderMeshes.length === 0) {
+
       console.warn(
-        '[ShowPowderBottomOfModel] No mesh containing "powder" was found.'
+        '[ShowPowderBottomOfModel] No valid bottom powder mesh was found.'
       )
     }
 
+    // =========================================
+    // CLEANUP
+    // =========================================
+
     return () => {
+
       powderMeshes.forEach(
         ({
           object,
@@ -255,23 +357,29 @@ const ShowPowderBottomOfModel = ({
           originalMaterial,
           originalVisible,
           originalScale,
+          originalPosition,
           originalRenderOrder,
           originalFrustumCulled,
         }) => {
+
+          object.material =
+            originalMaterial
+
           materials.forEach(
             (material) => {
               material?.dispose()
             }
           )
 
-          object.material =
-            originalMaterial
-
           object.visible =
             originalVisible
 
           object.scale.copy(
             originalScale
+          )
+
+          object.position.copy(
+            originalPosition
           )
 
           object.renderOrder =
@@ -313,21 +421,29 @@ const ShowPowderBottomOfModel = ({
           )
 
           object.updateMatrixWorld(true)
-
         }
       )
 
       powderMeshesRef.current = []
+
       elapsedTimeRef.current = 0
+
       initializedRef.current = false
     }
+
   }, [
     modelRef,
     powderColor,
     powderScale,
+    powderYOffset,
   ])
 
+  // =========================================
+  // POWDER OPACITY ANIMATION
+  // =========================================
+
   useFrame((_, delta) => {
+
     if (!initializedRef.current) {
       return
     }
@@ -373,10 +489,24 @@ const ShowPowderBottomOfModel = ({
         object,
         materials,
       }) => {
+
+        // =====================================
+        // NEVER SHOW POURING POWDER
+        // =====================================
+
+        if (isPourPowder(object)) {
+
+          object.visible = false
+
+          return
+        }
+
+        // Show normal bottom powder
         object.visible = true
 
         materials.forEach(
           (material) => {
+
             if (!material) {
               return
             }

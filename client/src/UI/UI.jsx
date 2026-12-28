@@ -84,6 +84,9 @@ import PotassiumDichromateLesson from "./AllLessons/PotassiumDichromateLesson/Po
 import PotassiumDichromateLesson02 from "./AllLessons/PotassiumDichromateLesson/PotassiumDichromateLesson02.jsx"
 import FehlingLessonOrganic from "./AllLessons/FehlingLesson/FehlingLessonOrganic.jsx"
 import FehlingLessonOrganic02 from "./AllLessons/FehlingLesson/FehlingLessonOrganic02.jsx"
+import HalogenTestLesson from "./AllLessons/HalogenTestLesson/HalogenTestLesson.jsx"
+import HalogenTestLesson02 from "./AllLessons/HalogenTestLesson/HalogenTestLesson02.jsx"
+import HalogenTestLesson03 from "./AllLessons/HalogenTestLesson/HalogenTestLesson03.jsx"
 
 const mainContent = [
   {
@@ -242,7 +245,8 @@ useEffect(()=>{
     setShowChlorobutaneRef(
       (selectedLesson==10.2 && lessonStep==63) ||
       (selectedLesson==16 && lessonStep===18) ||
-      (selectedLesson==17 && lessonStep==5)
+      (selectedLesson==17 && lessonStep==5) ||
+      (selectedLesson==20 && lessonStep==5)      
 
     )
   },[lessonStep,selectedLesson])
@@ -253,7 +257,9 @@ useEffect(()=>{
       (selectedLesson==16 && lessonStep==4) ||
       (selectedLesson ==17 && lessonStep==4) ||
       (selectedLesson==18 && lessonStep==3) ||
-      (selectedLesson==19 && lessonStep==4)
+      (selectedLesson==19 && lessonStep==4) ||
+      (selectedLesson==20 && lessonStep==4) ||
+      (selectedLesson==20.1 && lessonStep==21)
     )
   },[selectedLesson,lessonStep])
 
@@ -262,7 +268,8 @@ useEffect(()=>{
     setShowIodobutaneArrow(
       (selectedLesson==10.2 && lessonStep==41) ||
       (selectedLesson==16 && lessonStep===3) ||
-      (selectedLesson==18 && lessonStep==4)
+      (selectedLesson==18 && lessonStep==4) ||
+      (selectedLesson==20.1 && lessonStep==22)
     )
   },[selectedLesson,lessonStep])
 
@@ -365,7 +372,8 @@ useEffect(()=>{
       (selectedLesson==10.5 && lessonStep==96) ||
       (selectedLesson==16.2 && lessonStep==29) ||
       (selectedLesson===18.1 && lessonStep==15) ||
-      (selectedLesson==19.1 && lessonStep===16)
+      (selectedLesson==19.1 && lessonStep===16) ||
+      (selectedLesson==20.1 && lessonStep==15)
 
     )
   }, [selectedLesson, lessonStep])
@@ -471,7 +479,8 @@ useEffect(()=>{
     setshowBromobutaneArrow(
       (selectedLesson ===10.2 && lessonStep==53) ||
       (selectedLesson==16 && lessonStep===11) ||
-      (selectedLesson==19 && lessonStep==5)
+      (selectedLesson==19 && lessonStep==5) ||
+      (selectedLesson==20.2 && lessonStep==34)
 
     )
   },[selectedLesson,lessonStep])
@@ -1051,6 +1060,10 @@ useEffect(() => {
         selectedLesson == 15.2 && (<FlameTest02/>)
        }
 
+       {
+        selectedLesson == 20.2 && <HalogenTestLesson03/>
+       }
+
        {/* <EndothermicReactionSummary/> */}
 
        {safetyStep === 4 &&
@@ -1089,6 +1102,18 @@ useEffect(() => {
        {
         selectedLesson==19.1 && <FehlingLessonOrganic02/>
        }
+
+
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===20 && (
+          <HalogenTestLesson/>
+        )
+       }
+       {
+        selectedLesson==20.1 && <HalogenTestLesson02/>
+       }
+
         <AllExplanations/>
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}}/>}
@@ -1110,12 +1135,16 @@ useEffect(() => {
       onClose={()=>{setLessonStep(44)}} speedUpBoolean={true} top={"5"}/>}
       {selectedLesson==16.2 && [49,50].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={false} isRunning={true} stopTime={10} 
       onClose={()=>{setLessonStep(50)}} speedUpBoolean={true} top={"5"}/>}
+
+
+
       {!isExplanationOpen && showErrorMsgNo ==0 && <SelectedObjectButton/> }   
 
-      {/* {selectedLesson==18.1 && [17].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={true} isRunning={true} 
-      onSkip={()=>{setLessonStep(18)}} speedUpBoolean={false} top={"5"}/>} */}
+      {selectedLesson==20.1 && [17].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={true} isRunning={true} 
+      onSkip={()=>{setLessonStep(18)}} speedUpBoolean={false} top={"5"}/>}
 
-
+      {selectedLesson==20.1 && [20].includes(lessonStep) && <ReactionTimer right={'40%'} reverseBoolean ={true} isRunning={true} 
+      onSkip={()=>{setLessonStep(21)}} speedUpBoolean={false} top={"5"} left={"15%"}/>}
 
       {isTouchDevice && showMobilePourButton && !mobilePour && (
         <MobileDialogBox

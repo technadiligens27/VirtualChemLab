@@ -446,7 +446,10 @@ const PrecipitateFall = ({
       hasAdvancedRef.current = true
       setLessonStep(19)
     }
-
+    if (allBubblesFinished && !hasAdvancedRef.current && selectedLesson === 20.2 && lessonStep === 44 ) {
+      hasAdvancedRef.current = true
+      setLessonStep(45)
+    }
   })
 
   return null

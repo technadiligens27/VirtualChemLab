@@ -69,7 +69,7 @@ const PourDropletsFromModel = ({
   const {
     selectedLesson,
     lessonStep,
-    setLessonStep,
+    setLessonStep,setSelectedLesson
   } = useContext(
     MainGuidelineContext
   )
@@ -787,6 +787,39 @@ const PourDropletsFromModel = ({
     // =========================================
     // LESSON STEP
     // =========================================
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 39 && selectedLesson === 20.2) {
+      setLessonStep(40)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 41 && selectedLesson === 20.2) {
+      setLessonStep(42)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 43 && selectedLesson === 20.2) {
+      setLessonStep(44)
+    }
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 32 && selectedLesson === 20.1) {
+      setLessonStep(33)
+      setSelectedLesson(20.2)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 30 && selectedLesson === 20.1) {
+      setLessonStep(31)
+    }    
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 28 && selectedLesson === 20.1) {
+      setLessonStep(29)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 13 && selectedLesson === 20) {
+      setLessonStep(14)
+    }
+
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 12 && selectedLesson === 20) {
+      setLessonStep(12.5)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 10 && selectedLesson ===20) {
+      setLessonStep(11)
+    }
+
+
     if (hasFinished && !hasAdvancedRef.current && lessonStep === 14.5 && selectedLesson === 19) {
       setLessonStep(15)
     }

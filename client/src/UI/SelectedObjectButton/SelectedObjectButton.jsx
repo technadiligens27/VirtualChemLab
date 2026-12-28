@@ -219,7 +219,7 @@ const SelectedObjectButton = ({
 
     "bromobutane-bottle": selectedLesson !== 16 ? "Bromobutane Bottle" : "2-Bromobutane Bottle",
 
-    "chlorobutane-bottle": selectedLesson !== 16 ? "Chlorobutane Bottle" : "2-Bromo-2-methylpropane",
+    "chlorobutane-bottle": selectedLesson == 16 ? "2-Bromo-2-methylpropane": selectedLesson==20 ? "Ethanolic Sodium Hydroxide" :"Chlorobutane Bottle" 
   }
 
   return (

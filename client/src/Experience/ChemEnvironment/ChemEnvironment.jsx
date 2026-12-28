@@ -35,7 +35,8 @@ const ChemEnvironment = () => {
          labelIodobutaneRef,labelBromobutaneRef,labelChlorobutaneRef,arrowIodobutaneRef,arrowPipetteRef,meniscusMeasuringCylinder50Ref,
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
-         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref
+         testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,
+         pipetteRefOriginalStateRef
          
   } = useContext(ModelContext);
 
@@ -434,6 +435,18 @@ const hideVerticalObjects=(root)=>{
   trayPointRef.current = scene.getObjectByName('tray-point-empty');
 
   mainBuiretteRef.current = scene.getObjectByName('main-buirette');
+
+if (pipetteRef.current && !pipetteRefOriginalStateRef.current) {
+  pipetteRefOriginalStateRef.current = {
+    position: pipetteRef.current.position.clone(),
+    rotation: pipetteRef.current.rotation.clone(),
+    quaternion: pipetteRef.current.quaternion.clone(),
+    scale: pipetteRef.current.scale.clone(),
+    parent: pipetteRef.current.parent,
+  }
+}
+
+
 
 if (mainBuiretteRef.current && !buretteOriginalStateRef.current) {
   buretteOriginalStateRef.current = {
