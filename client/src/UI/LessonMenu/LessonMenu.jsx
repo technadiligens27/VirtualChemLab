@@ -528,7 +528,7 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
   name: "Silver Nitrate Test",
   imgPath: "./hydrolysis-lesson.webp",
   text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
-  number: 21,
+  number: 14,
   divider: "cream",
       difficulty: "Easy",
 
