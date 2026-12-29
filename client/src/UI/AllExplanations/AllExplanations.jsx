@@ -13,6 +13,7 @@ import AllExplanationLesson17 from "./AllExplanationLesson17"
 import AllExplanationLesson18 from "./AllExplanationLesson18"
 import AllExplanationLesson19 from "./AllExplanationLesson19"
 import AllExplanationLesson20 from "./AllExplanationLesson20"
+import AllExplanationLesson21 from "./AllExplanationLesson21"
 
 const AllExplanations = ()=>{
 
@@ -33,6 +34,7 @@ const AllExplanations = ()=>{
           {[18,18.1].includes(selectedLesson) && <AllExplanationLesson18/>}  
           {[19,19.1].includes(selectedLesson) && <AllExplanationLesson19/>}  
           {[20,20.1,20.2].includes(selectedLesson) && <AllExplanationLesson20/>}  
+          {[21,21.1].includes(selectedLesson) && <AllExplanationLesson21/>}  
 
         </>
     )

@@ -94,6 +94,8 @@ export const MainGuidelineProvider = ({ children }) => {
   const [showTestube05Arrow,setShowTestube05Arrow] = useState(false)
   const [showTestube06Arrow,setShowTestube06Arrow] = useState(false)
 
+  const [showAmmoniaBottleArrow,setShowAmmoniaBottleArrow] = useState(false)
+
 
 
   const resetLessonGuidelines = () => {
@@ -140,7 +142,7 @@ export const MainGuidelineProvider = ({ children }) => {
     setShowTestube05Arrow(false)
     setShowTestube06Arrow(false)
 
-
+    setShowAmmoniaBottleArrow(false)
     // Restart interaction components
     
   }
@@ -323,7 +325,10 @@ export const MainGuidelineProvider = ({ children }) => {
         setShowTestube05Arrow,
 
         showTestube06Arrow,
-        setShowTestube06Arrow
+        setShowTestube06Arrow,
+
+        showAmmoniaBottleArrow,
+        setShowAmmoniaBottleArrow
         
 
       }}

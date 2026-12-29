@@ -242,7 +242,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-                Now <strong>Pick up </strong>the <strong>Ethanolic Sodium Hydroxide Bottle</strong>
+                Now <strong>Pick up </strong>the <strong>Dilute Nitric Acid Bottle</strong>
               </>
             }
           />

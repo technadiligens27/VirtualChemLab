@@ -36,7 +36,7 @@ const ChemEnvironment = () => {
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
          testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,
-         pipetteRefOriginalStateRef
+         pipetteRefOriginalStateRef,arrowAmmoniaBottleRef,ammoniaBottleRef
          
   } = useContext(ModelContext);
 
@@ -391,6 +391,9 @@ const hideVerticalObjects=(root)=>{
 
     testubeRack01Ref.current=scene.getObjectByName('testube-rack-01');
 
+    ammoniaBottleRef.current = scene.getObjectByName("ammonia-bottle");
+    ammoniaBottleRef.current.visible = false
+
     conicalBeakerLiquidRef.current=scene.getObjectByName('conical-liquid-25.');
 
     iodobutaneBottleRef.current = scene.getObjectByName('iodobutane-bottle');
@@ -587,6 +590,10 @@ if (graduatedPipetteRef.current && !graduatedPipetteOriginalStateRef.current) {
 
 
   useEffect(() => {    
+
+      arrowAmmoniaBottleRef.current = scene.getObjectByName("ammonia-bottle-arrow")
+      arrowAmmoniaBottleRef.current.visible = false
+
       arrowChairRef.current = scene.getObjectByName('chair-arrow');
       arrowChairRef.current.visible = false
 
@@ -835,7 +842,8 @@ useEffect(() => {
     powderContainer,
     metalSaltRef,
     normalPrecipitateRef,
-    testube07Ref
+    testube07Ref,
+    ammoniaBottleRef
   ]
 
   labModels.forEach((modelRef) => {

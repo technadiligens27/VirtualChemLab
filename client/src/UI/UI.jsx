@@ -87,6 +87,8 @@ import FehlingLessonOrganic02 from "./AllLessons/FehlingLesson/FehlingLessonOrga
 import HalogenTestLesson from "./AllLessons/HalogenTestLesson/HalogenTestLesson.jsx"
 import HalogenTestLesson02 from "./AllLessons/HalogenTestLesson/HalogenTestLesson02.jsx"
 import HalogenTestLesson03 from "./AllLessons/HalogenTestLesson/HalogenTestLesson03.jsx"
+import SilverNitrateTestLesson from "./AllLessons/SilverNitrateTestLesson/SilverNitrateTestLesson.jsx"
+import SilverNitrateTestLesson02 from "./AllLessons/SilverNitrateTestLesson/SilverNitrateTestLesson02.jsx"
 
 const mainContent = [
   {
@@ -187,7 +189,8 @@ const UI = () => {
     setShowHeatingMatArow,showBunsenBurnerArrow,setShowBunsenBurnerArrow,showNichromeWireArrow,
     setShowNichromeWireArrow,setLessonStep,showErrorMsgNo,setShowKettleArow,
     setShowIodobutaneArrow,setShowPipetteArrow,setshowBromobutaneArrow,setShowChlorobutaneRef,
-    setShowTestube04Arrow,setShowTestube05Arrow,setShowTestube06Arrow    
+    setShowTestube04Arrow,setShowTestube05Arrow,setShowTestube06Arrow,
+    showAmmoniaBottleArrow,setShowAmmoniaBottleArrow
     
   } = useContext(MainGuidelineContext)
 
@@ -222,7 +225,11 @@ const UI = () => {
   mobilePour,
 ])
 
-
+useEffect(()=>{
+  setShowAmmoniaBottleArrow(
+    (selectedLesson ==21.1 && lessonStep==28)
+  )
+},[lessonStep,selectedLesson])
 useEffect(()=>{
   setShowTestube04Arrow(
     (selectedLesson==10.4 && lessonStep==81)
@@ -246,8 +253,8 @@ useEffect(()=>{
       (selectedLesson==10.2 && lessonStep==63) ||
       (selectedLesson==16 && lessonStep===18) ||
       (selectedLesson==17 && lessonStep==5) ||
-      (selectedLesson==20 && lessonStep==5)      
-
+      (selectedLesson==20 && lessonStep==5) ||
+      (selectedLesson==21.1 && lessonStep==34) 
     )
   },[lessonStep,selectedLesson])
 
@@ -259,7 +266,9 @@ useEffect(()=>{
       (selectedLesson==18 && lessonStep==3) ||
       (selectedLesson==19 && lessonStep==4) ||
       (selectedLesson==20 && lessonStep==4) ||
-      (selectedLesson==20.1 && lessonStep==21)
+      (selectedLesson==20.1 && lessonStep==21) ||
+      (selectedLesson==21 && lessonStep==4) 
+
     )
   },[selectedLesson,lessonStep])
 
@@ -269,7 +278,9 @@ useEffect(()=>{
       (selectedLesson==10.2 && lessonStep==41) ||
       (selectedLesson==16 && lessonStep===3) ||
       (selectedLesson==18 && lessonStep==4) ||
-      (selectedLesson==20.1 && lessonStep==22)
+      (selectedLesson==20.1 && lessonStep==22) ||
+      (selectedLesson==21 && lessonStep==5) 
+
     )
   },[selectedLesson,lessonStep])
 
@@ -480,7 +491,8 @@ useEffect(()=>{
       (selectedLesson ===10.2 && lessonStep==53) ||
       (selectedLesson==16 && lessonStep===11) ||
       (selectedLesson==19 && lessonStep==5) ||
-      (selectedLesson==20.2 && lessonStep==34)
+      (selectedLesson==20.2 && lessonStep==34) ||
+      (selectedLesson==21.1 && lessonStep==16)
 
     )
   },[selectedLesson,lessonStep])
@@ -1113,6 +1125,18 @@ useEffect(() => {
        {
         selectedLesson==20.1 && <HalogenTestLesson02/>
        }
+
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===21 && (
+          <SilverNitrateTestLesson/>
+        )
+       }
+
+       {
+        selectedLesson==21.1 && <SilverNitrateTestLesson02/>
+       }
+
 
         <AllExplanations/>
 

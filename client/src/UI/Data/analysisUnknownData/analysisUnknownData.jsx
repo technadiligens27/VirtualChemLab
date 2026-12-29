@@ -909,3 +909,294 @@ export const halogenGuidelineData = [
     },
   },
 ]
+
+export const silverNitrateData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Inorganic Unknowns",
+
+    title: (
+      <>
+        Silver Nitrate
+        <br />
+        Test
+      </>
+    ),
+
+    reactionType:
+      "Precipitation Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: (
+          <>
+            Ag<sup>+</sup>
+          </>
+        ),
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            X<sup>−</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: "AgX(s)",
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Carbonate ions produce carbon dioxide gas when dilute nitric acid is added.",
+      "Silver chloride forms a white precipitate, silver bromide forms a cream precipitate, and silver iodide forms a yellow precipitate.",
+      "Silver chloride dissolves in dilute ammonia, while silver bromide requires concentrated ammonia to dissolve.",
+      "Silver iodide remains insoluble in both dilute and concentrated ammonia.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>inorganic solutions</strong> to determine
+        whether they contain halide ions.
+      </>,
+
+      <>
+        We will add <strong>dilute nitric acid</strong>{" "}
+        followed by silver nitrate solution to observe
+        characteristic precipitate formation.
+      </>,
+
+      <>
+        We will use <strong>dilute and concentrated ammonia</strong>{" "}
+        to investigate the solubility of the precipitate
+        and confirm the identity of the halide ions.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with nitric acid and silver nitrate, and handle ammonia solutions in a suitable fume cupboard under laboratory supervision.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const silverNitrateGuidelineData = [
+  {
+    id: 1,
+
+    title: "Draw Dilute Nitric Acid into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect dilute nitric acid from the reagent bottle. Nitric acid removes carbonate ions that could interfere with the silver nitrate test.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the dilute nitric acid bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Acidify the Unknown Solutions",
+
+    description:
+      "Add dilute nitric acid to each unknown inorganic solution. Carbonate ions react with the acid to produce carbon dioxide gas, preventing them from interfering with the silver nitrate test.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add dilute nitric acid to the first unknown solution.",
+      "Repeat the procedure for the second test tube.",
+      "Add dilute nitric acid to the third test tube.",
+      "Observe whether any gas bubbles are produced.",
+      "Allow any effervescence to finish.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Draw Silver Nitrate into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect silver nitrate solution from the reagent bottle. Silver nitrate reacts with halide ions to form characteristic insoluble silver halide precipitates.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the silver nitrate bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Add Silver Nitrate to the Test Tubes",
+
+    description:
+      "Add the same quantity of silver nitrate solution to each acidified inorganic solution. Halide ions react with silver ions to produce precipitates with characteristic colours.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add silver nitrate solution to the first sample.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of silver nitrate solution.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Observe the Precipitate Formation",
+
+    description:
+      "Observe each reaction mixture carefully after adding silver nitrate solution. White, cream and yellow precipitates indicate the possible presence of chloride, bromide and iodide ions respectively.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for cloudiness or precipitate formation.",
+      "Observe the reactions in the remaining test tubes.",
+      "Allow any precipitate particles to settle.",
+      "Identify the colour of the precipitate formed.",
+      "Record the observations of all three samples.",
+    ],
+
+    image: "./silverNitratePrecipitateFormation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Add Dilute Ammonia Solution",
+
+    description:
+      "Add dilute ammonia solution to the test tube containing the precipitate. Silver chloride dissolves in dilute ammonia, while silver bromide and silver iodide remain largely undissolved.",
+
+    implementationSteps: [
+      "Pick up a clean dropping pipette.",
+      "Draw dilute ammonia solution into the pipette.",
+      "Position the pipette above the first test tube.",
+      "Add dilute ammonia solution to the precipitate.",
+      "Observe whether the precipitate dissolves.",
+      "Record the appearance of the reaction mixture.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 7,
+
+    title: "Add Concentrated Ammonia Solution",
+
+    description:
+      "Add sufficient concentrated ammonia solution to the remaining precipitate. Silver bromide dissolves in concentrated ammonia to form a colourless solution, while silver iodide remains insoluble.",
+
+    implementationSteps: [
+      "Pick up a clean dropping pipette.",
+      "Draw concentrated ammonia solution into the pipette.",
+      "Position the pipette above the first test tube.",
+      "Add concentrated ammonia solution to the precipitate.",
+      "Observe the gradual disappearance of the precipitate.",
+      "Observe whether the reaction mixture becomes clear.",
+      "Record the final appearance of the reaction mixture.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 8,
+
+    title: "Compare the Silver Nitrate Test Results",
+
+    description:
+      "Compare the recorded observations from the silver nitrate and ammonia tests. The colour of the precipitate and its solubility in ammonia can be used together to identify the halide ions present.",
+
+    implementationSteps: [
+      "Review the observations of all three test tubes.",
+      "Identify which sample formed a precipitate.",
+      "Recall the original colour of the precipitate.",
+      "Compare its solubility in dilute and concentrated ammonia.",
+      "Record the positive and negative test results.",
+      "Identify the halide ions present in the unknown sample.",
+    ],
+
+    image: "./compareSilverNitrateResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

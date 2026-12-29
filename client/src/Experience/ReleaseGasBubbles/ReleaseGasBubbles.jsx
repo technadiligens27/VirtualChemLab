@@ -302,6 +302,17 @@ const ReleaseGasBubbles = ({
       lessonAdvancedRef.current = true
       setLessonStep(78)
     }
+    if (
+      allBubblesFinished &&
+      !lessonAdvancedRef.current &&
+      selectedLesson === 21 &&
+      lessonStep === 14
+    ) {
+      lessonAdvancedRef.current = true
+      setLessonStep(15)
+    }
+
+
   })
 
   return null

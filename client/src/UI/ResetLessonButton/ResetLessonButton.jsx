@@ -130,7 +130,7 @@ export const useResetLesson = () => {
   thermometerLiquidRef,
   BuretteLiquidRef,
   naohLiquidRef,
-
+ammoniaBottleRef,
   normalPrecipitateRef,
 } = useContext(ModelContext)
 
@@ -358,7 +358,7 @@ const resetDistillationGasAnimations = () => {
   thermometerLiquidRef,
   BuretteLiquidRef,
   naohLiquidRef,
-
+ammoniaBottleRef,
   normalPrecipitateRef,
 ]
 
