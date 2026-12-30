@@ -563,19 +563,19 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
 
       difficultyClass: "easy",  
 },
-{
-  id: 22.1,
-  name: "Barium Chloride Test",
-  imgPath: "./hydrolysis-lesson.webp",
-  text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
-  number: 22,
-  divider: "cream",
-      difficulty: "Easy",
+// {
+//   id: 22.1,
+//   name: "Barium Chloride Test",
+//   imgPath: "./hydrolysis-lesson.webp",
+//   text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
+//   number: 22,
+//   divider: "cream",
+//       difficulty: "Easy",
 
-      difficultyLevel: 2,
+//       difficultyLevel: 2,
 
-      difficultyClass: "easy",  
-},
+//       difficultyClass: "easy",  
+// },
 
   ]
 
