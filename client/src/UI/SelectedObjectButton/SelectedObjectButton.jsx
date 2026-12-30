@@ -217,9 +217,9 @@ const SelectedObjectButton = ({
 
 "iodobutane-bottle": selectedLesson == 16 ? "1-Bromobutane Bottle": [21,21.1].includes(selectedLesson) ? "Dilute Nitric Acid" : "Iodobutane Bottle",      
 
-    "bromobutane-bottle": selectedLesson !== 16 ? "Bromobutane Bottle" : "2-Bromobutane Bottle",
+    "bromobutane-bottle": selectedLesson == 16 ?"2-Bromobutane Bottle":[22,22.1].includes(selectedLesson)? "Barium Chloride" : "Bromobutane Bottle"  ,
 
-    "chlorobutane-bottle": selectedLesson == 16 ? "2-Bromo-2-methylpropane": selectedLesson==20 ? "Ethanolic Sodium Hydroxide" :[21,21.1].includes(selectedLesson) ? "Concentrated Ammonia ":"Chlorobutane Bottle",
+    "chlorobutane-bottle": selectedLesson == 16 ? "2-Bromo-2-methylpropane": selectedLesson==20 ? "Ethanolic Sodium Hydroxide": [22,22.1].includes(selectedLesson) ? "Dilute Hydrochloric Acid":[21,21.1].includes(selectedLesson) ? "Concentrated Ammonia ":"Chlorobutane Bottle",
    
     "ammonia-bottle": "Dilute Ammonia",
 

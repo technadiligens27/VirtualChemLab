@@ -1200,3 +1200,248 @@ export const silverNitrateGuidelineData = [
     },
   },
 ]
+
+export const bariumChlorideData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Inorganic Unknowns",
+
+    title: (
+      <>
+        Barium Chloride
+        <br />
+        Test
+      </>
+    ),
+
+    reactionType:
+      "Precipitation Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: (
+          <>
+            Ba<sup>2+</sup>
+          </>
+        ),
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            SO<sub>4</sub><sup>2−</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: (
+          <>
+            BaSO<sub>4</sub>(s)
+          </>
+        ),
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Carbonate ions produce carbon dioxide gas when dilute hydrochloric acid is added.",
+      "Dilute hydrochloric acid removes carbonate ions that could interfere with the barium chloride test.",
+      "Barium ions react with sulfate ions to form an insoluble white precipitate of barium sulfate.",
+      "Samples without sulfate ions remain without a characteristic white precipitate under the experimental conditions.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>inorganic solutions</strong> to determine
+        whether they contain sulfate ions.
+      </>,
+
+      <>
+        We will add <strong>dilute hydrochloric acid</strong>{" "}
+        to remove carbonate ions that could interfere
+        with the precipitation reaction.
+      </>,
+
+      <>
+        We will add <strong>barium chloride solution</strong>{" "}
+        and observe the formation of a{" "}
+        <strong>white precipitate</strong> to identify
+        the presence of sulfate ions.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with hydrochloric acid and toxic barium chloride solution, and handle all chemical reagents under appropriate laboratory supervision.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const bariumChlorideGuidelineData = [
+  {
+    id: 1,
+
+    title: "Draw Dilute Hydrochloric Acid into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect dilute hydrochloric acid from the reagent bottle. Hydrochloric acid removes carbonate ions that could interfere with the barium chloride test.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the dilute hydrochloric acid bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Acidify the Unknown Solutions",
+
+    description:
+      "Add dilute hydrochloric acid to each unknown inorganic solution. Carbonate ions react with the acid to produce carbon dioxide gas, preventing them from interfering with the barium chloride test.",
+
+    implementationSteps: [
+      "Add dilute hydrochloric acid to the first unknown solution.",
+      "Repeat the procedure for the second test tube.",
+      "Add dilute hydrochloric acid to the third test tube.",
+      "Observe whether any gas bubbles are produced.",
+      "Ensure sufficient acid has been added and allow any effervescence to finish.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Draw Barium Chloride into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect barium chloride solution from the reagent bottle. Barium chloride provides barium ions that react with sulfate ions to form an insoluble white precipitate.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the barium chloride bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Add Barium Chloride to the Test Tubes",
+
+    description:
+      "Add the same quantity of barium chloride solution to each acidified inorganic solution. If sulfate ions are present, they will react with barium ions to form a white precipitate of barium sulfate.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add barium chloride solution to the first sample.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of barium chloride solution.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Observe the Precipitate Formation",
+
+    description:
+      "Observe each reaction mixture carefully after adding barium chloride solution. The formation of an insoluble white precipitate of barium sulfate indicates the presence of sulfate ions in the unknown sample.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for cloudiness or white precipitate formation.",
+      "Observe the reactions in the remaining test tubes.",
+      "Allow any precipitate particles to settle.",
+      "Identify which sample has formed a white precipitate.",
+      "Record the observations of all three samples.",
+    ],
+
+    image: "./bariumChloridePrecipitateFormation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Compare the Barium Chloride Test Results",
+
+    description:
+      "Compare the final appearance of all three reaction mixtures. The formation of a white precipitate after acidification indicates a positive sulfate ion test, while the absence of a precipitate indicates a negative result under the experimental conditions.",
+
+    implementationSteps: [
+      "Observe the final appearance of all three test tubes.",
+      "Identify which sample has formed a white precipitate.",
+      "Identify which samples remain clear and colourless.",
+      "Compare the observations of all three samples.",
+      "Record the positive and negative test results.",
+      "Identify which unknown sample contains sulfate ions.",
+    ],
+
+    image: "./compareBariumChlorideResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

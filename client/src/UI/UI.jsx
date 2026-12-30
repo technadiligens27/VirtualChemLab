@@ -89,6 +89,8 @@ import HalogenTestLesson02 from "./AllLessons/HalogenTestLesson/HalogenTestLesso
 import HalogenTestLesson03 from "./AllLessons/HalogenTestLesson/HalogenTestLesson03.jsx"
 import SilverNitrateTestLesson from "./AllLessons/SilverNitrateTestLesson/SilverNitrateTestLesson.jsx"
 import SilverNitrateTestLesson02 from "./AllLessons/SilverNitrateTestLesson/SilverNitrateTestLesson02.jsx"
+import BariumChlorideLesson from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson.jsx"
+import BariumChlorideLesson02 from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson02.jsx"
 
 const mainContent = [
   {
@@ -254,7 +256,9 @@ useEffect(()=>{
       (selectedLesson==16 && lessonStep===18) ||
       (selectedLesson==17 && lessonStep==5) ||
       (selectedLesson==20 && lessonStep==5) ||
-      (selectedLesson==21.1 && lessonStep==34) 
+      (selectedLesson==21.1 && lessonStep==34) ||
+      (selectedLesson==22 && lessonStep==5)
+
     )
   },[lessonStep,selectedLesson])
 
@@ -267,7 +271,8 @@ useEffect(()=>{
       (selectedLesson==19 && lessonStep==4) ||
       (selectedLesson==20 && lessonStep==4) ||
       (selectedLesson==20.1 && lessonStep==21) ||
-      (selectedLesson==21 && lessonStep==4) 
+      (selectedLesson==21 && lessonStep==4) ||
+      (selectedLesson==22 && lessonStep==4)
 
     )
   },[selectedLesson,lessonStep])
@@ -492,7 +497,8 @@ useEffect(()=>{
       (selectedLesson==16 && lessonStep===11) ||
       (selectedLesson==19 && lessonStep==5) ||
       (selectedLesson==20.2 && lessonStep==34) ||
-      (selectedLesson==21.1 && lessonStep==16)
+      (selectedLesson==21.1 && lessonStep==16) ||
+      (selectedLesson==22.1 && lessonStep==16)
 
     )
   },[selectedLesson,lessonStep])
@@ -1137,6 +1143,16 @@ useEffect(() => {
         selectedLesson==21.1 && <SilverNitrateTestLesson02/>
        }
 
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===22 && (
+          <BariumChlorideLesson/>
+        )
+       }
+
+       {
+        selectedLesson==22.1 && <BariumChlorideLesson02/>
+       }
 
         <AllExplanations/>
 
