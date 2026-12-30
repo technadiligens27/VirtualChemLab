@@ -467,7 +467,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> 
+               <strong> Squeeze </strong> to Pour <strong>Fehling Solution</strong> 
               </>
             }
           />
@@ -489,7 +489,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-               <strong> Scroll Down </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+               <strong> Scroll Down </strong> to Pour <strong>Fehling Solution</strong> into the Second Test Tube
               </>
             }
           />
@@ -499,7 +499,7 @@ useEffect(() => {
           <DialogBox 
             text={ 
               <>
-               <strong> Squeeze </strong> to Pour <strong>Bromine Water</strong> into the Second Test Tube
+               <strong> Squeeze </strong> to Pour <strong>Fehling Solution</strong> into the Second Test Tube
               </>
             }
           />

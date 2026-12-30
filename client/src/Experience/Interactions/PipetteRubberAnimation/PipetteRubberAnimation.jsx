@@ -1152,7 +1152,22 @@ useEffect(() => {
           otherModelLiquidColour="#ffffff"
         />
       )}
-
+      {selectedLesson === 19 && lessonStep === 10 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={15}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={20.5239}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#2878C8"
+        />
+      )}
       {selectedLesson === 19 && lessonStep === 12 && isFullySqueezed && pipetteDroplet && (
         <PourDropletsFromModel
           modelRef={pipetteRef}
