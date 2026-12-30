@@ -91,6 +91,7 @@ import SilverNitrateTestLesson from "./AllLessons/SilverNitrateTestLesson/Silver
 import SilverNitrateTestLesson02 from "./AllLessons/SilverNitrateTestLesson/SilverNitrateTestLesson02.jsx"
 import BariumChlorideLesson from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson.jsx"
 import BariumChlorideLesson02 from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson02.jsx"
+import CarbonateIonTest from "./AllLessons/CarbonateIonTest/CarbonateIonTest.jsx"
 
 const mainContent = [
   {
@@ -272,7 +273,8 @@ useEffect(()=>{
       (selectedLesson==20 && lessonStep==4) ||
       (selectedLesson==20.1 && lessonStep==21) ||
       (selectedLesson==21 && lessonStep==4) ||
-      (selectedLesson==22 && lessonStep==4)
+      (selectedLesson==22 && lessonStep==4) ||
+      (selectedLesson==23 && lessonStep==4)
 
     )
   },[selectedLesson,lessonStep])
@@ -284,7 +286,8 @@ useEffect(()=>{
       (selectedLesson==16 && lessonStep===3) ||
       (selectedLesson==18 && lessonStep==4) ||
       (selectedLesson==20.1 && lessonStep==22) ||
-      (selectedLesson==21 && lessonStep==5) 
+      (selectedLesson==21 && lessonStep==5) ||
+      (selectedLesson==23 && lessonStep==5)
 
     )
   },[selectedLesson,lessonStep])
@@ -1153,7 +1156,12 @@ useEffect(() => {
        {
         selectedLesson==22.1 && <BariumChlorideLesson02/>
        }
-
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===23 && (
+          <CarbonateIonTest/>
+        )
+       }
         <AllExplanations/>
 
       {selectedLesson==14.4 && [144].includes(lessonStep) && <ReactionTimer right={'30%'} isRunning={true} onSkip={()=>{setLessonStep(145)}} onFinishReverse={()=>{setLessonStep(145)}}/>}

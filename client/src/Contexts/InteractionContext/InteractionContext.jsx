@@ -233,6 +233,8 @@ const [feedbackAnswers,setFeedbackAnswers] = useState({
 
   const [speedUpAmount,setSpeedUpAmount] = useState(false)
 
+  const [isDeliveryTube02,setIsDeliveryTube02] = useState(false)
+
   // =========================================================
   // DETECT TOUCHSCREEN INPUT
   // =========================================================
@@ -578,7 +580,8 @@ setMobileClampHandle(false);
 setMobileFillCondensor(false);
 setMobileDropperSqueeze(false);
 setIsInsertTubesInBeaker(false);
-setSpeedUpAmount(false)
+setSpeedUpAmount(false);
+setIsDeliveryTube02(false)
 }
   return (
     <InteractionContext.Provider
@@ -698,7 +701,8 @@ setSpeedUpAmount(false)
         showSwirlModel,setShowSwirlModel,mobileStartTitration, setMobileStartTitration,
         mobileClampHandle,setMobileClampHandle,mobileFillCondensor,setMobileFillCondensor,
         setMobileDropperSqueeze,mobileDropperSqueeze,
-        isInsertTubesInBeaker,setIsInsertTubesInBeaker,speedUpAmount,setSpeedUpAmount
+        isInsertTubesInBeaker,setIsInsertTubesInBeaker,speedUpAmount,setSpeedUpAmount,
+        isDeliveryTube02,setIsDeliveryTube02
 
       }}
     >

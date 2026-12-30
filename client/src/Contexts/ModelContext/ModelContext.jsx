@@ -78,6 +78,8 @@ export const ModelProvider = ({ children }) => {
   const metalSaltRef = useRef(null);
   const nichromeWirePowderRef = useRef(null);
   const airHoleRef = useRef(null);
+  const deliveryTubeRef02 = useRef(null);
+  const testube03bungRef = useRef(null)
 
   const meniscusMeasuringCylinder50Ref = useRef(null)
   const meniscusMeasuringCylinder100Ref = useRef(null)
@@ -254,7 +256,7 @@ export const ModelProvider = ({ children }) => {
         arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,
         testube02RefOriginalStateRef,testube03RefOriginalStateRef,testube04RefOriginalStateRef,testube05RefOriginalStateRef,
         testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,pipetteRefOriginalStateRef,
-        arrowAmmoniaBottleRef,ammoniaBottleRef
+        arrowAmmoniaBottleRef,ammoniaBottleRef,deliveryTubeRef02,testube03bungRef
       }}
     >
       {children}

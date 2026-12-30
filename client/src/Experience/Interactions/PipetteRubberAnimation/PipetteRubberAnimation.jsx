@@ -135,7 +135,9 @@ const shouldAutoSqueeze = (
     (selectedLesson === 21 && [6,7,10,12,13].includes(lessonStep)) ||
     (selectedLesson === 21.1 && ![18,22,24,30,34,36].includes(lessonStep)) ||
     (selectedLesson === 22 && [6,7,10,12,13].includes(lessonStep)) ||
-    (selectedLesson === 22.1 && ![18,22,24,30,34,36].includes(lessonStep))
+    (selectedLesson === 22.1 && ![18,22,24,30,34,36].includes(lessonStep)) ||
+    (selectedLesson==23 && [6,7].includes(lessonStep))
+   
 
   )
 
@@ -152,7 +154,8 @@ const shouldAutoSqueeze = (
     (selectedLesson === 21 && ![6,10,11,12,13].includes(lessonStep)) ||
      (selectedLesson === 21.1 && ![17,21,23,25,33,39].includes(lessonStep)) ||
     (selectedLesson === 22 && ![6,10,11,12,13].includes(lessonStep)) ||
-     (selectedLesson === 22.1 && ![17,21,23,25,33,39].includes(lessonStep))
+     (selectedLesson === 22.1 && ![17,21,23,25,33,39].includes(lessonStep)) ||
+     (selectedLesson==23 && ![6,10].includes(lessonStep))
 
    
   )
@@ -416,7 +419,9 @@ const handleAutoSqueezeComplete = () => {
         if (selectedLesson === 22 && lessonStep === 6) {
           setLessonStep(7)
         }
-
+        if (selectedLesson === 23 && lessonStep === 6) {
+          setLessonStep(7)
+        }
         if (shouldAutoSqueeze) {
           handleAutoSqueezeComplete()
         }
@@ -839,6 +844,24 @@ useEffect(() => {
 
   return (
     <>
+
+      {selectedLesson === 23 && lessonStep === 10 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={15}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={20.5239}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#ffffff"
+        />
+      )}
+
       {selectedLesson === 21.1 && lessonStep === 39 && isFullySqueezed && pipetteDroplet && (
         <PourDropletsFromModel
           modelRef={pipetteRef}
@@ -1331,7 +1354,7 @@ useEffect(() => {
           OTHER LESSONS
           ==================================== */}
 
-      {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1].includes(selectedLesson) && isFullySqueezed && (
+      {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1,23,23.1].includes(selectedLesson) && isFullySqueezed && (
         <PourDropletsFromModel
           modelRef={graduatedPipetteRef}
           fallAxis="y"

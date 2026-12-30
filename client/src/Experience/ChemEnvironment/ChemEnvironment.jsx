@@ -36,7 +36,7 @@ const ChemEnvironment = () => {
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
          testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,
-         pipetteRefOriginalStateRef,arrowAmmoniaBottleRef,ammoniaBottleRef
+         pipetteRefOriginalStateRef,arrowAmmoniaBottleRef,ammoniaBottleRef,deliveryTubeRef02,testube03bungRef
          
   } = useContext(ModelContext);
 
@@ -570,6 +570,12 @@ if (graduatedPipetteRef.current && !graduatedPipetteOriginalStateRef.current) {
 
   waterBottleRef.current = scene.getObjectByName('water-bottle');
   naohBottleRef.current.visible = false
+
+  deliveryTubeRef02.current =scene.getObjectByName('delivery-tube-02');
+  deliveryTubeRef02.current.visible = false
+
+  testube03bungRef.current = scene.getObjectByName('testube03-bung');
+  testube03bungRef.current.visible = false
   
   hidePrecipitateObjects(scene)
   hideLiquidObjects(scene)

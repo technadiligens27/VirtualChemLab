@@ -77,13 +77,16 @@ const FillPipette = ({
     isFinishedRef.current = true
 
     setIsPipetteFilled(true)
+
+    if (selectedLesson === 23 && lessonStep === 8) {
+      setLessonStep(9)
+    }
     if (selectedLesson === 22.1 && lessonStep === 18) {
       setLessonStep(19)
     }
     if (selectedLesson === 22 && lessonStep === 8) {
       setLessonStep(9)
     }
-
     if (selectedLesson === 21.1 && lessonStep === 36) {
       setLessonStep(37)
     } 

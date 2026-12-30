@@ -86,6 +86,7 @@ import IodobutaneHydolysisReaction from "../AllReactions/IodobutaneHydolysisReac
 import PipetteRubberAnimation from "./PipetteRubberAnimation/PipetteRubberAnimation";
 import ColourChangeLiquid from "./ColourChangeLiquid/ColourChangeLiquid";
 import PrecipitateFall from "./PrecipitateFall/PrecipitateFall";
+import InsertDeliveryTube02 from "./InsertDeliveryTube02/InsertDeliveryTube02";
 
 const Interaction = () => {
   const {
@@ -100,7 +101,7 @@ const Interaction = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,isMolarVolumeReaction,isAddFunnelToMode,isPotassiumTransferred,isPlaceInMantle,
     isAddDistillationHead,isInsertThermometer,isInsertCondensor,isFillCondensor,setIsFillCondensor,isMantleTurnedOn,isDropperPlaced,
     isAddWarmWater,isPlaceModelInBeaker,isChlorideIonReaction,isExplanationOpen,setIsExplanationOpen,isModelInHeatingMat,isDipMode,
-    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid,isInsertTubesInBeaker,
+    showBunsenFlame,showPowderBox,showPowderInContainer,isAddLiquid,isInsertTubesInBeaker,isDeliveryTube02
   } = useContext(InteractionContext);
 
   const {testube01Ref,testube02Ref,digitalBalanceRef,normalBeakerRef,mainPolystereneRef,iodobutaneBottleRef,
@@ -289,13 +290,13 @@ useEffect(()=>{
         <PipetteMode pipetteModeRef={pipetteRef} modelRef={ammoniaBottleRef}  modelRefScale={0.7} pipetteModeRefScale={1}  yOffset={2.5}/>}
 
 
-       {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
+       {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1,23,23.1].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette/>)} 
        {[10.2,16].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={10}/>)} 
        {[17,18].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#D9822B" opacity={0.35}/>)} 
        {[19].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#0057B8" opacity={0.35}/>)} 
-       {[20,20.1,20.2,21,21.1,22,22.1].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#ffffff" opacity={1}/>)} 
+       {[20,20.1,20.2,21,21.1,22,22.1,23,23.1].includes(selectedLesson) && fillPippette && isPipetteMode && (<FillPipette amount={25} color="#ffffff" opacity={1}/>)} 
 
-      {![17,18,19,20,20.1,20.2,21,21.1,22,22.1].includes(selectedLesson) && pipetteDroplet && <PipetteDroplets/>}
+      {![17,18,19,20,20.1,20.2,21,21.1,22,22.1,23,23.1].includes(selectedLesson) && pipetteDroplet && <PipetteDroplets/>}
 
       {testubesInBeaker.tube1 && <PlaceTestubeInBeaker testubeRef={testube01Ref} hand="right" xPos={-1}            scale={0.8} />}
       {testubesInBeaker.tube2 && <PlaceTestubeInBeaker testubeRef={testube02Ref} hand="right" xPos={0}             scale={0.8} />}
@@ -403,7 +404,7 @@ useEffect(()=>{
 
       {[15,15.2].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1} modelZScale={1} modelYScale={1} modelYOffset={0} modelXOffset={-1} modelRef={heatingMatRef}/>)}
 
-      {[17,17.1,19,19.1,20,20.1].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={1} modelRef={testubeRack01Ref}/>)}
+      {[17,17.1,19,19.1,20,20.1,23,23.1].includes(selectedLesson) && lessonStep >=3 && isModelCentre && (<PlaceModelCentre modelXScale={1.5} modelZScale={1.5} modelYScale={1.5} modelYOffset={0} modelXOffset={1} modelRef={testubeRack01Ref}/>)}
 
       {[17,19,20,20.1,21,22].includes(selectedLesson) && lessonStep >=10 && lessonStep<11 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2.5} modelRef={pipetteRef}/>)}
       {[17,19,20,21,22].includes(selectedLesson) && lessonStep >=11 && lessonStep<13 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-0.5} modelRef={pipetteRef}/>)}
@@ -432,11 +433,20 @@ useEffect(()=>{
       {[21.1].includes(selectedLesson) && lessonStep >=33 && lessonStep<34 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2.3} modelRef={pipetteRef}/>)}
       {[21.1].includes(selectedLesson) && lessonStep >=39 && lessonStep<40 && isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={-2.3} modelRef={pipetteRef}/>)}
 
-
+      {[23].includes(selectedLesson) && lessonStep >=10 && lessonStep<11 &&isModelCentre && (<PlaceModelCentre modelXScale={2} modelZScale={2} modelYScale={2} modelYOffset={6} modelXOffset={2} modelRef={pipetteRef}/>)}
 
 
       { [18.1,20.1].includes(selectedLesson) && lessonStep >=16 &&  <FillThermometer amount={0.727127}/>}  
       { [19.1].includes(selectedLesson) && lessonStep >=17 &&  <FillThermometer amount={0.727127}/>}  
+
+      {selectedLesson==23 && isDeliveryTube02 && (<InsertDeliveryTube02 
+      modelRef={testube03Ref} 
+       deliveryTubeYOffset={1.5} 
+       otherModelRef={testube07Ref}
+       otherModelXOffset={1.5}
+       otherModelYOffset={-1.5}
+
+       />)}
 
       {[18.1,20.1].includes(selectedLesson) && lessonStep >=16 && <InsertThermometer 
         modelRef={normalBeakerRef} 

@@ -56,7 +56,7 @@ const ClickObject = () => {
     isPourModeDeliveryTube,setIsPourModeDeliveryTube,setIsAddFunnelToMode,isAddFunnelToMode,
     setIsPlaceInMantle,setIsAddDistillationHead,isAddWarmWater,setIsAddWarmWater,isPlaceModelInBeaker,setIsPlaceModelInBeaker,
     isModelInHeatingMat,setIsModelInHeatingMat,setIsDipMode,setShowBunsenFlame,setIsAirHoleOpen,selectedObjectName,setSelectedObjectName,
-    setIsInsertTubesInBeaker
+    setIsInsertTubesInBeaker,isDeliveryTube02,setIsDeliveryTube02
   } = useContext(InteractionContext)
 
   const {
@@ -833,7 +833,13 @@ const ClickObject = () => {
   // =====================================================
   // GENERAL LESSON STEP VALIDATION
   // =====================================================
-
+  if([23,23.1].includes(selectedLesson)){
+    if(![0,15,27].includes(lessonStep)){
+      setShowErrorMsgNo(1)
+      setSelectedObject(null)
+      return
+    }
+  }
   if([22,22.1].includes(selectedLesson)){
     if(![0,15,27].includes(lessonStep)){
       setShowErrorMsgNo(1)
@@ -2056,6 +2062,9 @@ useEffect(() => {
   if (selectedLesson === 22.1 && lessonStep === 26) {
     autoPickUpObject("left", testubeRack01Ref, "testube-rack-01", testubeRack01Ref)
   }
+  if (selectedLesson === 23 && lessonStep === 12) {
+    autoPickUpObject("left", testube03Ref, "main-testube-03", testube03Ref)
+  }  
 }, [selectedLesson, lessonStep])
 
   const handleHoldingObjectClick = (clickedObject) => {
@@ -2375,7 +2384,17 @@ const clickableObjects = selectableObjects
 
   const validateRightHandPick = (objectName) => {
     if (!isMainGuideline) return true
-
+     if([23,23.1].includes(selectedLesson)){
+      if(![4].includes(lessonStep)){
+        setShowErrorMsgNo(1)
+        return
+      }
+      if([4].includes(lessonStep) && objectName !== "pipette"){
+        setShowErrorMsgNo(1)
+        return
+      }
+      
+    }  
      if([22,22.1].includes(selectedLesson)){
       if(![4].includes(lessonStep)){
         setShowErrorMsgNo(1)
@@ -2758,6 +2777,20 @@ const clickableObjects = selectableObjects
 
   const validateLeftHandPick = (objectName) => {
     if (!isMainGuideline) return true
+
+
+    if([23,23.1].includes(selectedLesson)){
+      if(![5,16].includes(lessonStep)){
+         setShowErrorMsgNo(1)
+        return       
+      }
+
+      if([5].includes(lessonStep) && objectName!== "iodobutane-bottle"){
+        setShowErrorMsgNo(1)
+        return
+      }
+    }
+
 
     if([22,22.1].includes(selectedLesson)){
       if(![5,16].includes(lessonStep)){
@@ -3837,7 +3870,7 @@ const canShowMainHoldingButton = () => {
 
 
 const renderHandSelectionButtons = () => {
-if (isTutorialMode && ![22,22.1,21.1,21,20.1,20.2,19,19.1,20,18,18.1,17,17.1,8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2,16,16.1,16.2].includes(selectedLesson)) {
+if (isTutorialMode && ![23,23.1,22,22.1,21.1,21,20.1,20.2,19,19.1,20,18,18.1,17,17.1,8, 9, 10,10.2,10.3,10.4,10.5,11, 11.1, 12, 12.1, 12.2, 13, 14, 14.1, 14.2, 14.3,14.4,15,15.2,16,16.1,16.2].includes(selectedLesson)) {
     return <p>Can't pick now</p>
   }
 
@@ -4497,7 +4530,7 @@ const disposeCup = () => {
 
   const addPottasiumCarbinateToSpoon = ()=>{
 
-    if([22,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,20.1,20.2,21,21.1,21.2].includes(selectedLesson)){
+    if([23,23.1,22,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,20.1,20.2,21,21.1,21.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4540,7 +4573,7 @@ const disposeCup = () => {
   }
 
   const addPotassiumHydrogencarbonateToSpoon = ()=>{
-    if([22,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,20.1,20.2,21,21.1,21.2].includes(selectedLesson)){
+    if([23,23.1,22,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,20.1,20.2,21,21.1,21.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -4880,7 +4913,7 @@ const disposeCup = () => {
 
   const addSulfamicAcidToSpoon = ()=>{
 
-    if([22,21,21.1,21.2,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,10.1,20.1,20.2].includes(selectedLesson)){
+    if([23,23.1,22,21,21.1,21.2,10,10.2,10.3,10.4,10.5,16,16.1,16.2,17,17.1,18,18.1,19,19.1,20,10.1,20.1,20.2].includes(selectedLesson)){
       setSelectedObject(null)
       setShowErrorMsgNo(1)
       return
@@ -5035,7 +5068,7 @@ const disposeCup = () => {
   }
   const renderPipetteTableButtons = ()=>{
     if (selectedObject?.name === "pipette") {
-      if([19,20,21,22].includes(selectedLesson) && [4].includes(lessonStep)){
+      if([19,20,21,22,23].includes(selectedLesson) && [4].includes(lessonStep)){
         return(
           <button onClick={pickObjectWithRightHand}>
             Pick Up
@@ -5083,7 +5116,7 @@ const disposeCup = () => {
           </button>
         )
       }
-      if([21].includes(selectedLesson) && [5].includes(lessonStep)){
+      if([21,23].includes(selectedLesson) && [5].includes(lessonStep)){
         return(
           <button onClick={pickObjectWithLeftHand}>
             Pick Up
@@ -5341,6 +5374,12 @@ const autoKeepBackOnTable = (
 
   })
 }
+
+useEffect(()=>{
+  if(selectedLesson==23 && lessonStep==9){
+      autoKeepBackOnTable("left",9.5,"iodobutane-bottle")
+  } 
+},[selectedLesson,lessonStep])
 
 useEffect(()=>{
   if(selectedLesson==22 && lessonStep==9){
@@ -6041,8 +6080,22 @@ useEffect(()=>{
         </button>
       )
     } 
+     if ([23].includes(selectedLesson) && [11].includes(lessonStep) &&
+      selectedObject?.name ===  "main-testube-03" ) {
+      return (
+        <button onClick={handleAttachBungDeliveryTube02}>
+          Attach Bung and Delivery Tube
+        </button>
+      )
+    } 
+
     }
 
+
+const handleAttachBungDeliveryTube02 = () =>{
+  setIsDeliveryTube02(true)
+  setSelectedObject(null)
+}
 
 const handleTakeSilverNitrateTestube = (
   testubeRef,
@@ -7551,6 +7604,7 @@ const handlePipetteMode = ()=>{
   if([20,20.1,20.2].includes(selectedLesson) && ![7,24,35].includes(lessonStep)) return
   if([21.1].includes(selectedLesson) && ![7,17,29,35].includes(lessonStep)) return
   if([22.1,22].includes(selectedLesson) && ![7,17].includes(lessonStep)) return
+  if([23.1,23].includes(selectedLesson) && ![7].includes(lessonStep)) return
 
   setIsPipetteMode(true)
   setSelectedObject(null)
@@ -7611,7 +7665,7 @@ const renderPipetteHeldButtons = () => {
           </button>
         )}
 
-        {[17,19,20,21,22].includes(selectedLesson) && [9.5].includes(lessonStep)  &&(
+        {[17,19,20,21,22,23].includes(selectedLesson) && [9.5].includes(lessonStep)  &&(
           <button onClick={()=>{setLessonStep(10);setSelectedObject(null)}}>
             Pour Mode
           </button>
@@ -8177,6 +8231,7 @@ const renderHeldObjectButtons = () => {
       multiplier={
         (selectedLesson === 13 && [24,31].includes(lessonStep)) ? 5 :
         (selectedLesson === 17.1 && lessonStep === 21) ? 8.2 :
+        (selectedLesson === 23 && lessonStep === 11) ? 8.2 :
         1
       }
     />
