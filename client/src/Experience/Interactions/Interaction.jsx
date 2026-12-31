@@ -260,7 +260,11 @@ useEffect(()=>{
        {showBubbles && <ReleaseGasBubbles modelRef={mainPolystereneRef}/>}  
        {selectedLesson==21 && lessonStep==14 && <ReleaseGasBubbles modelRef={testube03Ref}  riseDistance={1} sidewaysMovement={0.0} loopTimes={2} bubblePercentage={70}/>}
        {selectedLesson==22 && lessonStep==14 && <ReleaseGasBubbles modelRef={testube03Ref}  riseDistance={1} sidewaysMovement={0.0} loopTimes={2} bubblePercentage={70}/>}
-       
+       {selectedLesson==23 && lessonStep>=12 && <ReleaseGasBubbles modelRef={testube03Ref}  riseDistance={1} sidewaysMovement={0.0} loopTimes={2} bubblePercentage={80} bubbleZSpread={0.05}/>}
+       {selectedLesson==23 && lessonStep>=12 && <ReleaseGasBubbles modelRef={testube07Ref}  riseDistance={1} sidewaysMovement={0.0} loopTimes={2} bubblePercentage={20} bubbleZSpread={0.05}/>}
+
+
+
        {isPolystereneCovered && <CoverPolysterene/>}
 
        {isPolystereneStirMode && (selectedLeftHand?.name === 'main-normal-beaker' ||  selectedRightHand?.name === 'main-normal-beaker')
@@ -845,13 +849,22 @@ useEffect(()=>{
         startDelay={1}
     />
     )}
-
+    {selectedLesson === 23 && lessonStep >= 12 && (
+      <ColourChangeLiquid
+        modelRef={testube07Ref}
+        colorTo="#F5F5F5"
+        opacity={0.85}
+        colorChangeSpeed={0.5}
+        startDelay={5}
+    />
+    )}
 
       {selectedLesson==20.2 && lessonStep>=44 && <PrecipitateFall
       startDelay={2}
       bubbleColor={"#D6BD85"}
-      bubbleOpacity={0.65}
+      bubbleOpacity={0.85}
       xRandomness={0.0001}
+      
        modelRef={testube03Ref}/>}
 
 {selectedLesson==20.2 && lessonStep>=45 && <ShowPowderBottomOfModel modelRef={testube03Ref} powderScale={0.75} powderYOffset={-0.1} powderColor="#D6BD85" endOpacity={0.35}/>}

@@ -483,7 +483,7 @@ const HoldLeft = ({
       desktop: {
         position: [
           -4,
-          -0.5,
+          selectedLesson === 23 && lessonStep === 12 ? -1.3: -0.5,
           -5,
         ],
 
@@ -494,9 +494,9 @@ const HoldLeft = ({
         ],
 
         scale: [
-          1.5,
-          1.5,
-          1.5,
+          selectedLesson === 23 && lessonStep === 12 ? 1.1 : 1.5,
+          selectedLesson === 23 && lessonStep === 12 ? 1.1 : 1.5,
+          selectedLesson === 23 && lessonStep === 12 ? 1.1 : 1.5,
         ],
       },
 
@@ -514,9 +514,9 @@ const HoldLeft = ({
         ],
 
         scale: [
-          1.2,
-          1.2,
-          1.2,
+          selectedLesson === 23 && lessonStep === 12 ? 0.9 : 1.2,
+          selectedLesson === 23 && lessonStep === 12 ? 0.9 : 1.2,
+          selectedLesson === 23 && lessonStep === 12 ? 0.9 : 1.2,
         ],
       },
     },

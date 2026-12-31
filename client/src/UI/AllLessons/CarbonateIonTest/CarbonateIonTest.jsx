@@ -10,17 +10,21 @@ import ApparatusOverview from "../../ApparatusOverview/ApparatusOverview.jsx";
 import MobileDialogBox from "../../MobileDialogBox/MobileDialogBox.jsx";
 import ConfirmResetLesson from "../../ConfirmResetLesson/ConfirmResetLesson.jsx";
 import ExperimentTaskSidebar from "../../ExperimentTaskSidebar/ExperimentTaskSidebar.jsx";
-import {bromineData,bromineWaterGuidelineData,halogenData,halogenGuidelineData, silverNitrateData, silverNitrateGuidelineData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
+import {bromineData,bromineWaterGuidelineData,carbonateIonData,carbonateIonGuidelineData,halogenData,halogenGuidelineData, silverNitrateData, silverNitrateGuidelineData} from "../../Data/analysisUnknownData/analysisUnknownData.jsx"
+import { useResetLesson } from "../../ResetLessonButton/ResetLessonButton.jsx";
+import CarbonateIonSummary from "../../Summary/CarbonateIonSummary/CarbonateIonSummary.jsx";
+import QuestionCard from "../../QuestionCard/QuestionCard.jsx";
 
 
 const CarbonateIonTest = ()=>{
 
   const {isFillBeakerBoxOpen,hessGuidelineNumber,setHessGuidelineNumber,setIsPipetteMode,setIsPipetteFilled,
-setFillPipette,isTouchDevice,isPipetteMode,setMobileSqueezePipette,
-setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,
+setFillPipette,isTouchDevice,isPipetteMode,setMobileSqueezePipette,showQuestionCardNo,
+setPipetteDroplet,setIsPlaceModelInBeaker,setIsModelCentre,setShowQuestionCardNo,
     showEnthalyResultOne,setShowEnthalyResultOne} = useContext(InteractionContext)
     
-  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showApparatus,setShowApparatus,
+  const {lessonStep,selectedLesson,setLessonStep,setShowNormalBeakerArrow,setSafetyStep,showApparatus,setShowApparatus,showSummary,
+    setShowSummary
 } = useContext(MainGuidelineContext);
   const {digitalBalanceRef,kettleRef,chlorobutaneBottleRef,mainDropperRef,testube01Ref,testube02Ref,testube03Ref,testube04Ref,
     testube05Ref,testube07Ref,boilingTube01Ref,
@@ -146,10 +150,13 @@ useEffect(()=>{
   }
 },[lessonStep])
 
+
+const resetLesson = useResetLesson()
+
     return(
         <>    
       
-       {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={silverNitrateData[0]} onStartLesson={() => {
+       {lessonStep===1 && !showApparatus && <EnthalpyLessonOverview reactionData={carbonateIonData[0]} onStartLesson={() => {
           setShowApparatus(true)
        }}/>}
 
@@ -176,7 +183,7 @@ useEffect(()=>{
             "./testube-apparatus.webp",
 
           description:
-            "Used to hold the unknown inorganic solutions while observing precipitate formation and solubility during the silver nitrate test.",
+            "Used to hold the unknown inorganic solution and limewater while observing gas production and precipitate formation during the carbonate ion test.",
         },
 
         {
@@ -206,67 +213,52 @@ useEffect(()=>{
             "./Pipette.webp",
 
           description:
-            "Used to transfer small quantities of nitric acid, silver nitrate and ammonia solutions into the test tubes.",
+            "Used to transfer small quantities of dilute hydrochloric acid into the test tube containing Unknown Z.",
         },
 
         {
-          id: "nitric-acid-bottle",
+          id: "hydrochloric-acid-bottle",
 
-          name: "Dilute Nitric Acid Bottle",
+          name: "Dilute Hydrochloric Acid Bottle",
 
           modelName:
-            "nitric-acid-bottle",
+            "hydrochloric-acid-bottle",
 
           imagePath:
-            "./dilute-nitric-acid.webp",
+            "./hydrochloric-acid.webp",
 
           description:
-            "Used to store dilute nitric acid, which removes carbonate ions that could interfere with the silver nitrate test.",
+            "Used to store dilute hydrochloric acid, which reacts with carbonate ions to release carbon dioxide gas.",
         },
 
         {
-          id: "silver-nitrate-bottle",
+          id: "rubber-bung",
 
-          name: "Silver Nitrate Bottle",
+          name: "Rubber Bung",
 
           modelName:
-            "silver-nitrate-bottle",
+            "rubber-bung",
 
           imagePath:
-            "./silverNitrateBottle.webp",
+            "./bung.webp",
 
           description:
-            "Used to store silver nitrate solution, which reacts with halide ions to form characteristic insoluble precipitates.",
+            "Used to seal the reaction test tube around the delivery tube, directing the carbon dioxide gas into the limewater.",
         },
 
         {
-          id: "dilute-ammonia-bottle",
+          id: "delivery-tube",
 
-          name: "Dilute Ammonia Bottle",
-
-          modelName:
-            "dilute-ammonia-bottle",
-
-          imagePath:
-            "./diluteAmmonia.webp",
-
-          description:
-            "Used to store dilute ammonia solution, which helps distinguish silver chloride from silver bromide and silver iodide based on their solubility.",
-        },
-
-        {
-          id: "concentrated-ammonia-bottle",
-
-          name: "Concentrated Ammonia Bottle",
+          name: "Delivery Tube",
 
           modelName:
-            "concentrated-ammonia-bottle",
+            "delivery-tube-02",
 
           imagePath:
-            "./concentratedAmmonia.webp",
+            "./deliveryTube.webp",
 
           description:
-            "Used to store concentrated ammonia solution, which dissolves silver bromide precipitate while silver iodide remains insoluble.",
+            "Used to transfer carbon dioxide gas from the reaction test tube into the test tube containing limewater.",
         },
       ]}
 
@@ -288,136 +280,9 @@ useEffect(()=>{
     />
 )}
 
-    {lessonStep >=4 && <ExperimentTaskSidebar
-  title="Silver Nitrate Test"
-  tasks={[
-    // =============================================
-    // LESSON 21 — ADD DILUTE NITRIC ACID
-    // =============================================
+  
 
-    {
-      id: 1,
-      text: "Draw dilute nitric acid into the pipette",
-      selectedLesson: 21,
-      startStep: 4,
-      completedStep: 9.5,
-      completedInLessons: [21.1],
-    },
-
-    {
-      id: 2,
-      text: "Add dilute nitric acid to the first test tube",
-      selectedLesson: 21,
-      startStep: 9.5,
-      completedStep: 11,
-      completedInLessons: [21.1],
-    },
-
-    {
-      id: 3,
-      text: "Add dilute nitric acid to the second test tube",
-      selectedLesson: 21,
-      startStep: 11,
-      completedStep: 13,
-      completedInLessons: [21.1],
-    },
-
-    {
-      id: 4,
-      text: "Add dilute nitric acid to the third test tube",
-      selectedLesson: 21,
-      startStep: 13,
-      completedStep: 16,
-      completedInLessons: [21.1],
-    },
-
-    // =============================================
-    // LESSON 21.1 — ADD SILVER NITRATE
-    // =============================================
-
-    {
-      id: 5,
-      text: "Draw silver nitrate solution into the pipette",
-      selectedLesson: 21.1,
-      startStep: 16,
-      completedStep: 20,
-    },
-
-    {
-      id: 6,
-      text: "Add silver nitrate solution to the first test tube",
-      selectedLesson: 21.1,
-      startStep: 20,
-      completedStep: 22,
-    },
-
-    {
-      id: 7,
-      text: "Add silver nitrate solution to the second test tube",
-      selectedLesson: 21.1,
-      startStep: 22,
-      completedStep: 24,
-    },
-
-    {
-      id: 8,
-      text: "Add silver nitrate solution to the third test tube",
-      selectedLesson: 21.1,
-      startStep: 24,
-      completedStep: 26,
-    },
-
-    {
-      id: 9,
-      text: "Observe and compare the colours of the precipitates",
-      selectedLesson: 21.1,
-      startStep: 26,
-      completedStep: 28,
-    },
-
-    // =============================================
-    // LESSON 21.1 — DILUTE AMMONIA TEST
-    // =============================================
-
-    {
-      id: 10,
-      text: "Draw dilute ammonia solution into the pipette",
-      selectedLesson: 21.1,
-      startStep: 28,
-      completedStep: 32,
-    },
-
-    {
-      id: 11,
-      text: "Add dilute ammonia and observe precipitate solubility",
-      selectedLesson: 21.1,
-      startStep: 32,
-      completedStep: 34,
-    },
-
-    // =============================================
-    // LESSON 21.1 — CONCENTRATED AMMONIA TEST
-    // =============================================
-
-    {
-      id: 12,
-      text: "Draw concentrated ammonia solution into the pipette",
-      selectedLesson: 21.1,
-      startStep: 34,
-      completedStep: 38,
-    },
-
-    {
-      id: 13,
-      text: "Add concentrated ammonia and observe precipitate solubility",
-      selectedLesson: 21.1,
-      startStep: 38,
-      completedStep: 40,
-    },
-  ]}
-/> }
-
-      {lessonStep>=4 && lessonStep < 9.5 && <SulfamicGuidelines guidelineData={silverNitrateGuidelineData[0]}/>}
+      {lessonStep>=4 && lessonStep < 9.5 && <SulfamicGuidelines guidelineData={carbonateIonGuidelineData[0]}/>}
 
 
         {lessonStep === 4 &&  (
@@ -533,7 +398,7 @@ useEffect(()=>{
               }}
             />
       )}
-      {lessonStep>=9.5 && lessonStep <=15 && <SulfamicGuidelines guidelineData={silverNitrateGuidelineData[1]}/>}
+      {lessonStep>=9.5 && lessonStep <=13 && <SulfamicGuidelines guidelineData={carbonateIonGuidelineData[1]}/>}
 
 
         {lessonStep === 9.5 && !isTouchDevice &&  (
@@ -622,62 +487,278 @@ useEffect(()=>{
           <DialogBox 
             text={ 
               <>
-               12
+               <strong>Observe</strong>
               </>
             }
           />
         )}  
-
-        {lessonStep === 13 && !isTouchDevice &&  (
+        {lessonStep === 13 &&  (
           <DialogBox 
             text={ 
               <>
-               <strong> Scroll Down </strong> to Pour <strong>Dilute Nitric Acid</strong> into the Third Test Tube
+               <strong>Keep Held Test Tubes Back On The Table</strong>
               </>
             }
           />
-        )}  
-
-        {lessonStep === 13 && isTouchDevice &&  (
+        )} 
+        {lessonStep === 14 &&  (
           <DialogBox 
             text={ 
               <>
-               <strong> Squeeze </strong> to Pour <strong>Dilute Nitric Acid</strong> into the Third Test Tube
+              <strong>Lesson Finished!!</strong>
               </>
             }
+      button1Text={!showSummary ? "Summary" : null}
+      button2Text="End Lesson"
+      onbtnClick={!showSummary ? () => {setShowSummary(true)} : null}
+      onbtn2Click={() => resetLesson()}
           />
         )}
-        {isTouchDevice &&
-          lessonStep === 13 &&
-           (
+      {showSummary && (
 
-            <MobileDialogBox
-              button1Text="Squeeze"
-              onbtnClick={() => {
-                setMobileSqueezePipette(true)
-              }}
-            />
+        <CarbonateIonSummary
+
+
+
+          onQuestions={() => {
+
+            setShowSummary(false)
+            setShowQuestionCardNo(23.1)
+
+          }}
+
+          onEndLesson={() => {
+
+            setShowSummary(false)
+
+          }}
+
+        />
+
       )}
 
-        {lessonStep === 14 &&   (
-          <DialogBox 
-            text={ 
-              <>
-              <strong>Observe</strong> 
-              </>
-            }
-          />
-        )} 
-        {lessonStep === 15 &&   (
-          <DialogBox 
-            text={ 
-              <>
-               <strong>Keep Held Test Tube Rack Back On Table</strong>
-              </>
-            }
-          />
-        )} 
 
+{lessonStep>=4 && <ExperimentTaskSidebar
+  title="Carbonate Ion Test"
+  tasks={[
+    // =============================================
+    // LESSON 23 — ADD DILUTE HYDROCHLORIC ACID
+    // =============================================
+
+    {
+      id: 1,
+      text: "Draw dilute hydrochloric acid into the pipette",
+      selectedLesson: 23,
+      startStep: 4,
+      completedStep: 9.5,
+    },
+
+    {
+      id: 2,
+      text: "Add dilute hydrochloric acid to Unknown Z in the third test tube",
+      selectedLesson: 23,
+      startStep: 9.5,
+      completedStep: 11,
+    },
+
+    // =============================================
+    // LESSON 23 — CONFIRM CARBON DIOXIDE
+    // =============================================
+
+    {
+      id: 3,
+      text: "Attach the rubber bung and delivery tube to transfer gas into the limewater",
+      selectedLesson: 23,
+      startStep: 11,
+      completedStep: 12,
+    },
+
+    {
+      id: 4,
+      text: "Observe the limewater turning milky white to confirm the presence of carbonate ions",
+      selectedLesson: 23,
+      startStep: 12,
+      completedStep: 13,
+    },
+  ]}
+/> }
+
+
+
+{showQuestionCardNo === 23.1 && (
+  <QuestionCard
+    questionSetTitle="Carbonate Ion Test"
+    questionNumber="01"
+
+    question="Which reagent is added to the unknown solution to test for carbonate ions?"
+
+    answers={[
+      { id: "A", text: "Silver nitrate solution" },
+      { id: "B", text: "Dilute hydrochloric acid" },
+      { id: "C", text: "Barium chloride solution" },
+      { id: "D", text: "Concentrated ammonia solution" },
+    ]}
+
+    correctAnswer="B"
+
+    hintText="Carbonate ions react with dilute acids to release a gas."
+
+    correctMessage="Correct! Dilute hydrochloric acid reacts with carbonate ions to produce carbon dioxide gas."
+
+    incorrectMessage="Recall which reagent was added to Unknown Z to produce effervescence."
+
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+
+    onContinue={() => {
+      setShowQuestionCardNo(23.2)
+    }}
+
+    onExit={() => {
+      setShowQuestionCardNo(null)
+    }}
+  />
+)}
+
+{showQuestionCardNo === 23.2 && (
+  <QuestionCard
+    questionSetTitle="Carbonate Ion Test"
+    questionNumber="02"
+
+    question="Which gas is released when carbonate ions react with dilute hydrochloric acid?"
+
+    answers={[
+      { id: "A", text: "Hydrogen" },
+      { id: "B", text: "Oxygen" },
+      { id: "C", text: "Carbon dioxide" },
+      { id: "D", text: "Chlorine" },
+    ]}
+
+    correctAnswer="C"
+
+    hintText="This gas can be identified by passing it through limewater."
+
+    correctMessage="Correct! Carbon dioxide gas is released, causing effervescence in the reaction mixture."
+
+    incorrectMessage="Recall the gas produced when carbonate ions react with dilute acids."
+
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+
+    onContinue={() => {
+      setShowQuestionCardNo(23.3)
+    }}
+
+    onExit={() => {
+      setShowQuestionCardNo(null)
+    }}
+  />
+)}
+
+{showQuestionCardNo === 23.3 && (
+  <QuestionCard
+    questionSetTitle="Carbonate Ion Test"
+    questionNumber="03"
+
+    question="What is the purpose of the delivery tube in the carbonate ion test?"
+
+    answers={[
+      { id: "A", text: "To transfer carbon dioxide gas into the limewater" },
+      { id: "B", text: "To transfer hydrochloric acid into the limewater" },
+      { id: "C", text: "To increase the temperature of the reaction mixture" },
+      { id: "D", text: "To prevent carbon dioxide from being produced" },
+    ]}
+
+    correctAnswer="A"
+
+    hintText="The delivery tube connects the reaction test tube to the test tube containing limewater."
+
+    correctMessage="Correct! The delivery tube transfers carbon dioxide gas from the reaction mixture into the limewater for identification."
+
+    incorrectMessage="Think about how the gas produced in the third test tube reaches the limewater."
+
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+
+    onContinue={() => {
+      setShowQuestionCardNo(23.4)
+    }}
+
+    onExit={() => {
+      setShowQuestionCardNo(null)
+    }}
+  />
+)}
+
+{showQuestionCardNo === 23.4 && (
+  <QuestionCard
+    questionSetTitle="Carbonate Ion Test"
+    questionNumber="04"
+
+    question="What happens when carbon dioxide gas is passed through limewater?"
+
+    answers={[
+      { id: "A", text: "The limewater turns orange" },
+      { id: "B", text: "A cream precipitate forms" },
+      { id: "C", text: "The limewater turns green" },
+      { id: "D", text: "The limewater turns milky white" },
+    ]}
+
+    correctAnswer="D"
+
+    hintText="Carbon dioxide reacts with calcium hydroxide to form an insoluble white substance."
+
+    correctMessage="Correct! Limewater turns milky white due to the formation of insoluble calcium carbonate."
+
+    incorrectMessage="Recall the colour change observed in the fourth test tube."
+
+    submitButtonText="Submit Answer"
+    continueButtonText="Continue"
+
+    onContinue={() => {
+      setShowQuestionCardNo(23.5)
+    }}
+
+    onExit={() => {
+      setShowQuestionCardNo(null)
+    }}
+  />
+)}
+
+{showQuestionCardNo === 23.5 && (
+  <QuestionCard
+    questionSetTitle="Carbonate Ion Test"
+    questionNumber="05"
+
+    question="Which chemical compound causes limewater to become milky white?"
+
+    answers={[
+      { id: "A", text: "Calcium chloride (CaCl₂)" },
+      { id: "B", text: "Calcium carbonate (CaCO₃)" },
+      { id: "C", text: "Barium sulfate (BaSO₄)" },
+      { id: "D", text: "Potassium carbonate (K₂CO₃)" },
+    ]}
+
+    correctAnswer="B"
+
+    hintText="Carbon dioxide reacts with calcium hydroxide to form an insoluble carbonate and water."
+
+    correctMessage="Correct! Calcium carbonate (CaCO₃) forms as a white precipitate, making the limewater appear milky."
+
+    incorrectMessage="Identify the insoluble compound formed when carbon dioxide reacts with calcium hydroxide."
+
+    submitButtonText="Submit Answer"
+    continueButtonText="Finish Questions"
+
+    onContinue={() => {
+      setShowQuestionCardNo(null)
+    }}
+
+    onExit={() => {
+      setShowQuestionCardNo(null)
+    }}
+  />
+)}
 
         </>
     )

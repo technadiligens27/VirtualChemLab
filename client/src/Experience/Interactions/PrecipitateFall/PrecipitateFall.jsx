@@ -74,7 +74,8 @@ const PrecipitateFall = ({
 
       if (
         child.isMesh &&
-        childName.includes("bubble")
+        childName.includes("bubble") &&
+        !childName.includes("gas-bubbles")
       ) {
 
         const originalPosition =

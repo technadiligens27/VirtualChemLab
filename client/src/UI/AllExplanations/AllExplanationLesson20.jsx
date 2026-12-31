@@ -101,7 +101,8 @@ const AllExplanationLesson20 = ()=>{
           left="15%"
           height="180px"
           width="380px"
-          compactLeft={"3%"}
+          compactLeft={"5%"}
+          compactTop={"5%"}
         />
       )}
 
@@ -120,7 +121,9 @@ const AllExplanationLesson20 = ()=>{
           left="2%"
           height="180px"
           width="380px"
-          compactLeft={"1%"}
+          compactLeft={"5%"}
+          compactTop={"5%"}
+
         />
       )}
 

@@ -1445,3 +1445,258 @@ export const bariumChlorideGuidelineData = [
     },
   },
 ]
+
+export const carbonateIonData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Inorganic Unknowns",
+
+    title: (
+      <>
+        Carbonate Ion
+        <br />
+        Test
+      </>
+    ),
+
+    reactionType:
+      "Gas Evolution and Precipitation Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: (
+          <>
+            CO<sub>3</sub><sup>2−</sup>
+          </>
+        ),
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            2H<sup>+</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: (
+          <>
+            CO<sub>2</sub>
+          </>
+        ),
+      },
+      {
+        id: "plus-2",
+        content: "+",
+      },
+      {
+        id: "product-2",
+        content: (
+          <>
+            H<sub>2</sub>O
+          </>
+        ),
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Carbonate ions react with dilute hydrochloric acid to release carbon dioxide gas.",
+      "Effervescence occurs in the test tube containing carbonate ions.",
+      "Carbon dioxide passes through the delivery tube and bubbles through the limewater.",
+      "Limewater turns milky white due to the formation of insoluble calcium carbonate.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate a fresh sample of{" "}
+        <strong>Unknown Z</strong> to confirm the
+        presence of carbonate ions.
+      </>,
+
+      <>
+        We will add <strong>dilute hydrochloric acid</strong>{" "}
+        to the unknown solution and observe the
+        production of carbon dioxide gas.
+      </>,
+
+      <>
+        We will pass the gas through{" "}
+        <strong>limewater</strong> using a delivery tube
+        and observe the formation of a{" "}
+        <strong>milky white precipitate</strong>.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, avoid contact with hydrochloric acid, ensure the delivery tube is unobstructed, and handle all apparatus under appropriate laboratory supervision.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const carbonateIonGuidelineData = [
+  {
+    id: 1,
+
+    title: "Draw Dilute Hydrochloric Acid into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect dilute hydrochloric acid from the reagent bottle. Hydrochloric acid reacts with carbonate ions to produce carbon dioxide gas, water and a salt.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the dilute hydrochloric acid bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Add Hydrochloric Acid to Unknown Z",
+
+    description:
+      "Add dilute hydrochloric acid to the third test tube containing a fresh sample of Unknown Z. If carbonate ions are present, they will react with the acid to release carbon dioxide gas.",
+
+    implementationSteps: [
+      "Ensure the delivery tube and limewater are ready.",
+      "Position the pipette above the third test tube.",
+      "Add dilute hydrochloric acid to Unknown Z.",
+      "Observe the formation of gas bubbles.",
+      "Immediately proceed to connect the delivery tube.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Connect the Delivery Tube",
+
+    description:
+      "Connect the third test tube to the fourth test tube using a rubber bung and delivery tube. This allows the carbon dioxide gas produced during the reaction to pass into the limewater.",
+
+    implementationSteps: [
+      "Pick up the rubber bung with the delivery tube.",
+      "Position the rubber bung above the third test tube.",
+      "Secure the rubber bung into the opening.",
+      "Position the other end of the delivery tube inside the fourth test tube.",
+      "Ensure the outlet is submerged in the limewater.",
+    ],
+
+    image: "./connectCarbonateDeliveryTube.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Observe the Carbon Dioxide Production",
+
+    description:
+      "Observe the effervescence in the third test tube as carbonate ions react with hydrochloric acid. The carbon dioxide gas travels through the delivery tube and bubbles through the limewater.",
+
+    implementationSteps: [
+      "Observe the reaction in the third test tube.",
+      "Watch the gas bubbles rising through the solution.",
+      "Observe the gas entering the fourth test tube.",
+      "Watch the bubbles rising through the limewater.",
+      "Observe any changes in the appearance of the limewater.",
+    ],
+
+    image: "./carbonateGasProduction.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Observe the Limewater Reaction",
+
+    description:
+      "Observe the limewater as carbon dioxide gas passes through it. Carbon dioxide reacts with calcium hydroxide to form insoluble calcium carbonate, causing the limewater to gradually become milky white.",
+
+    implementationSteps: [
+      "Observe the fourth test tube carefully.",
+      "Watch the colourless limewater gradually become cloudy.",
+      "Observe the formation of fine white calcium carbonate particles.",
+      "Identify the milky white appearance of the limewater.",
+      "Record the positive carbon dioxide test result.",
+    ],
+
+    image: "./carbonateLimewaterReaction.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Review the Carbonate Ion Test Results",
+
+    description:
+      "Review the observations from both test tubes. Effervescence after adding dilute hydrochloric acid and the formation of milky white limewater confirm the production of carbon dioxide, providing evidence of carbonate ions in Unknown Z.",
+
+    implementationSteps: [
+      "Remove the delivery tube from the limewater before removing the rubber bung.",
+      "Review the gas production in the third test tube.",
+      "Observe the final appearance of the limewater.",
+      "Identify the white precipitate as calcium carbonate.",
+      "Record the positive carbonate ion test result.",
+      "Confirm the presence of carbonate ions in Unknown Z.",
+    ],
+
+    image: "./compareCarbonateIonResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

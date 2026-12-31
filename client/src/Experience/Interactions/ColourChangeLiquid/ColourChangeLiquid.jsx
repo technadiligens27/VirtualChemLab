@@ -165,7 +165,9 @@ const ColourChangeLiquid = ({
       if (selectedLesson === 18.1 && lessonStep === 17) {
         setLessonStep(17.5)
       }
-
+      if (selectedLesson === 23 && lessonStep === 12) {
+        setLessonStep(13)
+      }
     }
 
   })

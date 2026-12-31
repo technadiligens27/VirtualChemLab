@@ -834,7 +834,7 @@ const ClickObject = () => {
   // GENERAL LESSON STEP VALIDATION
   // =====================================================
   if([23,23.1].includes(selectedLesson)){
-    if(![0,15,27].includes(lessonStep)){
+    if(![0,12].includes(lessonStep)){
       setShowErrorMsgNo(1)
       setSelectedObject(null)
       return
@@ -1159,7 +1159,9 @@ const ClickObject = () => {
    22.1: {
       27:"testube-rack-01"
     },
-
+   23: {
+      13:"main-testube-03"
+    },
   }
 
 
@@ -1177,6 +1179,10 @@ const ClickObject = () => {
   // =====================================================
   // LESSON STEP CHANGES
   // =====================================================
+  if (handData.name === "main-testube-03" && selectedLesson === 23 && lessonStep === 13) {
+    setLessonStep(14);
+  }
+
   if (handData.name === "testube-rack-01" && selectedLesson === 22.1 && lessonStep === 27) {
     setLessonStep(28);
   }
@@ -2780,7 +2786,7 @@ const clickableObjects = selectableObjects
 
 
     if([23,23.1].includes(selectedLesson)){
-      if(![5,16].includes(lessonStep)){
+      if(![5,12].includes(lessonStep)){
          setShowErrorMsgNo(1)
         return       
       }
@@ -2789,6 +2795,11 @@ const clickableObjects = selectableObjects
         setShowErrorMsgNo(1)
         return
       }
+      if([12].includes(lessonStep) && objectName!== "main-testube-03"){
+        setShowErrorMsgNo(1)
+        return
+      }
+
     }
 
 
