@@ -508,19 +508,19 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
 
 //       difficultyClass: "easy",  
 // },
-{
-  id: 20.2,
-  name: "Halogen Test03",
-  imgPath: "./hydrolysis-lesson.webp",
-  text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
-  number: 14,
-  divider: "cream",
-      difficulty: "Easy",
+// {
+//   id: 20.2,
+//   name: "Halogen Test03",
+//   imgPath: "./hydrolysis-lesson.webp",
+//   text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
+//   number: 14,
+//   divider: "cream",
+//       difficulty: "Easy",
 
-      difficultyLevel: 2,
+//       difficultyLevel: 2,
 
-      difficultyClass: "easy",  
-},
+//       difficultyClass: "easy",  
+// },
 
 
 {
