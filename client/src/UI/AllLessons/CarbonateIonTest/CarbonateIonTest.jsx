@@ -255,7 +255,7 @@ const resetLesson = useResetLesson()
             "delivery-tube-02",
 
           imagePath:
-            "./deliveryTube.webp",
+            "./delivery-tube.webp",
 
           description:
             "Used to transfer carbon dioxide gas from the reaction test tube into the test tube containing limewater.",

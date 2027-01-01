@@ -92,6 +92,8 @@ import SilverNitrateTestLesson02 from "./AllLessons/SilverNitrateTestLesson/Silv
 import BariumChlorideLesson from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson.jsx"
 import BariumChlorideLesson02 from "./AllLessons/BariumChlorideLesson/BariumChlorideLesson02.jsx"
 import CarbonateIonTest from "./AllLessons/CarbonateIonTest/CarbonateIonTest.jsx"
+import ChlorineWaterLesson from "./AllLessons/ChlorineWaterLesson/ChlorineWaterLesson.jsx"
+import ChlorineWaterLesson02 from "./AllLessons/ChlorineWaterLesson/ChlorineWaterLesson02.jsx"
 
 const mainContent = [
   {
@@ -230,7 +232,8 @@ const UI = () => {
 
 useEffect(()=>{
   setShowAmmoniaBottleArrow(
-    (selectedLesson ==21.1 && lessonStep==28)
+    (selectedLesson ==21.1 && lessonStep==28) ||
+    (selectedLesson ==24 && lessonStep==5)
   )
 },[lessonStep,selectedLesson])
 useEffect(()=>{
@@ -274,7 +277,8 @@ useEffect(()=>{
       (selectedLesson==20.1 && lessonStep==21) ||
       (selectedLesson==21 && lessonStep==4) ||
       (selectedLesson==22 && lessonStep==4) ||
-      (selectedLesson==23 && lessonStep==4)
+      (selectedLesson==23 && lessonStep==4) ||
+      (selectedLesson==24 && lessonStep==4)
 
     )
   },[selectedLesson,lessonStep])
@@ -287,7 +291,9 @@ useEffect(()=>{
       (selectedLesson==18 && lessonStep==4) ||
       (selectedLesson==20.1 && lessonStep==22) ||
       (selectedLesson==21 && lessonStep==5) ||
-      (selectedLesson==23 && lessonStep==5)
+      (selectedLesson==23 && lessonStep==5) ||
+      (selectedLesson==24.1 && lessonStep==16) 
+
 
     )
   },[selectedLesson,lessonStep])
@@ -1161,6 +1167,16 @@ useEffect(() => {
         selectedLesson===23 && (
           <CarbonateIonTest/>
         )
+       }
+
+       {safetyStep === 4 &&
+        isLessonStart &&
+        selectedLesson===24 && (
+          <ChlorineWaterLesson/>
+        )
+       }
+       {
+        selectedLesson==24.1 && <ChlorineWaterLesson02/>
        }
         <AllExplanations/>
 

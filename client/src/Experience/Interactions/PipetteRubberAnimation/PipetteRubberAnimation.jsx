@@ -75,7 +75,8 @@ const shouldAutoSqueeze = (
   (selectedLesson==21.1 && lessonStep==17) ||
   (selectedLesson==21.1 && lessonStep==29) ||
   (selectedLesson === 21.1 && lessonStep === 34) ||
-(selectedLesson==22.1 && lessonStep==17)  
+(selectedLesson==22.1 && lessonStep==17)  ||
+(selectedLesson==24.1 && lessonStep==17)
 )
 
 
@@ -114,7 +115,12 @@ const shouldAutoSqueeze = (
     (selectedLesson === 22 && lessonStep === 14) ||
     (selectedLesson === 22.1 && lessonStep === 22) ||
     (selectedLesson === 22.1 && lessonStep === 24) || 
-     (selectedLesson === 22.1 && lessonStep === 40)        
+     (selectedLesson === 22.1 && lessonStep === 40) ||
+       (selectedLesson === 24 && lessonStep === 11) ||
+    (selectedLesson === 24 && lessonStep === 12.5) ||
+    (selectedLesson === 24 && lessonStep === 14) ||
+    (selectedLesson === 24.1 && lessonStep === 22) ||
+    (selectedLesson === 24.1 && lessonStep === 24)              
   )
 
   // =========================================
@@ -136,8 +142,9 @@ const shouldAutoSqueeze = (
     (selectedLesson === 21.1 && ![18,22,24,30,34,36].includes(lessonStep)) ||
     (selectedLesson === 22 && [6,7,10,12,13].includes(lessonStep)) ||
     (selectedLesson === 22.1 && ![18,22,24,30,34,36].includes(lessonStep)) ||
-    (selectedLesson==23 && [6,7].includes(lessonStep))
-   
+    (selectedLesson==23 && [6,7].includes(lessonStep)) ||
+    (selectedLesson === 24 && [6,7,10,12,13].includes(lessonStep)) ||
+    (selectedLesson === 24.1 && ![18,22,24].includes(lessonStep))  
 
   )
 
@@ -155,7 +162,11 @@ const shouldAutoSqueeze = (
      (selectedLesson === 21.1 && ![17,21,23,25,33,39].includes(lessonStep)) ||
     (selectedLesson === 22 && ![6,10,11,12,13].includes(lessonStep)) ||
      (selectedLesson === 22.1 && ![17,21,23,25,33,39].includes(lessonStep)) ||
-     (selectedLesson==23 && ![6,10].includes(lessonStep))
+     (selectedLesson==23 && ![6,10].includes(lessonStep)) ||
+    (selectedLesson === 24 && ![6,10,11,12,13].includes(lessonStep)) ||
+       (selectedLesson === 24.1 && ![17,21,23,25].includes(lessonStep)) 
+  
+
 
    
   )
@@ -255,13 +266,13 @@ const handleAutoSqueezeComplete = () => {
     // LESSON 17 — NEW
     // =======================================
 
-    if ([17,19,20,21,22].includes(selectedLesson) && lessonStep === 11) {
+    if ([17,19,20,21,22,24].includes(selectedLesson) && lessonStep === 11) {
       setIsFullySqueezed(false)
       setPipetteDroplet(false)
       setMobileSqueezePipette(false)
       setLessonStep(12)
     }
-    if ([17,19,20,21,22].includes(selectedLesson) && lessonStep === 12.5) {
+    if ([17,19,20,21,22,24].includes(selectedLesson) && lessonStep === 12.5) {
       setIsFullySqueezed(false)
       setPipetteDroplet(false)
       setMobileSqueezePipette(false)
@@ -312,13 +323,13 @@ const handleAutoSqueezeComplete = () => {
       setMobileSqueezePipette(false)
       setLessonStep(43)
     }
-    if ([21.1,22.1].includes(selectedLesson) && [22].includes(lessonStep)) {
+    if ([21.1,22.1,24.1].includes(selectedLesson) && [22].includes(lessonStep)) {
       setIsFullySqueezed(false)
       setPipetteDroplet(false)
       setMobileSqueezePipette(false)
       setLessonStep(23)
     }
-    if ([21.1,22.1].includes(selectedLesson) && [24].includes(lessonStep)) {
+    if ([21.1,22.1,24.1].includes(selectedLesson) && [24].includes(lessonStep)) {
       setIsFullySqueezed(false)
       setPipetteDroplet(false)
       setMobileSqueezePipette(false)
@@ -422,6 +433,10 @@ const handleAutoSqueezeComplete = () => {
         if (selectedLesson === 23 && lessonStep === 6) {
           setLessonStep(7)
         }
+       if (selectedLesson === 24 && lessonStep === 6) {
+          setLessonStep(7)
+        }
+
         if (shouldAutoSqueeze) {
           handleAutoSqueezeComplete()
         }
@@ -494,7 +509,7 @@ const handleAutoSqueezeComplete = () => {
         // LESSON 17 — NEW
         // ===================================
 
-        if ([17,19,20,21,22].includes(selectedLesson) && [11,12.5].includes(lessonStep)) {
+        if ([17,19,20,21,22,24].includes(selectedLesson) && [11,12.5].includes(lessonStep)) {
           handleAutoReleaseComplete()
         }
         if (selectedLesson === 18 && [10].includes(lessonStep)) {
@@ -512,7 +527,7 @@ const handleAutoSqueezeComplete = () => {
        if (selectedLesson === 20.2 && [40,42].includes(lessonStep)) {
           handleAutoReleaseComplete()
         }  
-       if ([21.1,22.1].includes(selectedLesson) && [22,24].includes(lessonStep)) {
+       if ([21.1,22.1,24.1].includes(selectedLesson) && [22,24].includes(lessonStep)) {
           handleAutoReleaseComplete()
         }          
         
@@ -845,6 +860,110 @@ useEffect(() => {
   return (
     <>
 
+      {[24.1].includes(selectedLesson) && lessonStep === 21 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={20}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={23.5239}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D9822B"
+        />
+      )}
+
+      {[24.1].includes(selectedLesson) && lessonStep === 23 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={10}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={23.5239}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D4E56A"
+        />
+      )}
+
+      {[24.1].includes(selectedLesson) && lessonStep === 25 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={0}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={90.123}
+          otherModelRef={testube02Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#D4E56A"
+        />
+      )}
+
+
+      {selectedLesson === 24 && lessonStep === 12 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={10}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={86.123}
+          otherModelRef={testube02Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#ffffff"
+        />
+      )}
+
+
+      {selectedLesson === 24 && lessonStep === 13 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={0}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={86.123}
+          otherModelRef={testube03Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#ffffff"
+        />
+      )}
+
+
+      {selectedLesson === 24 && lessonStep === 10 && isFullySqueezed && pipetteDroplet && (
+        <PourDropletsFromModel
+          modelRef={pipetteRef}
+          fallAxis="y"
+          startDelay={0}
+          fallDistance={1.8}
+          reduceModelLiquid={true}
+          reduceModelLiquidAmount={15}
+          loopTimes={4}
+          otherModelIncrease={true}
+          otherModelRefEndAmount={20.5239}
+          otherModelRef={testube01Ref}
+          otherModelLiquidOpacity={0.35}
+          otherModelLiquidColour="#ffffff"
+        />
+      )}
       {selectedLesson === 23 && lessonStep === 10 && isFullySqueezed && pipetteDroplet && (
         <PourDropletsFromModel
           modelRef={pipetteRef}
@@ -1354,7 +1473,7 @@ useEffect(() => {
           OTHER LESSONS
           ==================================== */}
 
-      {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1,23,23.1].includes(selectedLesson) && isFullySqueezed && (
+      {![10.2,16,17,18,19,20,20.1,20.2,21,21.1,22,22.1,23,23.1,24,24.1].includes(selectedLesson) && isFullySqueezed && (
         <PourDropletsFromModel
           modelRef={graduatedPipetteRef}
           fallAxis="y"

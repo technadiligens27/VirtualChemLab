@@ -36,7 +36,7 @@ const ChemEnvironment = () => {
          meniscusMeasuringCylinder100Ref,meniscusBuretteRef,iodobutanebottleCapRef,bromobutanebottleCapRef,chlorobutanebottleCapRef,
          arrowChlorobutaneRef,arrowTestube04Ref,arrowTestube05Ref,arrowTestube06Ref,testube01RefOriginalStateRef,testube03RefOriginalStateRef,
          testube04RefOriginalStateRef,testube05RefOriginalStateRef,testube06RefOriginalStateRef,testubeRack01Ref,testube07Ref,
-         pipetteRefOriginalStateRef,arrowAmmoniaBottleRef,ammoniaBottleRef,deliveryTubeRef02,testube03bungRef
+         pipetteRefOriginalStateRef,arrowAmmoniaBottleRef,ammoniaBottleRef,deliveryTubeRef02,testube03bungRef,ammoniaBottleCapRef
          
   } = useContext(ModelContext);
 
@@ -393,6 +393,8 @@ const hideVerticalObjects=(root)=>{
 
     ammoniaBottleRef.current = scene.getObjectByName("ammonia-bottle");
     ammoniaBottleRef.current.visible = false
+
+    ammoniaBottleCapRef.current =scene.getObjectByName('ammonia-bottle-cap')
 
     conicalBeakerLiquidRef.current=scene.getObjectByName('conical-liquid-25.');
 

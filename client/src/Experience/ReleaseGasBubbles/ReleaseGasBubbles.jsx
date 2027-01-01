@@ -476,30 +476,18 @@ const ReleaseGasBubbles = ({
 
     }
 
-    if (
-      allBubblesFinished &&
-      !lessonAdvancedRef.current &&
-      selectedLesson === 21 &&
-      lessonStep === 14
-    ) {
-
+    if ( allBubblesFinished && !lessonAdvancedRef.current && selectedLesson === 21 && lessonStep === 14) {
       lessonAdvancedRef.current = true
-
       setLessonStep(15)
-
     }
 
-    if (
-      allBubblesFinished &&
-      !lessonAdvancedRef.current &&
-      selectedLesson === 22 &&
-      lessonStep === 14
-    ) {
-
+    if ( allBubblesFinished && !lessonAdvancedRef.current && selectedLesson === 22 && lessonStep === 14) {
       lessonAdvancedRef.current = true
-
       setLessonStep(15)
-
+    }
+    if ( allBubblesFinished && !lessonAdvancedRef.current && selectedLesson === 24 && lessonStep === 14) {
+      lessonAdvancedRef.current = true
+      setLessonStep(15)
     }
 
   })

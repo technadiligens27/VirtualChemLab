@@ -787,6 +787,25 @@ const PourDropletsFromModel = ({
     // =========================================
     // LESSON STEP
     // =========================================
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 25 && selectedLesson === 24.1) {
+      setLessonStep(26)
+    }    
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 23 && selectedLesson === 24.1) {
+      setLessonStep(24)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 21 && selectedLesson === 24.1) {
+      setLessonStep(22)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 13 && selectedLesson === 24) {
+      setLessonStep(14)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 12 && selectedLesson === 24) {
+      setLessonStep(12.5)
+    }
+    if (hasFinished && !hasAdvancedRef.current && lessonStep === 10 && selectedLesson === 24) {
+      setLessonStep(11)
+    }
+
     if (hasFinished && !hasAdvancedRef.current && lessonStep === 10 && selectedLesson === 23) {
       setLessonStep(11)
     }

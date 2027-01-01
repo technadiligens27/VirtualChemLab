@@ -136,7 +136,6 @@ useEffect(()=>{
     }
 },[lessonStep])
 
-
 useEffect(()=>{
   if(isPipetteMode && lessonStep==18){
     bromobutanebottleCapRef.current.visible=!isPipetteMode

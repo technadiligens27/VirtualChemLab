@@ -1700,3 +1700,309 @@ export const carbonateIonGuidelineData = [
     },
   },
 ]
+
+export const chlorineWaterData = [
+  {
+    id: 1,
+
+    topTitle:
+      "Core Practical 8",
+
+    label:
+      "Identification of Inorganic Unknowns",
+
+    title: (
+      <>
+        Chlorine Water
+        <br />
+        Test
+      </>
+    ),
+
+    reactionType:
+      "Halogen Displacement Reaction",
+
+    reactionIcon: "🧪",
+
+    equation: [
+      {
+        id: "reactant-1",
+        content: (
+          <>
+            Cl<sub>2</sub>
+          </>
+        ),
+      },
+      {
+        id: "plus-1",
+        content: "+",
+      },
+      {
+        id: "reactant-2",
+        content: (
+          <>
+            2Br<sup>−</sup>
+          </>
+        ),
+      },
+      {
+        id: "arrow",
+        content: "→",
+        className: "reaction-one-arrow",
+      },
+      {
+        id: "product-1",
+        content: (
+          <>
+            Br<sub>2</sub>
+          </>
+        ),
+      },
+      {
+        id: "plus-2",
+        content: "+",
+      },
+      {
+        id: "product-2",
+        content: (
+          <>
+            2Cl<sup>−</sup>
+          </>
+        ),
+      },
+    ],
+
+    noticeTitle:
+      "What You Should Notice",
+
+    notices: [
+      "Chlorine water is initially pale yellow-green.",
+      "Chlorine displaces bromide ions to produce orange-coloured bromine.",
+      "Cyclohexane is immiscible with water and forms a separate upper organic layer.",
+      "An orange cyclohexane layer indicates the presence of bromide ions.",
+    ],
+
+    informationTitle:
+      "What Happens",
+
+    information: [
+      <>
+        We will investigate three unknown{" "}
+        <strong>inorganic solutions</strong> to confirm
+        the presence of bromide ions.
+      </>,
+
+      <>
+        We will add <strong>chlorine water</strong>{" "}
+        to the unknown solutions to observe
+        characteristic colour changes caused by
+        halogen displacement.
+      </>,
+
+      <>
+        We will add <strong>cyclohexane</strong>{" "}
+        and gently mix the solutions to observe
+        the formation of two separate liquid layers.
+        An <strong>orange upper layer</strong> indicates
+        the presence of bromide ions.
+      </>,
+    ],
+
+    importantTitle: "Important:",
+
+    importantText:
+      "Wear goggles and suitable gloves, handle chlorine water in a suitable fume cupboard, keep highly flammable cyclohexane away from ignition sources, and work under appropriate laboratory supervision.",
+
+    buttonText: "Start Experiment",
+  },
+]
+
+export const chlorineWaterGuidelineData = [
+  {
+    id: 1,
+
+    title: "Draw Chlorine Water into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect chlorine water from the reagent bottle. Chlorine is a reactive halogen that can displace bromide ions from aqueous solutions.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the chlorine water bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw the solution.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 2,
+
+    title: "Add Chlorine Water to the Test Tubes",
+
+    description:
+      "Add chlorine water to each unknown inorganic solution. Chlorine displaces bromide ions to produce bromine, resulting in an orange colour when bromide ions are present.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add chlorine water to the first unknown solution.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of chlorine water.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 3,
+
+    title: "Observe the Halogen Displacement Reaction",
+
+    description:
+      "Observe the colour changes in the three reaction mixtures. Chlorine displaces bromide ions to produce orange-coloured bromine. Slight effervescence may also occur in the sample containing carbonate ions.",
+
+    implementationSteps: [
+      "Observe the first test tube carefully.",
+      "Watch for a colour change from colourless to orange.",
+      "Observe the appearance of the second test tube.",
+      "Observe any gas bubbles in the third test tube.",
+      "Compare the colours of all three reaction mixtures.",
+    ],
+
+    image: "./chlorineWaterReaction.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 4,
+
+    title: "Draw Cyclohexane into the Pipette",
+
+    description:
+      "Use a clean dropping pipette to collect cyclohexane from the reagent bottle. Cyclohexane is a colourless organic solvent in which bromine dissolves readily, making its characteristic colour easier to identify.",
+
+    implementationSteps: [
+      "Pick up the clean dropping pipette.",
+      "Pick up the cyclohexane bottle with the other hand.",
+      "Squeeze the pipette filler.",
+      "Position the pipette inside the reagent bottle.",
+      "Release the pipette filler to draw cyclohexane.",
+    ],
+
+    image: "./drawLiquid.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 5,
+
+    title: "Add Cyclohexane to the Test Tubes",
+
+    description:
+      "Add cyclohexane to each reaction mixture. Cyclohexane is immiscible with water and less dense than water, allowing it to form a separate upper organic layer.",
+
+    implementationSteps: [
+      "Position the pipette above the first test tube.",
+      "Add cyclohexane to the first reaction mixture.",
+      "Move the pipette above the second test tube.",
+      "Add the same quantity of cyclohexane.",
+      "Repeat the procedure for the third test tube.",
+      "Return the pipette to the table.",
+    ],
+
+    image: "./addToTestTubes.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 6,
+
+    title: "Swirl the Reaction Mixtures",
+
+    description:
+      "Gently swirl the reaction mixtures to increase contact between the aqueous and organic liquids. This allows the bromine produced during the displacement reaction to dissolve in the cyclohexane layer.",
+
+    implementationSteps: [
+      "Gently swirl the three test tubes.",
+      "Complete three swirling movements.",
+      "Allow the reaction mixtures to mix thoroughly.",
+      "Stop swirling the test tubes.",
+      "Allow the test tubes to return to their upright positions.",
+    ],
+
+    image: "./swirlChlorineWater.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 7,
+
+    title: "Observe the Liquid Layer Separation",
+
+    description:
+      "Allow the reaction mixtures to settle until two separate liquid layers become visible. Cyclohexane forms the upper organic layer, while the aqueous solution forms the lower layer. Bromine gives the organic layer a characteristic orange colour.",
+
+    implementationSteps: [
+      "Allow all three reaction mixtures to settle.",
+      "Observe the formation of two separate liquid layers.",
+      "Identify the upper cyclohexane layer.",
+      "Identify the lower aqueous layer.",
+      "Observe the orange upper layer in the first test tube.",
+      "Compare the upper layer colours of all three samples.",
+    ],
+
+    image: "./chlorineWaterLayerSeparation.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+
+  {
+    id: 8,
+
+    title: "Compare the Chlorine Water Test Results",
+
+    description:
+      "Compare the final appearance of the upper organic layers in all three test tubes. An orange cyclohexane layer indicates a positive bromide ion test, while the absence of an orange layer indicates a negative result under the experimental conditions.",
+
+    implementationSteps: [
+      "Observe the final appearance of all three test tubes.",
+      "Identify which sample has formed an orange upper layer.",
+      "Compare the colours of the remaining organic layers.",
+      "Record the positive and negative test results.",
+      "Recall the observations from the silver nitrate test.",
+      "Confirm the presence of bromide ions in Unknown X.",
+    ],
+
+    image: "./compareChlorineWaterResults.webp",
+
+    onButtonContinue: () => {
+      setHessGuidelineNumber(false)
+    },
+  },
+]

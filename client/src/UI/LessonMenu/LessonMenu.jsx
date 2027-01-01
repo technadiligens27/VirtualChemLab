@@ -589,6 +589,34 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
 
       difficultyClass: "easy",  
 },
+
+
+{
+  id: 24,
+  name: "Chlorine Test",
+  imgPath: "./hydrolysis-lesson.webp",
+  text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
+  number: 24,
+  divider: "cream",
+      difficulty: "Easy",
+
+      difficultyLevel: 2,
+
+      difficultyClass: "easy",  
+},
+// {
+//   id: 24.1,
+//   name: "Chlorine Test",
+//   imgPath: "./hydrolysis-lesson.webp",
+//   text: "Test unknown organic liquids for aldehydes by observing colour changes and precipitate formation",
+//   number: 24.1,
+//   divider: "cream",
+//       difficulty: "Easy",
+
+//       difficultyLevel: 2,
+
+//       difficultyClass: "easy",  
+// },
   ]
 
   const lessonsPerPage = 3
@@ -691,7 +719,7 @@ text: "Test unknown organic liquids for unsaturation by observing colour changes
           >
             {visibleLessons.map(
               (lesson) => {
-                const isLessonLocked = ![23,22.1,22,21,21.1,20,8,15,9,10,11,12,13,14,14.3,14.4,16,17,17.1,18,18.1,19,19.1,20.1,20.2].includes(lesson.id)
+                const isLessonLocked = ![24,24.1,23,22.1,22,21,21.1,20,8,15,9,10,11,12,13,14,14.3,14.4,16,17,17.1,18,18.1,19,19.1,20.1,20.2].includes(lesson.id)
                 // const isLessonLocked = ![8,15,9,11,11.1,12,12.1,12.2].includes(lesson.id)
                 return (
                   <div

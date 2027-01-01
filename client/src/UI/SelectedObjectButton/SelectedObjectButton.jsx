@@ -215,13 +215,13 @@ const SelectedObjectButton = ({
     "metal-salt-container":
       "Metal Salt Container",
 
-"iodobutane-bottle": selectedLesson == 16 ? "1-Bromobutane Bottle": [21,21.1].includes(selectedLesson) ? "Dilute Nitric Acid" : [23,23.1].includes(selectedLesson) ? "Dilute Hydrochloric Acid":"Iodobutane Bottle",      
+"iodobutane-bottle": [24,24.1].includes(selectedLesson) ? "Cyclohexane":selectedLesson == 16 ? "1-Bromobutane Bottle": [21,21.1].includes(selectedLesson) ? "Dilute Nitric Acid" : [23,23.1].includes(selectedLesson) ? "Dilute Hydrochloric Acid":"Iodobutane Bottle",      
 
     "bromobutane-bottle": selectedLesson == 16 ?"2-Bromobutane Bottle":[22,22.1].includes(selectedLesson)? "Barium Chloride" : "Bromobutane Bottle"  ,
 
     "chlorobutane-bottle": selectedLesson == 16 ? "2-Bromo-2-methylpropane": selectedLesson==20 ? "Ethanolic Sodium Hydroxide": [22,22.1].includes(selectedLesson) ? "Dilute Hydrochloric Acid":[21,21.1].includes(selectedLesson) ? "Concentrated Ammonia ":"Chlorobutane Bottle",
    
-    "ammonia-bottle": "Dilute Ammonia",
+    "ammonia-bottle": selectedLesson == 24 ? "Chlorine Water": "Dilute Ammonia",
 
   }
 
